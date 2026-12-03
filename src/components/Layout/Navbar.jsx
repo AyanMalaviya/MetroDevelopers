@@ -491,10 +491,6 @@ const Navbar = () => {
               style={{ top: 'calc(var(--app-top-padding, 0px) + var(--navbar-height, 67px))' }}
               className={`fixed right-0 bottom-0 w-[290px] sm:w-[320px] z-40 lg:hidden overflow-y-auto border-l ${border} ${bgPage}`}
             >
-              {/* Navigation Index */}
-              <div className={`px-5 py-3 border-b ${border} font-mono text-[10px] uppercase tracking-[0.18em] ${textMuted}`}>
-                Navigation
-              </div>
 
               <div className={`divide-y ${divide} border-b ${border}`}>
                 {DRAWER_NAV_ITEMS.map((item) => (

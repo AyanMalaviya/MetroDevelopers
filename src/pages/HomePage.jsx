@@ -137,7 +137,7 @@ export default function HomePage() {
           aria-label="Our Projects — Industrial Park 1, 2, 3 and Metro Values"
           className={`pb-14 sm:pb-20 ${t.bgPage}`}
         >
-          <div className="max-w-5xl mx-auto px-2.5 sm:px-6 space-y-3 sm:space-y-5">
+          <div className="max-w-5xl mx-auto px-6 sm:px-6 space-y-5 sm:space-y-8">
             {projects.map((project, idx) => {
               const imageRight = idx % 2 === 1;
               return (
@@ -149,7 +149,7 @@ export default function HomePage() {
                   {/* 2/3 Media Slot with Neon Calligraphy Overlay (Alternating Left <-> Right on Mobile & Desktop) */}
                   <div
                     data-card-media
-                    className={`relative col-span-8 h-full min-h-[180px] sm:h-[235px] md:h-[280px] overflow-hidden ${
+                    className={`relative col-span-7 h-full min-h-[180px] sm:h-[235px] md:h-[280px] overflow-hidden ${
                       isDark ? 'bg-[#09090B]' : 'bg-gray-100'
                     } ${imageRight ? 'order-2' : 'order-1'}`}
                   >
@@ -177,7 +177,7 @@ export default function HomePage() {
                   {/* 1/3 Info Slot */}
                   <div
                     data-card-body
-                    className={`col-span-4 p-2.5 sm:p-5 flex flex-col justify-between gap-2 sm:gap-4 min-w-0 ${
+                    className={`col-span-5 p-2.5 sm:p-5 flex flex-col justify-between gap-2 sm:gap-4 min-w-0 ${
                       imageRight ? 'order-1' : 'order-2'
                     }`}
                   >
@@ -203,11 +203,11 @@ export default function HomePage() {
                       </div>
 
                       {/* Project Name */}
-                      <h2 className="text-[13px] sm:text-lg md:text-xl font-bold tracking-tight leading-tight mt-1.5 sm:mt-2.5">
+                      <h2 className="font-bold tracking-tight leading-tight mt-1.5 sm:mt-2.5">
                         <Link
                           to={project.to}
                           aria-label={`Explore ${project.title} — ${project.location}`}
-                          className={`after:absolute after:inset-0 after:z-10 focus:outline-none ${t.textMain} group-hover:text-brand-red transition-colors`}
+                          className={`block !text-[14px] sm:!text-lg md:!text-xl after:absolute after:inset-0 after:z-10 focus:outline-none ${t.textMain} group-hover:text-brand-red transition-colors`}
                         >
                           {project.title}
                         </Link>
@@ -224,7 +224,7 @@ export default function HomePage() {
                         </span>
                       </p>
 
-                      <p className={`mt-1 font-mono text-[9px] sm:text-[10.5px] leading-tight ${t.textMuted}`}>
+                      <p className={`mt-1 font-mono text-[10px] sm:text-[10.5px] leading-tight ${t.textMuted}`}>
                         {project.specs}
                       </p>
                     </div>
