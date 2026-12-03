@@ -10,7 +10,7 @@
   --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   --font-accent: 'Instrument Serif', Georgia, serif;
-  --font-calligraphy: 'Great Vibes', cursive;
+  --font-calligraphy: 'Kaushan Script', cursive;
   --font-serif-display: 'Playfair Display', Georgia, serif;
   --app-top-padding: env(safe-area-inset-top, 0px);
   --navbar-height: calc(4rem + 3px);
