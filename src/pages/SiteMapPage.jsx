@@ -8,7 +8,7 @@ import {
   ExternalLink, Factory, Box,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
@@ -18,6 +18,8 @@ const Park1Model3D = lazy(() => import('../components/InteractiveSiteMap/Park1Mo
 import MetroEstateInteractiveMap from '../components/InteractiveSiteMap/MetroEstateInteractiveMap';
 import Park3InteractiveMap from '../components/InteractiveSiteMap/Park3InteractiveMap';
 import ParkDirectionsDropdown from '../components/Layout/ParkDirectionsDropdown';
+import { GalleryShareButton } from '../components/UI/GalleryShareButton';
+import { getShareOrigin } from '../utils/shareLink';
 import SEO from '../components/SEO/SEO';
 import { estatePlotsSchedule, estateTotalStats } from '../data/estatePlotCoordinates';
 import { park3Plots } from '../data/park3PlotsData';
@@ -37,6 +39,14 @@ const PARK3_IMAGES = {
   table1: { src: '/images/metro-industrial-park-3-area-table-1.png', title: 'Park 3 — Plots 1–39' },
   table2: { src: '/images/metro-industrial-park-3-area-table-2.png', title: 'Park 3 — Plots 40–77' },
 };
+
+const DRAWING_LIST = [
+  { tab: 'park',   key: 'table1', ...PARK1_IMAGES.table1 },
+  { tab: 'park',   key: 'table2', ...PARK1_IMAGES.table2 },
+  { tab: 'estate', key: 'table',  ...PARK2_IMAGES.table  },
+  { tab: 'park3',  key: 'table1', ...PARK3_IMAGES.table1 },
+  { tab: 'park3',  key: 'table2', ...PARK3_IMAGES.table2 },
+];
 
 const TABS = [
   { id: 'park',   code: 'MIP 01', short: 'Park 1', count: '63', loc: 'Moraiya', area: '54K SQ.YD'   },
@@ -136,36 +146,81 @@ const SiteMapPage = () => {
   const { isNavbarVisible } = useNavbar();
   const navigate  = useNavigate();
   const location  = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const isDark    = theme === 'dark';
   const t         = getTokens(isDark);
 
-  const [activeTab, setActiveTab]       = useState(location.state?.activeTab || 'park');
-  const [viewMode, setViewMode]         = useState(location.state?.viewMode || 'map');
+  const tabParam = searchParams.get('tab');
+  const viewParam = searchParams.get('view');
+  const drawingParam = searchParams.get('drawing');
+
+  const urlDrawingMatch = drawingParam
+    ? DRAWING_LIST.find((d) => (!tabParam || d.tab === tabParam) && d.key === drawingParam) ||
+      DRAWING_LIST.find((d) => d.key === drawingParam)
+    : null;
+
+  const [activeTabState, setActiveTabState] = useState(
+    () => (tabParam && TABS.some((tab) => tab.id === tabParam) ? tabParam : location.state?.activeTab || 'park')
+  );
+  const [viewModeState, setViewModeState] = useState(
+    () => (viewParam === 'table' || viewParam === 'map' ? viewParam : location.state?.viewMode || 'map')
+  );
   const [mapDimension, setMapDimension] = useState(location.state?.mapDimension || '3d');
+
+  const activeTab = urlDrawingMatch?.tab || (tabParam && TABS.some((tab) => tab.id === tabParam) ? tabParam : activeTabState);
+  const viewMode = urlDrawingMatch ? 'table' : (viewParam === 'table' || viewParam === 'map' ? viewParam : viewModeState);
+  const viewerOpen = Boolean(urlDrawingMatch);
+  const viewerDrawing = urlDrawingMatch;
+  const viewerSlides = urlDrawingMatch ? [{ src: urlDrawingMatch.src, title: urlDrawingMatch.title }] : [];
 
   const [park2Filter, setPark2Filter] = useState('ALL');
   const [park3Filter, setPark3Filter] = useState('ALL');
   const [unitMode, setUnitMode]       = useState('both');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [viewerOpen, setViewerOpen]         = useState(false);
-  const [viewerSlides, setViewerSlides]     = useState([]);
   const [directionsOpen, setDirectionsOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  const setViewMode = useCallback((mode) => {
+    setViewModeState(mode);
+    if (searchParams.has('view') || searchParams.has('drawing')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('drawing');
+      next.set('view', mode);
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
+
   const handleTabSwitch = (id) => {
-    setActiveTab(id);
+    setActiveTabState(id);
     setSearchQuery('');
     setDirectionsOpen(false);
+    if (searchParams.has('tab') || searchParams.has('drawing')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('drawing');
+      next.set('tab', id);
+      setSearchParams(next, { replace: true });
+    }
   };
 
-  const openViewer = useCallback((src, title) => {
-    setViewerSlides([{ src, title }]);
-    setViewerOpen(true);
-  }, []);
+  const openViewer = useCallback((src) => {
+    const match = DRAWING_LIST.find((d) => d.src === src) || null;
+    if (!match) return;
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', match.tab);
+    next.set('view', 'table');
+    next.set('drawing', match.key);
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  const closeViewer = useCallback(() => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('drawing');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const filteredPark2Plots = useMemo(() => {
     return estatePlotsSchedule.filter((p) => {
@@ -809,8 +864,27 @@ const SiteMapPage = () => {
 
         <Lightbox
           open={viewerOpen}
-          close={() => setViewerOpen(false)}
+          close={closeViewer}
           slides={viewerSlides}
+          toolbar={{
+            buttons: [
+              <GalleryShareButton
+                key="share-sitemap-drawing"
+                getSharePayload={() => {
+                  const u = new URL(`${getShareOrigin()}/site-map`);
+                  u.searchParams.set('tab', viewerDrawing?.tab || activeTab);
+                  u.searchParams.set('view', 'table');
+                  if (viewerDrawing?.key) u.searchParams.set('drawing', viewerDrawing.key);
+                  return {
+                    title: `${viewerDrawing?.title || viewerSlides[0]?.title || 'Area Schedule Drawing'} — Metro Developers`,
+                    text: 'Inspect official park schedule & plot area drawing directly.',
+                    url: u.toString(),
+                  };
+                }}
+              />,
+              'close',
+            ],
+          }}
           plugins={[Zoom]}
           zoom={{ maxZoomPixelRatio: 5, scrollToZoom: true }}
         />

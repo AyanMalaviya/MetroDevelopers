@@ -10,12 +10,12 @@ const WHATSAPP_URL =
   'https://wa.me/919824235642?text=Hello%2C%20I%20want%20details%20for%20industrial%20space%20availability.';
 
 const QUICK_LINKS = [
-  { to: '/',                                    label: 'Home',                     icon: Home       },
-  { to: '/metro-industrial-park',               label: 'Industrial Park',           icon: Factory    },
-  { to: '/industrial-sheds-in-changodar',       label: 'Sheds in Changodar',        icon: MapPin     },
-  { to: '/industrial-shed-for-sale-changodar',  label: 'Sheds for Sale',            icon: MapPin     },
-  { to: '/industrial-shed-for-rent-changodar',  label: 'Sheds for Rent',            icon: MapPin     },
-  { to: '/calculator',                          label: 'ROI Calculator',            icon: Calculator },
+  { to: '/',                        label: 'Home',              icon: Home       },
+  { to: '/site-map',                label: 'Availability Map',  icon: MapPin     },
+  { to: '/metro-industrial-park',   label: 'Industrial Park 1', icon: Factory    },
+  { to: '/metro-industrial-estate', label: 'Industrial Park 2', icon: MapPin     },
+  { to: '/metro-industrial-park-3', label: 'Industrial Park 3', icon: MapPin     },
+  { to: '/calculator',              label: 'ROI Calculator',    icon: Calculator },
 ];
 
 export default function NotFound() {

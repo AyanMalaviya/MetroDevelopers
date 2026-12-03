@@ -78,9 +78,6 @@ export default function TenantSpecTable({ className = '' }) {
                 Utility Matrix
               </span>
             </h3>
-            <p className={`text-xs sm:text-sm mt-2 leading-relaxed ${textBody}`}>
-              Structural and utility specifications for corporate tenants, 3PL logistics operators, and manufacturing units at Metro Industrial Park 1.
-            </p>
           </div>
 
           <span className={`inline-flex items-center gap-2 px-3 py-1.5 border ${border} ${bgSurface} font-mono text-[10px] uppercase tracking-[0.14em] ${textMain}`}>

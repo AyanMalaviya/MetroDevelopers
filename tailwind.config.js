@@ -12,7 +12,7 @@ export default {
         body: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         display: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-        calligraphy: ['"Alex Brush"', 'cursive'],
+        calligraphy: ['"Great Vibes"', 'cursive'],
         accent: ['"Instrument Serif"', 'Georgia', 'serif'],
         serifEditorial: ['"Instrument Serif"', 'Georgia', 'serif'],
         serifDisplay: ['"Playfair Display"', 'Georgia', 'serif'],

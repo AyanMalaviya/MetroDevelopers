@@ -3,11 +3,11 @@ import { useRef, useState, useCallback, useEffect, memo } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import {
-  FileText, MapPin, ArrowLeft, X,
+  FileText, MapPin, ArrowLeft, ArrowUpRight, X,
   ChevronLeft, ChevronRight, Calculator as CalcIcon,
   Layers,
 } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import CalculatorComponent from '../components/Calculator/CalculatorComponent';
 import SimpleCalculator from '../components/Calculator/SimpleCalculator';
 import SEO from '../components/SEO/SEO';
@@ -225,9 +225,13 @@ const Calculator = () => {
                 <span>Back</span>
               </button>
 
-              <span className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] ${t.textMuted}`}>
-                Financial Tool · Moraiya &amp; Changodar
-              </span>
+              <Link
+                to="/why-choose-us"
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-red hover:underline"
+              >
+                <span>Why Choose Us</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
             </div>
           </div>
 

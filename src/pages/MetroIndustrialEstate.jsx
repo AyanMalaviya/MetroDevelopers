@@ -1,17 +1,16 @@
 // src/pages/MetroIndustrialEstate.jsx
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useMemo } from 'react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { ShareActionButton } from '../components/UI/GalleryShareButton';
+import { buildProjectShareUrl } from '../utils/shareLink';
+import { ParkPlotSchematic } from '../components/Projects/ProjectVisualGraphics';
 import {
   MapPin, Phone, ShieldCheck, ArrowRight, ArrowUpRight,
-  Building2, Maximize2, Layers, ExternalLink, Lightbulb,
-  Plus, Minus,
+  Building2, Layers, ExternalLink, Lightbulb,
 } from 'lucide-react';
 import { FaRoad, FaWhatsapp } from 'react-icons/fa';
-import Lightbox from 'yet-another-react-lightbox';
-import Zoom from 'yet-another-react-lightbox/plugins/zoom';
-import 'yet-another-react-lightbox/styles.css';
 
 import SEO from '../components/SEO/SEO';
 import {
@@ -52,20 +51,12 @@ const SectionHeader = ({ index, kicker, title, isDark }) => {
 };
 
 /* ── Technical Blueprint / Schedule Frame ── */
-const ImageCard = ({ src, alt, title, onOpen, isDark, tall = false }) => {
+const ImageCard = ({ src, alt, title, isDark, tall = false }) => {
   const t = getTokens(isDark);
   return (
     <div className={`border ${t.border} ${t.bgSurface}`}>
-      <div className={`flex items-center justify-between px-4 sm:px-5 py-3 border-b ${t.border} font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em]`}>
+      <div className={`px-4 sm:px-5 py-3 border-b ${t.border} font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em]`}>
         <span className={t.textMuted}>{title}</span>
-        <button
-          type="button"
-          onClick={onOpen}
-          className="inline-flex items-center gap-1.5 text-brand-red font-semibold hover:underline"
-        >
-          <Maximize2 size={12} aria-hidden="true" />
-          <span>Expand</span>
-        </button>
       </div>
       <div
         className={`${tall ? 'min-h-[420px]' : 'min-h-[320px]'} w-full ${
@@ -79,8 +70,7 @@ const ImageCard = ({ src, alt, title, onOpen, isDark, tall = false }) => {
           height={800}
           loading="lazy"
           decoding="async"
-          className={`max-w-full h-auto cursor-zoom-in border ${t.border}`}
-          onClick={onOpen}
+          className={`max-w-full h-auto border ${t.border}`}
           onError={(e) => {
             e.target.style.display = 'none';
             e.target.parentElement.innerHTML = `<div class="text-gray-500 text-center p-8"><p class="text-base font-semibold mb-1">${title}</p><p class="text-xs font-mono uppercase">Drawing coming soon</p></div>`;
@@ -95,48 +85,38 @@ const MetroIndustrialEstate = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
+  const [searchParams] = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState('areaTables');
-  const [viewerOpen, setViewerOpen] = useState(false);
-  const [viewerSlides, setViewerSlides] = useState([]);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [activeTab, setActiveTab] = useState(() => {
+    const s = searchParams.get('slide');
+    const d = searchParams.get('drawing');
+    return s === '1' || d === 'siteMap' ? 'siteMap' : 'areaTables';
+  });
 
   const mapsUrl = 'https://maps.app.goo.gl/oBMDfb38sNuo4pjD9';
 
   const whatsappMessage = encodeURIComponent(
-    'Hello, I am interested in industrial plots at Industrial Park 2 (Moraiya, Changodar) to Build My Own Shed. Please share layout details, available plot sizes, and pricing.'
+    'Hello, I am interested in industrial plots at Industrial Park 2 (Moraiya, Changodar) to Build My Own Shed. Please share layout details, plot sizes, and pricing.'
   );
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const layoutImages = {
+  const layoutImages = useMemo(() => ({
     areaTable: {
+      key: 'areaTable',
       src: '/images/metro-industrial-park-2-area-table.png',
       alt: 'Industrial Park 2 Official Area Details Table — 23 Sub Plots Area Breakdown Moraiya Changodar',
       title: 'Area Details Table — 23 Plots Schedule',
     },
     siteMap: {
+      key: 'siteMap',
       src: '/images/metro-industrial-park-2-site-plan.jpg',
       alt: 'Industrial Park 2 Master Site Plan Layout Map — Moraiya Changodar Ahmedabad',
       title: 'Master Site Plan — 23 Plots',
     },
-  };
-
-  const openViewer = useCallback(
-    (src, title) => {
-      setViewerSlides(
-        [
-          { src, title, description: 'Click zoom icon or scroll to zoom · Pinch on mobile' },
-          { src: layoutImages.areaTable.src, title: layoutImages.areaTable.title },
-          { src: layoutImages.siteMap.src, title: layoutImages.siteMap.title },
-        ].filter((s, idx, arr) => arr.findIndex((item) => item.src === s.src) === idx)
-      );
-      setViewerOpen(true);
-    },
-    [layoutImages.areaTable.src, layoutImages.areaTable.title, layoutImages.siteMap.src, layoutImages.siteMap.title]
-  );
+  }), []);
 
   const features = [
     {
@@ -172,48 +152,12 @@ const MetroIndustrialEstate = () => {
   ];
 
   const specifications = [
-    { label: 'Project',             value: 'Industrial Park 2 (MIP 2)' },
-    { label: 'Location',            value: 'Moraiya, Changodar (Opp. Park 1)' },
-    { label: 'Campus Area',         value: '17,545.33 sq.yd (14,670.01 sq.m)' },
-    { label: 'Total Plots',         value: '23 Industrial Plots' },
-    { label: 'Plot Sizing',         value: '312.16 – 1,930.90 sq.yd' },
-    { label: 'Yearly Appreciation', value: '12–15%' },
-    { label: 'Concept',             value: 'Build Your Own Shed' },
-    { label: 'Road Network',        value: 'Wide Heavy RCC Road' },
-    { label: 'Street Lighting',     value: 'Street Lights Installed' },
-    { label: 'Ground Status',       value: 'Puran (Soil Filling Done)' },
-    { label: 'Boundary',            value: 'Compound Wall' },
-    { label: 'Security',            value: '24/7 Gated Security (No CCTV)' },
-    { label: 'Title Status',        value: '100% Clear Title, NA Industrial' },
-    { label: 'Possession',          value: 'Immediate' },
-    { label: 'Status',              value: 'Plots Available' },
-  ];
-
-  const faqs = [
-    {
-      q: 'What is Industrial Park 2 and how does "Build Your Own Shed" work?',
-      a: 'Industrial Park 2 is our specialized industrial plotted development situated directly opposite Industrial Park 1 in Moraiya, Changodar. Instead of buying a pre-built shed with fixed specifications, "Build Your Own Shed" allows you to purchase a clear-title industrial plot and construct a custom-designed factory or warehouse perfectly matched to your specific machinery height, floor load, crane requirements, and administrative offices.',
-    },
-    {
-      q: 'What facilities are provided by the developer at Industrial Park 2?',
-      a: 'Metro Developers delivers complete on-ground infrastructure: Wide Heavy RCC internal roads, Street lights, Puran (Soil filling & precision ground leveling), Compound wall, and 24/7 Gated security (no CCTV).',
-    },
-    {
-      q: 'What plot sizes are available at Industrial Park 2?',
-      a: 'The estate features 23 plots across three designated blocks (Block A, Block B, and Block C). Plot sizes range from approximately 312 sq.yards up to 1,930 sq.yards (261 to 1,614 sq.meters). Multiple contiguous plots can also be merged together for businesses needing 2,500 to 5,000+ sq.yards of continuous industrial land.',
-    },
-    {
-      q: 'Are the plots legally approved with clear titles?',
-      a: 'Yes, 100%. All plots have approved Non-Agricultural (NA) Industrial status with clean, marketable titles free of legal encumbrances. Immediate sale deed registration is available, and plots are readily approved for commercial property loans by leading financial institutions.',
-    },
-    {
-      q: 'Where is Industrial Park 2 located?',
-      a: 'Industrial Park 2 is located directly opposite Industrial Park 1 in Moraiya, Changodar, Ahmedabad (382213). It is positioned minutes from the Sarkhej–Bavla National Highway (NH 47), offering quick transit to Sanand GIDC, Ahmedabad city, and the western port corridors (Mundra/Kandla).',
-    },
-    {
-      q: 'Can I visit the site and check plot availability today?',
-      a: 'Yes! You can explore our live plot availability map on this website under the Site Map section, or book a physical guided site inspection with our directors by calling +91 98242 35642 or +91 63567 66767.',
-    },
+    { label: 'Location',       value: 'Opp. Park 1, Moraiya' },
+    { label: 'Concept',        value: 'Build Your Own Shed' },
+    { label: 'Title Status',   value: '100% Clear NA Industrial' },
+    { label: 'Plot Merging',   value: 'Contiguous Plots Eligible' },
+    { label: 'Bank Finance',   value: 'Major Banks Approved' },
+    { label: 'Status',         value: 'Bookings Open' },
   ];
 
   return (
@@ -225,103 +169,133 @@ const MetroIndustrialEstate = () => {
         keywords="industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, build your own shed ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2, industrial land changodar ahmedabad, industrial plots near nh 47"
         ogImage="/images/metro-industrial-park-2-site-plan.jpg"
         ogImageAlt="Industrial Park 2 Site Plan Changodar Moraiya Ahmedabad"
-        structuredData={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, metroEstateFaqSchema]}
+        schema={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, metroEstateFaqSchema]}
       />
 
       <div
         className={`min-h-screen ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}
       >
-        {/* ════════ HERO — ARCHITECTURAL DOSSIER HEADER ════════ */}
-        <section
-          style={{ paddingTop: 'calc(var(--navbar-height, 67px) + 0.75rem)' }}
-          className={`border-b ${t.border} ${t.bgSurface}`}
-        >
-          {/* Top Coordinate & Status Bar */}
-          <div className={`border-y ${t.border} ${t.bgPage}`}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em]">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-brand-red" aria-hidden="true" />
-                <span className={`font-semibold ${t.textMain}`}>MIP — 02</span>
-                <span className={t.textMuted}>/</span>
-                <span className={t.textMuted}>23 Industrial Plots · Build Your Own Shed</span>
-              </span>
-              <span className={`inline-flex items-center gap-2 ${t.textMuted}`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                100% NA Industrial · Immediate Possession
-              </span>
+        {/* ════════ ARCHITECTURAL PROJECT IMAGE HERO ════════ */}
+        <section style={{ paddingTop: 'var(--navbar-height, 67px)' }}>
+          <div className="relative overflow-hidden h-[44svh] sm:h-[56svh] lg:h-[66svh] bg-black">
+            <img
+              src="/images/metro-industrial-park-2-byos-aerial.jpg"
+              alt="Metro Industrial Park 2 build-your-own-shed NA plots aerial view in Moraiya, Changodar"
+              width={1200}
+              height={896}
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center"
+            />
+            <div
+              className={`absolute inset-0 ${
+                isDark
+                  ? 'bg-gradient-to-t from-black/80 via-black/15 to-black/35'
+                  : 'bg-gradient-to-t from-black/55 via-black/10 to-black/25'
+              }`}
+              aria-hidden="true"
+            />
+
+            {/* Top Coordinate & Status Bar */}
+            <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/90">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-brand-red" aria-hidden="true" />
+                  <span className="font-semibold text-white">MIP — 02</span>
+                  <span className="text-white/50">/</span>
+                  <span>23 Industrial Plots · Build Your Own Shed</span>
+                </span>
+                <span className="inline-flex items-center gap-2 text-white/85">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span>100% Clear NA Industrial</span>
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-14">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: EASE }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
-            >
-              <div className="lg:col-span-8">
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] mb-4 ${t.textMuted} hover:text-brand-red transition-colors`}
-                >
-                  <MapPin size={13} className="text-brand-red shrink-0" aria-hidden="true" />
-                  <span>Opp. Industrial Park 1, Moraiya, Changodar (Near NH 47)</span>
-                  <ExternalLink size={11} aria-hidden="true" />
-                </a>
-
-                <h1 className={`text-3xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.15] mb-5 ${t.textMain}`}>
-                  Metro{' '}
-                  <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
-                    Industrial
-                  </span>{' '}
-                  Park 2<span className="text-brand-red">.</span>
-                </h1>
-
-                <p className={`text-sm sm:text-base max-w-3xl leading-relaxed ${t.textBody}`}>
-                  Clear-title industrial plots engineered for the{' '}
-                  <strong className={t.textMain}>“Build Your Own Shed”</strong> model. Delivered with
-                  Wide Heavy RCC Roads, Street Lights, Puran (Soil Filling &amp; Leveling), Compound Wall,
-                  and 24/7 Gated Security — so you own the land and build to your exact operational specs.
-                </p>
-              </div>
-
-              {/* Action Stack */}
-              <div className="lg:col-span-4 flex flex-col gap-2.5">
-                <Link
-                  to="/site-map"
-                  state={{ activeTab: 'estate' }}
-                  className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin size={15} aria-hidden="true" />
-                    <span>Open Interactive Plot Map</span>
-                  </span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-
-                <div className="grid grid-cols-2 gap-2.5">
+          {/* ── Architect's Title Block ── */}
+          <div className={`border-y ${t.border} ${t.bgSurface}`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+              <Motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, ease: EASE }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
+              >
+                <div className="lg:col-span-8">
                   <a
-                    href={`https://wa.me/919824235642?text=${whatsappMessage}`}
+                    href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-emerald-600 hover:text-emerald-600 font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors`}
+                    className={`group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] mb-4 ${t.textMuted} hover:text-brand-red transition-colors`}
                   >
-                    <FaWhatsapp size={14} className="text-emerald-600" aria-hidden="true" />
-                    <span>WhatsApp</span>
+                    <MapPin size={13} className="text-brand-red shrink-0" aria-hidden="true" />
+                    <span>Opp. Industrial Park 1, Moraiya, Changodar (Near NH 47)</span>
+                    <ExternalLink size={11} aria-hidden="true" />
                   </a>
 
-                  <a
-                    href="tel:+919824235642"
-                    className={`py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors`}
-                  >
-                    <Phone size={13} className="text-brand-red" aria-hidden="true" />
-                    <span>Call Now</span>
-                  </a>
+                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.15] ${t.textMain}`}>
+                    Metro{' '}
+                    <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
+                      Industrial
+                    </span>{' '}
+                    Park 2<span className="text-brand-red">.</span>
+                  </h1>
+
+                  <p className={`mt-3 text-sm sm:text-base max-w-2xl ${t.textBody}`}>
+                    312 to 1,931 sq.yd clear-title NA industrial plots to build your own custom shed opposite Park 1, Moraiya.
+                  </p>
                 </div>
-              </div>
-            </motion.div>
+
+                {/* Action Stack */}
+                <div className="lg:col-span-4 flex flex-col gap-2.5">
+                  <Link
+                    to="/site-map"
+                    state={{ activeTab: 'estate' }}
+                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin size={15} aria-hidden="true" />
+                      <span>Open Interactive Plot Map</span>
+                    </span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={`https://wa.me/919824235642?text=${whatsappMessage}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-emerald-600 hover:text-emerald-600 font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors`}
+                    >
+                      <FaWhatsapp size={14} className="text-emerald-600" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+
+                    <a
+                      href="tel:+919824235642"
+                      className={`py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors`}
+                    >
+                      <Phone size={13} className="text-brand-red" aria-hidden="true" />
+                      <span>Call Now</span>
+                    </a>
+                  </div>
+
+                  <ShareActionButton
+                    label="Share Project"
+                    ariaLabel="Share Industrial Park 2 link"
+                    iconSize={13}
+                    getSharePayload={() => ({
+                      title: 'Metro Industrial Park 2 — Moraiya, Changodar',
+                      text: '23 clear-title NA industrial plots (312–1,931 sq.yd) opposite MIP 1, Moraiya.',
+                      url: buildProjectShareUrl('/metro-industrial-estate'),
+                    })}
+                    className={`w-full py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer`}
+                  />
+                </div>
+              </Motion.div>
+            </div>
           </div>
         </section>
 
@@ -330,13 +304,31 @@ const MetroIndustrialEstate = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-              {/* ── LEFT 8 COLS: Infrastructure, Drawings, Live Map, FAQ ── */}
+              {/* ── LEFT 8 COLS: Schematic, Infrastructure, Drawings, Live Map ── */}
               <div className="lg:col-span-8 space-y-16">
 
-                {/* 01. Developer Infrastructure */}
+                {/* 01. Campus Schematic & Block Split */}
                 <div>
                   <SectionHeader
                     index="01"
+                    kicker="Graphical Overview"
+                    title={
+                      <>
+                        Campus{' '}
+                        <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
+                          Breakdown
+                        </span>
+                      </>
+                    }
+                    isDark={isDark}
+                  />
+                  <ParkPlotSchematic variant="park2" isDark={isDark} />
+                </div>
+
+                {/* 02. Developer Infrastructure */}
+                <div>
+                  <SectionHeader
+                    index="02"
                     kicker="Delivered on Site"
                     title={
                       <>
@@ -348,46 +340,32 @@ const MetroIndustrialEstate = () => {
                     }
                     isDark={isDark}
                   />
-                  <div className="flex flex-col gap-5 sm:gap-6 w-full overflow-x-clip scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                    {features.map((feat, i) => {
-                      const isEven = i % 2 === 0;
-                      return (
-                        <motion.article
-                          key={feat.code}
-                          initial={{ opacity: 0, x: isEven ? -45 : 45 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, margin: '-50px' }}
-                          transition={{ duration: 0.65, ease: EASE }}
-                          className={`w-[82%] sm:w-[70%] lg:w-[58%] max-w-lg p-5 sm:p-6 border ${t.border} ${t.bgSurface} ${
-                            isEven ? 'self-start mr-auto ml-0' : 'self-end ml-auto mr-0'
-                          } transition-colors ${
-                            isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between mb-3.5">
-                            <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-brand-red">
-                              {feat.code}
-                            </span>
-                            <span className={`w-8 h-8 border ${t.border} ${t.bgPage} flex items-center justify-center ${t.textMain}`}>
-                              {feat.icon}
-                            </span>
-                          </div>
-                          <h3 className={`text-base sm:text-lg font-bold tracking-tight mb-1.5 ${t.textMain}`}>
+                  <div className={`grid grid-cols-1 sm:grid-cols-2 border-t border-l ${t.border}`}>
+                    {features.map((feat) => (
+                      <div
+                        key={feat.code}
+                        className={`p-5 border-r border-b ${t.border} ${t.bgSurface} flex items-center justify-between gap-4`}
+                      >
+                        <div>
+                          <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-brand-red block mb-1">
+                            {feat.code}
+                          </span>
+                          <span className={`text-sm sm:text-base font-bold tracking-tight ${t.textMain}`}>
                             {feat.title}
-                          </h3>
-                          <p className={`text-xs sm:text-sm leading-relaxed ${t.textBody}`}>
-                            {feat.description}
-                          </p>
-                        </motion.article>
-                      );
-                    })}
+                          </span>
+                        </div>
+                        <span className={`w-8 h-8 border ${t.border} ${t.bgPage} flex items-center justify-center shrink-0 ${t.textMain}`}>
+                          {feat.icon}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* 02. Layout & Area Details */}
+                {/* 03. Layout & Area Details */}
                 <div>
                   <SectionHeader
-                    index="02"
+                    index="03"
                     kicker="Technical Drawings"
                     title={
                       <>
@@ -422,7 +400,7 @@ const MetroIndustrialEstate = () => {
                   </div>
 
                   <AnimatePresence mode="wait">
-                    <motion.div
+                    <Motion.div
                       key={activeTab}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -435,7 +413,6 @@ const MetroIndustrialEstate = () => {
                           src={layoutImages.areaTable.src}
                           alt={layoutImages.areaTable.alt}
                           title={layoutImages.areaTable.title}
-                          onOpen={() => openViewer(layoutImages.areaTable.src, layoutImages.areaTable.title)}
                           isDark={isDark}
                         />
                       ) : (
@@ -443,14 +420,10 @@ const MetroIndustrialEstate = () => {
                           src={layoutImages.siteMap.src}
                           alt={layoutImages.siteMap.title}
                           title={layoutImages.siteMap.title}
-                          onOpen={() => openViewer(layoutImages.siteMap.src, layoutImages.siteMap.title)}
                           isDark={isDark}
                         />
                       )}
-                      <p className={`font-mono text-[11px] uppercase tracking-wider text-center ${t.textMuted}`}>
-                        Click drawing to inspect full resolution · Pinch to zoom on mobile
-                      </p>
-                    </motion.div>
+                    </Motion.div>
                   </AnimatePresence>
                 </div>
 
@@ -460,13 +433,13 @@ const MetroIndustrialEstate = () => {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pl-2">
                     <div>
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-red block mb-2">
-                        Live Plot Selector · Moraiya Campus
+                        Interactive Plot Map · Moraiya Campus
                       </span>
                       <h3 className={`text-xl font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                        Check Live Plot Availability for Industrial Park 2
+                        Explore Industrial Park 2 Master Site Plan
                       </h3>
                       <p className={`text-sm leading-relaxed ${t.textBody}`}>
-                        Inspect available plots across Block A, B, and C with real-time status and direct enquiry.
+                        Inspect Block A, B, and C parcel dimensions and plot boundaries on the interactive map.
                       </p>
                     </div>
 
@@ -482,72 +455,6 @@ const MetroIndustrialEstate = () => {
                   </div>
                 </div>
 
-                {/* 03. FAQ Accordion */}
-                <div>
-                  <SectionHeader
-                    index="03"
-                    kicker="Buyer Clarifications"
-                    title={
-                      <>
-                        Frequently Asked{' '}
-                        <span className="font-calligraphy font-normal text-[1.18em] tracking-normal text-amber-500 inline-block">
-                          Questions
-                        </span>
-                      </>
-                    }
-                    isDark={isDark}
-                  />
-                  <div className={`border ${t.border} divide-y ${t.divide}`}>
-                    {faqs.map((faq, index) => {
-                      const isOpen = openFaq === index;
-                      return (
-                        <div key={index} className={t.bgSurface}>
-                          <button
-                            type="button"
-                            onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                            aria-expanded={isOpen}
-                            className={`w-full text-left px-5 sm:px-6 py-5 flex items-center justify-between gap-4 transition-colors ${
-                              isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
-                            }`}
-                          >
-                            <div className="flex items-start gap-4">
-                              <span className="font-mono text-xs text-brand-red font-semibold pt-0.5 tabular-nums">
-                                {String(index + 1).padStart(2, '0')}
-                              </span>
-                              <span className={`font-bold text-sm sm:text-base tracking-tight ${t.textMain}`}>
-                                {faq.q}
-                              </span>
-                            </div>
-                            <span
-                              aria-hidden="true"
-                              className={`w-7 h-7 border ${t.border} flex items-center justify-center shrink-0 transition-colors ${
-                                isOpen ? 'border-brand-red text-brand-red' : t.textMuted
-                              }`}
-                            >
-                              {isOpen ? <Minus size={14} /> : <Plus size={14} />}
-                            </span>
-                          </button>
-
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.25, ease: EASE }}
-                                className="overflow-hidden"
-                              >
-                                <div className={`px-5 sm:px-6 pb-5 pl-12 sm:pl-14 text-sm leading-relaxed ${t.textBody}`}>
-                                  {faq.a}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
               </div>
 
               {/* ── RIGHT 4 COLS: STICKY SPECIFICATION LEDGER ── */}
@@ -578,31 +485,11 @@ const MetroIndustrialEstate = () => {
                     </dl>
                   </div>
 
-                  {/* 2. Land Appreciation Card */}
-                  <div className={`relative border ${t.border} ${t.bgSurface} p-6`}>
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-red" aria-hidden="true" />
-                    <div className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-2 ${t.textMuted}`}>
-                      Capital Trajectory
-                    </div>
-                    <div className="text-4xl font-bold tracking-tight tabular-nums text-brand-red mb-1">
-                      12–15%
-                    </div>
-                    <div className={`text-xs font-bold uppercase tracking-wider mb-2 ${t.textMain}`}>
-                      Expected Yearly Land Appreciation
-                    </div>
-                    <p className={`text-xs leading-relaxed ${t.textBody}`}>
-                      Historical industrial land appreciation across the Changodar–Moraiya NH 47 corridor.
-                    </p>
-                  </div>
-
-                  {/* 3. Direct Directors Desk */}
+                  {/* 2. Direct Directors Desk */}
                   <div className={`border ${t.border} ${t.bgSurface} p-6`}>
-                    <h3 className={`text-base font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                      Interested in Plots?
+                    <h3 className={`text-base font-bold tracking-tight mb-4 ${t.textMain}`}>
+                      Direct Directors Desk
                     </h3>
-                    <p className={`text-xs leading-relaxed mb-5 ${t.textBody}`}>
-                      Contact us for current plot rates, contiguous parcel merging, and guided site visits.
-                    </p>
                     <div className="space-y-2.5">
                       <a
                         href={`https://wa.me/919824235642?text=${whatsappMessage}`}
@@ -626,20 +513,14 @@ const MetroIndustrialEstate = () => {
                         </span>
                         <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
+                      <Link
+                        to="/why-choose-us"
+                        className={`w-full py-3 px-4 border ${t.border} ${t.bgPage} text-brand-red hover:border-brand-red font-mono text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors`}
+                      >
+                        <span>Why Choose Metro</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </Link>
                     </div>
-                  </div>
-
-                  {/* 4. Possession Status */}
-                  <div className={`border ${t.border} ${t.bgSurface} p-6`}>
-                    <div className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-2 ${t.textMuted}`}>
-                      Possession Status
-                    </div>
-                    <div className={`text-xl font-bold tracking-tight mb-1 ${t.textMain}`}>
-                      Immediate Handover
-                    </div>
-                    <p className={`text-xs ${t.textBody}`}>
-                      Ready for immediate custom construction · 100% Clear NA Title
-                    </p>
                   </div>
 
                 </div>
@@ -647,15 +528,6 @@ const MetroIndustrialEstate = () => {
             </div>
           </div>
         </section>
-
-        {/* ════════ LIGHTBOX VIEWER ════════ */}
-        <Lightbox
-          open={viewerOpen}
-          close={() => setViewerOpen(false)}
-          slides={viewerSlides}
-          plugins={[Zoom]}
-          zoom={{ maxZoomPixelRatio: 5, scrollToZoom: true }}
-        />
       </div>
     </>
   );

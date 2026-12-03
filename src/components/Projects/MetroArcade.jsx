@@ -1,13 +1,15 @@
 // MetroArcade.jsx
 import { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronRight, X, Phone, Maximize2,
-  Building2, Home, MapPin, TrendingUp, Users, Car, Check, ArrowRight, ArrowUpRight,
+  Building2, Home, MapPin, TrendingUp, Users, Car, ArrowRight, ArrowUpRight,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useTheme } from '../../context/ThemeContext';
 import SEO from '../SEO/SEO';
+import { ShareActionButton } from '../UI/GalleryShareButton';
+import { buildProjectShareUrl, buildGalleryShareUrl } from '../../utils/shareLink';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -41,10 +43,11 @@ const MetroArcade = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [currentSlide, setCurrentSlide]   = useState(0);
-  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const galleryParam = searchParams.get('gallery');
+  const slideParam = searchParams.get('slide');
+  const isGalleryOpen = galleryParam === '1' || galleryParam === 'true';
 
   const images = [
     { url: '/images/arcade-top.jpeg',   alt: 'Metro Arcade Front View', title: 'Metro Arcade',     description: 'Modern commercial arcade on main road, Moraiya' },
@@ -52,42 +55,26 @@ const MetroArcade = () => {
     { url: '/images/arcade-3.jpg',      alt: 'Metro Arcade Interior',   title: 'Interior View',    description: 'Well-designed G+1 RCC commercial units with main road visibility' },
   ];
 
+  const parsedSlide = Number.parseInt(slideParam || '0', 10);
+  const urlSlideIndex = Number.isFinite(parsedSlide) && parsedSlide >= 0 && parsedSlide < images.length ? parsedSlide : 0;
+
+  const [currentSlide, setCurrentSlide]   = useState(() => (isGalleryOpen ? urlSlideIndex : 0));
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => !isGalleryOpen);
+  const activeSlideIndex = isGalleryOpen ? urlSlideIndex : currentSlide;
+
   const specifications = [
     { label: 'Location',      value: 'Main Road, Moraiya' },
-    { label: 'Total Area',    value: '15,000 sq.ft' },
-    { label: 'Total Units',   value: '20 Commercial Shops' },
-    { label: 'Unit Size',     value: '15 × 45 ft' },
-    { label: 'Building Type', value: 'G+1 Floors' },
-    { label: 'Construction',  value: 'RCC Structure' },
-    { label: 'Parking',       value: 'Personal Parking' },
+    { label: 'Ideal Usage',   value: 'Retail · Offices · Showrooms' },
     { label: 'Status',        value: 'Taking Investor Bookings' },
   ];
 
-  const amenities = [
-    'RCC Construction',
-    'G+1 Building',
-    'Main Road Location',
-    'Personal Parking',
-    'Modern Design',
-    'Prime Visibility',
-    'High Rental Yield',
-    'Investment Opportunity',
-  ];
-
   const features = [
-    { code: '01', icon: <Building2 size={18} aria-hidden="true" />, title: 'RCC Construction', description: 'Durable reinforced concrete structure for retail and commercial use' },
-    { code: '02', icon: <Home size={18} aria-hidden="true" />,      title: 'G+1 Building',     description: 'Ground + 1st floor commercial shop and office layout' },
-    { code: '03', icon: <MapPin size={18} aria-hidden="true" />,    title: 'Prime Location',   description: 'Direct main road frontage with high business visibility' },
-    { code: '04', icon: <Car size={18} aria-hidden="true" />,       title: 'Personal Parking', description: 'Dedicated personal parking spaces allotted per unit' },
-    { code: '05', icon: <TrendingUp size={18} aria-hidden="true" />,title: 'Investment Ready', description: 'High rental yield driven by surrounding industrial activity' },
-    { code: '06', icon: <Users size={18} aria-hidden="true" />,     title: 'Commercial Hub',   description: 'Ideal layout for retail shops, showrooms, and offices' },
-  ];
-
-  const benefits = [
-    { title: 'High Rental Yield',       desc: 'Main-road location supports strong recurring rental demand.' },
-    { title: 'Capital Appreciation',    desc: 'Commercial highway-corridor property values appreciate steadily.' },
-    { title: 'Easy Tenant Availability',desc: 'Consistent commercial demand from Moraiya & Changodar businesses.' },
-    { title: 'Flexible Usage',          desc: 'Suitable for retail shops, showrooms, branch offices, or clinics.' },
+    { code: '01', icon: <Building2 size={16} aria-hidden="true" />, title: 'G+1 RCC Structure' },
+    { code: '02', icon: <Home size={16} aria-hidden="true" />,      title: '20 Commercial Units' },
+    { code: '03', icon: <MapPin size={16} aria-hidden="true" />,    title: 'Main Road Frontage' },
+    { code: '04', icon: <Car size={16} aria-hidden="true" />,       title: 'Personal Unit Parking' },
+    { code: '05', icon: <TrendingUp size={16} aria-hidden="true" />,title: 'Steady Rental Demand' },
+    { code: '06', icon: <Users size={16} aria-hidden="true" />,     title: 'Retail & Office Ready' },
   ];
 
   const metroArcadePageSchema = {
@@ -103,18 +90,47 @@ const MetroArcade = () => {
   };
 
   const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % images.length);
+    const nextIdx = (activeSlideIndex + 1) % images.length;
+    setCurrentSlide(nextIdx);
     setIsAutoPlaying(false);
-  }, [images.length]);
+    if (isGalleryOpen) {
+      const next = new URLSearchParams(searchParams);
+      next.set('gallery', '1');
+      next.set('slide', String(nextIdx));
+      setSearchParams(next, { replace: true });
+    }
+  }, [activeSlideIndex, images.length, isGalleryOpen, searchParams, setSearchParams]);
 
   const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + images.length) % images.length);
+    const prevIdx = (activeSlideIndex - 1 + images.length) % images.length;
+    setCurrentSlide(prevIdx);
     setIsAutoPlaying(false);
-  }, [images.length]);
+    if (isGalleryOpen) {
+      const next = new URLSearchParams(searchParams);
+      next.set('gallery', '1');
+      next.set('slide', String(prevIdx));
+      setSearchParams(next, { replace: true });
+    }
+  }, [activeSlideIndex, images.length, isGalleryOpen, searchParams, setSearchParams]);
+
+  const openGallery = useCallback((idx) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('gallery', '1');
+    next.set('slide', String(idx));
+    setSearchParams(next, { replace: true });
+    setIsAutoPlaying(false);
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const closeGallery = useCallback(() => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('gallery');
+    next.delete('slide');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!isAutoPlaying || isGalleryOpen) return;
@@ -126,13 +142,13 @@ const MetroArcade = () => {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape' && isGalleryOpen) setIsGalleryOpen(false);
+      if (e.key === 'Escape' && isGalleryOpen) closeGallery();
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft')  prevSlide();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isGalleryOpen, nextSlide, prevSlide]);
+  }, [isGalleryOpen, closeGallery, nextSlide, prevSlide]);
 
   return (
     <>
@@ -143,7 +159,7 @@ const MetroArcade = () => {
         canonical="/metro-arcade"
         ogImage="/images/arcade-top.jpeg"
         ogImageAlt="Commercial shops and warehouses in Moraiya Changodar Ahmedabad"
-        structuredData={metroArcadePageSchema}
+        schema={metroArcadePageSchema}
       />
 
       <div
@@ -233,14 +249,27 @@ const MetroArcade = () => {
 
                   {/* Right Gallery & Slide Bars */}
                   <div className="flex flex-col sm:items-end gap-3">
-                    <button
-                      type="button"
-                      onClick={() => { setIsGalleryOpen(true); setIsAutoPlaying(false); }}
-                      className="py-2.5 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors w-fit"
-                    >
-                      <Maximize2 size={13} aria-hidden="true" />
-                      <span>Full Gallery</span>
-                    </button>
+                    <div className="inline-flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openGallery(currentSlide)}
+                        className="py-2.5 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors w-fit"
+                      >
+                        <Maximize2 size={13} aria-hidden="true" />
+                        <span>Full Gallery</span>
+                      </button>
+                      <ShareActionButton
+                        label="Share Gallery"
+                        ariaLabel="Share direct Metro Arcade gallery link"
+                        iconSize={13}
+                        getSharePayload={() => ({
+                          title: 'Metro Arcade — Gallery',
+                          text: images[currentSlide]?.title || 'Metro Arcade Gallery',
+                          url: buildGalleryShareUrl('/metro-arcade', currentSlide),
+                        })}
+                        className="py-2.5 px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                      />
+                    </div>
 
                     <div className="flex items-center gap-2">
                       {images.map((_, index) => (
@@ -283,23 +312,34 @@ const MetroArcade = () => {
                   ))}
                 </div>
 
-                <div className={`lg:col-span-4 grid grid-cols-2 divide-x ${t.divide}`}>
+                <div className={`lg:col-span-4 grid grid-cols-3 divide-x ${t.divide}`}>
                   <a
                     href="https://wa.me/919624965017"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-4 lg:py-0 px-5 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors"
+                    className="py-4 lg:py-0 px-4 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <FaWhatsapp size={15} aria-hidden="true" />
                     <span>Book Now</span>
                   </a>
                   <a
                     href="tel:+919624965017"
-                    className={`py-4 lg:py-0 px-5 ${t.bgSurface} ${t.textMain} hover:text-brand-red text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors`}
+                    className={`py-4 lg:py-0 px-4 ${t.bgSurface} ${t.textMain} hover:text-brand-red text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors`}
                   >
                     <Phone size={14} className="text-brand-red" aria-hidden="true" />
-                    <span>Call Desk</span>
+                    <span>Call</span>
                   </a>
+                  <ShareActionButton
+                    label="Share"
+                    ariaLabel="Share Metro Arcade project link"
+                    iconSize={13}
+                    getSharePayload={() => ({
+                      title: 'Metro Arcade — Moraiya, Changodar',
+                      text: '20 G+1 commercial retail shops & warehouses on main road, Moraiya.',
+                      url: buildProjectShareUrl('/metro-arcade'),
+                    })}
+                    className={`py-4 lg:py-0 px-4 ${t.bgSurface} ${t.textMain} hover:text-brand-red text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer`}
+                  />
                 </div>
               </div>
             </div>
@@ -312,160 +352,40 @@ const MetroArcade = () => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
               {/* Left 8 Cols */}
-              <div className="lg:col-span-8 space-y-14">
+              <div className="lg:col-span-8 space-y-12">
 
-                {/* Investor Booking Notice */}
-                <div className={`relative border ${t.border} ${t.bgSurface} p-6 sm:p-8`}>
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-500" aria-hidden="true" />
-                  <div className="pl-2">
-                    <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-amber-500 mb-2">
-                      Pre-Launch Investor Phase
-                    </div>
-                    <h2 className={`text-lg sm:text-xl font-bold tracking-tight mb-2 ${t.textMain}`}>
-                      Now Taking Investor Bookings
-                    </h2>
-                    <p className={`text-sm leading-relaxed mb-2 ${t.textBody}`}>
-                      Metro Arcade is currently open for early-stage investor bookings — securing main-road commercial units in Moraiya before completion.
-                    </p>
-                    <p className={`text-sm leading-relaxed ${t.textBody}`}>
-                      Contact our desk directly for pre-launch pricing, floor plans, and investment projections.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 01. Project Overview */}
+                {/* 01. Core Highlights */}
                 <div>
                   <SectionHeading
                     index="01"
-                    kicker="Commercial Brief"
+                    kicker="Key Specifications"
                     title={
                       <>
-                        Project{' '}
-                        <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
-                          Overview
-                        </span>
-                      </>
-                    }
-                    isDark={isDark}
-                  />
-                  <div className={`border ${t.border} ${t.bgSurface} p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed ${t.textBody}`}>
-                    <p>
-                      Metro Arcade is a modern commercial development strategically located on the main road in Moraiya.
-                      This G+1 floor building offers <strong className={t.textMain}>20 commercial units</strong>, each measuring 15×45 feet, built for retail shops, showrooms, or offices.
-                    </p>
-                    <p>
-                      Constructed with a full RCC (Reinforced Cement Concrete) structure for long-term durability, every unit includes personal parking space for owners and visiting customers.
-                    </p>
-                    <p>
-                      Direct main-road frontage provides strong daily visibility and steady commercial footfall, supporting consistent rental demand and capital appreciation.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 02. Key Features */}
-                <div>
-                  <SectionHeading
-                    index="02"
-                    kicker="Core Specifications"
-                    title={
-                      <>
-                        Key{' '}
+                        Core{' '}
                         <span className="font-serif-editorial italic text-brand-red inline-block">
-                          Features
-                        </span>
-                      </>
-                    }
-                    isDark={isDark}
-                  />
-                  <div className="flex flex-col gap-5 sm:gap-6 w-full overflow-x-clip scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                    {features.map((feature, i) => {
-                      const isEven = i % 2 === 0;
-                      return (
-                        <motion.article
-                          key={feature.code}
-                          initial={{ opacity: 0, x: isEven ? -45 : 45 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, margin: '-50px' }}
-                          transition={{ duration: 0.65, ease: EASE }}
-                          className={`w-[82%] sm:w-[70%] lg:w-[58%] max-w-lg p-5 sm:p-6 border ${t.border} ${t.bgSurface} ${
-                            isEven ? 'self-start mr-auto ml-0' : 'self-end ml-auto mr-0'
-                          } transition-colors ${
-                            isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between mb-3.5">
-                            <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-brand-red">
-                              FEAT {feature.code}
-                            </span>
-                            <span className={`w-8 h-8 border ${t.border} ${t.bgPage} flex items-center justify-center ${t.textMain}`}>
-                              {feature.icon}
-                            </span>
-                          </div>
-                          <h3 className={`text-base font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                            {feature.title}
-                          </h3>
-                          <p className={`text-xs sm:text-sm leading-relaxed ${t.textBody}`}>
-                            {feature.description}
-                          </p>
-                        </motion.article>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 03. Amenities & Facilities */}
-                <div>
-                  <SectionHeading
-                    index="03"
-                    kicker="Included Utilities"
-                    title={
-                      <>
-                        Amenities &amp;{' '}
-                        <span className="font-calligraphy font-normal text-[1.18em] tracking-normal text-emerald-500 inline-block">
-                          Facilities
+                          Highlights
                         </span>
                       </>
                     }
                     isDark={isDark}
                   />
                   <div className={`grid grid-cols-1 sm:grid-cols-2 border-t border-l ${t.border}`}>
-                    {amenities.map((amenity) => (
+                    {features.map((feature) => (
                       <div
-                        key={amenity}
-                        className={`px-5 py-4 border-r border-b ${t.border} ${t.bgSurface} flex items-center gap-3`}
+                        key={feature.code}
+                        className={`p-5 border-r border-b ${t.border} ${t.bgSurface} flex items-center justify-between gap-4`}
                       >
-                        <Check size={14} className="text-brand-red shrink-0" aria-hidden="true" />
-                        <span className={`text-sm font-medium ${t.textMain}`}>{amenity}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 04. Investment Benefits */}
-                <div>
-                  <SectionHeading
-                    index="04"
-                    kicker="Commercial Thesis"
-                    title={
-                      <>
-                        Investment{' '}
-                        <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-amber-500 inline-block">
-                          Benefits
+                        <div>
+                          <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-brand-red block mb-1">
+                            {feature.code}
+                          </span>
+                          <span className={`text-sm sm:text-base font-bold tracking-tight ${t.textMain}`}>
+                            {feature.title}
+                          </span>
+                        </div>
+                        <span className={`w-8 h-8 border ${t.border} ${t.bgPage} flex items-center justify-center shrink-0 ${t.textMain}`}>
+                          {feature.icon}
                         </span>
-                      </>
-                    }
-                    isDark={isDark}
-                  />
-                  <div className={`grid grid-cols-1 sm:grid-cols-2 border-t border-l ${t.border}`}>
-                    {benefits.map((b, i) => (
-                      <div key={b.title} className={`p-6 border-r border-b ${t.border} ${t.bgSurface}`}>
-                        <span className="font-mono text-[10px] font-bold text-brand-red block mb-2">
-                          0{i + 1}
-                        </span>
-                        <h3 className={`text-base font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                          {b.title}
-                        </h3>
-                        <p className={`text-xs sm:text-sm leading-relaxed ${t.textBody}`}>{b.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -499,28 +419,11 @@ const MetroArcade = () => {
                     </dl>
                   </div>
 
-                  {/* Booking Status */}
-                  <div className={`relative border ${t.border} ${t.bgSurface} p-6`}>
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-500" aria-hidden="true" />
-                    <div className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-2 ${t.textMuted}`}>
-                      Booking Status
-                    </div>
-                    <div className={`text-xl font-bold tracking-tight mb-1 ${t.textMain}`}>
-                      Open for Investors
-                    </div>
-                    <p className={`text-xs leading-relaxed ${t.textBody}`}>
-                      Limited main-road units available — book early to secure corner and front-facing shops.
-                    </p>
-                  </div>
-
                   {/* Direct Contact */}
                   <div className={`border ${t.border} ${t.bgSurface} p-6`}>
-                    <h3 className={`text-base font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                      Interested in Metro Arcade?
+                    <h3 className={`text-base font-bold tracking-tight mb-4 ${t.textMain}`}>
+                      Direct Desk
                     </h3>
-                    <p className={`text-xs leading-relaxed mb-5 ${t.textBody}`}>
-                      Contact us for booking terms, commercial pricing, and site visits.
-                    </p>
                     <div className="space-y-2.5">
                       <a
                         href="https://wa.me/919624965017"
@@ -546,26 +449,6 @@ const MetroArcade = () => {
                       </a>
                     </div>
                   </div>
-
-                  {/* Investment Highlights */}
-                  <div className={`border ${t.border} ${t.bgSurface} p-6`}>
-                    <div className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-4 ${t.textMuted}`}>
-                      Investment Highlights
-                    </div>
-                    <ul className="space-y-2.5 text-xs">
-                      {[
-                        'Prime main road location',
-                        'High commercial footfall area',
-                        'Personal parking included per shop',
-                        'Strong local rental demand',
-                      ].map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <Check size={13} className="text-brand-red shrink-0 mt-0.5" aria-hidden="true" />
-                          <span className={t.textMain}>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
                 </div>
               </aside>
             </div>
@@ -578,15 +461,30 @@ const MetroArcade = () => {
             style={{ paddingTop: 'var(--app-top-padding, env(safe-area-inset-top, 0px))' }}
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
           >
-            <button
-              type="button"
-              onClick={() => setIsGalleryOpen(false)}
+            <div
               style={{ top: 'calc(var(--app-top-padding, 0px) + 1rem)' }}
-              className="absolute right-4 w-10 h-10 bg-black border border-white/25 hover:border-brand-red hover:text-brand-red text-white flex items-center justify-center transition-colors"
-              aria-label="Close gallery"
+              className="absolute right-4 flex items-center gap-2"
             >
-              <X size={18} />
-            </button>
+              <ShareActionButton
+                label="Share"
+                ariaLabel="Share direct Metro Arcade gallery slide link"
+                iconSize={15}
+                getSharePayload={() => ({
+                  title: `Metro Arcade — ${images[activeSlideIndex]?.title || 'Gallery'}`,
+                  text: images[activeSlideIndex]?.description || 'Metro Arcade Photo Gallery',
+                  url: buildGalleryShareUrl('/metro-arcade', activeSlideIndex),
+                })}
+                className="h-10 px-3.5 bg-black border border-white/25 hover:border-brand-red hover:text-brand-red text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              />
+              <button
+                type="button"
+                onClick={closeGallery}
+                className="w-10 h-10 bg-black border border-white/25 hover:border-brand-red hover:text-brand-red text-white flex items-center justify-center transition-colors"
+                aria-label="Close gallery"
+              >
+                <X size={18} />
+              </button>
+            </div>
 
             <button
               type="button"
@@ -599,15 +497,15 @@ const MetroArcade = () => {
 
             <div className="max-w-5xl mx-auto px-6 text-center">
               <img
-                src={images[currentSlide].url}
-                alt={images[currentSlide].alt}
+                src={images[activeSlideIndex].url}
+                alt={images[activeSlideIndex].alt}
                 className="w-full h-auto max-h-[78vh] object-contain border border-white/15"
               />
               <div className="mt-4">
-                <h3 className="text-white text-base font-bold">{images[currentSlide].title}</h3>
-                <p className="text-neutral-400 text-xs mt-1">{images[currentSlide].description}</p>
+                <h3 className="text-white text-base font-bold">{images[activeSlideIndex].title}</h3>
+                <p className="text-neutral-400 text-xs mt-1">{images[activeSlideIndex].description}</p>
                 <p className="font-mono text-neutral-500 text-[11px] mt-2 tabular-nums">
-                  0{currentSlide + 1} / 0{images.length}
+                  0{activeSlideIndex + 1} / 0{images.length}
                 </p>
               </div>
             </div>

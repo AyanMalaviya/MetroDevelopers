@@ -11,8 +11,10 @@ const MetroIndustrialPark = lazy(() => import('./components/Projects/MetroIndust
 const MetroIndustrialEstate = lazy(() => import('./pages/MetroIndustrialEstate'));
 const MetroIndustrialPark3 = lazy(() => import('./pages/MetroIndustrialPark3'));
 const MetroArcade = lazy(() => import('./components/Projects/MetroArcade'));
+const MetroValuesPage = lazy(() => import('./pages/MetroValuesPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const Calculator = lazy(() => import('./pages/CalculatorPage'));
+const WhyChooseUsPage = lazy(() => import('./pages/WhyChooseUsPage'));
 const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
 const LocalMarketPage = lazy(() => import('./pages/LocalMarketPage'));
 const InsightGuidePage = lazy(() => import('./pages/InsightGuidePage'));
@@ -58,8 +60,11 @@ function AppShell() {
                 <Route path="/metro-industrial-park-2" element={<MetroIndustrialEstate />} />
                 <Route path="/metro-industrial-park-3" element={<MetroIndustrialPark3 />} />
                 <Route path="/metro-arcade" element={<MetroArcade />} />
+                <Route path="/metro-values" element={<MetroValuesPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/calculator" element={<Calculator />} />
+                <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
+                <Route path="/why-invest" element={<Navigate to="/why-choose-us" replace />} />
                 <Route path="/site-map" element={<SiteMapPage />} />
 
                 {/* ── Dedicated Leasing Landing Page ── */}

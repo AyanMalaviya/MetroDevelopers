@@ -14,6 +14,7 @@ import {
   getPark1StatItems,
   getPark1HoverSummary,
   buildPark1ModalProps,
+  matchesPark1StatusFilter,
 } from '../../utils/park1UnitData';
 import {
   PARK1_DIMENSIONS,
@@ -165,7 +166,7 @@ export default function InteractiveSiteMap() {
     if (statusFilter === 'ALL') return null;
     const map = {};
     PLOT_ENTRIES.forEach(([id]) => {
-      if (normalizePark1Status(plotData[id]?.status) !== statusFilter) {
+      if (!matchesPark1StatusFilter(plotData[id]?.status, statusFilter)) {
         map[id] = true;
       }
     });
@@ -218,7 +219,7 @@ export default function InteractiveSiteMap() {
               {PLOT_ENTRIES.map(([plotNumber, plot]) => {
                 const center = plot.center || getPlotCenter(plotNumber);
                 const status = normalizePark1Status(plotData[plotNumber]?.status);
-                const dimmed = statusFilter !== 'ALL' && status !== statusFilter;
+                const dimmed = !matchesPark1StatusFilter(status, statusFilter);
                 return (
                   <PlotDot
                     key={plotNumber}

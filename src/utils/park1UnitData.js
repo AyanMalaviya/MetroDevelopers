@@ -53,12 +53,30 @@ export const getPark1StatusLabel = (status) => {
   }
 };
 
+/**
+ * BUSINESS RULE (Future LLM & Maintainer Reference):
+ * In Park 1 availability reporting, every unit marked `for-lease` is already sold/allocated
+ * from primary developer inventory and listed for lease. Therefore:
+ * 1. Aggregate `sold` counts and `'sold'` filters MUST include both `'sold'` and `'for-lease'`
+ *    units (`sold = rawSold + forLease`).
+ * 2. `forLease` is still returned separately so users can also see how many sheds are
+ *    available to lease.
+ */
+export const matchesPark1StatusFilter = (status, filterKey) => {
+  if (filterKey === 'ALL') return true;
+  const normalized = normalizePark1Status(status);
+  if (filterKey === 'sold') {
+    return normalized === 'sold' || normalized === 'for-lease';
+  }
+  return normalized === filterKey;
+};
+
 export const computePark1Stats = (plotData = {}) => {
   const total = PARK1_PLOT_ENTRIES.length;
   let available = 0;
   let preLeased = 0;
   let forLease = 0;
-  let sold = 0;
+  let rawSold = 0;
 
   for (let i = 0; i < total; i++) {
     const id = PARK1_PLOT_ENTRIES[i][0];
@@ -66,8 +84,11 @@ export const computePark1Stats = (plotData = {}) => {
     if (st === 'available') available++;
     else if (st === 'pre-leased') preLeased++;
     else if (st === 'for-lease') forLease++;
-    else if (st === 'sold') sold++;
+    else if (st === 'sold') rawSold++;
   }
+
+  // Sold total includes `for-lease` units (see BUSINESS RULE comment above).
+  const sold = rawSold + forLease;
 
   return { total, available, preLeased, forLease, sold };
 };

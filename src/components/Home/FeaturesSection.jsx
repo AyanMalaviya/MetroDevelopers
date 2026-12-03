@@ -277,7 +277,7 @@ const FeaturesSection = ({ isDark }) => {
     <section
       ref={sectionRef}
       aria-label="Park Infrastructure and Core Specifications"
-      className={`py-16 sm:py-28 relative overflow-hidden ${bgPage}`}
+      className={`py-16 sm:py-28 relative overflow-hidden border-b ${borderCol} ${bgPage}`}
     >
       {/* ── PARALLAX BACKGROUND LAYER 1: Factory Interior ── */}
       <motion.div

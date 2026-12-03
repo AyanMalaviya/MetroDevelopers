@@ -2,33 +2,27 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  Menu, X, Calculator, MapPin, Home, Factory,
-  Store, Mail, Sun, Moon, Phone, MessageCircle, ChevronDown,
-  Settings2, Type, ArrowUpRight,
-  LucideLandPlot, Star,
+  Menu, X, Calculator, MapPin, Home,
+  Mail, Sun, Moon, Phone, MessageCircle, ChevronDown,
+  Settings2, Type, ArrowUpRight, TrendingUp, Star,
 } from 'lucide-react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavbar } from '../../context/useNavbar';
-import { PARK_DIRECTIONS } from '../../data/parkDirections';
-import ParkDirectionsDropdown from './ParkDirectionsDropdown';
 
 const EASE = [0.16, 1, 0.3, 1];
 const FONT_SIZE_STORAGE_KEY = 'metro-font-size';
 const FONT_SIZE_VALUES = { normal: '16px', large: '18px', xlarge: '20px' };
 
 const NAV_ITEMS = [
-  { path: '/',                        label: 'Home',       icon: Home           },
-  { path: '/metro-industrial-park',   label: 'Park 1',     icon: Factory        },
-  { path: '/metro-industrial-estate', label: 'Park 2',     icon: LucideLandPlot },
-  { path: '/metro-industrial-park-3', label: 'Park 3',     icon: LucideLandPlot },
-  { path: '/metro-arcade',            label: 'Arcade',     icon: Store          },
-  { path: '/contact',                 label: 'Contact',    icon: Mail           },
-  { path: '/calculator',              label: 'Calculator', icon: Calculator     },
-  { path: '/site-map',                label: 'Site Map',   icon: MapPin         },
+  { path: '/',              label: 'Home',          icon: Home       },
+  { path: '/site-map',      label: 'Availability',  icon: MapPin     },
+  { path: '/why-choose-us', label: 'Why Choose Us', icon: TrendingUp },
+  { path: '/calculator',    label: 'Calculator',    icon: Calculator },
+  { path: '/contact',       label: 'Contact',       icon: Mail       },
 ];
 
-const DRAWER_NAV_PATHS = new Set(['/', '/contact', '/calculator']);
+const DRAWER_NAV_PATHS = new Set(['/', '/why-choose-us', '/calculator', '/contact']);
 const DRAWER_NAV_ITEMS = NAV_ITEMS.filter((item) => DRAWER_NAV_PATHS.has(item.path));
 
 const Navbar = () => {
@@ -37,13 +31,11 @@ const Navbar = () => {
   const isDark = theme === 'dark';
   const { pathname } = useLocation();
 
-  const [isMenuOpen,           setIsMenuOpen]           = useState(false);
-  const [scrolled,             setScrolled]             = useState(false);
-  const [directionsOpen,       setDirectionsOpen]       = useState(false);
-  const [mobileDirectionsOpen, setMobileDirectionsOpen] = useState(false);
-  const [contactOpen,          setContactOpen]          = useState(false);
-  const [settingsOpen,         setSettingsOpen]         = useState(false);
-  const [fontSize,       setFontSize]       = useState(() => {
+  const [isMenuOpen,   setIsMenuOpen]   = useState(false);
+  const [scrolled,     setScrolled]     = useState(false);
+  const [contactOpen,  setContactOpen]  = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [fontSize,     setFontSize]     = useState(() => {
     try {
       const saved = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
       if (saved && FONT_SIZE_VALUES[saved]) return saved;
@@ -53,7 +45,6 @@ const Navbar = () => {
 
   const lastScrollYRef = useRef(0);
   const headerRef      = useRef(null);
-  const directionsRef  = useRef(null);
   const contactRef     = useRef(null);
   const settingsRef    = useRef(null);
 
@@ -128,8 +119,6 @@ const Navbar = () => {
           } else if (y > lastY && y > 100) {
             setIsVisible((prev) => (prev ? false : prev));
             setIsMenuOpen(false);
-            setDirectionsOpen(false);
-            setMobileDirectionsOpen(false);
             setContactOpen(false);
             setSettingsOpen(false);
           } else if (y < lastY) {
@@ -150,13 +139,11 @@ const Navbar = () => {
   // Close dropdowns on outside click or Escape
   useEffect(() => {
     const onMouseDown = (e) => {
-      if (directionsRef.current && !directionsRef.current.contains(e.target)) setDirectionsOpen(false);
       if (contactRef.current && !contactRef.current.contains(e.target))       setContactOpen(false);
       if (settingsRef.current && !settingsRef.current.contains(e.target))     setSettingsOpen(false);
     };
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setDirectionsOpen(false);
         setContactOpen(false);
         setSettingsOpen(false);
         setIsMenuOpen(false);
@@ -242,7 +229,7 @@ const Navbar = () => {
                   to={item.path}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    `relative h-full px-2 xl:px-3 flex items-center text-[11px] xl:text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                    `relative h-full px-1.5 xl:px-2.5 flex items-center text-[11px] xl:text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
                       isActive
                         ? textMain
                         : `${textBody} hover:${isDark ? 'text-white' : 'text-black'}`
@@ -266,26 +253,11 @@ const Navbar = () => {
 
             {/* ── Utility Controls Cluster ── */}
             <div className={`ml-1.5 xl:ml-3 pl-1.5 xl:pl-3 border-l ${border} flex items-center gap-1 xl:gap-1.5 shrink-0`}>
-              {/* Park Directions Dropdown */}
-              <div ref={directionsRef}>
-                <ParkDirectionsDropdown
-                  isDark={isDark}
-                  open={directionsOpen}
-                  onOpenChange={(next) => {
-                    setDirectionsOpen(next);
-                    if (next) {
-                      setContactOpen(false);
-                      setSettingsOpen(false);
-                    }
-                  }}
-                />
-              </div>
-
               {/* Reach Us Dropdown */}
               <div className="relative" ref={contactRef}>
                 <button
                   type="button"
-                  onClick={() => { setContactOpen((v) => !v); setDirectionsOpen(false); setSettingsOpen(false); }}
+                  onClick={() => { setContactOpen((v) => !v); setSettingsOpen(false); }}
                   aria-expanded={contactOpen}
                   className={`h-9 px-2 xl:px-3 border text-[11px] xl:text-xs font-bold uppercase tracking-[0.04em] xl:tracking-[0.08em] inline-flex items-center gap-1 xl:gap-1.5 transition-colors whitespace-nowrap ${
                     contactOpen
@@ -359,32 +331,6 @@ const Navbar = () => {
                           <ArrowUpRight size={13} className={textMuted} aria-hidden="true" />
                         </a>
 
-                        <div className="px-4 py-3">
-                          <div className="flex items-center gap-2 mb-2">
-                            <MapPin size={13} className="text-brand-red" aria-hidden="true" />
-                            <p className={`text-xs font-bold ${textMain}`}>Park Directions</p>
-                          </div>
-                          <div className="grid grid-cols-3 gap-1.5">
-                            {PARK_DIRECTIONS.map((park) => (
-                              <a
-                                key={park.id}
-                                href={park.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setContactOpen(false)}
-                                className={`px-2 py-1.5 border ${border} ${bgPage} text-center transition-colors hover:border-brand-red group`}
-                              >
-                                <span className={`block text-[11px] font-bold ${textMain} group-hover:text-brand-red`}>
-                                  {park.name}
-                                </span>
-                                <span className={`block font-mono text-[9px] uppercase ${textMuted}`}>
-                                  {park.shortLocation}
-                                </span>
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-
                         <a
                           href="https://g.page/r/CfbFhZSjMaH1EBI/review"
                           target="_blank"
@@ -429,7 +375,7 @@ const Navbar = () => {
               <div className="relative" ref={settingsRef}>
                 <button
                   type="button"
-                  onClick={() => { setSettingsOpen((v) => !v); setDirectionsOpen(false); setContactOpen(false); }}
+                  onClick={() => { setSettingsOpen((v) => !v); setContactOpen(false); }}
                   title="Quick settings"
                   aria-label="Quick settings"
                   aria-expanded={settingsOpen}
@@ -487,24 +433,10 @@ const Navbar = () => {
 
           {/* ── Mobile / Tablet Right Controls ── */}
           <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
-            <ParkDirectionsDropdown
-              isDark={isDark}
-              compact
-              compactHeight="h-8 sm:h-9"
-              open={mobileDirectionsOpen}
-              onOpenChange={(next) => {
-                setMobileDirectionsOpen(next);
-                if (next) setIsMenuOpen(false);
-              }}
-            />
-
             {toggleTheme && (
               <button
                 type="button"
-                onClick={() => {
-                  setMobileDirectionsOpen(false);
-                  toggleTheme();
-                }}
+                onClick={toggleTheme}
                 title="Toggle theme"
                 aria-label="Toggle color theme"
                 className={`w-8 h-8 sm:w-9 sm:h-9 border ${border} ${bgSurface} ${textMain} flex items-center justify-center transition-colors`}
@@ -515,10 +447,7 @@ const Navbar = () => {
 
             <button
               type="button"
-              onClick={() => {
-                setMobileDirectionsOpen(false);
-                toggleMenu();
-              }}
+              onClick={toggleMenu}
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
               className={`w-8 h-8 sm:w-9 sm:h-9 border flex items-center justify-center transition-colors ${

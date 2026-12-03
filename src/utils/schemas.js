@@ -275,7 +275,7 @@ export const propertySchema = {
   currenciesAccepted: 'INR',
   paymentAccepted: 'Cash, Bank Transfer, Cheque',
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 10 },
-  foundingDate: '2020',
+  foundingDate: '2021',
   slogan: 'Premium Industrial Spaces in Changodar, Bavla & Ahmedabad',
   sameAs: [
     'https://www.instagram.com/metro.industrialpark/',
@@ -1606,5 +1606,84 @@ export const investmentComparisonSchema = {
         text: 'At Metro Developers (MIP 1, 2, and 3 along the Sarkhej–Bavla NH 47 corridor), investors achieve a combined annualized return of 16% to 23%, comprising 6% to 8% net rental yields plus 10% to 15% annual land equity appreciation.',
       },
     },
+  ],
+};
+
+// ─── Metro-Values Logistics & Industrial Hub (New Launch) ───────────────────
+export const khedaPostalAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: 'NH 64, Ahmedabad–Kheda Highway',
+  addressLocality: 'Kheda',
+  addressRegion: 'Gujarat',
+  addressCountry: 'IN',
+};
+
+export const metroValuesSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Place', 'RealEstateAgent', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#metro-values`,
+  name: 'Metro-Values Logistics & Industrial Hub',
+  alternateName: [
+    'Metro Values',
+    'Metro Values Logistics Hub',
+    'Metro-Values Industrial Hub',
+    'Metro Values NH 64',
+    'Metro Values Ahmedabad Kheda Highway',
+  ],
+  description:
+    'New Launch: Metro-Values Logistics & Industrial Hub on NH 64, Ahmedabad–Kheda Highway. Features Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Admin Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), 5 truck parking bays, wide cross road, and on-campus staff quarters.',
+  url: `${SITE_URL}/metro-values`,
+  image: `${SITE_URL}/images/metro-values-site-map.jpg`,
+  telephone: '+919824235642',
+  email: 'metrodevelopers26@gmail.com',
+  address: khedaPostalAddress,
+  hasMap: 'https://share.google/23if2bcrZnDjK3gty',
+  areaServed: regionalCoverage,
+  openingHoursSpecification: openingHoursSpec,
+  parentOrganization: { '@id': `${SITE_URL}/#metro-enterprise` },
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Warehouse-01 — 68,432 sq.ft with 10 ft Wide Canopy', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Warehouse-02 — 42,150 sq.ft with Surround RCC Apron', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Admin Office (2,997 sq.ft) & Cafeteria (290 sq.ft)', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Landscaped Garden (3,157 sq.ft) & Car Parking Area', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Dedicated Truck Parking Area (5 Heavy Trailer Bays)', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Entry / Exit Gates with Security Cabin & Wide Cross Road', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'On-Campus Staff Accommodation Quarters', value: true },
+  ],
+};
+
+export const metroValuesListingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateListing',
+  '@id': `${SITE_URL}/#metro-values-listing`,
+  name: 'Metro Values Logistics & Industrial Hub — 1,10,582 sq.ft Warehouses on NH 64',
+  description:
+    'New Launch logistics and industrial warehousing hub on NH 64 (Ahmedabad–Kheda Highway) comprising Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), 2,997 sq.ft Admin Office, 290 sq.ft Cafeteria, 3,157 sq.ft Garden, front truck bays, and staff quarters.',
+  url: `${SITE_URL}/metro-values`,
+  provider: { '@id': `${SITE_URL}/#metro-enterprise` },
+  address: khedaPostalAddress,
+  areaServed: regionalCoverage,
+  floorSize: {
+    '@type': 'QuantitativeValue',
+    minValue: 42150,
+    maxValue: 68432,
+    unitCode: 'FTK',
+    unitText: 'square feet',
+  },
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/PreOrder',
+    priceCurrency: 'INR',
+    description: 'New Launch — contact for leasing and outright purchase terms on Warehouse-01 (68,432 sq.ft) & Warehouse-02 (42,150 sq.ft).',
+    eligibleRegion: regionalCoverage,
+    seller: { '@id': `${SITE_URL}/#metro-enterprise` },
+  },
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Launch Status', value: 'New Launch' },
+    { '@type': 'PropertyValue', name: 'Total Warehousing Area', value: '1,10,582 sq.ft' },
+    { '@type': 'PropertyValue', name: 'Warehouse-01', value: '68,432 sq.ft (90\'-10" to 116\'-2" width)' },
+    { '@type': 'PropertyValue', name: 'Warehouse-02', value: '42,150 sq.ft (207\'-4" × 176\'-7" to 210\')' },
+    { '@type': 'PropertyValue', name: 'Admin Office & Cafeteria', value: '2,997 sq.ft Office + 290 sq.ft Cafeteria' },
+    { '@type': 'PropertyValue', name: 'Garden & Parking', value: '3,157 sq.ft Garden + 5 Truck Bays + Car Parking' },
   ],
 };

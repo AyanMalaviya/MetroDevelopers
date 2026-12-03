@@ -1471,6 +1471,29 @@ export const SEO_ROUTES = [
     ],
   },
   {
+    path: '/metro-values',
+    changefreq: 'weekly',
+    priority: 0.92,
+    images: [
+      {
+        loc: '/images/metro-values-site-map.jpg',
+        title: 'Metro-Values Logistics Hub Official Site Map — 68,432 & 42,150 sq.ft Warehouses',
+      },
+      {
+        loc: '/images/metro-values-entrance-gate-day.jpg',
+        title: 'Metro-Values Logistics & Industrial Hub Entrance Gate on NH 64',
+      },
+      {
+        loc: '/images/metro-values-aerial-site-map.jpg',
+        title: 'Metro-Values Logistics & Industrial Hub Aerial Site Map',
+      },
+      {
+        loc: '/images/metro-values-loading-docks-3d-view.jpg',
+        title: 'Metro-Values Warehouse-01 & Truck Loading Bays',
+      },
+    ],
+  },
+  {
     path: '/contact',
     changefreq: 'monthly',
     priority: 0.7,
@@ -1485,6 +1508,17 @@ export const SEO_ROUTES = [
     path: '/calculator',
     changefreq: 'monthly',
     priority: 0.6,
+  },
+  {
+    path: '/why-choose-us',
+    changefreq: 'monthly',
+    priority: 0.85,
+    images: [
+      {
+        loc: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+        title: 'Why Choose Metro Developers & About Us — Industrial Property Ahmedabad',
+      },
+    ],
   },
   {
     path: '/site-map',

@@ -54,22 +54,16 @@ const FAQ_ITEMS = [
 
 // ── Quick links ────────────────────────────────────────────────────────────────
 const QUICK_LINKS = [
-  { to: '/',                                                   label: 'Home'                                   },
-  { to: '/industrial-shed-for-lease-ahmedabad',                label: 'Industrial Shed for Lease'              },
-  { to: '/metro-industrial-park',                              label: 'Industrial Park 1 (Sheds)'              },
-  { to: '/metro-industrial-estate',                            label: 'Industrial Park 2 (Plots)'              },
-  { to: '/metro-industrial-park-3',                            label: 'Industrial Park 3 (Bavla)'              },
-  { to: '/metro-arcade',                                       label: 'Metro Arcade'                           },
-  { to: '/warehouses-in-changodar',                            label: 'Warehouses in Changodar'                },
-  { to: '/industrial-sheds-in-changodar',                      label: 'Industrial Sheds in Changodar'          },
-  { to: '/industrial-sheds-near-sarkhej-bavla-highway',        label: 'Sheds Near NH 47'                       },
-  { to: '/industrial-sheds-in-ahmedabad',                      label: 'Industrial Sheds in Ahmedabad'          },
-  { to: '/investment-in-real-estate-in-ahmedabad',             label: 'Investment in Real Estate in Ahmedabad' },
-  { to: '/guides/gst-input-credit-industrial-tenants-gujarat', label: 'GST Input Credit Guide'                 },
-  { to: '/guides/warehousing-yield-cagr-gujarat',              label: 'Warehousing Yield Guide'                },
-  { to: '/site-map',                                           label: 'Site Map'                               },
-  { to: '/calculator',                                         label: 'ROI Calculator'                         },
-  { to: '/contact',                                            label: 'Contact Us'                             },
+  { to: '/',                        label: 'Home'                     },
+  { to: '/site-map',                label: 'Site Maps & Availability' },
+  { to: '/metro-industrial-park',   label: 'Industrial Park 1'        },
+  { to: '/metro-industrial-estate', label: 'Industrial Park 2'        },
+  { to: '/metro-industrial-park-3', label: 'Industrial Park 3'        },
+  { to: '/metro-arcade',            label: 'Metro Arcade'             },
+  { to: '/metro-values',            label: 'Metro Values'             },
+  { to: '/why-choose-us',           label: 'Why Choose Us'            },
+  { to: '/calculator',              label: 'ROI Calculator'         },
+  { to: '/contact',                 label: 'Contact Us'             },
   {
     href: 'https://g.page/r/CfbFhZSjMaH1EBI/review',
     label: 'Write a Review',
@@ -384,7 +378,7 @@ const Footer = () => {
               </a>
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-brand-red mb-1">
-                  Scan for Directions
+                  Scan for Location
                 </p>
                 <p className={`text-[11px] leading-relaxed ${textBody}`}>
                   Open Metro Industrial Park directly in Google Maps on your phone.

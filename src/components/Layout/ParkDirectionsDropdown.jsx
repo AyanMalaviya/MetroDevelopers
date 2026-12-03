@@ -70,7 +70,7 @@ const ParkDirectionsDropdown = ({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={isOpen}
-        aria-label="Park directions"
+        aria-label="Park locations"
         className={`border inline-flex items-center whitespace-nowrap transition-colors ${triggerClasses} ${
           isOpen
             ? 'bg-brand-red border-brand-red text-white'
@@ -82,7 +82,7 @@ const ParkDirectionsDropdown = ({
           className={isOpen ? 'text-white' : 'text-brand-red'}
           aria-hidden="true"
         />
-        <span>Directions</span>
+        <span>Location</span>
         <ChevronDown
           size={compact ? 11 : 12}
           className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
@@ -95,7 +95,7 @@ const ParkDirectionsDropdown = ({
           className={`absolute ${alignClasses} top-full mt-2 w-60 sm:w-64 border ${border} ${bgSurface} shadow-2xl z-50`}
         >
           <div className={`px-3.5 py-2 border-b ${border} ${bgHeader} font-mono text-[10px] uppercase tracking-[0.16em] ${textMuted}`}>
-            Park Directions
+            Park Locations
           </div>
           <div className={`divide-y ${divide}`}>
             {PARK_DIRECTIONS.map((park) => {

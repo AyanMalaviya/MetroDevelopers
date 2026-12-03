@@ -10,7 +10,7 @@ import {
 import { FaWhatsapp, FaRoad } from 'react-icons/fa';
 import SEO from '../components/SEO/SEO';
 import { useTheme } from '../context/ThemeContext';
-import { GUIDE_PAGES, LOCAL_MARKET_PAGES } from '../data/seoRoutes';
+import { LOCAL_MARKET_PAGES } from '../data/seoRoutes';
 import {
   createBreadcrumbSchema,
   createLocationPageSchema,
@@ -180,8 +180,6 @@ export default function LocalMarketPage() {
   const t            = getTokens(isDark);
 
   const page               = LOCAL_MARKET_PAGES.find((e) => e.path === pathname);
-  const visibleMarketPages = LOCAL_MARKET_PAGES.filter((e) => e.showInPrimaryNavigation !== false);
-  const relatedMarkets     = visibleMarketPages.filter((e) => e.path !== pathname);
 
   const targetProjectUrl   = page?.targetProjectUrl || '/metro-industrial-park';
   const targetProjectName  = page?.targetProjectName || 'Metro Industrial Park';
@@ -198,7 +196,6 @@ export default function LocalMarketPage() {
 
   const aboutInView    = useInView(aboutRef,    { once: true, margin: '-60px' });
   const whyInView      = useInView(whyRef,      { once: true, margin: '-60px' });
-  const featuresInView = useInView(featuresRef, { once: true, margin: '-60px' });
   const faqInView      = useInView(faqRef,      { once: true, margin: '-60px' });
   const mapInView      = useInView(mapRef,      { once: true, margin: '-60px' });
   const ctaInView      = useInView(ctaRef,      { once: true, margin: '-60px' });
@@ -660,7 +657,7 @@ export default function LocalMarketPage() {
                 <div className={`px-6 py-4 border-b ${t.border} flex items-center justify-between`}>
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-brand-red font-semibold mb-1">
-                      05 / Location &amp; Directions
+                      05 / Location
                     </div>
                     <h2 className={`text-lg font-bold tracking-tight ${t.textMain}`}>
                       Moraiya, Changodar · Near NH 47 · Ahmedabad
@@ -742,35 +739,25 @@ export default function LocalMarketPage() {
                   </div>
                 </div>
 
-                {/* Related Markets & Guides Directory */}
+                {/* Core Park & Tool Navigation */}
                 <article className={`border ${t.border} ${t.bgPage}`}>
                   <div className={`px-5 py-3.5 border-b ${t.border} font-mono text-[10px] uppercase tracking-[0.16em] ${t.textMuted}`}>
-                    Related Markets
+                    Explore Parks &amp; Tools
                   </div>
                   <div className={`divide-y ${t.divide}`}>
-                    {relatedMarkets.map((entry) => (
+                    {[
+                      { path: '/metro-industrial-park', label: 'Industrial Park 1 — Ready Sheds' },
+                      { path: '/metro-industrial-estate', label: 'Industrial Park 2 — Moraiya Plots' },
+                      { path: '/metro-industrial-park-3', label: 'Industrial Park 3 — Bavla Plots' },
+                      { path: '/site-map', label: 'Live Availability Map' },
+                      { path: '/calculator', label: 'ROI Calculator' },
+                    ].map((item) => (
                       <Link
-                        key={entry.path}
-                        to={entry.path}
+                        key={item.path}
+                        to={item.path}
                         className={`group flex items-center justify-between px-5 py-3 text-sm font-semibold ${t.bgSurface} ${t.textMain} hover:text-brand-red transition-colors`}
                       >
-                        <span>{entry.breadcrumb}</span>
-                        <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div className={`px-5 py-3.5 border-y ${t.border} font-mono text-[10px] uppercase tracking-[0.16em] ${t.textMuted}`}>
-                    Investor Guides
-                  </div>
-                  <div className={`divide-y ${t.divide}`}>
-                    {GUIDE_PAGES.map((guide) => (
-                      <Link
-                        key={guide.path}
-                        to={guide.path}
-                        className={`group flex items-center justify-between px-5 py-3 text-sm font-semibold ${t.bgSurface} ${t.textMain} hover:text-brand-red transition-colors`}
-                      >
-                        <span>{guide.breadcrumb}</span>
+                        <span>{item.label}</span>
                         <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
                     ))}

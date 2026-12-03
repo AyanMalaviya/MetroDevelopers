@@ -1,14 +1,13 @@
 // src/pages/MetroIndustrialPark/MetroIndustrialPark.jsx
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
-  ChevronLeft, ChevronRight, Ruler, Shield, Truck, Phone,
-  Maximize2, Factory, Droplets, TrendingUp, MapPin,
-  CctvIcon, FactoryIcon, Trash, WeightIcon, Check, ArrowRight, ArrowUpRight,
-  Globe, ExternalLink,
+  ChevronLeft, ChevronRight, Truck, Phone,
+  Maximize2, Factory, TrendingUp, MapPin,
+  Check, ArrowRight, ArrowUpRight, Globe, ExternalLink,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import Captions from 'yet-another-react-lightbox/plugins/captions';
@@ -22,8 +21,9 @@ import 'yet-another-react-lightbox/plugins/captions.css';
 import 'yet-another-react-lightbox/plugins/counter.css';
 import { useTheme } from '../../context/ThemeContext';
 import SEO from '../SEO/SEO';
-import TenantSpecTable from './TenantSpecTable';
-import DriveTimeMatrix from './DriveTimeMatrix';
+import { GalleryShareButton, ShareActionButton } from '../UI/GalleryShareButton';
+import { Park1ShedDiagram } from './ProjectVisualGraphics';
+import { buildProjectShareUrl, buildGalleryShareUrl, buildDrawingShareUrl } from '../../utils/shareLink';
 import {
   metroPark1Schema,
   propertySchema,
@@ -110,17 +110,17 @@ const MetroIndustrialPark = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [currentSlide,  setCurrentSlide]  = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [activeTab,     setActiveTab]     = useState('areaTables');
-  const [galleryOpen,   setGalleryOpen]   = useState(false);
-  const [galleryIndex,  setGalleryIndex]  = useState(0);
-  const [viewerOpen,    setViewerOpen]    = useState(false);
-  const [viewerSlides,  setViewerSlides]  = useState([]);
-
-  const overviewRef = useRef(null);
-  const overviewInView = useInView(overviewRef, { once: true, margin: '-60px' });
+  const [currentSlide, setCurrentSlide] = useState(() => {
+    const p = Number.parseInt(searchParams.get('slide') || '0', 10);
+    return (searchParams.get('gallery') === '1' || searchParams.get('gallery') === 'true') && Number.isFinite(p) && p >= 0 && p < 6 ? p : 0;
+  });
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => {
+    const g = searchParams.get('gallery');
+    return g !== '1' && g !== 'true';
+  });
+  const [activeTab,     setActiveTab]     = useState(() => (searchParams.get('drawing') === 'siteMap' ? 'siteMap' : 'areaTables'));
 
   const whatsappMessage = encodeURIComponent('Hello, I would like to inquire about the industrial sheds.');
 
@@ -163,52 +163,42 @@ const MetroIndustrialPark = () => {
     },
   ];
 
-  const layoutImages = {
+  const layoutImages = useMemo(() => ({
     areaTable1: {
+      key: 'areaTable1',
       src: '/images/metro-industrial-park-area-details-table-1.jpg',
       alt: 'Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad',
+      title: 'Area Details — Table 1',
     },
     areaTable2: {
+      key: 'areaTable2',
       src: '/images/metro-industrial-park-area-details-table-2.jpg',
       alt: 'Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad',
+      title: 'Area Details — Table 2',
     },
     siteMap: {
+      key: 'siteMap',
       src: '/images/metro-industrial-park-site-plan-moraiya.jpg',
       alt: 'Metro Industrial Park high-resolution site plan layout — Moraiya Changodar',
+      title: 'Master Site Plan Layout — 63 Units',
     },
-  };
+  }), []);
 
-  const features = [
-    { code: '01', icon: <Ruler size={18} aria-hidden="true" />,       title: 'Flexible Sizes', description: '4,000–50,000 sq.ft modular units' },
-    { code: '02', icon: <Shield size={18} aria-hidden="true" />,      title: 'Gate Security',  description: '24/7 guards & CCTV at main gate' },
-    { code: '03', icon: <Truck size={18} aria-hidden="true" />,       title: 'Logistics',      description: 'Direct NH 47 highway access' },
-    { code: '04', icon: <CctvIcon size={18} aria-hidden="true" />,    title: 'CCTV Coverage',  description: '24×7 HD internal cameras' },
-    { code: '05', icon: <Droplets size={18} aria-hidden="true" />,    title: '24×7 Water',     description: 'Continuous water supply per unit' },
-    { code: '06', icon: <WeightIcon size={18} aria-hidden="true" />,  title: 'Weigh Bridge',   description: 'On-site commercial weighbridge' },
-    { code: '07', icon: <Trash size={18} aria-hidden="true" />,       title: 'Waste Mgmt.',    description: 'Underground drainage system' },
-    { code: '08', icon: <FactoryIcon size={18} aria-hidden="true" />, title: 'Infrastructure', description: 'Heavy PEB sheds with RCC options' },
-  ];
+  const drawingSlides = useMemo(
+    () => [layoutImages.areaTable1, layoutImages.areaTable2, layoutImages.siteMap].map((item) => ({
+      ...item,
+      description: 'Click zoom icon or scroll to zoom · Pinch on mobile',
+    })),
+    [layoutImages]
+  );
 
   const specifications = [
-    { label: 'Location',            value: 'Moraiya, Changodar, Ahmedabad' },
-    { label: 'Total Area',          value: '54,000 sq.yards' },
-    { label: 'Units',               value: '63 Industrial Sheds' },
-    { label: 'Unit Sizes',          value: '4,000–50,000 sq.ft' },
-    { label: 'Height',              value: '30–35 feet' },
-    { label: 'Road Width',          value: '60 feet Heavy RCC' },
-    { label: 'Availability',        value: 'For Lease & Outright Sale' },
-    { label: 'Lease Terms',         value: '5–10 Year Corporate Lease' },
-    { label: 'Possession',          value: 'Immediate / 90 Days' },
-    { label: 'Rental Yield',        value: '6–8%' },
-    { label: 'Yearly Appreciation', value: 'Up to 10–12%' },
-    { label: 'Status',              value: 'Available Now' },
-  ];
-
-  const amenities = [
-    '24×7 Water Supply', 'CCTV Surveillance', 'Security Guards at Main Gate',
-    'Separate Weigh Bridge', 'Wide 60 feet RCC Roads', 'Waste Management System',
-    'High Ceiling (30–35 ft)', 'Modern Infrastructure — RCC on request',
-    'Easy NH 47 Highway Access', 'Ample Commercial Parking',
+    { label: 'Location',       value: 'Moraiya, Changodar · NH 47' },
+    { label: 'Lease Tenure',   value: '5–10 Yr Corporate Lease' },
+    { label: 'Tax Credit',     value: '18% GST ITC Eligible' },
+    { label: 'Title Status',   value: '100% Clear NA Industrial' },
+    { label: 'Custom RCC',     value: 'Available on Request' },
+    { label: 'Status',         value: 'Available Now' },
   ];
 
   const nextSlide = useCallback(() => {
@@ -221,16 +211,69 @@ const MetroIndustrialPark = () => {
     setIsAutoPlaying(false);
   }, [images.length]);
 
-  const openGallery = useCallback((index) => {
-    setGalleryIndex(index);
-    setGalleryOpen(true);
-    setIsAutoPlaying(false);
-  }, []);
+  const galleryParam = searchParams.get('gallery');
+  const slideParam = searchParams.get('slide');
+  const drawingParam = searchParams.get('drawing');
 
-  const openViewer = useCallback((src, alt) => {
-    setViewerSlides([{ src, title: alt, description: 'Click zoom icon or scroll to zoom · Pinch on mobile' }]);
-    setViewerOpen(true);
-  }, []);
+  const galleryOpen = galleryParam === '1' || galleryParam === 'true';
+  const parsedSlide = Number.parseInt(slideParam || '0', 10);
+  const galleryIndex = galleryOpen && Number.isFinite(parsedSlide) && parsedSlide >= 0 && parsedSlide < images.length
+    ? parsedSlide
+    : 0;
+
+  const resolvedDrawingIdx = drawingParam
+    ? drawingSlides.findIndex((item, i) => item.key === drawingParam || String(i) === drawingParam)
+    : -1;
+  const viewerOpen = resolvedDrawingIdx >= 0;
+  const viewerIndex = viewerOpen ? resolvedDrawingIdx : 0;
+
+  const openGallery = useCallback((index) => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('drawing');
+    next.set('gallery', '1');
+    next.set('slide', String(index));
+    setSearchParams(next, { replace: true });
+    setIsAutoPlaying(false);
+  }, [searchParams, setSearchParams]);
+
+  const updateGallerySlide = useCallback((index) => {
+    if (!galleryOpen) return;
+    const next = new URLSearchParams(searchParams);
+    next.set('gallery', '1');
+    next.set('slide', String(index));
+    setSearchParams(next, { replace: true });
+  }, [galleryOpen, searchParams, setSearchParams]);
+
+  const closeGallery = useCallback(() => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('gallery');
+    next.delete('slide');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  const openViewer = useCallback((keyOrSrc) => {
+    const found = drawingSlides.find((s) => s.key === keyOrSrc || s.src === keyOrSrc) || drawingSlides[0];
+    const next = new URLSearchParams(searchParams);
+    next.delete('gallery');
+    next.delete('slide');
+    next.set('drawing', found.key);
+    setSearchParams(next, { replace: true });
+  }, [drawingSlides, searchParams, setSearchParams]);
+
+  const updateViewerSlide = useCallback((index) => {
+    if (!viewerOpen) return;
+    const slide = drawingSlides[index];
+    if (!slide) return;
+    const next = new URLSearchParams(searchParams);
+    next.set('drawing', slide.key);
+    setSearchParams(next, { replace: true });
+  }, [viewerOpen, drawingSlides, searchParams, setSearchParams]);
+
+  const closeViewer = useCallback(() => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('drawing');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!isAutoPlaying || galleryOpen || viewerOpen) return;
@@ -259,7 +302,7 @@ const MetroIndustrialPark = () => {
         canonical="/metro-industrial-park"
         ogImage="/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg"
         ogImageAlt="Industrial sheds for lease and sale in Changodar Ahmedabad — Metro Industrial Park 1"
-        structuredData={[
+        schema={[
           metroPark1Schema,
           propertySchema,
           realEstateListingSchema,
@@ -341,15 +384,28 @@ const MetroIndustrialPark = () => {
             {/* Bottom Controls Bar */}
             <div className="absolute bottom-4 inset-x-0 z-10">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-                <button
-                  type="button"
-                  onClick={() => openGallery(currentSlide)}
-                  className="py-2 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
-                  aria-label="View all photos"
-                >
-                  <Maximize2 size={13} aria-hidden="true" />
-                  <span>Gallery</span>
-                </button>
+                <div className="inline-flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openGallery(currentSlide)}
+                    className="py-2 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
+                    aria-label="View all photos"
+                  >
+                    <Maximize2 size={13} aria-hidden="true" />
+                    <span>Gallery</span>
+                  </button>
+                  <ShareActionButton
+                    label="Share Gallery"
+                    ariaLabel="Share direct photo gallery link"
+                    iconSize={13}
+                    getSharePayload={() => ({
+                      title: 'Metro Industrial Park 1 — Photo Gallery',
+                      text: images[currentSlide]?.title || 'Metro Industrial Park 1 Photo Gallery',
+                      url: buildGalleryShareUrl('/metro-industrial-park', currentSlide),
+                    })}
+                    className="py-2 px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  />
+                </div>
 
                 <div className="flex items-center gap-1.5">
                   {images.map((_, i) => (
@@ -388,7 +444,7 @@ const MetroIndustrialPark = () => {
                   </h1>
 
                   <AnimatePresence mode="wait">
-                    <motion.p
+                    <Motion.p
                       key={currentSlide}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -397,7 +453,7 @@ const MetroIndustrialPark = () => {
                       className={`text-sm sm:text-base mb-2 ${t.textBody}`}
                     >
                       {images[currentSlide].description}
-                    </motion.p>
+                    </Motion.p>
                   </AnimatePresence>
 
                   <p className={`font-mono text-[11px] ${t.textMuted}`}>
@@ -426,10 +482,22 @@ const MetroIndustrialPark = () => {
                   >
                     <span className="inline-flex items-center gap-2">
                       <MapPin size={14} className="text-brand-red" aria-hidden="true" />
-                      <span>Check Live Availability</span>
+                      <span>Open Interactive Site Map</span>
                     </span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
+
+                  <ShareActionButton
+                    label="Share Project"
+                    ariaLabel="Share Industrial Park 1 link"
+                    iconSize={14}
+                    getSharePayload={() => ({
+                      title: 'Metro Industrial Park 1 — Moraiya, Ahmedabad',
+                      text: '63 ready industrial sheds (5,739–24,287 sq.ft) for lease & outright sale on NH 47.',
+                      url: buildProjectShareUrl('/metro-industrial-park'),
+                    })}
+                    className={`w-full py-3 px-5 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer`}
+                  />
                 </div>
               </div>
             </div>
@@ -444,52 +512,77 @@ const MetroIndustrialPark = () => {
               {/* ── LEFT 8 COLS ── */}
               <div className="lg:col-span-8 space-y-16">
 
-                {/* 01. Project Overview */}
-                <motion.div
-                  ref={overviewRef}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={overviewInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.65, ease: EASE }}
-                >
+                {/* 01. Key Metrics & Return Mix */}
+                <div>
                   <SectionHeader
                     index="01"
-                    kicker="Park Dossier"
+                    kicker="Key Specifications & Returns"
                     title={
                       <>
-                        Project{' '}
+                        Campus{' '}
                         <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
-                          Overview
+                          Numbers
                         </span>
                       </>
                     }
                     isDark={isDark}
                   />
-                  <div className={`border ${t.border} ${t.bgSurface} p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed ${t.textBody}`}>
-                    <p>
-                      Metro Industrial Park is an industrial development strategically located in Moraiya, Changodar. Spread across <strong className={t.textMain}>54,000 sq.yards</strong>, the park offers 63 industrial units ranging from 4,000 to 50,000 sq.ft.
-                    </p>
-                    <p>
-                      The campus features wide 60-foot heavy RCC roads, 24×7 water supply, comprehensive CCTV surveillance, and a dedicated weighbridge facility. With possession available in 90 days, it supports businesses requiring rapid operational handover.
-                    </p>
-                    <p>
-                      Engineered for manufacturing and warehousing operations, the park delivers 30–35 ft clear ceiling heights, planned waste management, and direct access to national highways and Gujarat port corridors.
-                    </p>
-                    <p className={`pt-4 border-t ${t.border} font-mono text-xs ${t.textMuted}`}>
-                      RCC construction is not standard — available on request with additional charges.
-                    </p>
-                  </div>
-                </motion.div>
+                  <Park1ShedDiagram isDark={isDark} />
+                </div>
 
-                {/* 02. Dual Intent: For Lease vs. For Outright Sale */}
+                {/* 02. Core Facilities Visual Grid */}
                 <div>
                   <SectionHeader
                     index="02"
+                    kicker="Campus Highlights"
+                    title={
+                      <>
+                        Site{' '}
+                        <span className="font-serif-editorial italic text-brand-red inline-block">
+                          Infrastructure
+                        </span>
+                      </>
+                    }
+                    isDark={isDark}
+                  />
+                  <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${t.border}`}>
+                    {[
+                      { label: '30–35 ft PEB Sheds', src: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg' },
+                      { label: 'Direct NH 47 Access', src: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg' },
+                      { label: '24/7 CCTV Gate Security', src: '/images/metro-industrial-park-entrance-security-moraiya.jpg' },
+                      { label: '60 ft Heavy RCC Roads', src: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg' },
+                      { label: '24/7 Unit Water Supply', src: '/images/feature-water-supply.jpg' },
+                      { label: 'On-Site Weighbridge', src: '/images/feature-weighbridge.jpg' },
+                    ].map((tile) => (
+                      <div key={tile.label} className={`border-r border-b ${t.border} ${t.bgSurface}`}>
+                        <div className="aspect-[16/10] overflow-hidden bg-black/20">
+                          <img
+                            src={tile.src}
+                            alt={tile.label}
+                            width={640}
+                            height={400}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className={`px-3.5 py-2.5 font-mono text-[11px] font-semibold ${t.textMain}`}>
+                          {tile.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 03. Dual Intent: For Lease vs. For Outright Sale */}
+                <div>
+                  <SectionHeader
+                    index="03"
                     kicker="Transaction Modes"
                     title={
                       <>
-                        Flexible Options: For Lease &amp;{' '}
+                        Lease &amp;{' '}
                         <span className="font-serif-editorial italic text-brand-red inline-block">
-                          For Sale
+                          Sale
                         </span>
                       </>
                     }
@@ -497,28 +590,21 @@ const MetroIndustrialPark = () => {
                   />
                   <div className={`border ${t.border} grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x ${t.divide}`}>
                     {/* Option 1: Lease */}
-                    <div className={`p-6 sm:p-8 flex flex-col justify-between relative ${t.bgTint}`}>
+                    <div className={`p-6 flex flex-col justify-between relative ${t.bgTint}`}>
                       <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-red" aria-hidden="true" />
                       <div className="pl-1">
-                        <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-brand-red mb-2">
-                          For Tenants &amp; 3PL
-                        </div>
-                        <h3 className={`text-xl font-bold tracking-tight mb-2 flex items-center gap-2 ${t.textMain}`}>
-                          <Factory className="text-brand-red" size={18} aria-hidden="true" />
+                        <h3 className={`text-lg font-bold tracking-tight mb-3 flex items-center gap-2 ${t.textMain}`}>
+                          <Factory className="text-brand-red" size={17} aria-hidden="true" />
                           <span>Corporate Lease / Rent</span>
                         </h3>
-                        <p className={`text-xs sm:text-sm leading-relaxed mb-5 ${t.textBody}`}>
-                          Ready factory &amp; warehouse spaces from 4,000 to 50,000 sq.ft with rapid handover in Changodar.
-                        </p>
-                        <ul className="space-y-2.5 text-xs sm:text-sm mb-6">
+                        <ul className="space-y-2 text-xs mb-5">
                           {[
-                            'Structured 5–10 year institutional leases',
-                            '30–35 ft ceiling height for pallet racking',
-                            '60 ft heavy RCC roads for 40ft freight trailers',
-                            'Full 18% GST input tax credit eligible',
+                            '5–10 yr leases · 5% annual escalation',
+                            'Full 18% GST input credit',
+                            'Rapid fit-out ready',
                           ].map((line) => (
-                            <li key={line} className="flex items-start gap-2.5">
-                              <Check size={14} className="text-brand-red shrink-0 mt-0.5" aria-hidden="true" />
+                            <li key={line} className="flex items-start gap-2">
+                              <Check size={13} className="text-brand-red shrink-0 mt-0.5" aria-hidden="true" />
                               <span className={t.textMain}>{line}</span>
                             </li>
                           ))}
@@ -528,38 +614,31 @@ const MetroIndustrialPark = () => {
                         href={`https://wa.me/919824235642?text=${encodeURIComponent('Hello, I am interested in leasing an industrial shed/warehouse at Metro Industrial Park 1 in Changodar. Please share available units and lease rates.')}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3.5 px-4 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
+                        className="w-full py-3 px-4 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
                       >
                         <span className="inline-flex items-center gap-2">
                           <FaWhatsapp size={15} aria-hidden="true" />
-                          <span>Inquire Lease Rates</span>
+                          <span>Inquire Lease</span>
                         </span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </a>
                     </div>
 
                     {/* Option 2: Outright Sale */}
-                    <div className={`p-6 sm:p-8 flex flex-col justify-between ${t.bgSurface}`}>
+                    <div className={`p-6 flex flex-col justify-between ${t.bgSurface}`}>
                       <div>
-                        <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.16em] mb-2 ${t.textMuted}`}>
-                          For Buyers &amp; Investors
-                        </div>
-                        <h3 className={`text-xl font-bold tracking-tight mb-2 flex items-center gap-2 ${t.textMain}`}>
-                          <TrendingUp className="text-brand-red" size={18} aria-hidden="true" />
+                        <h3 className={`text-lg font-bold tracking-tight mb-3 flex items-center gap-2 ${t.textMain}`}>
+                          <TrendingUp className="text-brand-red" size={17} aria-hidden="true" />
                           <span>Outright Freehold Sale</span>
                         </h3>
-                        <p className={`text-xs sm:text-sm leading-relaxed mb-5 ${t.textBody}`}>
-                          Freehold NA industrial sheds for owner-occupiers and investors targeting strong rental yields.
-                        </p>
-                        <ul className="space-y-2.5 text-xs sm:text-sm mb-6">
+                        <ul className="space-y-2 text-xs mb-5">
                           {[
-                            '100% Clear Title NA Industrial Land',
-                            'Immediate sale deed registration & bank finance',
-                            '6–8% net rental yields from day one',
-                            'Up to 10–12% annual capital appreciation',
+                            '100% Clear NA Industrial Title',
+                            'Immediate deed registration',
+                            'Bank & NBFC loan approved',
                           ].map((line) => (
-                            <li key={line} className="flex items-start gap-2.5">
-                              <Check size={14} className="text-brand-red shrink-0 mt-0.5" aria-hidden="true" />
+                            <li key={line} className="flex items-start gap-2">
+                              <Check size={13} className="text-brand-red shrink-0 mt-0.5" aria-hidden="true" />
                               <span className={t.textMain}>{line}</span>
                             </li>
                           ))}
@@ -569,11 +648,11 @@ const MetroIndustrialPark = () => {
                         href={`https://wa.me/919824235642?text=${encodeURIComponent('Hello, I am interested in purchasing an industrial shed for sale at Metro Industrial Park 1 in Changodar. Please share pricing and title details.')}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`w-full py-3.5 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors`}
+                        className={`w-full py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors`}
                       >
                         <span className="inline-flex items-center gap-2">
                           <FaWhatsapp size={15} className="text-emerald-600" aria-hidden="true" />
-                          <span>Inquire Sale Pricing</span>
+                          <span>Inquire Purchase</span>
                         </span>
                         <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
@@ -581,92 +660,10 @@ const MetroIndustrialPark = () => {
                   </div>
                 </div>
 
-                {/* Technical Engineering Matrix */}
-                <TenantSpecTable />
-
-                {/* 03. Key Features */}
-                <div>
-                  <SectionHeader
-                    index="03"
-                    kicker="Park Capabilities"
-                    title={
-                      <>
-                        Key{' '}
-                        <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-amber-500 inline-block">
-                          Features
-                        </span>
-                      </>
-                    }
-                    isDark={isDark}
-                  />
-                  <div className="flex flex-col gap-5 sm:gap-6 w-full overflow-x-clip scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                    {features.map((feat, i) => {
-                      const isEven = i % 2 === 0;
-                      return (
-                        <motion.article
-                          key={feat.code}
-                          initial={{ opacity: 0, x: isEven ? -45 : 45 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, margin: '-50px' }}
-                          transition={{ duration: 0.65, ease: EASE }}
-                          className={`w-[82%] sm:w-[70%] lg:w-[58%] max-w-lg p-5 sm:p-6 border ${t.border} ${t.bgSurface} ${
-                            isEven ? 'self-start mr-auto ml-0' : 'self-end ml-auto mr-0'
-                          } transition-colors ${
-                            isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between mb-3.5">
-                            <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-brand-red">
-                              FEAT {feat.code}
-                            </span>
-                            <span className={`w-8 h-8 border ${t.border} ${t.bgPage} flex items-center justify-center ${t.textMain}`}>
-                              {feat.icon}
-                            </span>
-                          </div>
-                          <h3 className={`text-base font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                            {feat.title}
-                          </h3>
-                          <p className={`text-xs sm:text-sm leading-relaxed ${t.textBody}`}>
-                            {feat.description}
-                          </p>
-                        </motion.article>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 04. Amenities & Facilities */}
+                {/* 04. Layout & Site Plan */}
                 <div>
                   <SectionHeader
                     index="04"
-                    kicker="Campus Utilities"
-                    title={
-                      <>
-                        Amenities &amp;{' '}
-                        <span className="font-calligraphy font-normal text-[1.18em] tracking-normal text-emerald-500 inline-block">
-                          Facilities
-                        </span>
-                      </>
-                    }
-                    isDark={isDark}
-                  />
-                  <div className={`grid grid-cols-1 sm:grid-cols-2 border-t border-l ${t.border}`}>
-                    {amenities.map((item) => (
-                      <div
-                        key={item}
-                        className={`px-5 py-4 border-r border-b ${t.border} ${t.bgSurface} flex items-center gap-3`}
-                      >
-                        <Check size={14} className="text-brand-red shrink-0" aria-hidden="true" />
-                        <span className={`text-sm font-medium ${t.textMain}`}>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 05. Layout & Site Plan */}
-                <div>
-                  <SectionHeader
-                    index="05"
                     kicker="Technical Drawings"
                     title={
                       <>
@@ -700,7 +697,7 @@ const MetroIndustrialPark = () => {
                   </div>
 
                   <AnimatePresence mode="wait">
-                    <motion.div
+                    <Motion.div
                       key={activeTab}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -714,14 +711,14 @@ const MetroIndustrialPark = () => {
                             src={layoutImages.areaTable1.src}
                             alt={layoutImages.areaTable1.alt}
                             title="Area Details — Table 1"
-                            onOpen={() => openViewer(layoutImages.areaTable1.src, layoutImages.areaTable1.alt)}
+                            onOpen={() => openViewer(layoutImages.areaTable1.key)}
                             isDark={isDark}
                           />
                           <ImageCard
                             src={layoutImages.areaTable2.src}
                             alt={layoutImages.areaTable2.alt}
                             title="Area Details — Table 2"
-                            onOpen={() => openViewer(layoutImages.areaTable2.src, layoutImages.areaTable2.alt)}
+                            onOpen={() => openViewer(layoutImages.areaTable2.key)}
                             isDark={isDark}
                           />
                         </>
@@ -730,19 +727,43 @@ const MetroIndustrialPark = () => {
                           src={layoutImages.siteMap.src}
                           alt={layoutImages.siteMap.alt}
                           title={layoutImages.siteMap.title}
-                          onOpen={() => openViewer(layoutImages.siteMap.src, layoutImages.siteMap.alt)}
+                          onOpen={() => openViewer(layoutImages.siteMap.key)}
                           isDark={isDark}
                         />
                       )}
-                      <p className={`font-mono text-[11px] uppercase tracking-wider text-center ${t.textMuted}`}>
-                        Click drawing to inspect full resolution · Pinch to zoom on mobile
-                      </p>
-                    </motion.div>
+                    </Motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Drive-Time Matrix */}
-                <DriveTimeMatrix locationName="Moraiya, Changodar" />
+                {/* 05. Compact Corridor Connectivity */}
+                <div>
+                  <SectionHeader
+                    index="05"
+                    kicker="Transit Matrix"
+                    title={
+                      <>
+                        Highway{' '}
+                        <span className="font-serif-editorial italic text-brand-red inline-block">
+                          Connectivity
+                        </span>
+                      </>
+                    }
+                    isDark={isDark}
+                  />
+                  <div className={`grid grid-cols-2 sm:grid-cols-4 border-t border-l ${t.border}`}>
+                    {[
+                      { place: 'Sarkhej NH 47', time: '10 Mins · 8 km' },
+                      { place: 'SP Ring Road',  time: '10 Mins · 8.5 km' },
+                      { place: 'SG Highway',    time: '12 Mins · 10.2 km' },
+                      { place: 'Sanand GIDC',   time: '15 Mins · 14 km' },
+                    ].map((c) => (
+                      <div key={c.place} className={`p-4 border-r border-b ${t.border} ${t.bgSurface}`}>
+                        <div className="font-mono text-xs font-bold text-brand-red tabular-nums">{c.time}</div>
+                        <div className={`text-xs font-semibold mt-1 ${t.textMain}`}>{c.place}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               {/* ── RIGHT 4 COLS STICKY SIDEBAR ── */}
@@ -773,31 +794,11 @@ const MetroIndustrialPark = () => {
                     </dl>
                   </div>
 
-                  {/* ROI Card */}
-                  <div className={`relative border ${t.border} ${t.bgSurface} p-6`}>
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-red" aria-hidden="true" />
-                    <div className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-2 ${t.textMuted}`}>
-                      Total Return Potential
-                    </div>
-                    <div className="text-4xl font-bold tracking-tight tabular-nums text-brand-red mb-1">
-                      16–20%
-                    </div>
-                    <div className={`text-xs font-bold uppercase tracking-wider mb-1.5 ${t.textMain}`}>
-                      Yield + Yearly Appreciation
-                    </div>
-                    <p className={`text-xs leading-relaxed ${t.textBody}`}>
-                      6–8% annual rental yield plus up to 10–12% corridor land appreciation.
-                    </p>
-                  </div>
-
-                  {/* Direct Contact */}
+                  {/* Direct Contact + Investment Link */}
                   <div className={`border ${t.border} ${t.bgSurface} p-6`}>
-                    <h3 className={`text-base font-bold tracking-tight mb-1.5 ${t.textMain}`}>
-                      Interested in MIP 1?
+                    <h3 className={`text-base font-bold tracking-tight mb-4 ${t.textMain}`}>
+                      Direct Site Office
                     </h3>
-                    <p className={`text-xs leading-relaxed mb-5 ${t.textBody}`}>
-                      Contact us for current availability, lease rates, outright pricing, and guided site visits.
-                    </p>
                     <div className="space-y-2.5">
                       <a
                         href={`https://wa.me/919824235642?text=${whatsappMessage}`}
@@ -821,20 +822,14 @@ const MetroIndustrialPark = () => {
                         </span>
                         <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
+                      <Link
+                        to="/why-choose-us"
+                        className={`w-full py-3 px-4 border ${t.border} ${t.bgPage} text-brand-red hover:border-brand-red font-mono text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors`}
+                      >
+                        <span>Why Choose Metro</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </Link>
                     </div>
-                  </div>
-
-                  {/* Quick Possession */}
-                  <div className={`border ${t.border} ${t.bgSurface} p-6`}>
-                    <div className={`font-mono text-[10px] uppercase tracking-[0.16em] mb-2 ${t.textMuted}`}>
-                      Quick Possession
-                    </div>
-                    <div className={`text-2xl font-bold tracking-tight tabular-nums mb-1 ${t.textMain}`}>
-                      90 Days
-                    </div>
-                    <p className={`text-xs ${t.textBody}`}>
-                      Ready for rapid fit-out and operational occupancy.
-                    </p>
                   </div>
 
                 </div>
@@ -846,12 +841,27 @@ const MetroIndustrialPark = () => {
         {/* ════════ GALLERY LIGHTBOX ════════ */}
         <Lightbox
           open={galleryOpen}
-          close={() => setGalleryOpen(false)}
+          close={closeGallery}
           index={galleryIndex}
           slides={images}
           plugins={[Zoom, Captions, Fullscreen, Counter, Download, Slideshow]}
+          on={{ view: ({ index }) => updateGallerySlide(index) }}
+          toolbar={{
+            buttons: [
+              <GalleryShareButton
+                key="share-gallery"
+                getSharePayload={() => ({
+                  title: 'Metro Industrial Park 1 — Photo Gallery',
+                  text: images[galleryIndex]?.title || 'Metro Industrial Park 1 Photo Gallery',
+                  url: buildGalleryShareUrl('/metro-industrial-park', galleryIndex),
+                })}
+              />,
+              'close',
+            ],
+          }}
           zoom={{ maxZoomPixelRatio: 5, zoomInMultiplier: 2, doubleTapDelay: 300, doubleClickDelay: 300, scrollToZoom: true }}
           captions={{ descriptionTextAlign: 'center', descriptionMaxLines: 2, showToggle: true }}
+          counter={{ container: { style: { top: '44px' } } }}
           slideshow={{ autoplay: false, delay: 4000 }}
           carousel={{ finite: false, preload: 2 }}
           styles={{
@@ -862,10 +872,24 @@ const MetroIndustrialPark = () => {
         {/* SINGLE-IMAGE VIEWER */}
         <Lightbox
           open={viewerOpen}
-          close={() => setViewerOpen(false)}
-          index={0}
-          slides={viewerSlides}
+          close={closeViewer}
+          index={viewerIndex}
+          slides={drawingSlides}
           plugins={[Zoom, Fullscreen, Download, Captions]}
+          on={{ view: ({ index }) => updateViewerSlide(index) }}
+          toolbar={{
+            buttons: [
+              <GalleryShareButton
+                key="share-drawing"
+                getSharePayload={() => ({
+                  title: `Metro Industrial Park 1 — ${drawingSlides[viewerIndex]?.title || 'Drawing'}`,
+                  text: 'Inspect layout and area details directly on Metro Developers.',
+                  url: buildDrawingShareUrl('/metro-industrial-park', drawingSlides[viewerIndex]?.key),
+                })}
+              />,
+              'close',
+            ],
+          }}
           zoom={{ maxZoomPixelRatio: 8, scrollToZoom: true, doubleTapDelay: 300, doubleClickDelay: 300 }}
           captions={{ showToggle: false, descriptionTextAlign: 'center' }}
           carousel={{ finite: true }}

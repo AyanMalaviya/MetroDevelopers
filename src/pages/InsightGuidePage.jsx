@@ -3,10 +3,17 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Calculator, FileText, Factory } from 'lucide-react';
 import SEO from '../components/SEO/SEO';
 import { useTheme } from '../context/ThemeContext';
-import { GUIDE_PAGES, LOCAL_MARKET_PAGES } from '../data/seoRoutes';
+import { GUIDE_PAGES } from '../data/seoRoutes';
 import { createArticleSchema, createBreadcrumbSchema, propertySchema } from '../utils/schemas';
 
 const EASE = [0.16, 1, 0.3, 1];
+
+const CORE_PROJECT_LINKS = [
+  { path: '/metro-industrial-park', label: 'Industrial Park 1 — Ready Sheds' },
+  { path: '/metro-industrial-estate', label: 'Industrial Park 2 — Clear Plots' },
+  { path: '/metro-industrial-park-3', label: 'Industrial Park 3 — Bavla Campus' },
+  { path: '/site-map', label: 'Live Unit Availability Map' },
+];
 
 const InsightGuidePage = () => {
   const { pathname } = useLocation();
@@ -14,10 +21,6 @@ const InsightGuidePage = () => {
   const isDark = theme === 'dark';
 
   const page = GUIDE_PAGES.find((entry) => entry.path === pathname);
-
-  const visibleMarketPages = LOCAL_MARKET_PAGES.filter(
-    (entry) => entry.showInPrimaryNavigation !== false,
-  );
 
   if (!page) {
     return null;
@@ -159,27 +162,27 @@ const InsightGuidePage = () => {
               }`}
             >
               <h2 className="text-xl font-bold theme-text-primary">
-                Location-specific{' '}
+                Industrial{' '}
                 <span className="font-serif-editorial italic text-brand-red inline-block">
-                  pages
+                  projects
                 </span>
               </h2>
               <p className={`mt-2 text-sm leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-                Compare demand pockets in Moraiya, Changodar, and the NH 47 (Sarkhej Bavla Highway) corridor.
+                Explore available sheds and plots across Moraiya, Changodar, and Bavla.
               </p>
 
               <div className="mt-4 space-y-3">
-                {visibleMarketPages.map((locationPage) => (
+                {CORE_PROJECT_LINKS.map((projectLink) => (
                   <Link
-                    key={locationPage.path}
-                    to={locationPage.path}
+                    key={projectLink.path}
+                    to={projectLink.path}
                     className={`group flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
                       isDark
                         ? 'border-gray-700 bg-gray-800/70 text-gray-100 hover:border-brand-red'
                         : 'border-gray-200 bg-gray-50 text-gray-800 hover:border-brand-red'
                     }`}
                   >
-                    {locationPage.breadcrumb}
+                    {projectLink.label}
                     <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                   </Link>
                 ))}

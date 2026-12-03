@@ -26,6 +26,7 @@ import {
   getPark1StatItems,
   getPark1HoverSummary,
   buildPark1ModalProps,
+  matchesPark1StatusFilter,
 } from '../../utils/park1UnitData';
 
 /* ── 1. Brand Logo, Entrance Sign, & Plot Number Badge Textures ── */
@@ -1127,7 +1128,7 @@ export default function Park1Model3D() {
     MASTER_PLOTS.forEach((plot, i) => {
       const item = plotData[plot.id];
       const status = normalizePark1Status(item?.status);
-      const isVisible = statusFilter === 'ALL' || status === statusFilter;
+      const isVisible = matchesPark1StatusFilter(status, statusFilter);
 
       const hex = isVisible ? getPark1StatusHex(status) : '#334155';
       tmpColor.set(hex);

@@ -435,11 +435,11 @@ const ContactPage = () => {
                   href="https://maps.app.goo.gl/6fBawQdYxcmUw3WE6"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Get directions to Metro Industrial Park on Google Maps"
+                  aria-label="View Metro Industrial Park location on Google Maps"
                   className="py-3.5 px-6 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
                 >
                   <MapPin size={14} aria-hidden="true" />
-                  <span>Get Directions</span>
+                  <span>View Location</span>
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </address>

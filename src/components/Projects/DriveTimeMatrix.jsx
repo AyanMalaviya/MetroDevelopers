@@ -21,7 +21,7 @@ const LOCAL_LANDMARKS = [
   { name: 'NH 47 (Sarkhej–Bavla Highway)', relation: 'Immediate Access',  desc: 'National freight corridor connecting Ahmedabad to ports' },
 ];
 
-export default function DriveTimeMatrix({ className = '', locationName = 'Moraiya, Changodar' }) {
+export default function DriveTimeMatrix({ className = '' }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
@@ -50,9 +50,6 @@ export default function DriveTimeMatrix({ className = '', locationName = 'Moraiy
                 Corridor Landmarks
               </span>
             </h3>
-            <p className={`text-xs sm:text-sm mt-2 leading-relaxed ${textBody}`}>
-              Strategically positioned in {locationName} on NH-47 — connecting western Ahmedabad residential and corporate hubs directly to the Changodar manufacturing belt.
-            </p>
           </div>
 
           <a
