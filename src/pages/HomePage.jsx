@@ -168,7 +168,8 @@ export default function HomePage() {
                     />
                     <span
                       data-card-badge
-                      className={`pointer-events-none absolute bottom-2 left-2.5 sm:bottom-3.5 sm:left-4 z-10 font-calligraphy font-normal tracking-[0.04em] text-[28px] sm:text-4xl md:text-[44px] leading-[1.05] bg-transparent bg-gradient-to-r bg-clip-text text-transparent inline-block pr-2.5 py-0.5 select-none ${project.neonClass}`}                    >
+                      className={`pointer-events-none absolute bottom-0.5 left-2 sm:bottom-1.5 sm:left-3.5 z-10 font-calligraphy font-normal tracking-[0.04em] text-[28px] sm:text-4xl md:text-[44px] leading-[1.35] bg-transparent bg-gradient-to-r bg-clip-text text-transparent inline-block pl-1 pr-3 py-2 select-none ${project.neonClass}`}
+                    >
                       {project.code}
                     </span>
                   </div>
