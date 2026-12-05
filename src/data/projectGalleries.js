@@ -39,6 +39,66 @@ export const PARK1_GALLERY_SLIDES = [
   },
 ];
 
+export const HERO_INTRO_AD_VIDEO_URL =
+  'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4';
+
+export const PARK1_VIDEOS = [
+  {
+    type: 'video',
+    videoUrl: HERO_INTRO_AD_VIDEO_URL,
+    poster: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    src: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    width: 1920,
+    height: 1080,
+    duration: 'PT1M19S',
+    uploadDate: '2026-08-22T10:00:00+05:30',
+    title: 'Complete Guide & Walkthrough — Metro Industrial Park 1',
+    alt: 'Full walkthrough video of Metro Industrial Park 1 in Moraiya, Ahmedabad',
+    description: 'Official campus film showcasing 60 ft heavy RCC roads, ready PEB/RCC sheds, and NH 47 access.',
+  },
+  {
+    type: 'video',
+    videoUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov',
+    poster: '/images/post2.png',
+    src: '/images/post2.png',
+    width: 1080,
+    height: 1920,
+    duration: 'PT24S',
+    uploadDate: '2026-08-20T10:00:00+05:30',
+    title: 'Phase 1 Construction Progress — Metro Industrial Park 1',
+    alt: 'On-ground construction progress reel across Phase 1 industrial sheds at Metro Industrial Park 1',
+    description: 'On-ground structural construction progress across Metro Industrial Park 1 industrial sheds and utilities.',
+  },
+  {
+    type: 'video',
+    videoUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4',
+    poster: '/images/post1.png',
+    src: '/images/post1.png',
+    width: 720,
+    height: 1280,
+    duration: 'PT10S',
+    uploadDate: '2026-08-24T10:00:00+05:30',
+    title: 'Warehouses, Sheds & Plots Progress Visualization',
+    alt: 'Digital layout visualization video of Metro Industrial Park sheds, warehouses, and plots',
+    description: 'Visual layout breakdown of plot bays, 60 ft internal corridors, and ready industrial shed rows.',
+  },
+];
+
+export const PARK1_GALLERY_ITEMS = [
+  ...PARK1_GALLERY_SLIDES,
+  ...PARK1_VIDEOS.map((v) => ({
+    type: 'video',
+    width: v.width,
+    height: v.height,
+    poster: v.poster,
+    src: v.src,
+    alt: v.alt,
+    title: v.title,
+    description: v.description,
+    sources: [{ src: v.videoUrl, type: 'video/mp4' }],
+  })),
+];
+
 export const PARK1_DRAWINGS = [
   {
     key: 'areaTable1',
@@ -194,13 +254,13 @@ export const ARCADE_GALLERY_SLIDES = [
     src: '/images/arcade-top.jpeg',
     alt: 'Metro Arcade Front View',
     title: 'Metro Arcade',
-    description: 'Modern commercial arcade on main road, Moraiya',
+    description: 'Modern G+1 commercial complex on main road, Moraiya',
   },
   {
     url: '/images/arcade-shops.jpeg',
     src: '/images/arcade-shops.jpeg',
-    alt: 'Shop Units',
-    title: 'Commercial Units',
+    alt: 'Metro Arcade Shop Units',
+    title: 'Metro Arcade Commercial Units',
     description: 'Prime retail and office spaces with personal parking',
   },
 ];
@@ -265,7 +325,7 @@ export const SITE_MAP_DRAWINGS = [
 ];
 
 export const SSG_SHARE_ROUTES = [
-  // MIP 1 Gallery & Drawings
+  // MIP 1 Gallery & Drawings (6 photos + 3 progress/walkthrough videos)
   {
     path: '/metro-industrial-park/gallery',
     canonical: '/metro-industrial-park',
@@ -274,12 +334,12 @@ export const SSG_SHARE_ROUTES = [
     ogImage: PARK1_GALLERY_SLIDES[0].src,
     ogImageAlt: PARK1_GALLERY_SLIDES[0].alt,
   },
-  ...PARK1_GALLERY_SLIDES.map((s, idx) => ({
+  ...PARK1_GALLERY_ITEMS.map((s, idx) => ({
     path: `/metro-industrial-park/gallery/${idx + 1}`,
     canonical: '/metro-industrial-park',
-    title: `${s.title} — MIP 1 Photo ${idx + 1} of ${PARK1_GALLERY_SLIDES.length}`,
+    title: `${s.title} — MIP 1 Media ${idx + 1} of ${PARK1_GALLERY_ITEMS.length}`,
     description: s.description,
-    ogImage: s.src,
+    ogImage: s.poster || s.src,
     ogImageAlt: s.alt,
   })),
   ...PARK1_DRAWINGS.map((d) => ({

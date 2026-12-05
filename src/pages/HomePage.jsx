@@ -1,13 +1,14 @@
 // src/pages/HomePage.jsx
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, Play } from 'lucide-react';
 import SEO from '../components/SEO/SEO';
 import { useTheme } from '../context/ThemeContext.jsx';
 import ProjectAvailabilityBar from '../components/UI/ProjectAvailabilityBar.jsx';
 import { ShareActionButton } from '../components/UI/GalleryShareButton.jsx';
 import { useProjectsAvailability } from '../utils/projectAvailability.js';
 import { buildProjectShareUrl } from '../utils/shareLink.js';
+import { HERO_INTRO_AD_VIDEO_URL } from '../data/projectGalleries.js';
 import {
   propertySchema,
   faqSchema,
@@ -19,6 +20,7 @@ import {
   metroEstateIndividualUnitsSchema,
   metroPark3IndividualUnitsSchema,
   metroValuesSchema,
+  homeIntroVideoSchema,
 } from '../utils/schemas.js';
 
 const getTokens = (isDark) => ({
@@ -35,10 +37,23 @@ export default function HomePage() {
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
   const { availability, isLoading } = useProjectsAvailability();
+  const videoRef = useRef(null);
+  const [isVideoStarted, setIsVideoStarted] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handlePlayVideo = () => {
+    setIsVideoStarted(true);
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = false;
+    el.play().catch(() => {
+      el.muted = true;
+      el.play().catch(() => {});
+    });
+  };
 
   const projects = useMemo(() => [
     {
@@ -47,12 +62,6 @@ export default function HomePage() {
       title: 'Industrial Park 1',
       location: 'Moraiya, NH 47',
       specs: '63 Sheds · 5,739–24,287 sq.ft',
-      phaseStatuses: [
-        { phase: 'Phase A', status: 'Finished', dot: isDark ? 'bg-emerald-400' : 'bg-emerald-600' },
-        { phase: 'Phase B', status: 'PEB Ongoing', dot: isDark ? 'bg-amber-400' : 'bg-amber-600' },
-        { phase: 'Phase C', status: 'Leveling Done (Floor Height)', dot: isDark ? 'bg-sky-400' : 'bg-sky-600' },
-        { phase: 'Phase D', status: 'Leveling Done · Walls Ongoing', dot: isDark ? 'bg-orange-400' : 'bg-orange-600' },
-      ],
       showAvailBar: true,
       neonClass:
         'from-emerald-200 via-teal-100 to-cyan-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(52,211,153,0.85))]',
@@ -66,7 +75,6 @@ export default function HomePage() {
       title: 'Industrial Park 2',
       location: 'Opp. MIP 1, Moraiya',
       specs: '23 Plots · 312–1,931 sq.yd',
-      statusBadge: { text: 'Leveling / Puran Completed', tone: 'emerald' },
       showAvailBar: true,
       isAiGenerated: true,
       neonClass:
@@ -81,7 +89,6 @@ export default function HomePage() {
       title: 'Industrial Park 3',
       location: 'Bavla – Rajoda Rd',
       specs: '39 BYOS Plots · 38 Sheds · 300–2,876 sq.yd',
-      statusBadge: { text: 'Leveling / Puran Ongoing', tone: 'amber' },
       showAvailBar: true,
       isAiGenerated: true,
       neonClass:
@@ -110,7 +117,7 @@ export default function HomePage() {
     },
     {
       id: 'metro-arcade',
-      code: 'Arcade',
+      code: 'Metro Arcade',
       title: 'Metro Arcade',
       location: 'Main Road, Moraiya',
       specs: '20 Commercial Units · G+1 RCC',
@@ -120,6 +127,7 @@ export default function HomePage() {
       showAvailBar: false,
       neonClass:
         'from-rose-200 via-fuchsia-200 to-amber-200 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(244,114,182,0.85))]',
+      badgeSizeClass: 'text-[22px] sm:text-3xl md:text-[36px]',
       image: '/images/arcade-top.jpeg',
       alt: 'Metro Arcade G+1 RCC commercial shops and showrooms on Moraiya main road',
       to: '/metro-arcade',
@@ -134,6 +142,7 @@ export default function HomePage() {
     metroEstateIndividualUnitsSchema,
     metroPark3IndividualUnitsSchema,
     metroValuesSchema,
+    homeIntroVideoSchema,
     faqSchema,
     imageObjectSchema,
     socialProfileSchema,
@@ -168,23 +177,19 @@ export default function HomePage() {
         <section
           style={{ paddingTop: 'calc(var(--navbar-height, 67px) + 1rem)' }}
           aria-label="Our Projects — Industrial Park 1, 2, 3, Metro Values and Metro Arcade"
-          className={`pb-14 sm:pb-20 ${t.bgPage}`}
+          className={`pb-10 sm:pb-14 ${t.bgPage}`}
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-8">
             {projects.map((project, idx) => {
               const imageRight = idx % 2 === 1;
               const statusToneCls =
-                project.statusBadge?.tone === 'emerald'
-                  ? isDark ? 'text-emerald-400' : 'text-emerald-700'
-                  : project.statusBadge?.tone === 'amber'
-                    ? isDark ? 'text-amber-400' : 'text-amber-700'
-                    : isDark ? 'text-sky-400' : 'text-sky-700';
+                project.statusBadge?.tone === 'amber'
+                  ? isDark ? 'text-amber-400' : 'text-amber-700'
+                  : isDark ? 'text-sky-400' : 'text-sky-700';
               const statusDotCls =
-                project.statusBadge?.tone === 'emerald'
-                  ? isDark ? 'bg-emerald-400' : 'bg-emerald-600'
-                  : project.statusBadge?.tone === 'amber'
-                    ? isDark ? 'bg-amber-400' : 'bg-amber-600'
-                    : isDark ? 'bg-sky-400' : 'bg-sky-600';
+                project.statusBadge?.tone === 'amber'
+                  ? isDark ? 'bg-amber-400' : 'bg-amber-600'
+                  : isDark ? 'bg-sky-400' : 'bg-sky-600';
 
               return (
                 <article
@@ -210,9 +215,9 @@ export default function HomePage() {
                     {project.isAiGenerated && (
                       <span
                         data-ai-badge
-                        className="pointer-events-none absolute top-2 right-2 z-10 px-1.5 sm:px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[8px] sm:text-[9.5px] uppercase tracking-[0.1em] select-none"
+                        className="pointer-events-none absolute top-2 right-2 z-10 px-1 sm:px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[6px] sm:text-[7.5px] uppercase tracking-[0.1em] select-none"
                       >
-                        AI-Generated Image
+                        AI-IMG
                       </span>
                     )}
                     {/* Subtle bottom edge vignette so glowing calligraphy stays sharp without any badge background */}
@@ -222,7 +227,7 @@ export default function HomePage() {
                     />
                     <span
                       data-card-badge
-                      className={`pointer-events-none absolute bottom-0.5 left-2 sm:bottom-1.5 sm:left-3.5 z-10 font-calligraphy font-normal tracking-[0.04em] text-[28px] sm:text-4xl md:text-[44px] leading-[1.35] bg-transparent bg-gradient-to-r bg-clip-text text-transparent inline-block pl-1 pr-3 py-2 select-none ${project.neonClass}`}
+                      className={`pointer-events-none absolute bottom-0.5 left-2 sm:bottom-1.5 sm:left-3.5 z-10 font-calligraphy font-normal tracking-[0.04em] ${project.badgeSizeClass || 'text-[28px] sm:text-4xl md:text-[44px]'} leading-[1.35] bg-transparent bg-gradient-to-r bg-clip-text text-transparent inline-block pl-1 pr-3 py-2 select-none whitespace-nowrap ${project.neonClass}`}
                     >
                       {project.code}
                     </span>
@@ -282,25 +287,13 @@ export default function HomePage() {
                         {project.specs}
                       </p>
 
-                      {/* Phase / Ground Leveling Status */}
-                      {project.phaseStatuses ? (
-                        <ul className="mt-2 space-y-0.5 sm:space-y-1 font-mono text-[8.5px] sm:text-[9.5px] leading-snug">
-                          {project.phaseStatuses.map((p) => (
-                            <li key={p.phase} className="flex items-start gap-1.5 min-w-0">
-                              <span className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1 ${p.dot}`} aria-hidden="true" />
-                              <span className="min-w-0">
-                                <span className={`font-bold ${t.textMain}`}>{p.phase}:</span>{' '}
-                                <span className={t.textBody}>{p.status}</span>
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : project.statusBadge ? (
+                      {/* Launch / Booking Status */}
+                      {project.statusBadge && (
                         <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.06em]">
                           <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDotCls}`} aria-hidden="true" />
                           <span className={statusToneCls}>{project.statusBadge.text}</span>
                         </p>
-                      ) : null}
+                      )}
                     </div>
 
                     {/* Sleek Hairline Availability Ledger / Hub Action Strip */}
@@ -326,6 +319,45 @@ export default function HomePage() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        {/* ════════ VIDEO AT BOTTOM AFTER PROJECTS (SHORT TITLE + PLAY BUTTON) ════════ */}
+        <section
+          aria-label="Metro Industrial Park Video"
+          className={`pb-14 sm:pb-20 ${t.bgPage}`}
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+            <h2 className={`text-lg sm:text-xl font-bold tracking-tight mb-3 sm:mb-4 ${t.textMain}`}>
+              Metro Industrial Park
+            </h2>
+
+            <div className={`relative aspect-video border ${t.border} bg-black overflow-hidden`}>
+              <video
+                ref={videoRef}
+                controls={isVideoStarted}
+                playsInline
+                preload="metadata"
+                poster="/images/metro-industrial-park-site-map-moraiya-gujarat.jpg"
+                onPlay={() => setIsVideoStarted(true)}
+                className="w-full h-full object-cover object-center"
+              >
+                <source src={HERO_INTRO_AD_VIDEO_URL} type="video/mp4" />
+              </video>
+
+              {!isVideoStarted && (
+                <button
+                  type="button"
+                  onClick={handlePlayVideo}
+                  aria-label="Play Metro Industrial Park video"
+                  className="group absolute inset-0 z-10 flex items-center justify-center bg-black/25 hover:bg-black/15 transition-colors cursor-pointer"
+                >
+                  <span className="w-14 h-14 sm:w-16 sm:h-16 bg-brand-red group-hover:bg-red-700 border border-white/30 flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-105">
+                    <Play className="w-6 h-6 sm:w-7 sm:h-7 text-white fill-white ml-0.5" aria-hidden="true" />
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
         </section>
       </div>

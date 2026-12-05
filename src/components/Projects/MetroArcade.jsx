@@ -404,7 +404,7 @@ const MetroArcade = () => {
                       <h3 className={`font-mono text-xs font-bold uppercase tracking-[0.16em] ${t.textMain}`}>
                         Specifications
                       </h3>
-                      <span className="font-mono text-[10px] text-brand-red font-semibold">ARCADE</span>
+                      <span className="font-mono text-[10px] text-brand-red font-semibold">Metro Arcade</span>
                     </div>
                     <dl className={`divide-y ${t.divide} px-6`}>
                       {specifications.map((spec) => (

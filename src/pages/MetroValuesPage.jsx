@@ -321,7 +321,7 @@ const MetroValuesPage = () => {
                   <div className="flex flex-wrap items-center gap-2.5 mb-2 font-mono text-[11px] uppercase tracking-[0.18em]">
                     <span className="px-2 py-0.5 bg-brand-red text-white font-bold">NEW LAUNCH</span>
                     <span className={t.textMuted}>·</span>
-                    <span className={t.textMuted}>MVH — 01 · Logistics &amp; Industrial Hub</span>
+                    <span className={t.textMuted}>Metro Values · Logistics &amp; Industrial Hub</span>
                   </div>
 
                   <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-2 ${t.textMain}`}>
@@ -601,7 +601,7 @@ const MetroValuesPage = () => {
                       <h3 className={`font-mono text-xs font-bold uppercase tracking-[0.16em] ${t.textMain}`}>
                         Area Summary
                       </h3>
-                      <span className="font-mono text-[10px] text-brand-red font-semibold">MVH 01</span>
+                      <span className="font-mono text-[10px] text-brand-red font-semibold">Metro Values</span>
                     </div>
                     <dl className={`divide-y ${t.divide} px-6`}>
                       {specifications.map((spec) => (

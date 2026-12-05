@@ -414,6 +414,7 @@ export const realEstateListingSchema = {
       businessFunction: 'http://purl.org/goodrelations/v1#Sell',
       availability: 'https://schema.org/InStock',
       availabilityStarts: '2026-01-01',
+      price: '24000',
       priceCurrency: 'INR',
       priceSpecification: {
         '@type': 'PriceSpecification',
@@ -771,6 +772,7 @@ export const metroEstateListingSchema = {
   offers: {
     '@type': 'Offer',
     availability: 'https://schema.org/InStock',
+    price: 12000,
     priceCurrency: 'INR',
     priceSpecification: {
       '@type': 'PriceSpecification',
@@ -1680,6 +1682,7 @@ export const metroValuesListingSchema = {
     '@type': 'Offer',
     availability: 'https://schema.org/PreOrder',
     priceCurrency: 'INR',
+    price: '20000',
     description: 'New Launch — contact for leasing and outright purchase terms on Warehouse-01 (68,432 sq.ft) & Warehouse-02 (42,150 sq.ft).',
     eligibleRegion: regionalCoverage,
     seller: { '@id': `${SITE_URL}/#metro-developers` },
@@ -1722,4 +1725,66 @@ export const metroValuesVideoSchema = {
           : `${SITE_URL}${METRO_VALUES_VIDEO_SRC}`,
       }),
   publisher: { '@id': `${SITE_URL}/#metro-developers` },
+};
+
+export const homeIntroVideoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': `${SITE_URL}/#metro-industrial-park-intro-video`,
+  name: 'Metro Industrial Park',
+  description:
+    'Walkthrough video of Metro Industrial Park in Moraiya, Changodar, Ahmedabad.',
+  thumbnailUrl: [`${SITE_URL}/images/metro-industrial-park-site-map-moraiya-gujarat.jpg`],
+  uploadDate: '2026-08-22T10:00:00+05:30',
+  duration: 'PT1M19S',
+  contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4',
+  publisher: { '@id': `${SITE_URL}/#metro-developers` },
+};
+
+export const park1ProgressVideosSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${SITE_URL}/metro-industrial-park#progress-videos`,
+  name: 'Metro Industrial Park 1 — Walkthrough & On-Ground Progress Videos',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      item: {
+        '@type': 'VideoObject',
+        name: 'Complete Guide & Walkthrough — Metro Industrial Park 1',
+        description: 'Official campus walkthrough of Metro Industrial Park 1 in Moraiya, Ahmedabad.',
+        thumbnailUrl: [`${SITE_URL}/images/metro-industrial-park-site-map-moraiya-gujarat.jpg`],
+        uploadDate: '2026-08-22T10:00:00+05:30',
+        duration: 'PT1M19S',
+        contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4',
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      item: {
+        '@type': 'VideoObject',
+        name: 'Phase 1 Construction Progress — Metro Industrial Park 1',
+        description: 'On-ground structural construction progress across Phase 1 industrial sheds.',
+        thumbnailUrl: [`${SITE_URL}/images/post2.png`],
+        uploadDate: '2026-08-20T10:00:00+05:30',
+        duration: 'PT24S',
+        contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov',
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      item: {
+        '@type': 'VideoObject',
+        name: 'Warehouses, Sheds & Plots Progress Visualization',
+        description: 'Campus layout visualization of plot bays, 60 ft RCC corridors, and ready shed rows.',
+        thumbnailUrl: [`${SITE_URL}/images/post1.png`],
+        uploadDate: '2026-08-24T10:00:00+05:30',
+        duration: 'PT10S',
+        contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4',
+      },
+    },
+  ],
 };

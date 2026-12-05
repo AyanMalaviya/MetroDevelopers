@@ -24,10 +24,10 @@ export const Park1ShedDiagram = ({ isDark = false }) => {
   ];
 
   const structuralSpecs = [
-    '14 × 16 ft Motorized Shutters',
+    '12 × 14 ft Motorized Shutters',
     '5–8 Ton/m² VDF Floor',
     '60 ft Heavy RCC Road',
-    '24/7 CCTV Gate Security',
+    '24/7 CCTV Manned Gate Security',
     '24/7 Industrial Water',
     'On-Site Weighbridge',
   ];

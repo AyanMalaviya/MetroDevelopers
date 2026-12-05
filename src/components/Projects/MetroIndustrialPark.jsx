@@ -4,12 +4,13 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import {
   ChevronLeft, ChevronRight, Truck, Phone,
   Maximize2, Factory, TrendingUp, MapPin,
-  Check, ArrowRight, ArrowUpRight, Globe, ExternalLink,
+  Check, ArrowRight, ArrowUpRight, Globe, ExternalLink, Play, Film,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
+import Video from 'yet-another-react-lightbox/plugins/video';
 import Captions from 'yet-another-react-lightbox/plugins/captions';
 import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen';
 import Counter from 'yet-another-react-lightbox/plugins/counter';
@@ -21,7 +22,7 @@ import 'yet-another-react-lightbox/plugins/captions.css';
 import 'yet-another-react-lightbox/plugins/counter.css';
 import { useTheme } from '../../context/ThemeContext';
 import SEO from '../SEO/SEO';
-import { PARK1_GALLERY_SLIDES, PARK1_DRAWINGS } from '../../data/projectGalleries';
+import { PARK1_GALLERY_SLIDES, PARK1_VIDEOS, PARK1_GALLERY_ITEMS, PARK1_DRAWINGS } from '../../data/projectGalleries';
 import { GalleryShareButton, ShareActionButton } from '../UI/GalleryShareButton';
 import { Park1ShedDiagram } from './ProjectVisualGraphics';
 import { buildProjectShareUrl, buildGalleryShareUrl, buildDrawingShareUrl } from '../../utils/shareLink';
@@ -32,6 +33,7 @@ import {
   imageObjectSchema,
   realEstateListingSchema,
   metroPark1IndividualUnitsSchema,
+  park1ProgressVideosSchema,
 } from '../../utils/schemas';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -117,6 +119,7 @@ const MetroIndustrialPark = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const images = PARK1_GALLERY_SLIDES;
+  const galleryItems = PARK1_GALLERY_ITEMS;
   const isGalleryRoute = /\/gallery(\/\d+)?\/?$/.test(pathname);
   const isDrawingRoute = /\/drawing\/[^/]+\/?$/.test(pathname);
 
@@ -126,10 +129,12 @@ const MetroIndustrialPark = () => {
   const galleryOpen = isGalleryRoute || legacyGalleryParam === '1' || legacyGalleryParam === 'true';
 
   const resolvedGalleryIdx = isGalleryRoute
-    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < images.length ? parsedRouteSlide : 0)
-    : (Number.isFinite(legacySlideParam) && legacySlideParam >= 0 && legacySlideParam < images.length ? legacySlideParam : 0);
+    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < galleryItems.length ? parsedRouteSlide : 0)
+    : (Number.isFinite(legacySlideParam) && legacySlideParam >= 0 && legacySlideParam < galleryItems.length ? legacySlideParam : 0);
 
-  const [currentSlide, setCurrentSlide] = useState(() => (galleryOpen ? resolvedGalleryIdx : 0));
+  const [currentSlide, setCurrentSlide] = useState(() =>
+    galleryOpen && resolvedGalleryIdx < images.length ? resolvedGalleryIdx : 0,
+  );
   const [isAutoPlaying, setIsAutoPlaying] = useState(() => !galleryOpen);
   const [activeTab, setActiveTab] = useState(() => {
     const d = routeDrawingKey || searchParams.get('drawing');
@@ -182,17 +187,17 @@ const MetroIndustrialPark = () => {
   const viewerIndex = viewerOpen ? resolvedDrawingIdx : 0;
 
   const openGallery = useCallback((index = 0) => {
-    const safeIdx = Number.isFinite(index) && index >= 0 && index < images.length ? index : 0;
-    setCurrentSlide(safeIdx);
+    const safeIdx = Number.isFinite(index) && index >= 0 && index < galleryItems.length ? index : 0;
+    if (safeIdx < images.length) setCurrentSlide(safeIdx);
     setIsAutoPlaying(false);
     navigate(`/metro-industrial-park/gallery/${safeIdx + 1}`, { replace: true });
-  }, [images.length, navigate]);
+  }, [galleryItems.length, images.length, navigate]);
 
   const updateGallerySlide = useCallback((index) => {
     if (!galleryOpen) return;
-    setCurrentSlide(index);
+    if (index < images.length) setCurrentSlide(index);
     navigate(`/metro-industrial-park/gallery/${index + 1}`, { replace: true });
-  }, [galleryOpen, navigate]);
+  }, [galleryOpen, images.length, navigate]);
 
   const closeGallery = useCallback(() => {
     if (isGalleryRoute) {
@@ -246,7 +251,7 @@ const MetroIndustrialPark = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const activeMedia = galleryOpen
-    ? images[galleryIndex]
+    ? galleryItems[galleryIndex]
     : viewerOpen
       ? drawingSlides[viewerIndex]
       : null;
@@ -256,7 +261,7 @@ const MetroIndustrialPark = () => {
   const seoDescription = activeMedia?.description ||
     'Ready industrial sheds & warehouses for lease and outright sale in Changodar (Moraiya), Ahmedabad on NH 47. 4,000 to 50,000 sq.ft, 60ft RCC roads, 24/7 security. Contact for per sq.ft lease rates & purchase pricing.';
   const seoOgUrl = isGalleryRoute || isDrawingRoute ? pathname : '/metro-industrial-park';
-  const seoOgImage = activeMedia?.src || '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg';
+  const seoOgImage = activeMedia?.poster || activeMedia?.src || '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg';
   const seoOgImageAlt = activeMedia?.alt || 'Industrial sheds for lease and sale in Changodar Ahmedabad — Metro Industrial Park 1';
 
   return (
@@ -276,6 +281,7 @@ const MetroIndustrialPark = () => {
           metroPark1IndividualUnitsSchema,
           faqSchema,
           imageObjectSchema,
+          park1ProgressVideosSchema,
         ]}
       />
 
@@ -565,6 +571,72 @@ const MetroIndustrialPark = () => {
                       </div>
                     ))}
                   </div>
+
+                  {/* Progress & Walkthrough Videos (Opens inside Gallery Lightbox) */}
+                  <div className={`mt-6 border ${t.border} ${t.bgSurface}`}>
+                    <div className={`px-4 sm:px-5 py-3 border-b ${t.border} ${t.bgTint} flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em]`}>
+                      <span className={`inline-flex items-center gap-2 font-bold ${t.textMain}`}>
+                        <Film size={13} className="text-brand-red shrink-0" aria-hidden="true" />
+                        <span>Walkthrough &amp; Progress Videos Gallery ({PARK1_VIDEOS.length})</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openGallery(images.length)}
+                        className="text-brand-red font-semibold hover:underline inline-flex items-center gap-1"
+                      >
+                        <Play size={11} aria-hidden="true" />
+                        <span>Play Videos in Gallery</span>
+                      </button>
+                    </div>
+                    <div className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x ${t.divide}`}>
+                      {PARK1_VIDEOS.map((vid, idx) => {
+                        const slideIdx = images.length + idx;
+                        return (
+                          <div key={vid.videoUrl} className="flex flex-col justify-between p-3.5 gap-3">
+                            <button
+                              type="button"
+                              onClick={() => openGallery(slideIdx)}
+                              className="group relative aspect-[16/10] w-full bg-black overflow-hidden border border-white/10 text-left cursor-pointer focus:outline-none"
+                              aria-label={`Play video: ${vid.title}`}
+                            >
+                              <img
+                                src={vid.poster}
+                                alt={vid.alt}
+                                width={640}
+                                height={400}
+                                loading="lazy"
+                                className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+                              />
+                              <div className="absolute inset-0 flex items-center justify-center bg-black/35 group-hover:bg-black/20 transition-colors">
+                                <span className="w-10 h-10 bg-brand-red text-white flex items-center justify-center shadow-lg">
+                                  <Play size={16} className="ml-0.5" aria-hidden="true" />
+                                </span>
+                              </div>
+                              <span className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9px] uppercase tracking-[0.12em]">
+                                Progress Video 0{idx + 1}
+                              </span>
+                            </button>
+                            <div className="flex items-start justify-between gap-2">
+                              <span className={`text-xs font-bold leading-snug ${t.textMain}`}>
+                                {vid.title}
+                              </span>
+                              <ShareActionButton
+                                label="Share"
+                                ariaLabel={`Share ${vid.title}`}
+                                iconSize={11}
+                                getSharePayload={() => ({
+                                  title: vid.title,
+                                  text: vid.description,
+                                  url: buildGalleryShareUrl('/metro-industrial-park', slideIdx),
+                                })}
+                                className={`px-2 py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer`}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
 
                 {/* 03. Dual Intent: For Lease vs. For Outright Sale */}
@@ -834,21 +906,22 @@ const MetroIndustrialPark = () => {
           </div>
         </section>
 
-        {/* ════════ GALLERY LIGHTBOX ════════ */}
+        {/* ════════ GALLERY LIGHTBOX (PHOTOS + PROGRESS VIDEOS) ════════ */}
         <Lightbox
           open={galleryOpen}
           close={closeGallery}
           index={galleryIndex}
-          slides={images}
-          plugins={[Zoom, Captions, Fullscreen, Counter, Download, Slideshow]}
+          slides={galleryItems}
+          plugins={[Video, Zoom, Captions, Fullscreen, Counter, Download, Slideshow]}
+          video={{ controls: true, autoPlay: true, playsInline: true }}
           on={{ view: ({ index }) => updateGallerySlide(index) }}
           toolbar={{
             buttons: [
               <GalleryShareButton
                 key="share-gallery"
                 getSharePayload={() => ({
-                  title: 'Metro Industrial Park 1 — Photo Gallery',
-                  text: images[galleryIndex]?.title || 'Metro Industrial Park 1 Photo Gallery',
+                  title: `Metro Industrial Park 1 — ${galleryItems[galleryIndex]?.title || 'Media Gallery'}`,
+                  text: galleryItems[galleryIndex]?.description || 'Metro Industrial Park 1 Photo & Video Gallery',
                   url: buildGalleryShareUrl('/metro-industrial-park', galleryIndex),
                 })}
               />,
