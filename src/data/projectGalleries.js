@@ -1,0 +1,357 @@
+// Centralized gallery & drawing metadata shared across React UI, SSG prerendering, and XML sitemap.
+
+export const PARK1_GALLERY_SLIDES = [
+  {
+    src: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
+    alt: 'Metro Industrial Park - Industrial shed for sale in Moraiya, Changodar, Ahmedabad',
+    title: 'Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad',
+    description: 'State-of-the-art PEB & custom RCC industrial sheds for manufacturing and warehousing',
+  },
+  {
+    src: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
+    alt: 'Metro Industrial Park - Warehouse unit available for lease near Changodar Ahmedabad',
+    title: 'Warehouse Unit Available for Lease near Changodar',
+    description: 'Spacious warehouse bays built for high-density pallet racking',
+  },
+  {
+    src: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
+    alt: 'Metro Industrial Park entrance with 24x7 CCTV security — Moraiya',
+    title: 'Metro Industrial Park Entrance — 24x7 Security',
+    description: 'Gated main entrance with round-the-clock CCTV and security personnel',
+  },
+  {
+    src: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
+    alt: '60 ft wide internal road inside Metro Industrial Park Ahmedabad',
+    title: '60ft RCC Road Inside Metro Industrial Park',
+    description: '60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers',
+  },
+  {
+    src: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    alt: 'Aerial drone view site map of Metro Industrial Park Moraiya Gujarat',
+    title: 'Metro Industrial Park — Aerial Site Map Moraiya Gujarat',
+    description: 'Master-planned 54,000 sq.yard industrial layout in Moraiya',
+  },
+  {
+    src: '/images/metro-industrial-park-office-changodar.jpg',
+    alt: 'Office building at Metro Industrial Park Changodar Ahmedabad',
+    title: 'Metro Industrial Park Office',
+    description: 'Dedicated administrative office block within the industrial campus',
+  },
+];
+
+export const PARK1_DRAWINGS = [
+  {
+    key: 'areaTable1',
+    src: '/images/metro-industrial-park-area-details-table-1.jpg',
+    alt: 'Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad',
+    title: 'Area Details — Table 1',
+  },
+  {
+    key: 'areaTable2',
+    src: '/images/metro-industrial-park-area-details-table-2.jpg',
+    alt: 'Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad',
+    title: 'Area Details — Table 2',
+  },
+  {
+    key: 'siteMap',
+    src: '/images/metro-industrial-park-site-plan-moraiya.jpg',
+    alt: 'Metro Industrial Park high-resolution site plan layout — Moraiya Changodar',
+    title: 'Master Site Plan Layout — 63 Units',
+  },
+];
+
+export const PARK3_GALLERY_SLIDES = [
+  {
+    src: '/images/metro-industrial-park-3-byos-aerial.jpg',
+    alt: 'Metro Industrial Park 3 aerial view of 39 industrial plots and 38 industrial sheds on Bavla Rajoda Road (AI-generated concept visual)',
+    title: 'MIP 3 Campus Aerial Concept View',
+    description: 'Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 BYOS plots & 38 sheds) on Bavla–Rajoda Road.',
+    isAiGenerated: true,
+    category: 'campus',
+  },
+  {
+    src: '/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg',
+    alt: 'Metro Industrial Park 3 Sheds 3D aerial view showing three parallel PEB industrial shed blocks and truck loading docks',
+    title: 'Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays',
+    description: '3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.',
+    isAiGenerated: false,
+    category: 'sheds',
+  },
+  {
+    src: '/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg',
+    alt: 'Metro Industrial Park 3 Sheds top-down 3D architectural layout with roof skylights and turbo ventilators',
+    title: 'Industrial Sheds — Overhead 3-Block Roof Layout',
+    description: 'Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.',
+    isAiGenerated: false,
+    category: 'sheds',
+  },
+  {
+    src: '/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg',
+    alt: 'Metro Industrial Park 3 Sheds 3D rear-quarter campus perspective with internal road corridors',
+    title: 'Industrial Sheds — Multi-Row Campus Perspective',
+    description: 'Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.',
+    isAiGenerated: false,
+    category: 'sheds',
+  },
+  {
+    src: '/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg',
+    alt: 'Metro Industrial Park 3 eye-level corridor view down the wide internal heavy road between industrial shed rows',
+    title: 'Industrial Sheds — Internal Heavy Road Corridor',
+    description: 'Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.',
+    isAiGenerated: false,
+    category: 'sheds',
+  },
+  {
+    src: '/images/metro-industrial-park-3-sheds-3d-block-overview.jpg',
+    alt: 'Metro Industrial Park 3 corner elevated 3D view of Shed Blocks #24–#47 and #59–#72 alongside adjacent BYOS plots',
+    title: 'Industrial Sheds — Corner 3-Block & Plot Overview',
+    description: '3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent BYOS industrial plot clusters.',
+    isAiGenerated: false,
+    category: 'sheds',
+  },
+  {
+    src: '/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg',
+    alt: 'Metro Industrial Park 3 industrial shed front facade and PEB structural elevation render',
+    title: 'Industrial Sheds — PEB Front Facade Elevation',
+    description: 'Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.',
+    isAiGenerated: false,
+    category: 'sheds',
+  },
+];
+
+export const METRO_VALUES_GALLERY_SLIDES = [
+  {
+    src: '/images/metro-values-entrance-gate-day.jpg',
+    alt: 'Metro-Values Logistics and Industrial Hub main entrance gate with dual boom barriers and NH 64 frontage',
+    title: 'Main Entrance Gate (Day View)',
+    description: 'Dual boom-barrier security archway off NH 64, Ahmedabad–Kheda Highway.',
+  },
+  {
+    src: '/images/metro-values-entrance-gate-night.jpg',
+    alt: 'Metro-Values Logistics and Industrial Hub illuminated entrance gate at night',
+    title: 'Illuminated Entrance Gate (Night View)',
+    description: 'Perimeter & archway LED illumination for 24/7 fleet operations.',
+  },
+  {
+    src: '/images/metro-values-site-map.jpg',
+    alt: 'Official CAD site map with area specifications — Warehouse-01 68,432 sq.ft, Warehouse-02 42,150 sq.ft, Office 2,997 sq.ft, Cafeteria 290 sq.ft, Garden 3,157 sq.ft',
+    title: 'Approved Site Map & Area Schedule',
+    description: 'Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) & Garden (3,157 sq.ft).',
+  },
+  {
+    src: '/images/metro-values-aerial-site-map.jpg',
+    alt: 'Metro-Values Logistics Hub realistic aerial site map showing warehouses, freight spine road, and staff quarters',
+    title: 'Aerial Site Map View',
+    description: 'Complete master overview of dual warehouses, wide cross road, and on-campus quarters.',
+  },
+  {
+    src: '/images/metro-values-loading-docks-3d-view.jpg',
+    alt: 'Warehouse-01 with 10 ft canopy and truck loading bays along wide cross road',
+    title: 'Warehouse-01 · 68,432 SQ.FT.',
+    description: 'Linear docking frontage with 10 ft canopy area along wide cross road.',
+  },
+  {
+    src: '/images/metro-values-warehouse-rear-3d-view.jpg',
+    alt: 'Warehouse-02 42,150 sq.ft with surround RCC apron',
+    title: 'Warehouse-02 · 42,150 SQ.FT.',
+    description: 'Dual-span warehousing block (207\'-4" × 210\') with surround RCC apron.',
+  },
+  {
+    src: '/images/metro-values-office-lawn-3d-view.jpg',
+    alt: 'Office 2,997 sq.ft, Cafeteria 290 sq.ft, Garden 3,157 sq.ft and car parking area',
+    title: 'Office, Cafeteria & Garden Plaza',
+    description: '2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden & front parking.',
+  },
+  {
+    src: '/images/metro-values-quarters-campus-aerial.jpg',
+    alt: 'Aerial spine corridor looking toward North staff quarters block',
+    title: 'Campus Corridor & Quarters Aerial',
+    description: 'Wide cross road connecting warehouse loading bays to staff quarters.',
+  },
+  {
+    src: '/images/metro-values-quarters-and-warehouse.jpg',
+    alt: 'On-campus staff quarters block beside Warehouse-01',
+    title: 'Staff Quarters & Utility Block',
+    description: 'Dedicated staff accommodation rooms and pantry units.',
+  },
+  {
+    src: '/images/metro-values-quarters-campus-3d-view.jpg',
+    alt: '3D elevation of Metro Values staff quarters',
+    title: 'Staff Housing Elevation',
+    description: 'Multi-room shift staff block inside compound wall.',
+  },
+  {
+    src: '/images/metro-values-site-plan-top-view.jpg',
+    alt: 'Top-view campus plan render',
+    title: 'Top Layout Render',
+    description: 'Rendered top view of entry gate, warehouses, and quarters.',
+  },
+];
+
+export const ARCADE_GALLERY_SLIDES = [
+  {
+    url: '/images/arcade-top.jpeg',
+    src: '/images/arcade-top.jpeg',
+    alt: 'Metro Arcade Front View',
+    title: 'Metro Arcade',
+    description: 'Modern commercial arcade on main road, Moraiya',
+  },
+  {
+    url: '/images/arcade-shops.jpeg',
+    src: '/images/arcade-shops.jpeg',
+    alt: 'Shop Units',
+    title: 'Commercial Units',
+    description: 'Prime retail and office spaces with personal parking',
+  },
+];
+
+export const SITE_MAP_DRAWINGS = [
+  {
+    key: 'park1-table1',
+    tab: 'park',
+    src: '/images/metro-industrial-park-area-details-table-1.jpg',
+    title: 'Park 1 — Units 1–32 Schedule',
+    alt: 'Industrial Park 1 Area Details Table 1 (Units 1 to 32)',
+  },
+  {
+    key: 'park1-table2',
+    tab: 'park',
+    src: '/images/metro-industrial-park-area-details-table-2.jpg',
+    title: 'Park 1 — Units 33–63 Schedule',
+    alt: 'Industrial Park 1 Area Details Table 2 (Units 33 to 63)',
+  },
+  {
+    key: 'park1-siteMap',
+    tab: 'park',
+    src: '/images/metro-industrial-park-site-plan-moraiya.jpg',
+    title: 'Park 1 — Master Site Plan (63 Units)',
+    alt: 'Industrial Park 1 Master Site Plan',
+  },
+  {
+    key: 'park2-table',
+    tab: 'estate',
+    src: '/images/metro-industrial-park-2-area-table.png',
+    title: 'Park 2 — Area Details Schedule (23 Plots)',
+    alt: 'Industrial Park 2 Area Table',
+  },
+  {
+    key: 'park2-siteMap',
+    tab: 'estate',
+    src: '/images/metro-industrial-park-2-site-plan.jpg',
+    title: 'Park 2 — Master Site Plan (23 Plots)',
+    alt: 'Industrial Park 2 Master Site Plan',
+  },
+  {
+    key: 'park3-table1',
+    tab: 'park3',
+    src: '/images/metro-industrial-park-3-area-table-1.png',
+    title: 'Park 3 — Table 1 (Units 1–39)',
+    alt: 'Industrial Park 3 Area Table 1',
+  },
+  {
+    key: 'park3-table2',
+    tab: 'park3',
+    src: '/images/metro-industrial-park-3-area-table-2.png',
+    title: 'Park 3 — Table 2 (Units 40–77)',
+    alt: 'Industrial Park 3 Area Table 2',
+  },
+  {
+    key: 'park3-siteMap',
+    tab: 'park3',
+    src: '/images/metro-industrial-park-3-site-plan.jpg',
+    title: 'Park 3 — Master Site Plan (39 Plots & 38 Sheds)',
+    alt: 'Industrial Park 3 Master Site Plan',
+  },
+];
+
+export const SSG_SHARE_ROUTES = [
+  // MIP 1 Gallery & Drawings
+  {
+    path: '/metro-industrial-park/gallery',
+    canonical: '/metro-industrial-park',
+    title: `${PARK1_GALLERY_SLIDES[0].title} — MIP 1 Gallery`,
+    description: PARK1_GALLERY_SLIDES[0].description,
+    ogImage: PARK1_GALLERY_SLIDES[0].src,
+    ogImageAlt: PARK1_GALLERY_SLIDES[0].alt,
+  },
+  ...PARK1_GALLERY_SLIDES.map((s, idx) => ({
+    path: `/metro-industrial-park/gallery/${idx + 1}`,
+    canonical: '/metro-industrial-park',
+    title: `${s.title} — MIP 1 Photo ${idx + 1} of ${PARK1_GALLERY_SLIDES.length}`,
+    description: s.description,
+    ogImage: s.src,
+    ogImageAlt: s.alt,
+  })),
+  ...PARK1_DRAWINGS.map((d) => ({
+    path: `/metro-industrial-park/drawing/${d.key}`,
+    canonical: '/metro-industrial-park',
+    title: `${d.title} — Metro Industrial Park 1`,
+    description: `Official engineering drawing & area schedule for ${d.title} at Metro Industrial Park 1, Moraiya.`,
+    ogImage: d.src,
+    ogImageAlt: d.alt,
+  })),
+
+  // MIP 3 Gallery (Hero + Sheds 3D Renders)
+  {
+    path: '/metro-industrial-park-3/gallery',
+    canonical: '/metro-industrial-park-3',
+    title: `${PARK3_GALLERY_SLIDES[1].title} — MIP 3 Sheds Gallery`,
+    description: PARK3_GALLERY_SLIDES[1].description,
+    ogImage: PARK3_GALLERY_SLIDES[1].src,
+    ogImageAlt: PARK3_GALLERY_SLIDES[1].alt,
+  },
+  ...PARK3_GALLERY_SLIDES.map((s, idx) => ({
+    path: `/metro-industrial-park-3/gallery/${idx + 1}`,
+    canonical: '/metro-industrial-park-3',
+    title: `${s.title} — MIP 3 Gallery (${idx + 1}/${PARK3_GALLERY_SLIDES.length})`,
+    description: s.description,
+    ogImage: s.src,
+    ogImageAlt: s.alt,
+  })),
+
+  // Metro Values Gallery
+  {
+    path: '/metro-values/gallery',
+    canonical: '/metro-values',
+    title: `${METRO_VALUES_GALLERY_SLIDES[0].title} — Metro Values Gallery`,
+    description: METRO_VALUES_GALLERY_SLIDES[0].description,
+    ogImage: METRO_VALUES_GALLERY_SLIDES[0].src,
+    ogImageAlt: METRO_VALUES_GALLERY_SLIDES[0].alt,
+  },
+  ...METRO_VALUES_GALLERY_SLIDES.map((s, idx) => ({
+    path: `/metro-values/gallery/${idx + 1}`,
+    canonical: '/metro-values',
+    title: `${s.title} — Metro Values (${idx + 1}/${METRO_VALUES_GALLERY_SLIDES.length})`,
+    description: s.description,
+    ogImage: s.src,
+    ogImageAlt: s.alt,
+  })),
+
+  // Metro Arcade Gallery
+  {
+    path: '/metro-arcade/gallery',
+    canonical: '/metro-arcade',
+    title: `${ARCADE_GALLERY_SLIDES[0].title} — Metro Arcade Gallery`,
+    description: ARCADE_GALLERY_SLIDES[0].description,
+    ogImage: ARCADE_GALLERY_SLIDES[0].src,
+    ogImageAlt: ARCADE_GALLERY_SLIDES[0].alt,
+  },
+  ...ARCADE_GALLERY_SLIDES.map((s, idx) => ({
+    path: `/metro-arcade/gallery/${idx + 1}`,
+    canonical: '/metro-arcade',
+    title: `${s.title} — Metro Arcade (${idx + 1}/${ARCADE_GALLERY_SLIDES.length})`,
+    description: s.description,
+    ogImage: s.src,
+    ogImageAlt: s.alt,
+  })),
+
+  // Site Map Official Drawings
+  ...SITE_MAP_DRAWINGS.map((d) => ({
+    path: `/site-map/drawing/${d.key}`,
+    canonical: '/site-map',
+    title: `${d.title} — Interactive Site Map`,
+    description: d.alt,
+    ogImage: d.src,
+    ogImageAlt: d.alt,
+  })),
+];

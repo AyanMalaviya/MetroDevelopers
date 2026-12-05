@@ -125,10 +125,10 @@ export default function MetroEstateInteractiveMap() {
 
   const statItems = useMemo(
     () => [
-      { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'Total Plots', numClass: isDark ? 'text-white' : 'text-gray-900', lblClass: isDark ? 'text-gray-400' : 'text-gray-500', accentHex: '#E11D48' },
-      { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: 'text-emerald-500', lblClass: 'text-emerald-500', accentHex: '#10B981' },
-      { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-400' : 'text-gray-600', lblClass: isDark ? 'text-gray-400' : 'text-gray-500', accentHex: '#6B7280' },
-      { key: 'title', filterKey: null, value: '100% NA', label: 'Clear Title', numClass: 'text-blue-500', lblClass: 'text-blue-500' },
+      { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'Total Plots', numClass: isDark ? 'text-white' : 'text-gray-950', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#E11D48' },
+      { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: isDark ? 'text-emerald-400' : 'text-emerald-700', lblClass: isDark ? 'text-emerald-400' : 'text-emerald-700', accentHex: '#10B981' },
+      { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-300' : 'text-gray-700', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#6B7280' },
+      { key: 'title', filterKey: null, value: '100% NA', label: 'Clear Title', numClass: isDark ? 'text-blue-400' : 'text-blue-700', lblClass: isDark ? 'text-blue-400' : 'text-blue-700' },
     ],
     [stats, isDark]
   );
@@ -270,7 +270,7 @@ export default function MetroEstateInteractiveMap() {
           return (
             <div
               className={`absolute pointer-events-none p-2.5 border shadow-xl z-30 ${
-                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-gray-200 bg-white/95 text-gray-900'
+                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-gray-300 bg-white/95 text-gray-950'
               }`}
               style={{ top: Math.max(8, posY - 70), left: posX + 14, minWidth: '154px', backdropFilter: 'blur(8px)' }}
             >
@@ -283,10 +283,10 @@ export default function MetroEstateInteractiveMap() {
               {plotInfo && (
                 <p className="text-xs font-bold text-brand-red tabular-nums">
                   {plotInfo.totalPlotAreaSqYd?.toFixed(2)} SQ.YD
-                  <span className="text-[10px] text-gray-400 font-normal ml-1">({plotInfo.totalPlotAreaSqMt?.toFixed(2)} m²)</span>
+                  <span className={`text-[10px] font-normal ml-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>({plotInfo.totalPlotAreaSqMt?.toFixed(2)} m²)</span>
                 </p>
               )}
-              <p className="font-mono text-[10px] text-gray-400 mt-0.5">Block {plotInfo?.section || 'A'}</p>
+              <p className={`font-mono text-[10px] mt-0.5 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Block {plotInfo?.section || 'A'}</p>
             </div>
           );
         }}

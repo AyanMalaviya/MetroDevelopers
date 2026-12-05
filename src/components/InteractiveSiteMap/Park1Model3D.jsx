@@ -1254,7 +1254,7 @@ export default function Park1Model3D() {
       {/* ── Single-Line 3D Utility Bar (Matching 2D sequence: Search on Left, Edit/Sync/Reset/Expand on Right) ── */}
       <div
         className={`px-2.5 sm:px-3.5 py-2 border-b transition-colors z-10 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
-          isDark ? 'border-white/[0.12] bg-[#121215]/95 backdrop-blur-md' : 'border-gray-200 bg-white/95 backdrop-blur-md'
+          isDark ? 'border-white/[0.14] bg-[#121215]/95 backdrop-blur-md' : 'border-gray-300 bg-white/95 backdrop-blur-md'
         }`}
       >
         <div className="flex items-center gap-2 min-w-0 shrink-0">
@@ -1262,7 +1262,7 @@ export default function Park1Model3D() {
             <Search
               size={11}
               className={`absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none ${
-                isDark ? 'text-gray-400' : 'text-gray-500'
+                isDark ? 'text-gray-400' : 'text-gray-600'
               }`}
               aria-hidden="true"
             />
@@ -1275,12 +1275,12 @@ export default function Park1Model3D() {
               aria-label="Jump to shed or plot number"
               className={`h-7 w-20 sm:w-28 pl-7 pr-2 border font-mono text-[11px] focus:outline-none focus:border-brand-red ${
                 isDark
-                  ? 'border-white/[0.12] bg-[#0B0B0D] text-white'
-                  : 'border-gray-200 bg-[#F8F9FA] text-gray-900'
+                  ? 'border-white/[0.14] bg-[#0B0B0D] text-white'
+                  : 'border-gray-300 bg-[#F8F9FA] text-gray-950'
               }`}
             />
           </form>
-          <span className={`hidden sm:inline font-mono text-[10.5px] uppercase tracking-wider truncate ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+          <span className={`hidden sm:inline font-mono text-[10.5px] uppercase tracking-wider truncate ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
             3D · 63 Sheds
           </span>
         </div>
@@ -1436,15 +1436,16 @@ export default function Park1Model3D() {
 
         {/* Compact Landmark Drawer (Only for Site Office & Main Gate 3D Landmarks) */}
         {selectedLandmark && (() => {
-          const cardBorder = isDark ? 'border-white/15' : 'border-gray-200';
+          const cardBorder = isDark ? 'border-white/15' : 'border-gray-300';
           const subBg = isDark ? 'bg-[#0B0B0D]/80' : 'bg-[#F8F9FA]';
+          const lmMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
           return (
             <aside
               className={`absolute bottom-2.5 right-2.5 sm:top-3 sm:bottom-auto z-30 w-[calc(100%-1.25rem)] sm:w-[340px] p-3.5 sm:p-4 border shadow-2xl backdrop-blur-xl transition-all ${
                 isDark
                   ? 'bg-[#121215]/95 border-white/15 text-white shadow-black/80'
-                  : 'bg-white/95 border-gray-200 text-gray-900 shadow-slate-300/80'
+                  : 'bg-white/95 border-gray-300 text-gray-950 shadow-slate-300/80'
               }`}
             >
               <div className={`flex items-start justify-between gap-2 pb-2.5 border-b ${cardBorder}`}>
@@ -1453,7 +1454,7 @@ export default function Park1Model3D() {
                     <span className="px-2 py-0.5 text-[9.5px] font-mono font-bold uppercase tracking-wider bg-emerald-600 text-white">
                       {selectedLandmark.status}
                     </span>
-                    <span className="font-mono text-[10px] font-bold text-gray-400 truncate">
+                    <span className={`font-mono text-[10px] font-bold truncate ${lmMuted}`}>
                       {selectedLandmark.block}
                     </span>
                   </div>
@@ -1465,7 +1466,7 @@ export default function Park1Model3D() {
                 <button
                   type="button"
                   onClick={clearSelection}
-                  className="p-1 text-gray-400 hover:text-brand-red transition"
+                  className={`p-1 ${lmMuted} hover:text-brand-red transition`}
                   aria-label="Close landmark inspector"
                 >
                   <X size={16} />
@@ -1474,7 +1475,7 @@ export default function Park1Model3D() {
 
               <div className="grid grid-cols-2 gap-1.5 my-2.5 font-mono text-[10.5px]">
                 <div className={`p-2 border ${cardBorder} ${subBg}`}>
-                  <span className="text-[9px] uppercase text-gray-400 block">Dimensions</span>
+                  <span className={`text-[9px] uppercase block ${lmMuted}`}>Dimensions</span>
                   <span className="font-bold block mt-0.5 truncate">{selectedLandmark.dimText}</span>
                 </div>
                 <div className={`p-2 border ${cardBorder} ${subBg}`}>

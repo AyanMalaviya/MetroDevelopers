@@ -15,12 +15,11 @@ export default {
         calligraphy: ['"Kaushan Script"', 'cursive'],
         accent: ['"Instrument Serif"', 'Georgia', 'serif'],
         serifEditorial: ['"Instrument Serif"', 'Georgia', 'serif'],
-        serifDisplay: ['"Playfair Display"', 'Georgia', 'serif'],
+        serifDisplay: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       colors: {
         'brand-red': '#dc2626',
         'black' : '#000000',
-        'gray' : '#1f1f1f',
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-out forwards',

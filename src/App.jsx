@@ -55,17 +55,27 @@ function AppShell() {
                 {/* ── Core pages ── */}
                 <Route path="/" element={<HomePage />} />
                 <Route path="/metro-industrial-park" element={<MetroIndustrialPark />} />
-                <Route path="/metro-industrial-park-1" element={<MetroIndustrialPark />} />
+                <Route path="/metro-industrial-park/gallery" element={<MetroIndustrialPark />} />
+                <Route path="/metro-industrial-park/gallery/:slideNum" element={<MetroIndustrialPark />} />
+                <Route path="/metro-industrial-park/drawing/:drawingKey" element={<MetroIndustrialPark />} />
+                <Route path="/metro-industrial-park-1" element={<Navigate to="/metro-industrial-park" replace />} />
                 <Route path="/metro-industrial-estate" element={<MetroIndustrialEstate />} />
-                <Route path="/metro-industrial-park-2" element={<MetroIndustrialEstate />} />
+                <Route path="/metro-industrial-park-2" element={<Navigate to="/metro-industrial-estate" replace />} />
                 <Route path="/metro-industrial-park-3" element={<MetroIndustrialPark3 />} />
+                <Route path="/metro-industrial-park-3/gallery" element={<MetroIndustrialPark3 />} />
+                <Route path="/metro-industrial-park-3/gallery/:slideNum" element={<MetroIndustrialPark3 />} />
                 <Route path="/metro-arcade" element={<MetroArcade />} />
+                <Route path="/metro-arcade/gallery" element={<MetroArcade />} />
+                <Route path="/metro-arcade/gallery/:slideNum" element={<MetroArcade />} />
                 <Route path="/metro-values" element={<MetroValuesPage />} />
+                <Route path="/metro-values/gallery" element={<MetroValuesPage />} />
+                <Route path="/metro-values/gallery/:slideNum" element={<MetroValuesPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/calculator" element={<Calculator />} />
                 <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
                 <Route path="/why-invest" element={<Navigate to="/why-choose-us" replace />} />
                 <Route path="/site-map" element={<SiteMapPage />} />
+                <Route path="/site-map/drawing/:drawingKey" element={<SiteMapPage />} />
 
                 {/* ── Dedicated Leasing Landing Page ── */}
                 <Route path="/industrial-shed-for-lease-ahmedabad" element={<LocalMarketPage />} />
@@ -114,12 +124,13 @@ function AppShell() {
                 <Route path="/guides/gst-input-credit-industrial-tenants-gujarat" element={<InsightGuidePage />} />
                 <Route path="/guides/warehousing-yield-cagr-gujarat" element={<InsightGuidePage />} />
                 <Route path="/guides/industrial-property-due-diligence-ahmedabad" element={<InsightGuidePage />} />
-                <Route path="/guides/how-to-choose-industrial-shed-gujarat" element={<InsightGuidePage />} />
+                <Route path="/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad" element={<InsightGuidePage />} />
 
-                {/* ── New Guide pages: Investment & Comparison ── */}
-                <Route path="/guides/industrial-investment-returns-gujarat-2026" element={<InsightGuidePage />} />
-                <Route path="/guides/rent-vs-buy-industrial-shed-ahmedabad" element={<InsightGuidePage />} />
-                <Route path="/guides/gidc-vs-private-industrial-park-gujarat" element={<InsightGuidePage />} />
+                {/* ── Redirects for legacy / deprecated guide slugs ── */}
+                <Route path="/guides/how-to-choose-industrial-shed-gujarat" element={<Navigate to="/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad" replace />} />
+                <Route path="/guides/industrial-investment-returns-gujarat-2026" element={<Navigate to="/guides/warehousing-yield-cagr-gujarat" replace />} />
+                <Route path="/guides/rent-vs-buy-industrial-shed-ahmedabad" element={<Navigate to="/industrial-shed-for-lease-ahmedabad" replace />} />
+                <Route path="/guides/gidc-vs-private-industrial-park-gujarat" element={<Navigate to="/guides/industrial-property-due-diligence-ahmedabad" replace />} />
 
                 {/* ── 404 catch-all ── */}
                 <Route path="*" element={<NotFound />} />

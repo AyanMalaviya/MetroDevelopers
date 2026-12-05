@@ -1,3 +1,11 @@
+import {
+  PARK1_GALLERY_SLIDES,
+  PARK1_DRAWINGS,
+  PARK3_GALLERY_SLIDES,
+  METRO_VALUES_GALLERY_SLIDES,
+  ARCADE_GALLERY_SLIDES,
+} from './projectGalleries.js';
+
 export const SITE_BASE_URL = 'https://www.metrodevelopers.co.in';
 
 // ─── LOCAL MARKET PAGES ────────────────────────────────────────────────────────
@@ -24,7 +32,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Industrial Shed For Lease Ahmedabad',
     title: 'Industrial Shed for Lease in Ahmedabad & Changodar | Factory Shed on Rent',
     description:
-      'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, 30–35 ft height, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
+      'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, high clear span design, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
     keywords:
       'industrial shed for lease ahmedabad, industrial shed for lease in changodar, factory shed on rent near sarkhej-bavla highway, ready-to-move industrial units for rent, industrial shed on rent moraiya, warehouse for lease ahmedabad, factory for rent changodar, commercial shed for rent ahmedabad',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
@@ -42,10 +50,10 @@ export const LOCAL_MARKET_PAGES = [
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
     localPitch:
-      'Corporate industrial leasing built for operational efficiency: structured 5–10 year lease agreements, 100% GST input tax credit for registered tenants, 30–35 ft clear ceiling height for pallet racking, heavy UGVCL 3-phase power, on-site weighbridge, and 60 ft heavy RCC internal roads engineered for 40-foot multi-axle freight trailers.',
+      'Corporate industrial leasing built for operational efficiency: structured 5–10 year lease agreements, 100% GST input tax credit for registered tenants, high clear span ceiling clearance for pallet racking, heavy UGVCL industrial power, on-site weighbridge, and 60 ft heavy RCC internal roads engineered for 40-foot multi-axle freight trailers.',
     demandDrivers: [
       'Just 10 minutes from Sarkhej Cross Roads & Sanathal Circle via direct NH 47 corridor',
-      'High 30–35 ft clear height allowing multi-tier vertical storage and overhead crane gantries',
+      'High clear span height allowing multi-tier vertical storage and overhead crane gantries',
       'Full 100% GST Input Tax Credit (ITC) eligibility on all monthly commercial lease rentals',
       'Immediate key handover within 30 to 90 days for rapid production and distribution fit-out',
     ],
@@ -65,11 +73,11 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'What is the ceiling clear height and road width inside the park?',
-        a: 'Units feature 30 to 35 ft clear ceiling height (center height up to 38 ft), ideal for palletized racking systems and heavy equipment. Internal roads are 60 ft wide heavy-duty RCC, designed for 40-foot multi-axle freight container trailers.',
+        a: 'Units feature high clear-span structural height ideal for palletized racking systems and heavy equipment. Internal roads are 60 ft wide heavy-duty RCC, designed for 40-foot multi-axle freight container trailers.',
       },
       {
         q: 'What electrical power and utility connections are provided for tenants?',
-        a: 'Every unit has access to UGVCL 3-phase HT power scalable up to 100+ KVA with dedicated transformer provisions, continuous 24/7 industrial water supply, underground drainage, and an on-site weighbridge.',
+        a: 'Every unit has access to UGVCL HT industrial power scalable up to 100+ KVA with dedicated transformer provisions, continuous 24/7 industrial water supply, underground drainage, and an on-site weighbridge.',
       },
       {
         q: 'Are lease rentals eligible for GST input tax credit?',
@@ -89,7 +97,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Industrial Sheds in Moraiya',
     title: 'Industrial Sheds in Moraiya | Sale & Lease | Metro Industrial Park',
     description:
-      'Industrial sheds for sale and lease in Moraiya, Changodar, Ahmedabad. Metro Industrial Park offers 4,000–50,000 sq.ft units with 30–35 ft height, 60 ft roads, CCTV, 90-day possession.',
+      'Industrial sheds for sale and lease in Moraiya, Changodar, Ahmedabad. Metro Industrial Park offers 4,000–50,000 sq.ft units with high clear span design, 60 ft roads, CCTV, 90-day possession.',
     keywords:
       'industrial sheds in moraiya, industrial shed moraiya, shed for sale moraiya, industrial space moraiya, moraiya industrial park, industrial shed moraiya changodar',
     image: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
@@ -176,7 +184,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'What unit sizes are available for industrial sheds in Changodar?',
-        a: 'Units at Metro Industrial Park in the Changodar corridor range from 4,000 sq.ft to 50,000 sq.ft. The 63-unit park sits on 54,000 sq.yards with 30–35 ft ceiling clearance.',
+        a: 'Units at Metro Industrial Park in the Changodar corridor range from 4,000 sq.ft to 50,000 sq.ft. The 63-unit park sits on 54,000 sq.yards with high clear-span structural height.',
       },
       {
         q: 'Can I lease an industrial shed in Changodar for long-term use?',
@@ -335,7 +343,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'Can I lease an industrial shed in Ahmedabad for manufacturing?',
-        a: 'Yes. Metro Industrial Park units come with 30–35 ft ceiling clearance, reinforced flooring for heavy loads, 60 ft RCC internal roads, and 24/7 utilities — making them production-ready from day one.',
+        a: 'Yes. Metro Industrial Park units come with high clear-span structural height, reinforced flooring for heavy loads, 60 ft RCC internal roads, and 24/7 utilities — making them production-ready from day one.',
       },
     ],
   },
@@ -455,7 +463,7 @@ export const LOCAL_MARKET_PAGES = [
     ogImageAlt: 'Godown and storage units for rent in Changodar Ahmedabad near NH 947',
     heading: 'Godown for Rent in Changodar — Industrial Storage with Modern Infrastructure',
     summary:
-      'Looking for a godown for rent in Changodar? Metro Industrial Park provides secure, highway-connected industrial storage and godown units in Moraiya — with 30–35 ft clear height, wide internal roads, and flexible lease terms. Conveniently located near the Sarkhej–Bavla Highway (NH 947).',
+      'Looking for a godown for rent in Changodar? Metro Industrial Park provides secure, highway-connected industrial storage and godown units in Moraiya — with high clear-span ceiling height, wide internal roads, and flexible lease terms. Conveniently located near the Sarkhej–Bavla Highway (NH 947).',
     focusKeyword: 'Godown for rent in Changodar',
     locationName: 'Changodar, Moraiya, Ahmedabad',
     schemaName: 'Godown for rent in Changodar, Ahmedabad',
@@ -484,7 +492,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'Are the godowns in Changodar suitable for FMCG storage?',
-        a: 'Yes. Metro Industrial Park godowns in Changodar have 30–35 ft ceiling clearance, ground-level loading access, and 24/7 water supply and CCTV — making them well-suited for FMCG, pharma, and general trade storage.',
+        a: 'Yes. Metro Industrial Park godowns in Changodar have high clear-span ceiling clearance, ground-level loading access, and 24/7 water supply and CCTV — making them well-suited for FMCG, pharma, and general trade storage.',
       },
       {
         q: 'How quickly can I get a godown in Changodar?',
@@ -611,16 +619,16 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/industrial-plots-in-bavla',
     breadcrumb: 'Industrial Plots in Bavla',
-    title: 'Industrial Plots in Bavla Ahmedabad | 77 Clear Title Plots — Metro Industrial Park 3',
+    title: 'Industrial Plots & Sheds in Bavla Ahmedabad | 39 Plots & 38 Sheds — MIP 3',
     description:
-      'Explore 77 NA industrial plots in Bavla, Ahmedabad on Bavla–Rajoda Road at Metro Industrial Park 3. Build Your Own Shed with Wide Heavy RCC roads, streetlights, puran (ground leveling), compound wall, and 24/7 security near NH 47.',
+      'Explore 39 NA BYOS industrial plots and 38 industrial sheds (#24–#47, #59–#72) in Bavla, Ahmedabad on Bavla–Rajoda Road at Metro Industrial Park 3. Wide Heavy RCC roads, streetlights, ground leveling / Puran, compound wall, and 24/7 security near NH 47.',
     keywords:
       'industrial plots in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, bavla rajoda road industrial plots, plots in bavla gidc, build your own shed bavla, metro industrial park 3, industrial land bavla ahmedabad',
     image: '/images/metro-industrial-park-3-site-plan.jpg',
     ogImageAlt: 'Industrial plots in Bavla Ahmedabad at Metro Industrial Park 3',
     heading: 'Industrial Plots in Bavla, Ahmedabad for Custom Shed Construction',
     summary:
-      'Metro Industrial Park 3 by Metro Developers is Bavla’s largest newly launched industrial plotting development — offering 77 clear-title NA industrial plots across ~60,000 sq.yards on Bavla–Rajoda Road. Build your customized factory or warehouse with ready developer infrastructure and zero site preparation headaches.',
+      'Metro Industrial Park 3 by Metro Developers is Bavla’s flagship industrial development — offering 39 clear-title NA BYOS industrial plots and 38 industrial sheds (#24–#47, #59–#72) across ~60,000 sq.yards on Bavla–Rajoda Road with developer infrastructure ready on-site.',
     focusKeyword: 'Industrial plots in Bavla',
     locationName: 'Bavla, Ahmedabad',
     schemaName: 'Industrial Plots in Bavla, Ahmedabad',
@@ -646,8 +654,8 @@ export const LOCAL_MARKET_PAGES = [
         a: 'Metro Industrial Park 3 is located on Bavla–Rajoda Road, Bavla, Ahmedabad (PIN 382220) — minutes from NH 47 and adjacent to the established Bavla industrial zone.',
       },
       {
-        q: 'What plot sizes are available in Bavla at Industrial Park 3?',
-        a: 'The estate features 77 industrial plots ranging from 300 sq.yards up to 2,876 sq.yards (~251 to 2,404 sq.meters), with flexibility to merge adjacent plots for 5,000+ sq.yard continuous footprints.',
+        q: 'What plot and shed sizes are available in Bavla at Industrial Park 3?',
+        a: 'The estate features 39 BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 285 sq.yards up to 2,876 sq.yards, with flexibility to merge adjacent units for 5,000+ sq.yard footprints.',
       },
       {
         q: 'What is the ground condition and status of soil filling (Puran)?',
@@ -664,7 +672,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Industrial Land in Bavla',
     title: 'Industrial Land for Sale in Bavla Ahmedabad | NA Plots — Metro Developers',
     description:
-      'Buy clear-title NA industrial land for sale in Bavla, Ahmedabad on Bavla–Rajoda Road. 77 prime plots from 300 to 2,876 sq.yds with Wide Heavy RCC roads, puran ground filling, and 24/7 gated security.',
+      'Buy clear-title NA industrial land & sheds for sale in Bavla, Ahmedabad on Bavla–Rajoda Road. 39 BYOS plots & 38 sheds (#24–#47, #59–#72) with Wide Heavy RCC roads, ground leveling / Puran, and 24/7 gated security.',
     keywords:
       'industrial land for sale in bavla, industrial land bavla ahmedabad, buy industrial land bavla, NA industrial land bavla, industrial plots for sale bavla rajoda road, metro industrial park 3',
     image: '/images/metro-industrial-park-3-site-plan.jpg',
@@ -694,7 +702,7 @@ export const LOCAL_MARKET_PAGES = [
     faqs: [
       {
         q: 'Is the industrial land in Bavla legally approved?',
-        a: 'Yes. All 77 plots at Metro Industrial Park 3 carry 100% approved Non-Agricultural (NA) Industrial titles, free of encumbrances and approved for immediate registration.',
+        a: 'Yes. All 39 plots and 38 shed units at Metro Industrial Park 3 carry 100% approved Non-Agricultural (NA) Industrial titles, free of encumbrances and approved for immediate registration.',
       },
       {
         q: 'What is the expected appreciation for industrial land in Bavla?',
@@ -713,14 +721,14 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Warehouse for Rent in Ahmedabad',
     title: 'Warehouse for Rent in Ahmedabad | 4,000–50,000 Sq.Ft on Lease — Metro Industrial Park',
     description:
-      'Looking for a warehouse for rent in Ahmedabad? Metro Industrial Park offers 4,000 to 50,000 sq.ft ready-to-move warehouse units in Changodar (Moraiya) near NH 47. 30–35 ft height, 60ft RCC roads, 24/7 security. Contact for per sq.ft lease rates.',
+      'Looking for a warehouse for rent in Ahmedabad? Metro Industrial Park offers 4,000 to 50,000 sq.ft ready-to-move warehouse units in Changodar (Moraiya) near NH 47. High clear span height, 60ft RCC roads, 24/7 security. Contact for per sq.ft lease rates.',
     keywords:
       'warehouse for rent ahmedabad, warehouse on lease ahmedabad, warehouse for rent in changodar, industrial warehouse rent ahmedabad, logistics warehouse lease ahmedabad, warehouse near nh 47 ahmedabad, metro industrial park',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
     ogImageAlt: 'Warehouse for rent in Ahmedabad near NH 47 Changodar corridor',
     heading: 'Warehouse for Rent in Ahmedabad — Ready-to-Move Units on NH 47',
     summary:
-      'Secure your distribution or storage hub in Ahmedabad without waiting for construction. Metro Industrial Park in Changodar (Moraiya) offers modern, clear-span warehouse units from 4,000 to 50,000 sq.ft for immediate lease with 30–35 ft clear height, 60 ft heavy RCC roads, and complete logistics infrastructure.',
+      'Secure your distribution or storage hub in Ahmedabad without waiting for construction. Metro Industrial Park in Changodar (Moraiya) offers modern, clear-span warehouse units from 4,000 to 50,000 sq.ft for immediate lease with high structural clearance, 60 ft heavy RCC roads, and complete logistics infrastructure.',
     focusKeyword: 'Warehouse for rent in Ahmedabad',
     locationName: 'Ahmedabad (Changodar Corridor)',
     schemaName: 'Warehouse for Rent in Ahmedabad',
@@ -731,7 +739,7 @@ export const LOCAL_MARKET_PAGES = [
       'End-user logistics operators, FMCG distributors, and 3PL companies need operational warehouse units that minimize truck turnaround time and protect inventory. Located right off the Sarkhej–Bavla Highway (NH 47) in the Moraiya–Changodar logistics spine, Metro Industrial Park provides rapid freight access to western Ahmedabad, Sanand, Saurashtra, and Gujarat port routes. Units are ready for immediate lease with transparent 5–10 year institutional agreements.',
     demandDrivers: [
       'Immediate ready-to-move occupancy — move inventory in without construction delays',
-      'High clear-height (30–35 ft) enabling multi-tier pallet racking and high-density vertical storage',
+      'High clear-span structural design enabling multi-tier pallet racking and high-density vertical storage',
       '60 ft wide heavy RCC internal roads engineered for 40-foot multi-axle freight containers',
       '24/7 CCTV surveillance, on-site dedicated weighbridge, and round-the-clock water and power',
     ],
@@ -746,8 +754,8 @@ export const LOCAL_MARKET_PAGES = [
         a: 'Metro Industrial Park offers warehouse units from 4,000 sq.ft up to 50,000 sq.ft across 63 units in the Changodar-Moraiya industrial belt of Ahmedabad.',
       },
       {
-        q: 'What is the clear height and floor load capacity?',
-        a: 'Units feature 30 to 35 feet clear ceiling height, suitable for multi-level racking systems, with heavy-duty trimix industrial flooring designed for heavy forklift operations.',
+        q: 'What is the structure and floor load capacity?',
+        a: 'Units feature a high clear-span structural layout suitable for multi-level racking systems, with heavy-duty trimix industrial flooring designed for heavy forklift operations.',
       },
       {
         q: 'Can multi-axle 40-foot container trucks access the warehouses?',
@@ -764,7 +772,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Industrial Shed for Rent in Moraiya',
     title: 'Industrial Shed for Rent in Moraiya Ahmedabad | Factory on Lease — Metro Industrial Park',
     description:
-      'Industrial sheds for rent in Moraiya, Changodar, Ahmedabad. Ready-to-occupy factory and warehouse units from 4,000 to 50,000 sq.ft with 60ft RCC roads, 30–35ft height, 24/7 security. Direct developer lease. Call now.',
+      'Industrial sheds for rent in Moraiya, Changodar, Ahmedabad. Ready-to-occupy factory and warehouse units from 4,000 to 50,000 sq.ft with 60ft RCC roads, high clear span height, 24/7 security. Direct developer lease. Call now.',
     keywords:
       'industrial shed for rent moraiya, shed for rent in moraiya, factory shed for rent moraiya ahmedabad, industrial shed lease changodar moraiya, shed on rent moraiya gidc, metro industrial park',
     image: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
@@ -781,7 +789,7 @@ export const LOCAL_MARKET_PAGES = [
     localPitch:
       'Moraiya is the core manufacturing anchor of the Changodar industrial belt. With direct access from the Sarkhej–Bavla Highway (NH 47), industrial sheds here give tenants reliable high-tension power, 24/7 continuous water supply, wide internal trailer roads, and an established skilled industrial labor pool.',
     demandDrivers: [
-      'Ready factory sheds with 30–35 ft clearance for engineering, fabrication, and assembly',
+      'Ready factory sheds with high clear span design for engineering, fabrication, and assembly',
       'High-tension electrical power provisions and underground industrial drainage system',
       'Structured 5–10 year lease agreements with predictable annual escalation terms',
       'Immediate possession available — commence operations within days of lease execution',
@@ -798,7 +806,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'Are utilities (power and water) available immediately in Moraiya?',
-        a: 'Yes. Metro Industrial Park provides active three-phase high-tension power connectivity, 24/7 water supply from dedicated on-site reserves, and connected drainage.',
+        a: 'Yes. Metro Industrial Park provides active high-tension UGVCL industrial power connectivity, 24/7 water supply from dedicated on-site reserves, and connected drainage.',
       },
       {
         q: 'How do I arrange an on-site shed inspection in Moraiya?',
@@ -811,14 +819,14 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Factory Shed for Rent in Changodar',
     title: 'Factory Shed for Rent in Changodar Ahmedabad | Ready Industrial Units on Lease',
     description:
-      'Factory sheds for rent in Changodar, Ahmedabad. Modern manufacturing units from 4,000–50,000 sq.ft with 30–35 ft ceiling, 60ft heavy RCC roads, continuous water, 24/7 CCTV. Direct lease at Metro Industrial Park.',
+      'Factory sheds for rent in Changodar, Ahmedabad. Modern manufacturing units from 4,000–50,000 sq.ft with high clear-span ceilings, 60ft heavy RCC roads, continuous water, 24/7 CCTV. Direct lease at Metro Industrial Park.',
     keywords:
       'factory shed for rent changodar, factory for rent changodar ahmedabad, industrial factory lease changodar, factory shed on rent moraiya, manufacturing unit lease changodar, metro industrial park',
     image: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
     ogImageAlt: 'Factory shed for rent in Changodar Ahmedabad on NH 47',
     heading: 'Factory Shed for Rent in Changodar, Ahmedabad — Production Ready',
     summary:
-      'Operational factory sheds available for lease in Changodar, Ahmedabad at Metro Industrial Park. Units from 4,000 to 50,000 sq.ft with 30–35 ft ceiling clearance, heavy floor loading capacity, 60ft RCC roads, and reliable power and water infrastructure.',
+      'Operational factory sheds available for lease in Changodar, Ahmedabad at Metro Industrial Park. Units from 4,000 to 50,000 sq.ft with high clear-span ceiling clearance, heavy floor loading capacity, 60ft RCC roads, and reliable power and water infrastructure.',
     focusKeyword: 'Factory shed for rent in Changodar',
     locationName: 'Changodar, Ahmedabad',
     schemaName: 'Factory Shed for Rent in Changodar, Ahmedabad',
@@ -829,7 +837,7 @@ export const LOCAL_MARKET_PAGES = [
       'Manufacturing businesses in Changodar need structures that can handle dynamic machinery loads, provide ventilation and natural illumination, and allow unhindered forklift and overhead crane operations. Metro Industrial Park factory sheds in Moraiya, Changodar are built for modern industrial standards with zero operational bottlenecks.',
     demandDrivers: [
       'Heavy-duty floor construction ready for manufacturing plant and heavy machine placement',
-      'High vertical clearance (30–35 ft) facilitating heat dissipation and overhead utility gantries',
+      'High vertical clearance facilitating heat dissipation and overhead utility gantries',
       'Unrestricted 24-hour trailer entry and dispatch via 60-foot RCC internal spine roads',
       'Dedicated industrial security cabin, CCTV surveillance, and on-site weighbridge',
     ],
@@ -841,7 +849,7 @@ export const LOCAL_MARKET_PAGES = [
     faqs: [
       {
         q: 'What makes factory sheds in Changodar suitable for manufacturing?',
-        a: 'Units at Metro Industrial Park feature high 30–35 ft clearances, reinforced flooring, dedicated power provisions, and wide 60ft roads that simplify raw material intake and finished goods dispatch.',
+        a: 'Units at Metro Industrial Park feature high structural clear-span clearances, reinforced flooring, dedicated power provisions, and wide 60ft roads that simplify raw material intake and finished goods dispatch.',
       },
       {
         q: 'What sizes are available for factory sheds in Changodar?',
@@ -1000,12 +1008,12 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Changodar / Industrial Shed For Lease',
     title: 'Industrial Shed for Lease in Changodar, Ahmedabad | Metro Industrial Park 1',
     description:
-      'Verified factory sheds & warehouses for lease in Changodar (Moraiya), Ahmedabad. 4,000 to 50,000 sq.ft units, 30–35 ft ceiling clearance, 60 ft heavy RCC roads, 24/7 CCTV, and fast 90-day possession.',
+      'Verified factory sheds & warehouses for lease in Changodar (Moraiya), Ahmedabad. 4,000 to 50,000 sq.ft units, high clear-span ceiling clearance, 60 ft heavy RCC roads, 24/7 CCTV, and fast 90-day possession.',
     keywords:
       'industrial shed for lease changodar, factory for rent changodar, warehouse for lease changodar ahmedabad, commercial shed on lease moraiya, industrial space for rent nh 47 ahmedabad',
     heading: 'Industrial Sheds & Warehouses for Lease in Changodar, Ahmedabad',
     summary:
-      'Explore ready-to-move factory sheds and logistics warehouses for corporate lease in the Changodar–Moraiya manufacturing hub on NH 47. Benefit from wide 60ft RCC roads, 30–35ft clear heights, and reliable industrial utility connections.',
+      'Explore ready-to-move factory sheds and logistics warehouses for corporate lease in the Changodar–Moraiya manufacturing hub on NH 47. Benefit from wide 60ft RCC roads, high clear-span heights, and reliable industrial utility connections.',
     locationName: 'Changodar, Ahmedabad',
     focusKeyword: 'industrial shed for lease in Changodar',
     targetProjectUrl: '/metro-industrial-park',
@@ -1019,7 +1027,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'What unit sizes are available for lease in Changodar?',
-        a: 'Units range from 4,000 sq.ft up to 50,000 sq.ft across 63 ready industrial sheds with high clear heights of 30–35 feet.',
+        a: 'Units range from 4,000 sq.ft up to 50,000 sq.ft across 63 ready industrial sheds with high clear-span ceiling heights.',
       },
     ],
   },
@@ -1084,7 +1092,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Bavla / Industrial Plots For Sale',
     title: 'Industrial Plots for Sale in Bavla, Ahmedabad | Metro Industrial Park 3',
     description:
-      '77 clear-title NA industrial plots (300 to 2,876 sq.yds) on Bavla–Rajoda Road, Bavla, Ahmedabad across ~60,000 SQYD. Bookings open! Puran ongoing, 18m wide roads, streetlights, 24/7 security.',
+      '39 clear-title NA industrial plots & 38 industrial sheds (300 to 2,876 sq.yds) on Bavla–Rajoda Road, Bavla, Ahmedabad across ~60,000 SQYD. Bookings open! Puran ongoing, 18m wide roads, streetlights, 24/7 security.',
     keywords:
       'industrial plots for sale bavla, industrial land bavla rajoda road, plots in bavla gidc, build your own shed bavla, industrial plotting bavla ahmedabad',
     heading: 'Industrial Plots for Sale — Bavla–Rajoda Road, Ahmedabad',
@@ -1112,12 +1120,12 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Ahmedabad / Warehouse For Lease',
     title: 'Warehouse for Lease in Ahmedabad (Changodar Corridor) | Metro Developers',
     description:
-      'Grade-A industrial warehouses for lease in Ahmedabad on the Sarkhej–Bavla NH 47 freight corridor. 4,000 to 50,000 sq.ft, 35 ft clear height, 60 ft heavy RCC roads, weighbridge, 24/7 security.',
+      'Grade-A industrial warehouses for lease in Ahmedabad on the Sarkhej–Bavla NH 47 freight corridor. 4,000 to 50,000 sq.ft, high clear-span structure, 60 ft heavy RCC roads, weighbridge, 24/7 security.',
     keywords:
       'warehouse for lease ahmedabad, warehouse for rent ahmedabad, logistics warehouse changodar, godown for lease ahmedabad, 3PL warehousing space gujarat',
     heading: 'Grade-A Logistics Warehouses for Lease in Ahmedabad',
     summary:
-      'High-specification logistics and distribution warehouses strategically situated on Ahmedabad’s primary freight arterial (NH 47). Built with 30–35ft clear ceiling clearances, heavy floor loading capacities, and wide internal circulation roads.',
+      'High-specification logistics and distribution warehouses strategically situated on Ahmedabad’s primary freight arterial (NH 47). Built with high clear-span ceiling clearances, heavy floor loading capacities, and wide internal circulation roads.',
     locationName: 'Ahmedabad',
     focusKeyword: 'warehouse for lease in Ahmedabad',
     targetProjectUrl: '/metro-industrial-park',
@@ -1140,7 +1148,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Ahmedabad / Factory Space For Rent',
     title: 'Factory Space for Rent in Ahmedabad (Changodar Moraiya) | Metro Developers',
     description:
-      'Ready industrial factory space for rent in Ahmedabad. 4,000 to 50,000 sq.ft manufacturing sheds with heavy three-phase power, 30–35 ft height, 24/7 water, and 90-day possession.',
+      'Ready industrial factory space for rent in Ahmedabad. 4,000 to 50,000 sq.ft manufacturing sheds with heavy industrial HT power, high clear span ceiling height, 24/7 water, and 90-day possession.',
     keywords:
       'factory space for rent ahmedabad, manufacturing shed for lease changodar, industrial factory for rent moraiya, factory shed ahmedabad gidc, industrial unit for rent',
     heading: 'Factory Space for Rent in Ahmedabad (Changodar–Moraiya)',
@@ -1332,11 +1340,11 @@ export const GUIDE_PAGES = [
         title: 'Define your operational requirements first',
         body: [
           'Before opening a property portal or calling a broker, clearly define your minimum floor area, ceiling height, floor load capacity, number of loading bays, and power requirements. These are non-negotiable — retrofitting a shed after signing an agreement is expensive and often impossible.',
-          'For most manufacturing and warehousing operations in Gujarat, 30–35 ft clear height, reinforced RCC flooring, and ground-level truck docks are the baseline. Metro Industrial Park units are built to these specifications, eliminating costly modifications after possession.',
+          'For most manufacturing and warehousing operations in Gujarat, high clear-span vertical clearance, reinforced RCC flooring, and ground-level truck docks are the baseline. Metro Industrial Park units are built to these specifications, eliminating costly modifications after possession.',
         ],
         points: [
           'Floor area: current requirement + 25–30% buffer for business growth',
-          'Ceiling height: 24 ft minimum for pallet racking; 30 ft+ for automated storage or tall machinery',
+          'Ceiling height: high clear-span PEB design suited for palletized storage or tall machinery',
           'Floor load: verify slab load rating before placing heavy equipment or loaded forklifts',
           'Power: confirm transformer capacity and UGVCL/DISCOM sanctioned load for your machinery',
           'Loading docks: number of dock-height doors needed for your dispatch and receiving cycles',
@@ -1414,6 +1422,11 @@ export const SEO_ROUTES = [
     priority: 1.0,
     images: [
       {
+        loc: '/images/metro-industrial-park-entrance-dawn.jpg',
+        title: 'Metro Developers — Industrial Parks & Logistics Hubs in Gujarat',
+        caption: 'Metro Developers flagship industrial entrance across Moraiya, Changodar, Bavla, and Kheda.',
+      },
+      {
         loc: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
         title: 'Metro Industrial Park Aerial Site View',
         caption: 'Aerial view of Metro Industrial Park in Moraiya, Ahmedabad.',
@@ -1430,11 +1443,16 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     priority: 0.95, // bumped — primary money page
     images: [
-      {
-        loc: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-        title: 'Metro Industrial Park 1 (MIP 1) Industrial Sheds',
-        caption: 'Warehouse and industrial units in Changodar, Ahmedabad.',
-      },
+      ...PARK1_GALLERY_SLIDES.map((s) => ({
+        loc: s.src,
+        title: s.title,
+        caption: s.description,
+      })),
+      ...PARK1_DRAWINGS.map((d) => ({
+        loc: d.src,
+        title: d.title,
+        caption: d.alt,
+      })),
     ],
   },
   {
@@ -1442,9 +1460,22 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     priority: 0.92,
     images: [
+      ...PARK3_GALLERY_SLIDES.map((s) => ({
+        loc: s.src,
+        title: s.title,
+        caption: s.description,
+      })),
       {
         loc: '/images/metro-industrial-park-3-site-plan.jpg',
-        title: 'Metro Industrial Park 3 (MIP 3) Plots Bavla Rajoda Road',
+        title: 'Metro Industrial Park 3 (MIP 3) Master Site Plan — 39 Plots & 38 Sheds',
+      },
+      {
+        loc: '/images/metro-industrial-park-3-area-table-1.png',
+        title: 'Metro Industrial Park 3 Area Schedule Table 1 (Units 1–39)',
+      },
+      {
+        loc: '/images/metro-industrial-park-3-area-table-2.png',
+        title: 'Metro Industrial Park 3 Area Schedule Table 2 (Units 40–77)',
       },
     ],
   },
@@ -1454,8 +1485,16 @@ export const SEO_ROUTES = [
     priority: 0.9,
     images: [
       {
-        loc: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
-        title: 'Metro Industrial Park 2 (MIP 2) Plots Moraiya Changodar',
+        loc: '/images/metro-industrial-park-2-byos-aerial.jpg',
+        title: 'Metro Industrial Park 2 (MIP 2) Plots Aerial Concept Visual (AI-Generated Image)',
+      },
+      {
+        loc: '/images/metro-industrial-park-2-site-plan.jpg',
+        title: 'Metro Industrial Park 2 (MIP 2) Plots Site Plan Moraiya Changodar',
+      },
+      {
+        loc: '/images/metro-industrial-park-2-area-table.png',
+        title: 'Metro Industrial Park 2 (MIP 2) Area Details Table',
       },
     ],
   },
@@ -1463,35 +1502,21 @@ export const SEO_ROUTES = [
     path: '/metro-arcade',
     changefreq: 'monthly',
     priority: 0.8,
-    images: [
-      {
-        loc: '/images/arcade-top.jpeg',
-        title: 'Metro Arcade Commercial Project',
-      },
-    ],
+    images: ARCADE_GALLERY_SLIDES.map((s) => ({
+      loc: s.url,
+      title: s.title,
+      caption: s.description,
+    })),
   },
   {
     path: '/metro-values',
     changefreq: 'weekly',
     priority: 0.92,
-    images: [
-      {
-        loc: '/images/metro-values-site-map.jpg',
-        title: 'Metro-Values Logistics Hub Official Site Map — 68,432 & 42,150 sq.ft Warehouses',
-      },
-      {
-        loc: '/images/metro-values-entrance-gate-day.jpg',
-        title: 'Metro-Values Logistics & Industrial Hub Entrance Gate on NH 64',
-      },
-      {
-        loc: '/images/metro-values-aerial-site-map.jpg',
-        title: 'Metro-Values Logistics & Industrial Hub Aerial Site Map',
-      },
-      {
-        loc: '/images/metro-values-loading-docks-3d-view.jpg',
-        title: 'Metro-Values Warehouse-01 & Truck Loading Bays',
-      },
-    ],
+    images: METRO_VALUES_GALLERY_SLIDES.map((s) => ({
+      loc: s.src,
+      title: s.title,
+      caption: s.description,
+    })),
   },
   {
     path: '/contact',

@@ -13,20 +13,17 @@ export const buildProjectShareUrl = (path) => {
 };
 
 export const buildGalleryShareUrl = (path, slideIndex = 0) => {
-  const url = new URL(buildProjectShareUrl(path));
-  url.searchParams.set('gallery', '1');
-  if (typeof slideIndex === 'number' && slideIndex >= 0) {
-    url.searchParams.set('slide', String(slideIndex));
-  }
-  return url.toString();
+  const cleanPath = (path.startsWith('/') ? path : `/${path}`).replace(/\/+$/, '');
+  const slideNum = typeof slideIndex === 'number' && slideIndex >= 0 ? slideIndex + 1 : 1;
+  return `${getShareOrigin()}${cleanPath}/gallery/${slideNum}`;
 };
 
 export const buildDrawingShareUrl = (path, drawingKey) => {
-  const url = new URL(buildProjectShareUrl(path));
-  if (drawingKey) {
-    url.searchParams.set('drawing', drawingKey);
+  const cleanPath = (path.startsWith('/') ? path : `/${path}`).replace(/\/+$/, '');
+  if (!drawingKey) {
+    return buildProjectShareUrl(cleanPath);
   }
-  return url.toString();
+  return `${getShareOrigin()}${cleanPath}/drawing/${encodeURIComponent(drawingKey)}`;
 };
 
 const copyTextFallback = (text) => {

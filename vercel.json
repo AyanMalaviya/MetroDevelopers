@@ -1,5 +1,22 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/metro-industrial-park-1",
+      "destination": "/metro-industrial-park",
+      "permanent": true
+    },
+    {
+      "source": "/metro-industrial-park-2",
+      "destination": "/metro-industrial-estate",
+      "permanent": true
+    },
+    {
+      "source": "/why-invest",
+      "destination": "/why-choose-us",
+      "permanent": true
+    },
     {
       "source": "/gidc-shed-for-rent-ahmedabad",
       "destination": "/industrial-shed-for-lease-ahmedabad",
@@ -26,14 +43,34 @@
       "permanent": true
     },
     {
+      "source": "/guides/how-to-choose-industrial-shed-gujarat",
+      "destination": "/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/guides/industrial-investment-returns-gujarat-2026",
+      "destination": "/guides/warehousing-yield-cagr-gujarat",
+      "permanent": true
+    },
+    {
+      "source": "/guides/rent-vs-buy-industrial-shed-ahmedabad",
+      "destination": "/industrial-shed-for-lease-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gidc-vs-private-industrial-park-gujarat",
+      "destination": "/guides/industrial-property-due-diligence-ahmedabad",
+      "permanent": true
+    },
+    {
       "source": "/project",
-      "destination": "/404",
-      "statusCode": 410
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/projects",
-      "destination": "/404",
-      "statusCode": 410
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/(.*)",

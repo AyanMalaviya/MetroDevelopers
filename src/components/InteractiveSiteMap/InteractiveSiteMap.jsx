@@ -38,9 +38,9 @@ const PhaseOverlays = React.memo(function PhaseOverlays({ showPhases, isDark }) 
           <g key={id}>
             <polygon
               points={pointsStr}
-              fill={theme?.fill || 'rgba(100, 116, 139, 0.28)'}
-              stroke={theme?.stroke || 'rgba(71, 85, 105, 0.75)'}
-              strokeWidth="1.5"
+              fill={isDark ? (theme?.fill || 'rgba(100, 116, 139, 0.28)') : (theme?.lightFill || theme?.fill || 'rgba(51, 65, 85, 0.22)')}
+              stroke={isDark ? (theme?.stroke || 'rgba(71, 85, 105, 0.75)') : (theme?.lightStroke || theme?.stroke || 'rgba(15, 23, 42, 0.85)')}
+              strokeWidth={isDark ? '1.5' : '2'}
               strokeLinejoin="round"
               strokeDasharray="5 3"
             />
@@ -52,8 +52,12 @@ const PhaseOverlays = React.memo(function PhaseOverlays({ showPhases, isDark }) 
               style={{
                 fontSize: '56px',
                 fontWeight: '900',
-                fill: theme?.watermarkColor || (isDark ? '#94A3B8' : '#334155'),
-                opacity: isDark ? 0.35 : 0.25,
+                fill: isDark ? (theme?.watermarkColor || '#94A3B8') : (theme?.lightWatermarkColor || '#1E293B'),
+                opacity: isDark ? 0.38 : 0.58,
+                paintOrder: 'stroke',
+                stroke: isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.92)',
+                strokeWidth: isDark ? '3px' : '4px',
+                strokeLinejoin: 'round',
                 fontFamily: 'system-ui, sans-serif',
                 letterSpacing: '-2px',
                 userSelect: 'none',
@@ -247,7 +251,7 @@ export default function InteractiveSiteMap() {
           return (
             <div
               className={`absolute pointer-events-none p-2.5 border shadow-xl z-30 ${
-                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-gray-200 bg-white/95 text-gray-900'
+                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-slate-200 bg-white/95 text-slate-900'
               }`}
               style={{ top: Math.max(8, posY - 70), left: posX + 14, minWidth: '154px', backdropFilter: 'blur(8px)' }}
             >
@@ -260,17 +264,21 @@ export default function InteractiveSiteMap() {
               {hover.sqYdText ? (
                 <p className="text-xs font-bold text-brand-red tabular-nums">
                   {hover.sqYdText} SQ.YD
-                  <span className="font-normal text-gray-400 ml-1 text-[10px]">({hover.sqFtText} ft²)</span>
+                  <span className="font-normal text-slate-500 ml-1 text-[10px]">({hover.sqFtText} ft²)</span>
                 </p>
               ) : (
                 <p className="text-xs font-bold text-brand-red">{hover.rawArea}</p>
               )}
               {hover.dimsFt && (
-                <p className={`font-mono text-[10px] mt-0.5 tabular-nums ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                <p className={`font-mono text-[10px] mt-0.5 tabular-nums ${isDark ? 'text-neutral-300' : 'text-slate-600'}`}>
                   {hover.dimsFt} · {hover.dimsMt}
                 </p>
               )}
-              {hover.phaseLabel && <p className="font-mono text-[10px] text-gray-400 mt-0.5">{hover.phaseLabel}</p>}
+              {hover.phaseLabel && (
+                <p className={`font-mono text-[10px] font-semibold mt-0.5 ${isDark ? 'text-neutral-200' : 'text-slate-800'}`}>
+                  {hover.phaseLabel}
+                </p>
+              )}
             </div>
           );
         }}

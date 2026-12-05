@@ -20,6 +20,7 @@ export default function SiteMap2DViewport({
   svgViewBox = [0, 0, nativeWidth, nativeHeight],
   renderSvg,
   statItems,
+  customStatStrip = null,
   activeStatusFilter,
   onStatusFilterChange,
   showPhases,
@@ -73,12 +74,12 @@ export default function SiteMap2DViewport({
     [searchTerm, plotIds, onSelectPlot]
   );
 
-  const border = isDark ? 'border-white/[0.12]' : 'border-gray-200';
-  const divide = isDark ? 'divide-white/[0.12]' : 'divide-gray-200';
+  const border = isDark ? 'border-white/[0.12]' : 'border-slate-200';
+  const divide = isDark ? 'divide-white/[0.12]' : 'divide-slate-200';
   const bgBar  = isDark ? 'bg-[#121215]' : 'bg-white';
   const bgSub  = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
-  const textMain = isDark ? 'text-white' : 'text-gray-900';
-  const textMuted = isDark ? 'text-gray-400' : 'text-gray-500';
+  const textMain = isDark ? 'text-white' : 'text-slate-900';
+  const textMuted = isDark ? 'text-neutral-400' : 'text-slate-600';
 
   return (
     <>
@@ -112,12 +113,14 @@ export default function SiteMap2DViewport({
                 onClick={onTogglePhases}
                 aria-pressed={showPhases}
                 title="Toggle Phase A-D overlay"
-                className={`h-7 px-2 border ${border} inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                className={`h-7 px-2 border inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
                   showPhases
                     ? isDark
-                      ? 'bg-white/[0.08] text-white border-white/25'
-                      : 'bg-gray-900 text-white border-gray-900'
-                    : `${bgSub} ${textMuted}`
+                      ? 'bg-white/[0.14] text-white border-white/30'
+                      : 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    : isDark
+                      ? `${border} ${bgSub} text-neutral-300 hover:text-white`
+                      : `border-slate-300 ${bgSub} text-slate-800 hover:border-brand-red hover:text-brand-red`
                 }`}
               >
                 <Layers size={11} aria-hidden="true" />
@@ -200,42 +203,44 @@ export default function SiteMap2DViewport({
         </div>
 
         {/* ── Single-Row Filterable Live Availability Data Strip ── */}
-        <div
-          className={`grid border-b ${border} divide-x ${divide} ${bgSub}`}
-          style={{ gridTemplateColumns: `repeat(${statItems.length}, minmax(0, 1fr))` }}
-        >
-          {statItems.map((item) => {
-            const isFilterable = !!item.filterKey && onStatusFilterChange;
-            const isSelected = activeStatusFilter === item.filterKey;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                disabled={!isFilterable}
-                onClick={() => isFilterable && onStatusFilterChange(item.filterKey)}
-                className={`py-1.5 px-1 text-center transition-colors flex flex-col items-center justify-center min-w-0 ${
-                  isFilterable ? 'cursor-pointer' : 'cursor-default'
-                } ${
-                  isSelected
-                    ? isDark
-                      ? 'bg-white/[0.08]'
-                      : 'bg-white shadow-inner'
-                    : isDark
-                      ? 'hover:bg-white/[0.03]'
-                      : 'hover:bg-white/70'
-                }`}
-                style={isSelected ? { boxShadow: `inset 0 -2px 0 0 ${item.accentHex || '#E11D48'}` } : undefined}
-              >
-                <span className={`text-xs sm:text-sm font-bold tabular-nums leading-none ${item.numClass}`}>
-                  {item.value}
-                </span>
-                <span className={`font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5 truncate max-w-full ${item.lblClass}`}>
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        {customStatStrip || (
+          <div
+            className={`grid border-b ${border} divide-x ${divide} ${bgSub}`}
+            style={{ gridTemplateColumns: `repeat(${statItems.length}, minmax(0, 1fr))` }}
+          >
+            {statItems.map((item) => {
+              const isFilterable = !!item.filterKey && onStatusFilterChange;
+              const isSelected = activeStatusFilter === item.filterKey;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  disabled={!isFilterable}
+                  onClick={() => isFilterable && onStatusFilterChange(item.filterKey)}
+                  className={`py-1.5 px-1 text-center transition-colors flex flex-col items-center justify-center min-w-0 ${
+                    isFilterable ? 'cursor-pointer' : 'cursor-default'
+                  } ${
+                    isSelected
+                      ? isDark
+                        ? 'bg-white/[0.08]'
+                        : 'bg-white shadow-inner'
+                      : isDark
+                        ? 'hover:bg-white/[0.03]'
+                        : 'hover:bg-white/70'
+                  }`}
+                  style={isSelected ? { boxShadow: `inset 0 -2px 0 0 ${item.accentHex || '#E11D48'}` } : undefined}
+                >
+                  <span className={`text-xs sm:text-sm font-bold tabular-nums leading-none ${item.numClass}`}>
+                    {item.value}
+                  </span>
+                  <span className={`font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5 truncate max-w-full ${item.lblClass}`}>
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* ── Responsive Inline Pan & Pinch-Zoom Canvas ── */}
         <PanZoomSurface
@@ -313,8 +318,15 @@ export default function SiteMap2DViewport({
                     <button
                       type="button"
                       onClick={onTogglePhases}
-                      className={`h-7 px-2 border ${border} font-mono text-[10px] font-bold uppercase whitespace-nowrap ${
-                        showPhases ? 'bg-gray-800 text-white' : `${bgSub} ${textMuted}`
+                      aria-pressed={showPhases}
+                      className={`h-7 px-2 border font-mono text-[10px] font-bold uppercase whitespace-nowrap transition-colors ${
+                        showPhases
+                          ? isDark
+                            ? 'bg-white/[0.14] text-white border-white/30'
+                            : 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                          : isDark
+                            ? `${border} ${bgSub} text-neutral-300 hover:text-white`
+                            : `border-slate-300 ${bgSub} text-slate-800 hover:border-brand-red hover:text-brand-red`
                       }`}
                     >
                       Phases

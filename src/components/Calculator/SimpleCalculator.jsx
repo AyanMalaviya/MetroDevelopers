@@ -14,9 +14,9 @@ export default function SimpleCalculator() {
   const bgPage    = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F5F3EE]';
   const bgSurface = isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]';
   const bgKeyAlt  = isDark ? 'bg-[#17171B]' : 'bg-[#EFECE6]';
-  const border    = isDark ? 'border-white/[0.1]' : 'border-black/[0.11]';
+  const border    = isDark ? 'border-white/[0.14]' : 'border-gray-300';
   const textMain  = isDark ? 'text-[#F5F4F0]' : 'text-[#121214]';
-  const textMuted = isDark ? 'text-[#6E6E77]' : 'text-[#73726C]';
+  const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   /* ── Handlers ── */
   const handleNumber = (num) => {
@@ -106,9 +106,10 @@ export default function SimpleCalculator() {
 
   /* ── Border-Collapsed Keypad Button ── */
   const KeyBtn = ({ children, onClick, variant = 'num', wide = false, ariaLabel }) => {
+    const opText = isDark ? 'text-red-400' : 'text-red-700';
     const styles = {
       num:    `${bgSurface} ${textMain} ${isDark ? 'hover:bg-[#1A1A20]' : 'hover:bg-[#FAF9F6]'}`,
-      op:     `${bgKeyAlt} text-brand-red ${isDark ? 'hover:bg-[#221A1B]' : 'hover:bg-[#F7EAE8]'}`,
+      op:     `${bgKeyAlt} ${opText} ${isDark ? 'hover:bg-[#221A1B]' : 'hover:bg-[#F7EAE8]'}`,
       action: `${bgPage} ${textMain} ${isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#E7E4DC]'}`,
       equals: 'bg-brand-red hover:bg-red-700 text-white',
     };
@@ -135,12 +136,12 @@ export default function SimpleCalculator() {
       {/* ── Header Strip ── */}
       <div className={`flex items-center justify-between px-5 py-3.5 border-b ${border} ${bgPage}`}>
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-red block">
+          <span className={`font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${isDark ? 'text-red-400' : 'text-red-700'} block`}>
             TOOL 02
           </span>
           <h3 className={`text-sm font-bold tracking-tight ${textMain}`}>
             Quick{' '}
-            <span className="font-serif-editorial italic text-brand-red inline-block">
+            <span className={`font-serif-editorial italic ${isDark ? 'text-red-400' : 'text-red-700'} inline-block`}>
               Calculator
             </span>
           </h3>
@@ -174,7 +175,7 @@ export default function SimpleCalculator() {
       <div className={`grid grid-cols-4 border-l ${border}`}>
         {/* Row 1 */}
         <KeyBtn variant="action" onClick={handleClear} ariaLabel="Clear all">
-          <span className="text-brand-red text-xs tracking-wider">AC</span>
+          <span className={`${isDark ? 'text-red-400' : 'text-red-700'} text-xs tracking-wider`}>AC</span>
         </KeyBtn>
         <KeyBtn variant="action" onClick={handleBackspace} ariaLabel="Backspace">
           <Delete className="w-4 h-4" aria-hidden="true" />

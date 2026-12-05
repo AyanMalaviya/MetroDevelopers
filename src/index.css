@@ -174,9 +174,17 @@
 
   .font-body { font-family: var(--font-body); }
   .font-display { font-family: var(--font-display); }
-  .font-accent { font-family: var(--font-accent); font-style: italic; }
-  .font-serif-editorial { font-family: var(--font-accent); font-style: italic; }
-  .font-serif-display { font-family: var(--font-serif-display); }
+  .font-accent,
+  .font-serif-editorial,
+  .font-serif-display {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    padding-left: 0.04em;
+    padding-right: 0.16em;
+    margin-left: -0.04em;
+    margin-right: -0.08em;
+  }
   .font-calligraphy {
     font-family: var(--font-calligraphy);
     font-weight: 400;
@@ -185,6 +193,18 @@
 }
 
 @layer utilities {
+  .font-accent,
+  .font-serif-editorial,
+  .font-serif-display {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400 !important;
+    padding-left: 0.04em;
+    padding-right: 0.16em;
+    margin-left: -0.04em;
+    margin-right: -0.08em;
+  }
+
   .animate-delay-100 { animation-delay: 0.1s; }
   .animate-delay-200 { animation-delay: 0.2s; }
   .animate-delay-300 { animation-delay: 0.3s; }

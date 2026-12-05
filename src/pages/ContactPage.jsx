@@ -15,11 +15,11 @@ const EASE = [0.16, 1, 0.3, 1];
 const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 const EditorialHeading = ({ index, kicker, title, description, isDark }) => {
@@ -78,8 +78,8 @@ const ContactPage = () => {
     url: 'https://www.metrodevelopers.co.in/contact',
     inLanguage: 'en-IN',
     isPartOf: { '@id': 'https://www.metrodevelopers.co.in/#website' },
-    about: { '@id': 'https://www.metrodevelopers.co.in/#metro-enterprise' },
-    mainEntity: { '@id': 'https://www.metrodevelopers.co.in/#metro-enterprise' },
+    about: { '@id': 'https://www.metrodevelopers.co.in/#metro-developers' },
+    mainEntity: { '@id': 'https://www.metrodevelopers.co.in/#metro-developers' },
     datePublished: '2024-01-01',
     dateModified: new Date().toISOString().split('T')[0],
     speakable: {
@@ -181,9 +181,9 @@ const ContactPage = () => {
                 </div>
 
                 {/* Decorative h2 — SEO h1 is sr-only above */}
-                <h2 className={`text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight leading-[1.12] mb-4 ${t.textMain}`}>
+                <h2 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-4 ${t.textMain}`}>
                   Get In{' '}
-                  <span className="font-calligraphy font-normal text-[1.25em] tracking-normal text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
+                  <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block pr-2 -mr-1">
                     Touch
                   </span>
                   <span className="text-brand-red">.</span>
@@ -530,7 +530,7 @@ const ContactPage = () => {
 
                 <h2 className={`text-3xl sm:text-4xl font-bold tracking-tight mb-4 ${t.textMain}`}>
                   Share Your{' '}
-                  <span className="font-calligraphy font-normal text-[1.2em] tracking-normal text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400 inline-block">
+                  <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400 inline-block pr-2 -mr-1">
                     Experience
                   </span>
                   <span className="text-brand-red">.</span>

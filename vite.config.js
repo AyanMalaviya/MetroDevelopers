@@ -20,12 +20,10 @@ export default defineConfig({
 
     // Self-hosts Google Fonts at build time — must come before VitePWA
     webfontDownload([
-      'https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap',
-      'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
       'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap',
       'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap',
-      // Keep Bebas Neue / Anton only if other pages (like MetroIndustrialPark) still reference them
-      'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap',
+      'https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap',
     ]),
 
     VitePWA({
@@ -58,6 +56,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        navigateFallback: null,
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff2}'],
         runtimeCaching: [
@@ -92,14 +91,6 @@ export default defineConfig({
             options: {
               cacheName: 'images-cache',
               expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 },
-            },
-          },
-          {
-            urlPattern: /\.(?:mp4|webm)$/,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'video-cache',
-              expiration: { maxEntries: 5, maxAgeSeconds: 60 * 60 * 24 * 7 },
             },
           },
           {

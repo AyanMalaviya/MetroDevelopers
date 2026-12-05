@@ -57,11 +57,11 @@ const Navbar = () => {
     : scrolled ? 'bg-[#FFFFFF]/95 backdrop-blur-md' : 'bg-[#FFFFFF]';
   const bgSurface = isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]';
   const bgPage    = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
-  const border    = isDark ? 'border-white/[0.12]' : 'border-gray-200';
-  const divide    = isDark ? 'divide-white/[0.12]' : 'divide-gray-200';
-  const textMain  = isDark ? 'text-white' : 'text-gray-900';
-  const textBody  = isDark ? 'text-gray-200' : 'text-gray-700';
-  const textMuted = isDark ? 'text-gray-400' : 'text-gray-500';
+  const border    = isDark ? 'border-white/[0.14]' : 'border-gray-300';
+  const divide    = isDark ? 'divide-white/[0.14]' : 'divide-gray-200';
+  const textMain  = isDark ? 'text-white' : 'text-gray-950';
+  const textBody  = isDark ? 'text-gray-200' : 'text-gray-800';
+  const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   // Sync root document font size
   useEffect(() => {

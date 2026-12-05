@@ -8,7 +8,7 @@ import {
   ExternalLink, Factory, Box,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
+import { useNavigate, useLocation, useParams, useSearchParams, Link } from 'react-router-dom';
 import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
@@ -19,10 +19,11 @@ import MetroEstateInteractiveMap from '../components/InteractiveSiteMap/MetroEst
 import Park3InteractiveMap from '../components/InteractiveSiteMap/Park3InteractiveMap';
 import ParkDirectionsDropdown from '../components/Layout/ParkDirectionsDropdown';
 import { GalleryShareButton } from '../components/UI/GalleryShareButton';
-import { getShareOrigin } from '../utils/shareLink';
+import { buildDrawingShareUrl } from '../utils/shareLink';
+import { SITE_MAP_DRAWINGS } from '../data/projectGalleries';
 import SEO from '../components/SEO/SEO';
 import { estatePlotsSchedule, estateTotalStats } from '../data/estatePlotCoordinates';
-import { park3Plots } from '../data/park3PlotsData';
+import { park3Plots, isPark3Shed } from '../data/park3PlotsData';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -40,13 +41,7 @@ const PARK3_IMAGES = {
   table2: { src: '/images/metro-industrial-park-3-area-table-2.png', title: 'Park 3 — Plots 40–77' },
 };
 
-const DRAWING_LIST = [
-  { tab: 'park',   key: 'table1', ...PARK1_IMAGES.table1 },
-  { tab: 'park',   key: 'table2', ...PARK1_IMAGES.table2 },
-  { tab: 'estate', key: 'table',  ...PARK2_IMAGES.table  },
-  { tab: 'park3',  key: 'table1', ...PARK3_IMAGES.table1 },
-  { tab: 'park3',  key: 'table2', ...PARK3_IMAGES.table2 },
-];
+const DRAWING_LIST = SITE_MAP_DRAWINGS;
 
 const TABS = [
   { id: 'park',   code: 'MIP 01', short: 'Park 1', count: '63', loc: 'Moraiya', area: '54K SQ.YD'   },
@@ -63,7 +58,7 @@ const TABLE_DATASET_SCHEMA = {
       name: 'Metro Industrial Park 1, 2 & 3 Official Area Details & Plot Schedule',
       alternateName: ['MIP Plot Schedule', 'Metro Developers Plot Area Table', 'MIP 1 2 3 Dimensions'],
       description:
-        'Engineering area schedules for Metro Industrial Park 1 (63 sheds, Moraiya), Metro Industrial Park 2 (23 plots, Moraiya), and Metro Industrial Park 3 (77 plots, Bavla), Ahmedabad.',
+        'Engineering area schedules for Metro Industrial Park 1 (63 sheds, Moraiya), Metro Industrial Park 2 (23 plots, Moraiya), and Metro Industrial Park 3 (39 plots & 38 sheds, Bavla), Ahmedabad.',
       creator: {
         '@type': 'RealEstateAgent',
         name: 'Metro Developers',
@@ -90,12 +85,12 @@ const TABLE_DATASET_SCHEMA = {
     {
       '@type': 'ItemList',
       '@id': 'https://www.metrodevelopers.co.in/site-map#park3-plots-list',
-      name: 'Metro Industrial Park 3 (MIP 3) - 77 Plotted Parcels',
+      name: 'Metro Industrial Park 3 (MIP 3) - 39 Plots & 38 Sheds',
       numberOfItems: park3Plots.length,
       itemListElement: park3Plots.map((p, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: `Plot #${p.id} - Metro Industrial Park 3`,
+        name: `${isPark3Shed(p.id) ? 'Industrial Shed' : 'Plot'} #${p.id} - Metro Industrial Park 3`,
         description: `Carpet Area: ${p.carpetSqmt?.toFixed(2) || 'N/A'} SQ.MT, Total Area: ${p.totalSqmt?.toFixed(2) || 'N/A'} SQ.MT (${p.area} SQ.YD), Super Loading: ${p.superPct || '23.39%'}.`,
       })),
     },
@@ -106,11 +101,11 @@ const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
   bgSubtle:  isDark ? 'bg-[#18181C]' : 'bg-[#F1F3F5]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 const DrawingCard = ({ src, alt, title, onOpen, isDark }) => {
@@ -146,17 +141,19 @@ const SiteMapPage = () => {
   const { isNavbarVisible } = useNavbar();
   const navigate  = useNavigate();
   const location  = useLocation();
+  const { drawingKey: routeDrawingKey } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const isDark    = theme === 'dark';
   const t         = getTokens(isDark);
 
   const tabParam = searchParams.get('tab');
   const viewParam = searchParams.get('view');
-  const drawingParam = searchParams.get('drawing');
+  const drawingParam = routeDrawingKey || searchParams.get('drawing');
+  const isDrawingRoute = Boolean(routeDrawingKey);
 
   const urlDrawingMatch = drawingParam
-    ? DRAWING_LIST.find((d) => (!tabParam || d.tab === tabParam) && d.key === drawingParam) ||
-      DRAWING_LIST.find((d) => d.key === drawingParam)
+    ? DRAWING_LIST.find((d) => d.key === drawingParam) ||
+      DRAWING_LIST.find((d) => (!tabParam || d.tab === tabParam) && d.key.endsWith(`-${drawingParam}`))
     : null;
 
   const [activeTabState, setActiveTabState] = useState(
@@ -209,18 +206,18 @@ const SiteMapPage = () => {
   const openViewer = useCallback((src) => {
     const match = DRAWING_LIST.find((d) => d.src === src) || null;
     if (!match) return;
-    const next = new URLSearchParams(searchParams);
-    next.set('tab', match.tab);
-    next.set('view', 'table');
-    next.set('drawing', match.key);
-    setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+    navigate(`/site-map/drawing/${match.key}`, { replace: true });
+  }, [navigate]);
 
   const closeViewer = useCallback(() => {
+    if (isDrawingRoute) {
+      navigate('/site-map', { replace: true, state: { activeTab, viewMode: 'table' } });
+      return;
+    }
     const next = new URLSearchParams(searchParams);
     next.delete('drawing');
     setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+  }, [activeTab, isDrawingRoute, navigate, searchParams, setSearchParams]);
 
   const filteredPark2Plots = useMemo(() => {
     return estatePlotsSchedule.filter((p) => {
@@ -234,6 +231,8 @@ const SiteMapPage = () => {
     return park3Plots.filter((p) => {
       if (searchQuery && !p.id.toLowerCase().includes(searchQuery.trim().toLowerCase())) return false;
       const ydNum = parseFloat(p.area.replace(/[^0-9.]/g, '')) || 0;
+      if (park3Filter === 'PLOTS') return !isPark3Shed(p.id);
+      if (park3Filter === 'SHEDS') return isPark3Shed(p.id);
       if (park3Filter === 'SMALL') return ydNum < 500;
       if (park3Filter === 'MID')   return ydNum >= 500 && ydNum <= 1000;
       if (park3Filter === 'LARGE') return ydNum > 1000;
@@ -258,11 +257,12 @@ const SiteMapPage = () => {
   return (
     <>
       <SEO
-        title="Interactive Site Map | Metro Industrial Parks (MIP 1, 2 & 3)"
-        description="Live shed and plot availability across Metro Industrial Park 1 (63 sheds), Park 2 (23 plots), and Park 3 (77 plots) with official SQ.YD and SQ.MT schedules."
+        title={viewerDrawing ? `${viewerDrawing.title} | Interactive Site Map` : 'Interactive Site Map | Metro Industrial Parks (MIP 1, 2 & 3)'}
+        description={viewerDrawing?.alt || 'Live shed and plot availability across Metro Industrial Park 1 (63 sheds), Park 2 (23 plots), and Park 3 (39 plots & 38 sheds) with official SQ.YD and SQ.MT schedules.'}
         canonical="/site-map"
-        ogImage="/images/metro-industrial-map.jpg"
-        ogImageAlt="Industrial shed and plot availability map in Moraiya Changodar Bavla Ahmedabad"
+        ogUrl={isDrawingRoute ? location.pathname : '/site-map'}
+        ogImage={viewerDrawing?.src || '/images/metro-industrial-park-site-plan-moraiya.jpg'}
+        ogImageAlt={viewerDrawing?.alt || 'Industrial shed and plot availability map in Moraiya Changodar Bavla Ahmedabad'}
         structuredData={TABLE_DATASET_SCHEMA}
       />
 
@@ -287,7 +287,7 @@ const SiteMapPage = () => {
             isDark ? 'bg-[#121215]/95' : 'bg-white/95'
           } backdrop-blur-md transition-transform duration-300 ease-out will-change-transform`}
         >
-          <div className="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-4">
+          <div className="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5 lg:gap-4">
             {/* Row 1 (Single Line): Back + Compact Single-Line Park Selector */}
             <div className="flex items-center gap-1.5 min-w-0">
               <button
@@ -303,7 +303,7 @@ const SiteMapPage = () => {
               <div
                 role="tablist"
                 aria-label="Industrial Parks"
-                className={`flex-1 md:flex-none grid grid-cols-3 border ${t.border} divide-x ${t.divide} ${t.bgPage}`}
+                className={`flex-1 lg:flex-none grid grid-cols-3 border ${t.border} divide-x ${t.divide} ${t.bgPage}`}
               >
                 {TABS.map((tab) => {
                   const isActive = activeTab === tab.id;
@@ -321,7 +321,7 @@ const SiteMapPage = () => {
                       }`}
                     >
                       <span className="truncate">{tab.short}</span>
-                      <span className={`text-[9.5px] tabular-nums ${isActive ? 'text-white/80' : t.textMuted}`}>
+                      <span className={`text-[9.5px] tabular-nums ${isActive ? 'text-white/95' : t.textMuted}`}>
                         ({tab.count})
                       </span>
                     </button>
@@ -330,13 +330,14 @@ const SiteMapPage = () => {
               </div>
             </div>
 
-            {/* Row 2 on Mobile / Right Side on Desktop (Single Line): Datum + Directions + Mode Segmented Pills */}
-            <div className="flex items-center justify-between md:justify-end gap-1.5 sm:gap-2 min-w-0">
+            {/* Row 2 on Mobile/Tablet / Right Side on Desktop (Single Line): Datum + Directions + Mode Segmented Pills */}
+            <div className="flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2 min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <div className="flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider min-w-0">
-                  <span className="text-brand-red font-bold shrink-0">{activeTabMeta?.code}</span>
+                  <span className={`${isDark ? 'text-red-400' : 'text-red-700'} font-bold shrink-0`}>{activeTabMeta?.code}</span>
                   <span className={`hidden sm:inline ${t.textMuted} whitespace-nowrap`}>
-                    · {activeTabMeta?.loc} · {activeTabMeta?.area}
+                    · {activeTabMeta?.loc}
+                    <span className="lg:hidden xl:inline"> · {activeTabMeta?.area}</span>
                   </span>
                 </div>
 
@@ -451,6 +452,19 @@ const SiteMapPage = () => {
                           <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{item.label}</span>
                           <span className={`text-sm sm:text-base font-bold tabular-nums block mt-0.5 ${t.textMain}`}>{item.value}</span>
                           <span className={`text-[10.5px] block ${t.textMuted}`}>{item.sub}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className={`border-t ${t.border} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${t.divide} ${t.bgSurface}`}>
+                      {[
+                        { phase: 'Phase A', status: 'Finished' },
+                        { phase: 'Phase B', status: 'PEB Ongoing' },
+                        { phase: 'Phase C', status: 'Leveling Completed (Floor Height)' },
+                        { phase: 'Phase D', status: 'Ground Leveling Done · Compound Walls Ongoing' },
+                      ].map((p) => (
+                        <div key={p.phase} className="px-3.5 py-2.5 flex items-baseline gap-2">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand-red shrink-0">{p.phase}:</span>
+                          <span className={`text-[11px] font-medium ${t.textBody}`}>{p.status}</span>
                         </div>
                       ))}
                     </div>
@@ -662,10 +676,10 @@ const SiteMapPage = () => {
 
                     <div className={`border-t ${t.border} grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 ${t.divide} ${t.bgPage}`}>
                       {[
-                        { label: 'Campus Area',  value: '17,545.33 SQ.YD', sub: '14,670.01 SQ.MT', accent: true  },
-                        { label: 'Net Plotted',  value: '13,319.64 SQ.YD', sub: '11,136.82 SQ.MT', accent: false },
-                        { label: 'Road Area',    value: '3,533.19 SQ.MT',  sub: 'Heavy RCC',       accent: false },
-                        { label: 'Extra Land CP',value: '1,281.32 SQ.MT',  sub: 'Plots 1,2,9,10',  accent: false },
+                        { label: 'Campus Area',  value: '17,545.33 SQ.YD', sub: '14,670.01 SQ.MT',        accent: true  },
+                        { label: 'Net Plotted',  value: '13,319.64 SQ.YD', sub: '11,136.82 SQ.MT',        accent: false },
+                        { label: 'Ground Work',  value: 'Leveling / Puran',sub: 'Completed · Ready Build',accent: false },
+                        { label: 'Extra Land CP',value: '1,281.32 SQ.MT',  sub: 'Plots 1,2,9,10',         accent: false },
                       ].map((s) => (
                         <div key={s.label} className="p-3 sm:p-4">
                           <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{s.label}</span>
@@ -693,13 +707,15 @@ const SiteMapPage = () => {
                     <div className={`px-3 sm:px-4 py-2.5 border-b ${t.border} flex flex-wrap items-center justify-between gap-2`}>
                       <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
                         <span className="text-brand-red">MIP 03</span>
-                        <span className={t.textMain}>· 77 Plots Data</span>
+                        <span className={t.textMain}>· 39 Plots &amp; 38 Sheds</span>
                       </div>
 
                       <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none">
                         <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
                           {[
                             { id: 'ALL',   label: 'All'    },
+                            { id: 'PLOTS', label: 'Plots'  },
+                            { id: 'SHEDS', label: 'Sheds'  },
                             { id: 'SMALL', label: '<500'   },
                             { id: 'MID',   label: '500–1K' },
                             { id: 'LARGE', label: '1K+'    },
@@ -761,7 +777,7 @@ const SiteMapPage = () => {
                         </caption>
                         <thead className={`font-mono text-[10px] uppercase tracking-[0.1em] border-b ${t.border} sticky top-0 z-20 ${t.bgPage}`}>
                           <tr>
-                            <th scope="col" className={`sticky left-0 z-30 py-2.5 px-3 whitespace-nowrap border-r ${t.border} ${t.bgPage} ${t.textMuted}`}>Plot</th>
+                            <th scope="col" className={`sticky left-0 z-30 py-2.5 px-3 whitespace-nowrap border-r ${t.border} ${t.bgPage} ${t.textMuted}`}>Unit</th>
                             {(unitMode === 'both' || unitMode === 'mt') && (
                               <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Carpet (MT)</th>
                             )}
@@ -785,11 +801,20 @@ const SiteMapPage = () => {
                               </td>
                             </tr>
                           ) : (
-                            filteredPark3Plots.map((plot) => (
-                              <tr key={plot.id} className={isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'}>
-                                <td className={`sticky left-0 z-10 py-2.5 px-3 font-mono font-bold text-brand-red whitespace-nowrap border-r ${t.border} ${t.bgSurface}`}>
-                                  #{plot.id}
-                                </td>
+                            filteredPark3Plots.map((plot) => {
+                              const isShed = isPark3Shed(plot.id);
+                              return (
+                                <tr key={plot.id} className={isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'}>
+                                  <td className={`sticky left-0 z-10 py-2.5 px-3 font-mono font-bold whitespace-nowrap border-r ${t.border} ${t.bgSurface}`}>
+                                    <span className="text-brand-red">#{plot.id}</span>
+                                    <span className={`ml-1.5 px-1 py-0.5 text-[8.5px] uppercase tracking-wider ${
+                                      isShed
+                                        ? isDark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-800'
+                                        : isDark ? 'bg-white/10 text-gray-300' : 'bg-gray-100 text-gray-700'
+                                    }`}>
+                                      {isShed ? 'Shed' : 'Plot'}
+                                    </span>
+                                  </td>
                                 {(unitMode === 'both' || unitMode === 'mt') && (
                                   <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.carpetSqmt?.toFixed(2)}</td>
                                 )}
@@ -806,19 +831,20 @@ const SiteMapPage = () => {
                                     Open
                                   </span>
                                 </td>
-                                <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                  <a
-                                    href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Plot #${plot.id} (${plot.area} / ${plot.totalSqmt?.toFixed(2)} sq.mtr) in Industrial Park 3.`)}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`WhatsApp inquiry for Plot ${plot.id}`}
-                                    className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
-                                  >
-                                    <FaWhatsapp size={12} aria-hidden="true" />
-                                  </a>
-                                </td>
-                              </tr>
-                            ))
+                                  <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
+                                    <a
+                                      href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Industrial ${isShed ? 'Shed' : 'Plot'} #${plot.id} (${plot.area} / ${plot.totalSqmt?.toFixed(2)} sq.mtr) in Industrial Park 3.`)}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      aria-label={`WhatsApp inquiry for ${isShed ? 'Shed' : 'Plot'} ${plot.id}`}
+                                      className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
+                                    >
+                                      <FaWhatsapp size={12} aria-hidden="true" />
+                                    </a>
+                                  </td>
+                                </tr>
+                              );
+                            })
                           )}
                         </tbody>
                       </table>
@@ -826,10 +852,10 @@ const SiteMapPage = () => {
 
                     <div className={`border-t ${t.border} grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 ${t.divide} ${t.bgPage}`}>
                       {[
-                        { label: 'Campus Area',  value: '59,508 SQ.YD',  sub: '~12.3 Acres',     accent: true  },
-                        { label: 'Total Plots',  value: '77 Parcels',    sub: '300–2,876 YD',    accent: false },
-                        { label: 'Road Network', value: '18m & 12m RCC', sub: 'Heavy Spine',     accent: false },
-                        { label: 'Common Plot',  value: '851.31 SQ.MT',  sub: '1,018 SQ.YD',     accent: false },
+                        { label: 'Campus Area',  value: '59,508 SQ.YD',      sub: '~12.3 Acres',             accent: true  },
+                        { label: 'Unit Mix',     value: '39 Plots · 38 Sheds',sub: '300–2,876 YD',          accent: false },
+                        { label: 'Ground Work',  value: 'Leveling / Puran',  sub: 'Ongoing Across Campus',   accent: false },
+                        { label: 'Common Plot',  value: '851.31 SQ.MT',      sub: '1,018 SQ.YD · 18m/12m RCC',accent: false },
                       ].map((s) => (
                         <div key={s.label} className="p-3 sm:p-4">
                           <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{s.label}</span>
@@ -870,17 +896,11 @@ const SiteMapPage = () => {
             buttons: [
               <GalleryShareButton
                 key="share-sitemap-drawing"
-                getSharePayload={() => {
-                  const u = new URL(`${getShareOrigin()}/site-map`);
-                  u.searchParams.set('tab', viewerDrawing?.tab || activeTab);
-                  u.searchParams.set('view', 'table');
-                  if (viewerDrawing?.key) u.searchParams.set('drawing', viewerDrawing.key);
-                  return {
-                    title: `${viewerDrawing?.title || viewerSlides[0]?.title || 'Area Schedule Drawing'} — Metro Developers`,
-                    text: 'Inspect official park schedule & plot area drawing directly.',
-                    url: u.toString(),
-                  };
-                }}
+                getSharePayload={() => ({
+                  title: `${viewerDrawing?.title || viewerSlides[0]?.title || 'Area Schedule Drawing'} — Metro Developers`,
+                  text: 'Inspect official park schedule & plot area drawing directly.',
+                  url: buildDrawingShareUrl('/site-map', viewerDrawing?.key),
+                })}
               />,
               'close',
             ],

@@ -98,11 +98,11 @@ export const computePark1Stats = (plotData = {}) => {
  * All Units -> Available -> Pre-Leased -> For Lease -> Sold.
  */
 export const getPark1StatItems = (stats, isDark) => [
-  { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'All Units', numClass: isDark ? 'text-white' : 'text-gray-900', lblClass: isDark ? 'text-gray-400' : 'text-gray-500', accentHex: '#E11D48' },
-  { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: 'text-emerald-500', lblClass: 'text-emerald-500', accentHex: '#10B981' },
-  { key: 'pre-leased', filterKey: 'pre-leased', value: stats.preLeased, label: 'Pre-Leased', numClass: 'text-blue-500', lblClass: 'text-blue-500', accentHex: '#3B82F6' },
-  { key: 'for-lease', filterKey: 'for-lease', value: stats.forLease, label: 'For Lease', numClass: 'text-red-500', lblClass: 'text-red-500', accentHex: '#EF4444' },
-  { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-400' : 'text-gray-600', lblClass: isDark ? 'text-gray-400' : 'text-gray-500', accentHex: '#6B7280' },
+  { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'All Units', numClass: isDark ? 'text-white' : 'text-gray-950', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#E11D48' },
+  { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: isDark ? 'text-emerald-400' : 'text-emerald-700', lblClass: isDark ? 'text-emerald-400' : 'text-emerald-700', accentHex: '#10B981' },
+  { key: 'pre-leased', filterKey: 'pre-leased', value: stats.preLeased, label: 'Pre-Leased', numClass: isDark ? 'text-blue-400' : 'text-blue-700', lblClass: isDark ? 'text-blue-400' : 'text-blue-700', accentHex: '#3B82F6' },
+  { key: 'for-lease', filterKey: 'for-lease', value: stats.forLease, label: 'For Lease', numClass: isDark ? 'text-red-400' : 'text-red-700', lblClass: isDark ? 'text-red-400' : 'text-red-700', accentHex: '#EF4444' },
+  { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-300' : 'text-gray-700', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#6B7280' },
 ];
 
 export const getPark1HoverSummary = ({ shedId, plotData = {}, isDark = false }) => {
@@ -129,7 +129,11 @@ export const getPark1HoverSummary = ({ shedId, plotData = {}, isDark = false }) 
     sqYd,
     sqYdText: sqYd ? fmtNum(sqYd) : null,
     sqFtText: sqYd ? fmtNum(sqYdToSqFt(sqYd)) : null,
-    phaseLabel: phase ? `Phase ${phase.label}` : coord.section ? `Section ${coord.section}` : null,
+    phaseLabel: phase
+      ? `Phase ${phase.label}${phase.status ? ` · ${phase.status}` : ''}`
+      : coord.section
+        ? `Section ${coord.section}`
+        : null,
   };
 };
 
@@ -167,6 +171,7 @@ export const buildPark1ModalProps = ({ shedId, plotData = {}, isDark = false }) 
   const dim = PARK1_DIMENSIONS_BY_ID[id];
   const extraMetadata = [
     coord.section ? { label: 'Section / Phase', value: phase ? `Sec ${coord.section} · Phase ${phase.label}` : `Section ${coord.section}` } : null,
+    phase?.status ? { label: `Phase ${phase.label} Status`, value: phase.status } : null,
     dim
       ? { label: 'Length × Width', value: `${dim.dimsFt} (${dim.dimsMt})` }
       : coord.area && /FT/i.test(coord.area)

@@ -6,7 +6,7 @@ import { isLiveSheetResult } from '../services/sheetUtils';
 import { PARK1_PLOT_IDS, computePark1Stats, normalizePark1Status } from './park1UnitData';
 import { parseAreaStringToSqYd } from './areaConversions';
 import { estatePlotCoordinates } from '../data/estatePlotCoordinates';
-import { park3Plots } from '../data/park3PlotsData';
+import { park3Plots, isPark3Shed, PARK3_PLOT_COUNT, PARK3_SHED_COUNT } from '../data/park3PlotsData';
 
 const ESTATE_IDS = Object.keys(estatePlotCoordinates);
 const PARK3_IDS = park3Plots.map((p) => String(p.id));
@@ -16,10 +16,12 @@ const CACHE_TTL_MS = 15000;
  * BUSINESS RULE (Future LLM & Developer Reference):
  * 1. Across project availability summaries, `sold` MUST also include `for-lease` units
  *    (`sold = rawSold + forLease`), because `for-lease` units are already sold/allocated
- *    inventory being offered for lease. `forLease` is still tracked independently for Park 1.
- * 2. Park 2 & Park 3 are plotted industrial developments (`Build Your Own Shed`) with
- *    no leasing model — hide `For Lease` (`showForLease: false`) and only show `Sold` + `Available`.
- * 3. Metro Values Hub (`metro-values`) is `null` — no availability bar should be shown.
+ *    inventory being offered for lease. `forLease` is still tracked independently for sheds (MIP 1 & MIP 3).
+ * 2. Park 2 (`park-2`) is pure BYOS plotted development with no leasing model — hide `For Lease` (`showForLease: false`).
+ * 3. Park 3 (`park-3`) combines 39 BYOS Plots and 38 Industrial Sheds (`#24–#47` & `#59–#72`), so it
+ *    uses the same Shed availability model (`showForLease: true`, `sold` includes `for-lease`) while
+ *    separately reporting `plotsSold` / `shedsSold` and `plotsSoldSqYd` / `shedsSoldSqYd`.
+ * 4. Metro Values Hub (`metro-values`) is `null` — no availability bar should be shown.
  */
 export const INITIAL_PROJECTS_AVAILABILITY = {
   'park-1': {
@@ -48,6 +50,28 @@ export const INITIAL_PROJECTS_AVAILABILITY = {
   },
   'park-3': {
     total: PARK3_IDS.length,
+    plotsTotal: PARK3_PLOT_COUNT,
+    shedsTotal: PARK3_SHED_COUNT,
+    plotsSold: null,
+    shedsSold: null,
+    plotsSoldSqYd: null,
+    shedsSoldSqYd: null,
+    plots: {
+      total: PARK3_PLOT_COUNT,
+      sold: null,
+      forSale: null,
+      availableLabel: 'Avail',
+      showForLease: false,
+    },
+    sheds: {
+      total: PARK3_SHED_COUNT,
+      sold: null,
+      forSale: null,
+      forLease: null,
+      preLeased: null,
+      availableLabel: 'Sale',
+      showForLease: true,
+    },
     sold: null,
     soldSqYd: null,
     forSale: null,
@@ -55,8 +79,8 @@ export const INITIAL_PROJECTS_AVAILABILITY = {
     preLeased: null,
     hasSheet: true,
     loaded: false,
-    showForLease: false,
-    availableLabel: 'Available',
+    showForLease: true,
+    availableLabel: 'For Sale',
   },
   'metro-arcade': {
     total: 20,
@@ -163,10 +187,64 @@ const fetchProjectByKey = async (key, forceRefresh = false) => {
   } else if (key === 'park-3') {
     const data = await getPark3PlotData(forceRefresh);
     if (Object.keys(data || {}).length > 0) {
+      let plotsSold = 0;
+      let plotsAvailable = 0;
+      let shedsRawSold = 0;
+      let shedsAvailable = 0;
+      let shedsForLease = 0;
+      let shedsPreLeased = 0;
+      let plotsSoldSqYd = 0;
+      let shedsSoldSqYd = 0;
+
+      for (let i = 0; i < PARK3_IDS.length; i++) {
+        const id = PARK3_IDS[i];
+        const st = normalizePark1Status(data[id]?.status);
+        const yd = parseAreaStringToSqYd(data[id]?.area) || 0;
+        if (isPark3Shed(id)) {
+          if (st === 'sold') {
+            shedsRawSold += 1;
+            shedsSoldSqYd += yd;
+          } else if (st === 'for-lease') {
+            shedsForLease += 1;
+            shedsSoldSqYd += yd;
+          } else if (st === 'pre-leased') {
+            shedsPreLeased += 1;
+          } else {
+            shedsAvailable += 1;
+          }
+        } else if (st === 'sold' || st === 'for-lease') {
+          plotsSold += 1;
+          plotsSoldSqYd += yd;
+        } else if (st !== 'pre-leased') {
+          plotsAvailable += 1;
+        }
+      }
+
+      const shedsSold = shedsRawSold + shedsForLease;
+      const loadedLive = isLiveSheetResult(data);
+
       const entry = {
         ...INITIAL_PROJECTS_AVAILABILITY['park-3'],
         ...summarizeSheetPlotMap(data, PARK3_IDS),
-        loaded: isLiveSheetResult(data),
+        plotsTotal: PARK3_PLOT_COUNT,
+        shedsTotal: PARK3_SHED_COUNT,
+        plotsSold,
+        shedsSold,
+        plotsSoldSqYd: Math.round(plotsSoldSqYd),
+        shedsSoldSqYd: Math.round(shedsSoldSqYd),
+        plots: {
+          ...INITIAL_PROJECTS_AVAILABILITY['park-3'].plots,
+          sold: plotsSold,
+          forSale: plotsAvailable,
+        },
+        sheds: {
+          ...INITIAL_PROJECTS_AVAILABILITY['park-3'].sheds,
+          sold: shedsSold,
+          forSale: shedsAvailable,
+          forLease: shedsForLease,
+          preLeased: shedsPreLeased,
+        },
+        loaded: loadedLive,
       };
       sharedSnapshot = { ...sharedSnapshot, 'park-3': entry };
       fetchedAtByProject['park-3'] = Date.now();

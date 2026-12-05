@@ -1,6 +1,6 @@
 // MetroArcade.jsx
 import { useState, useEffect, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronRight, X, Phone, Maximize2,
   Building2, Home, MapPin, TrendingUp, Users, Car, ArrowRight, ArrowUpRight,
@@ -8,6 +8,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import { useTheme } from '../../context/ThemeContext';
 import SEO from '../SEO/SEO';
+import { ARCADE_GALLERY_SLIDES } from '../../data/projectGalleries';
 import { ShareActionButton } from '../UI/GalleryShareButton';
 import { buildProjectShareUrl, buildGalleryShareUrl } from '../../utils/shareLink';
 
@@ -16,11 +17,11 @@ const EASE = [0.16, 1, 0.3, 1];
 const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 const SectionHeading = ({ index, kicker, title, isDark }) => {
@@ -43,20 +44,22 @@ const MetroArcade = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
+  const { slideNum } = useParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const images = ARCADE_GALLERY_SLIDES;
+  const isGalleryRoute = /\/gallery(\/\d+)?\/?$/.test(pathname);
+  const parsedRouteSlide = slideNum ? Number.parseInt(slideNum, 10) - 1 : 0;
   const galleryParam = searchParams.get('gallery');
   const slideParam = searchParams.get('slide');
-  const isGalleryOpen = galleryParam === '1' || galleryParam === 'true';
-
-  const images = [
-    { url: '/images/arcade-top.jpeg',   alt: 'Metro Arcade Front View', title: 'Metro Arcade',     description: 'Modern commercial arcade on main road, Moraiya' },
-    { url: '/images/arcade-shops.jpeg', alt: 'Shop Units',              title: 'Commercial Units', description: 'Prime retail and office spaces with personal parking' },
-    { url: '/images/arcade-3.jpg',      alt: 'Metro Arcade Interior',   title: 'Interior View',    description: 'Well-designed G+1 RCC commercial units with main road visibility' },
-  ];
+  const isGalleryOpen = isGalleryRoute || galleryParam === '1' || galleryParam === 'true';
 
   const parsedSlide = Number.parseInt(slideParam || '0', 10);
-  const urlSlideIndex = Number.isFinite(parsedSlide) && parsedSlide >= 0 && parsedSlide < images.length ? parsedSlide : 0;
+  const urlSlideIndex = isGalleryRoute
+    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < images.length ? parsedRouteSlide : 0)
+    : (Number.isFinite(parsedSlide) && parsedSlide >= 0 && parsedSlide < images.length ? parsedSlide : 0);
 
   const [currentSlide, setCurrentSlide]   = useState(() => (isGalleryOpen ? urlSlideIndex : 0));
   const [isAutoPlaying, setIsAutoPlaying] = useState(() => !isGalleryOpen);
@@ -65,7 +68,7 @@ const MetroArcade = () => {
   const specifications = [
     { label: 'Location',      value: 'Main Road, Moraiya' },
     { label: 'Ideal Usage',   value: 'Retail · Offices · Showrooms' },
-    { label: 'Status',        value: 'Taking Investor Bookings' },
+    { label: 'Status',        value: 'Bookings Open' },
   ];
 
   const features = [
@@ -94,43 +97,40 @@ const MetroArcade = () => {
     setCurrentSlide(nextIdx);
     setIsAutoPlaying(false);
     if (isGalleryOpen) {
-      const next = new URLSearchParams(searchParams);
-      next.set('gallery', '1');
-      next.set('slide', String(nextIdx));
-      setSearchParams(next, { replace: true });
+      navigate(`/metro-arcade/gallery/${nextIdx + 1}`, { replace: true });
     }
-  }, [activeSlideIndex, images.length, isGalleryOpen, searchParams, setSearchParams]);
+  }, [activeSlideIndex, images.length, isGalleryOpen, navigate]);
 
   const prevSlide = useCallback(() => {
     const prevIdx = (activeSlideIndex - 1 + images.length) % images.length;
     setCurrentSlide(prevIdx);
     setIsAutoPlaying(false);
     if (isGalleryOpen) {
-      const next = new URLSearchParams(searchParams);
-      next.set('gallery', '1');
-      next.set('slide', String(prevIdx));
-      setSearchParams(next, { replace: true });
+      navigate(`/metro-arcade/gallery/${prevIdx + 1}`, { replace: true });
     }
-  }, [activeSlideIndex, images.length, isGalleryOpen, searchParams, setSearchParams]);
+  }, [activeSlideIndex, images.length, isGalleryOpen, navigate]);
 
   const openGallery = useCallback((idx) => {
-    const next = new URLSearchParams(searchParams);
-    next.set('gallery', '1');
-    next.set('slide', String(idx));
-    setSearchParams(next, { replace: true });
+    const safeIdx = Number.isFinite(idx) && idx >= 0 && idx < images.length ? idx : 0;
+    setCurrentSlide(safeIdx);
     setIsAutoPlaying(false);
-  }, [searchParams, setSearchParams]);
+    navigate(`/metro-arcade/gallery/${safeIdx + 1}`, { replace: true });
+  }, [images.length, navigate]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const closeGallery = useCallback(() => {
+    if (isGalleryRoute) {
+      navigate('/metro-arcade', { replace: true });
+      return;
+    }
     const next = new URLSearchParams(searchParams);
     next.delete('gallery');
     next.delete('slide');
     setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+  }, [isGalleryRoute, navigate, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!isAutoPlaying || isGalleryOpen) return;
@@ -150,15 +150,18 @@ const MetroArcade = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [isGalleryOpen, closeGallery, nextSlide, prevSlide]);
 
+  const activeGallerySlide = isGalleryOpen ? images[activeSlideIndex] : null;
+
   return (
     <>
       <SEO
-        title="Commercial Shops and warehouses in Moraiya, Changodar, Ahmedabad | Metro Arcade"
-        description="Book commercial shops and warehouses in Moraiya, Changodar, Ahmedabad. Metro Arcade offers G+1 RCC construction, main-road visibility, and personal parking for retail and office use."
+        title={activeGallerySlide ? `${activeGallerySlide.title} | Metro Arcade` : 'Commercial Shops and warehouses in Moraiya, Changodar, Ahmedabad | Metro Arcade'}
+        description={activeGallerySlide?.description || 'Book commercial shops and warehouses in Moraiya, Changodar, Ahmedabad. Metro Arcade offers G+1 RCC construction, main-road visibility, and personal parking for retail and office use.'}
         keywords="commercial shops moraiya, shops changodar, commercial property ahmedabad, retail shops in moraiya, main road commercial shops changodar"
         canonical="/metro-arcade"
-        ogImage="/images/arcade-top.jpeg"
-        ogImageAlt="Commercial shops and warehouses in Moraiya Changodar Ahmedabad"
+        ogUrl={isGalleryRoute ? pathname : '/metro-arcade'}
+        ogImage={activeGallerySlide?.url || '/images/arcade-top.jpeg'}
+        ogImageAlt={activeGallerySlide?.alt || 'Commercial shops and warehouses in Moraiya Changodar Ahmedabad'}
         schema={metroArcadePageSchema}
       />
 
@@ -201,7 +204,7 @@ const MetroArcade = () => {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/85">
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                  <span>Commercial Complex · Taking Investor Bookings</span>
+                  <span>Commercial Complex · Bookings Open</span>
                 </span>
                 <span className="tabular-nums text-white/70">
                   0{currentSlide + 1} / 0{images.length}
@@ -235,9 +238,9 @@ const MetroArcade = () => {
                     <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/75 mb-2">
                       Main Road · Moraiya, Changodar
                     </p>
-                    <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.12] mb-3">
+                    <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold text-white tracking-tight leading-[1.15] mb-3">
                       Metro{' '}
-                      <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-500 to-brand-red inline-block">
+                      <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-500 to-brand-red inline-block pr-2 -mr-1">
                         Arcade
                       </span>
                       <span className="text-brand-red">.</span>
@@ -410,7 +413,9 @@ const MetroArcade = () => {
                             {spec.label}
                           </dt>
                           <dd className={`font-semibold text-right tabular-nums ${
-                            spec.label === 'Status' ? 'text-amber-500' : t.textMain
+                            spec.label === 'Status'
+                              ? isDark ? 'text-amber-400' : 'text-amber-700'
+                              : t.textMain
                           }`}>
                             {spec.value}
                           </dd>

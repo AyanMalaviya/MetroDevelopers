@@ -2,6 +2,13 @@
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSlkFBTES7Dt-Qe6ocFozJNhckRwVPHfFE4g0rv4EuFyDsoN6zk3NUwqa8sVVA2s4GhXADDYnCOiSKm/pub?gid=0&single=true&output=csv';
 
 import Papa from 'papaparse';
+import { getEstatePlotData } from './estateDataService';
+import { getPark3PlotData } from './park3DataService';
+import { plotCoordinates } from '../data/plotcoordinates';
+import { estatePlotCoordinates } from '../data/estatePlotCoordinates';
+import { park3PlotCoordinates } from '../data/park3PlotCoordinates';
+import { isPark3Shed } from '../data/park3PlotsData';
+import { sqMtToSqYd } from '../utils/areaConversions';
 
 const CACHE_TTL_MS = 15000;
 let cachedPlotData = null;
@@ -121,6 +128,104 @@ export const calculateMultiplePlotArea = async (plotInput) => {
     totalSqYd:   Math.round(totalSqYd * 100) / 100,
     totalSqFt:   Math.round(totalSqYd * 9 * 100) / 100,
     plotCount:   validPlots.length,
+    validPlots,
+    invalidPlots,
+  };
+};
+
+const CAMPUS_META = {
+  'park-1': { label: 'MIP 1 · Ready Sheds',    rangeHint: '1–63' },
+  'park-2': { label: 'MIP 2 · BYOS Plots',     rangeHint: '1–23' },
+  'park-3': { label: 'MIP 3 · Plots & Sheds',  rangeHint: '1–77' },
+};
+
+/**
+ * Resolve comma/space-separated unit numbers across MIP 1, MIP 2, or MIP 3
+ * using live Google Sheet areas with static architectural schedule fallback.
+ */
+export const calculateCampusPlotArea = async (parkId = 'park-1', unitInput = '') => {
+  const rawList = Array.isArray(unitInput)
+    ? unitInput
+    : String(unitInput || '').replace(/#/g, ' ').split(/[,\s]+/);
+  const unitIds = rawList.map((s) => s.trim()).filter((id) => /^\d+$/.test(id));
+
+  let liveMap = {};
+  if (parkId === 'park-1') {
+    liveMap = await getPlotData().catch(() => ({}));
+  } else if (parkId === 'park-2') {
+    liveMap = await getEstatePlotData().catch(() => ({}));
+  } else if (parkId === 'park-3') {
+    liveMap = await getPark3PlotData().catch(() => ({}));
+  }
+
+  let totalSqYd = 0;
+  const validPlots = [];
+  const invalidPlots = [];
+
+  unitIds.forEach((id) => {
+    const live = liveMap[id];
+    let unitLabel = `Unit #${id}`;
+    let areaText = live?.area || null;
+    let sqYd = parseAreaToSqYd(areaText);
+
+    if (parkId === 'park-1') {
+      unitLabel = `Shed #${id}`;
+      const staticEntry = plotCoordinates[id];
+      if (!staticEntry && !live) {
+        invalidPlots.push({ id, reason: 'Not in MIP 1 (1–63)' });
+        return;
+      }
+      if (sqYd === null && staticEntry?.area) {
+        areaText = staticEntry.area;
+        sqYd = parseAreaToSqYd(areaText);
+      }
+    } else if (parkId === 'park-2') {
+      unitLabel = `Plot #${id}`;
+      const staticEntry = estatePlotCoordinates[id];
+      if (!staticEntry && !live) {
+        invalidPlots.push({ id, reason: 'Not in MIP 2 (1–23)' });
+        return;
+      }
+      if (sqYd === null && staticEntry) {
+        areaText = staticEntry.area || `${staticEntry.totalPlotAreaSqYd?.toFixed(2)} YD`;
+        sqYd = staticEntry.totalPlotAreaSqYd ?? parseAreaToSqYd(areaText);
+      }
+    } else if (parkId === 'park-3') {
+      unitLabel = isPark3Shed(id) ? `Shed #${id}` : `Plot #${id}`;
+      const staticEntry = park3PlotCoordinates[id];
+      if (!staticEntry && !live) {
+        invalidPlots.push({ id, reason: 'Not in MIP 3 (1–77)' });
+        return;
+      }
+      if (sqYd === null && staticEntry) {
+        areaText = staticEntry.area;
+        sqYd = parseAreaToSqYd(areaText) ?? (staticEntry.totalSqmt ? sqMtToSqYd(staticEntry.totalSqmt) : null);
+      }
+    }
+
+    if (sqYd !== null && Number.isFinite(sqYd) && sqYd > 0) {
+      totalSqYd += sqYd;
+      validPlots.push({
+        id,
+        unitLabel,
+        area: areaText || `${sqYd.toFixed(2)} YD`,
+        sqYd: Math.round(sqYd * 100) / 100,
+        sqFt: Math.round(sqYd * 9 * 100) / 100,
+        status: live?.status || 'available',
+      });
+    } else {
+      invalidPlots.push({ id, reason: 'Unmeasured unit area' });
+    }
+  });
+
+  const roundedSqYd = Math.round(totalSqYd * 100) / 100;
+  return {
+    parkId,
+    parkLabel: CAMPUS_META[parkId]?.label || parkId,
+    totalSqYd: roundedSqYd,
+    totalSqFt: Math.round(roundedSqYd * 9 * 100) / 100,
+    totalSqMt: Math.round(roundedSqYd * 0.83612736 * 100) / 100,
+    plotCount: validPlots.length,
     validPlots,
     invalidPlots,
   };

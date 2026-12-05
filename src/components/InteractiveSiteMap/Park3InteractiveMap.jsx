@@ -2,7 +2,15 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import { park3PlotCoordinates, getPark3PlotCenter } from '../../data/park3PlotCoordinates';
+import { isPark3Shed } from '../../data/park3PlotsData';
 import { getPark3PlotData } from '../../services/park3DataService';
+import {
+  normalizePark1Status,
+  getPark1StatusColor,
+  getPark1StatusLabel,
+  getPark1StatItems,
+  matchesPark1StatusFilter,
+} from '../../utils/park1UnitData';
 import {
   parseAreaStringToSqYd,
   sqYdToSqFt,
@@ -20,9 +28,6 @@ const ADMIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1om2y2hG15CsH39l
 const PARK3_PLOT_ENTRIES = Object.entries(park3PlotCoordinates);
 const PARK3_PLOT_IDS = PARK3_PLOT_ENTRIES.map(([id]) => id);
 
-const getStatusColor = (status, isDark) => (status === 'sold' ? '#808080' : isDark ? '#34D399' : '#10B981');
-const getStatusLabel = (status) => (status === 'sold' ? 'Sold' : 'Available');
-
 const Park3PlotDot = React.memo(function Park3PlotDot({
   plotNumber,
   center,
@@ -35,7 +40,8 @@ const Park3PlotDot = React.memo(function Park3PlotDot({
   onHover,
   onLeave,
 }) {
-  const statusColor = getStatusColor(status, isDark);
+  const isShed = isPark3Shed(plotNumber);
+  const statusColor = getPark1StatusColor(status, isDark);
   const radius = isSel ? 13 : isHov ? 12 : 10;
   const stroke = isSel || isHov ? '#FFFFFF' : isDark ? '#1F2937' : '#FFFFFF';
   const strokeWidth = isSel ? 3 : isHov ? 2.5 : 1.5;
@@ -43,20 +49,50 @@ const Park3PlotDot = React.memo(function Park3PlotDot({
   return (
     <g style={{ opacity: dimmed ? 0.2 : 1, transition: 'opacity 150ms ease' }}>
       {(isHov || isSel) && (
-        <circle cx={center.x} cy={center.y} r={radius + 6} fill={statusColor} opacity="0.35" className="animate-pulse" />
+        isShed ? (
+          <rect
+            x={center.x - (radius + 6)}
+            y={center.y - (radius + 6)}
+            width={(radius + 6) * 2}
+            height={(radius + 6) * 2}
+            rx={6}
+            fill={statusColor}
+            opacity="0.35"
+            className="animate-pulse"
+          />
+        ) : (
+          <circle cx={center.x} cy={center.y} r={radius + 6} fill={statusColor} opacity="0.35" className="animate-pulse" />
+        )
       )}
-      <circle
-        cx={center.x}
-        cy={center.y}
-        r={radius}
-        fill={statusColor}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        style={{ pointerEvents: 'auto', cursor: 'pointer' }}
-        onMouseEnter={() => onHover(plotNumber)}
-        onMouseLeave={onLeave}
-        onClick={() => onSelect(plotNumber)}
-      />
+      {isShed ? (
+        <rect
+          x={center.x - radius}
+          y={center.y - radius}
+          width={radius * 2}
+          height={radius * 2}
+          rx={4}
+          fill={statusColor}
+          stroke={stroke}
+          strokeWidth={strokeWidth}
+          style={{ pointerEvents: 'auto', cursor: 'pointer' }}
+          onMouseEnter={() => onHover(plotNumber)}
+          onMouseLeave={onLeave}
+          onClick={() => onSelect(plotNumber)}
+        />
+      ) : (
+        <circle
+          cx={center.x}
+          cy={center.y}
+          r={radius}
+          fill={statusColor}
+          stroke={stroke}
+          strokeWidth={strokeWidth}
+          style={{ pointerEvents: 'auto', cursor: 'pointer' }}
+          onMouseEnter={() => onHover(plotNumber)}
+          onMouseLeave={onLeave}
+          onClick={() => onSelect(plotNumber)}
+        />
+      )}
       <text
         x={center.x}
         y={center.y + 3.5}
@@ -80,6 +116,7 @@ export default function Park3InteractiveMap() {
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [hoveredPlot, setHoveredPlot] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [categoryFilter, setCategoryFilter] = useState('all'); // 'all' | 'plot' | 'shed'
   const [loading, setLoading] = useState(true);
 
   const loadData = useCallback(async (silent = false) => {
@@ -111,32 +148,154 @@ export default function Park3InteractiveMap() {
   const stats = useMemo(() => {
     const total = PARK3_PLOT_ENTRIES.length;
     let available = 0;
-    let sold = 0;
+    let preLeased = 0;
+    let forLease = 0;
+    let rawSold = 0;
+
+    let plotsTotal = 0;
+    let plotsAvail = 0;
+    let plotsSold = 0;
+
+    let shedsTotal = 0;
+    let shedsAvail = 0;
+    let shedsPreLeased = 0;
+    let shedsForLease = 0;
+    let shedsRawSold = 0;
+
     for (let i = 0; i < total; i++) {
       const id = PARK3_PLOT_ENTRIES[i][0];
-      const st = plotData[id]?.status || 'available';
-      if (st === 'sold') sold++;
-      else available++;
+      const st = normalizePark1Status(plotData[id]?.status);
+      if (st === 'available') available++;
+      else if (st === 'pre-leased') preLeased++;
+      else if (st === 'for-lease') forLease++;
+      else if (st === 'sold') rawSold++;
+
+      if (isPark3Shed(id)) {
+        shedsTotal++;
+        if (st === 'available') shedsAvail++;
+        else if (st === 'pre-leased') shedsPreLeased++;
+        else if (st === 'for-lease') shedsForLease++;
+        else if (st === 'sold') shedsRawSold++;
+      } else {
+        plotsTotal++;
+        if (st === 'sold' || st === 'for-lease') plotsSold++;
+        else if (st !== 'pre-leased') plotsAvail++;
+      }
     }
-    return { total, available, sold };
+    // Same Shed availability rule as MIP 1: Sold includes For Lease units.
+    return {
+      total,
+      available,
+      preLeased,
+      forLease,
+      sold: rawSold + forLease,
+      plots: { total: plotsTotal, available: plotsAvail, sold: plotsSold },
+      sheds: {
+        total: shedsTotal,
+        available: shedsAvail,
+        preLeased: shedsPreLeased,
+        forLease: shedsForLease,
+        sold: shedsRawSold + shedsForLease,
+      },
+    };
   }, [plotData]);
 
-  const statItems = useMemo(
-    () => [
-      { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'Total Plots', numClass: isDark ? 'text-white' : 'text-gray-900', lblClass: isDark ? 'text-gray-400' : 'text-gray-500', accentHex: '#E11D48' },
-      { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: 'text-emerald-500', lblClass: 'text-emerald-500', accentHex: '#10B981' },
-      { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-400' : 'text-gray-600', lblClass: isDark ? 'text-gray-400' : 'text-gray-500', accentHex: '#6B7280' },
-      { key: 'title', filterKey: null, value: '100% NA', label: 'Clear Title', numClass: 'text-blue-500', lblClass: 'text-blue-500' },
-    ],
-    [stats, isDark]
-  );
+  const statItems = useMemo(() => getPark1StatItems(stats, isDark), [stats, isDark]);
+
+  const toggleSplitFilter = useCallback((cat, st) => {
+    setCategoryFilter((prevCat) => {
+      if (prevCat === cat && statusFilter === st) {
+        setStatusFilter('ALL');
+        return 'all';
+      }
+      setStatusFilter(st);
+      return cat;
+    });
+  }, [statusFilter]);
+
+  const splitStatStrip = useMemo(() => {
+    const border = isDark ? 'border-white/[0.12]' : 'border-slate-200';
+    const divide = isDark ? 'divide-white/[0.12]' : 'divide-slate-200';
+    const bgSub = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
+    const textMain = isDark ? 'text-white' : 'text-slate-900';
+    const textMuted = isDark ? 'text-neutral-400' : 'text-slate-600';
+
+    const plotCells = [
+      { key: 'ALL', label: 'Plots', val: stats.plots.total, numCls: textMain, accent: '#E11D48' },
+      { key: 'available', label: 'Avail', val: stats.plots.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
+      { key: 'sold', label: 'Sold', val: stats.plots.sold, numCls: isDark ? 'text-gray-300' : 'text-gray-700', accent: '#6B7280' },
+    ];
+
+    const shedCells = [
+      { key: 'ALL', label: 'Sheds', val: stats.sheds.total, numCls: textMain, accent: '#E11D48' },
+      { key: 'available', label: 'Avail', val: stats.sheds.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
+      { key: 'pre-leased', label: 'Pre-Leased', val: stats.sheds.preLeased, numCls: isDark ? 'text-blue-400' : 'text-blue-700', accent: '#3B82F6' },
+      { key: 'for-lease', label: 'For Lease', val: stats.sheds.forLease, numCls: isDark ? 'text-red-400' : 'text-red-700', accent: '#EF4444' },
+      { key: 'sold', label: 'Sold', val: stats.sheds.sold, numCls: isDark ? 'text-gray-300' : 'text-gray-700', accent: '#6B7280' },
+    ];
+
+    const renderHalf = (cat, heading, headingCls, cells) => (
+      <div className="min-w-0 flex flex-col">
+        <div className={`px-2 py-1 border-b ${border} flex items-center justify-between gap-1`}>
+          <span className={`font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.1em] ${headingCls}`}>
+            {heading}
+          </span>
+          {categoryFilter !== 'all' && categoryFilter === cat && (
+            <button
+              type="button"
+              onClick={() => { setCategoryFilter('all'); setStatusFilter('ALL'); }}
+              className={`font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-wider ${isDark ? 'text-red-400' : 'text-red-700'} hover:underline`}
+            >
+              Show All 77
+            </button>
+          )}
+        </div>
+        <div
+          className={`grid divide-x ${divide}`}
+          style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}
+        >
+          {cells.map((cell) => {
+            const selected = categoryFilter === cat && statusFilter === cell.key;
+            return (
+              <button
+                key={`${cat}-${cell.key}`}
+                type="button"
+                onClick={() => toggleSplitFilter(cat, cell.key)}
+                className={`py-1.5 px-0.5 sm:px-1 text-center transition-colors flex flex-col items-center justify-center min-w-0 cursor-pointer ${
+                  selected
+                    ? isDark ? 'bg-white/[0.08]' : 'bg-white shadow-inner'
+                    : isDark ? 'hover:bg-white/[0.03]' : 'hover:bg-white/70'
+                }`}
+                style={selected ? { boxShadow: `inset 0 -2px 0 0 ${cell.accent}` } : undefined}
+              >
+                <span className={`text-[11px] sm:text-xs font-bold tabular-nums leading-none ${cell.numCls}`}>
+                  {cell.val}
+                </span>
+                <span className={`font-mono text-[7px] sm:text-[8px] uppercase tracking-wider mt-0.5 truncate max-w-full ${textMuted}`}>
+                  {cell.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+
+    return (
+      <div className={`grid grid-cols-2 border-b ${border} divide-x ${divide} ${bgSub}`}>
+        {renderHalf('plot', `Plots (${stats.plots.total})`, isDark ? 'text-red-400' : 'text-red-700', plotCells)}
+        {renderHalf('shed', `Sheds (${stats.sheds.total})`, isDark ? 'text-emerald-400' : 'text-emerald-700', shedCells)}
+      </div>
+    );
+  }, [stats, isDark, categoryFilter, statusFilter, toggleSplitFilter]);
 
   const modalProps = useMemo(() => {
     if (!selectedPlot || !park3PlotCoordinates[selectedPlot]) return { isOpen: false };
     const info = park3PlotCoordinates[selectedPlot];
     const live = plotData[selectedPlot] || {};
-    const status = live.status || info.status || 'available';
-    const statusColor = getStatusColor(status, isDark);
+    const status = normalizePark1Status(live.status || info.status);
+    const statusColor = getPark1StatusColor(status, isDark);
+    const isShed = isPark3Shed(selectedPlot);
 
     const totalMt = Number(info.totalSqmt ?? info.total_sqmt ?? 0) || null;
     const carpetMt = Number(info.carpetSqmt ?? info.carpet_sqmt ?? 0) || null;
@@ -164,6 +323,7 @@ export default function Park3InteractiveMap() {
     ];
 
     const extraMetadata = [
+      { label: 'Unit Category', value: isShed ? 'Industrial Shed' : 'Industrial Plot (BYOS)' },
       { label: 'Super Loading', value: superPct },
       { label: 'Road Access', value: '18m & 12m RCC' },
       live.monthlyRent ? { label: 'Monthly Rent', value: live.monthlyRent, accent: 'text-emerald-500' } : null,
@@ -175,7 +335,7 @@ export default function Park3InteractiveMap() {
       ? buildCalculatorPrefill({
           parkCode: 'MIP 03',
           parkName: 'Industrial Park 3',
-          unitTitle: `Plot #${selectedPlot}`,
+          unitTitle: `${isShed ? 'Shed' : 'Plot'} #${selectedPlot}`,
           superSqYd: sqYd,
           carpetSqYd: carpetYd,
           monthlyRent: live.monthlyRent,
@@ -184,19 +344,24 @@ export default function Park3InteractiveMap() {
       : null;
 
     const whatsappMessage = encodeURIComponent(
-      `Hello, I would like to inquire about Plot #${selectedPlot} (${fmtNum(sqYd)} SQ.YD / ${fmtNum(resolvedMt)} SQ.MT) in Industrial Park 3 on Bavla-Rajoda Road. Please share pricing and possession details.`
+      `Hello, I would like to inquire about Industrial ${isShed ? 'Shed' : 'Plot'} #${selectedPlot} (${fmtNum(sqYd)} SQ.YD / ${fmtNum(resolvedMt)} SQ.MT) in Industrial Park 3 on Bavla-Rajoda Road. Please share pricing and availability details.`
     );
 
     return {
       isOpen: true,
       unitNumber: selectedPlot,
-      title: `Industrial Plot #${selectedPlot}`,
-      locationText: 'MIP 03 · Bavla – Rajoda Road',
-      statusLabel: getStatusLabel(status),
+      title: isShed ? `Industrial Shed #${selectedPlot}` : `Industrial Plot #${selectedPlot}`,
+      locationText: isShed ? 'MIP 03 · Bavla – Rajoda Rd · Shed' : 'MIP 03 · Bavla – Rajoda Rd · BYOS Plot',
+      statusLabel: getPark1StatusLabel(status),
       statusColor,
-      badges: [{ text: '100% NA Industrial', cls: 'bg-blue-500/20 text-blue-400 border border-blue-500/30' }],
+      badges: isShed
+        ? [
+            { text: 'Industrial Shed', cls: 'bg-brand-red/15 text-brand-red border border-brand-red/30' },
+            { text: '100% NA Industrial', cls: 'bg-blue-500/20 text-blue-400 border border-blue-500/30' },
+          ]
+        : [{ text: '100% NA Industrial · BYOS Plot', cls: 'bg-blue-500/20 text-blue-400 border border-blue-500/30' }],
       primaryTotal: {
-        heading: 'Total Plot Area & Conversions',
+        heading: isShed ? 'Total Shed Area & Conversions' : 'Total Plot Area & Conversions',
         sqYd: fmtNum(sqYd),
         sqMt: fmtNum(resolvedMt),
         sqFt: fmtNum(totalFt),
@@ -219,8 +384,9 @@ export default function Park3InteractiveMap() {
         nativeHeight={893}
         svgViewBox={[0, 0, 1200, 893]}
         statItems={statItems}
+        customStatStrip={splitStatStrip}
         activeStatusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
+        onStatusFilterChange={(st) => { setCategoryFilter('all'); setStatusFilter(st); }}
         adminSheetUrl={ADMIN_SHEET_URL}
         loading={loading}
         onSync={loadData}
@@ -233,8 +399,10 @@ export default function Park3InteractiveMap() {
           <svg viewBox="0 0 1200 893" className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
             {PARK3_PLOT_ENTRIES.map(([plotNumber, plot]) => {
               const center = plot.center || getPark3PlotCenter(plotNumber);
-              const status = plotData[plotNumber]?.status || 'available';
-              const dimmed = statusFilter !== 'ALL' && status !== statusFilter;
+              const status = normalizePark1Status(plotData[plotNumber]?.status);
+              const isShed = isPark3Shed(plotNumber);
+              const catMatch = categoryFilter === 'all' || (categoryFilter === 'shed' ? isShed : !isShed);
+              const dimmed = !catMatch || !matchesPark1StatusFilter(status, statusFilter);
               return (
                 <Park3PlotDot
                   key={plotNumber}
@@ -257,27 +425,30 @@ export default function Park3InteractiveMap() {
         )}
         renderHoverTooltip={(plotId, posX, posY) => {
           const plotInfo = park3PlotCoordinates[plotId];
-          const status = plotData[plotId]?.status || 'available';
-          const statusColor = getStatusColor(status, isDark);
+          const status = normalizePark1Status(plotData[plotId]?.status);
+          const statusColor = getPark1StatusColor(status, isDark);
+          const isShed = isPark3Shed(plotId);
 
           return (
             <div
               className={`absolute pointer-events-none p-2.5 border shadow-xl z-30 ${
-                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-gray-200 bg-white/95 text-gray-900'
+                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-slate-200 bg-white/95 text-slate-900'
               }`}
               style={{ top: Math.max(8, posY - 70), left: posX + 14, minWidth: '154px', backdropFilter: 'blur(8px)' }}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-mono font-bold text-xs">Plot #{plotId}</span>
+                <span className="font-mono font-bold text-xs">
+                  {isShed ? `Shed #${plotId}` : `Plot #${plotId}`}
+                </span>
                 <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold text-white uppercase" style={{ background: statusColor }}>
-                  {getStatusLabel(status)}
+                  {getPark1StatusLabel(status)}
                 </span>
               </div>
               {plotInfo && (
                 <p className="text-xs font-bold text-brand-red tabular-nums">
                   {plotInfo.area}
                   {(plotInfo.totalSqmt || plotInfo.total_sqmt) && (
-                    <span className="text-[10px] text-gray-400 font-normal ml-1">
+                    <span className={`text-[10px] font-normal ml-1 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
                       ({typeof (plotInfo.totalSqmt || plotInfo.total_sqmt) === 'number'
                         ? (plotInfo.totalSqmt || plotInfo.total_sqmt).toFixed(2)
                         : (plotInfo.totalSqmt || plotInfo.total_sqmt)} m²)
@@ -285,7 +456,9 @@ export default function Park3InteractiveMap() {
                   )}
                 </p>
               )}
-              <p className="font-mono text-[10px] text-gray-400 mt-0.5">Bavla – Rajoda Rd</p>
+              <p className={`font-mono text-[10px] mt-0.5 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
+                {isShed ? 'Industrial Shed · Bavla–Rajoda Rd' : 'BYOS Plot · Bavla–Rajoda Rd'}
+              </p>
             </div>
           );
         }}

@@ -92,7 +92,7 @@ const FloatingActionMenu = () => {
                 className={`p-1 rounded-full transition-colors ${
                   isDark
                     ? 'text-gray-400 hover:text-white hover:bg-white/10'
-                    : 'text-gray-400 hover:text-gray-900 hover:bg-gray-100'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 }`}
                 aria-label="Minimize new launch prompt"
               >
@@ -110,17 +110,17 @@ const FloatingActionMenu = () => {
               </h4>
 
               <p className={`text-[10px] leading-tight flex items-center gap-1 mb-2 ${
-                isDark ? 'text-gray-400' : 'text-gray-500'
+                isDark ? 'text-gray-400' : 'text-gray-600'
               }`}>
                 <MapPin size={10} className="text-amber-500 shrink-0" />
-                <span>Bavla – Rajoda Rd • 77 Plots</span>
+                <span>Bavla – Rajoda Rd • 39 Plots &amp; 38 Sheds</span>
               </p>
 
               <div className="flex items-center justify-between gap-1.5 pt-1.5 border-t border-amber-500/15">
                 <span className={`text-[9px] font-bold ${
                   isDark ? 'text-amber-400' : 'text-amber-700'
                 }`}>
-                  Bookings Open • Possession Soon
+                  Leveling / Puran Ongoing • Open
                 </span>
 
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-500 group-hover:translate-x-0.5 transition-transform">

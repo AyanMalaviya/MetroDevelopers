@@ -158,7 +158,7 @@ export const directorSchemas = [
     '@id': `${SITE_URL}/#amir-malaviya`,
     name: 'Amir Malaviya',
     jobTitle: 'Director',
-    worksFor: { '@id': `${SITE_URL}/#metro-enterprise` },
+    worksFor: { '@id': `${SITE_URL}/#metro-developers` },
     telephone: '+919824235642',
     email: 'metrodevelopers26@gmail.com',
     url: `${SITE_URL}/contact`,
@@ -171,7 +171,7 @@ export const directorSchemas = [
     '@id': `${SITE_URL}/#nazim-kazani`,
     name: 'Nazim Kazani',
     jobTitle: 'Director',
-    worksFor: { '@id': `${SITE_URL}/#metro-enterprise` },
+    worksFor: { '@id': `${SITE_URL}/#metro-developers` },
     telephone: '+916356766767',
     email: 'metroenterprise1985@gmail.com',
     url: `${SITE_URL}/contact`,
@@ -213,7 +213,7 @@ export const homePageSchema = {
   datePublished: '2024-01-01',
   dateModified: new Date().toISOString().split('T')[0],
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  about: { '@id': `${SITE_URL}/#metro-enterprise` },
+  about: { '@id': `${SITE_URL}/#metro-developers` },
   primaryImageOfPage: {
     '@type': 'ImageObject',
     contentUrl: `${SITE_URL}/images/metro-industrial-park-entrance-dawn.jpg`,
@@ -251,7 +251,8 @@ export const propertySchema = {
   '@type': ['RealEstateAgent', 'LocalBusiness'],
   '@id': `${SITE_URL}/#metro-developers`,
   name: 'Metro Developers',
-  alternateName: ['Metro Industrial Park', 'MIP', 'Metro Developers Moraiya Changodar Ahmedabad', 'MIP Ahmedabad', 'Metro Industrial Park 1', 'MIP 1'],
+  legalName: 'Metro Enterprise',
+  alternateName: ['Metro Enterprise', 'Metro Industrial Park', 'MIP', 'Metro Developers Moraiya Changodar Ahmedabad', 'MIP Ahmedabad', 'Metro Industrial Park 1', 'MIP 1', 'Metro Values', 'Metro Arcade'],
   description:
     'Industrial sheds and warehouses for sale and lease in Moraiya, Changodar, and Ahmedabad. Unit sizes from 4,000 to 50,000 sq.ft with modern infrastructure and fast possession support.',
   url: SITE_URL,
@@ -315,8 +316,13 @@ export const propertySchema = {
       },
       {
         '@type': 'OfferCatalog',
-        name: 'Metro Industrial Park 3 — Bavla Rajoda Industrial Plots (~60,000 SQYD)',
+        name: 'Metro Industrial Park 3 — Bavla Rajoda Industrial Plots & Sheds (39 Plots & 38 Sheds)',
         url: `${SITE_URL}/metro-industrial-park-3`,
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Metro Values Logistics & Industrial Hub — NH 64, Kheda (1,10,582 sq.ft Warehouses)',
+        url: `${SITE_URL}/metro-values`,
       },
       {
         '@type': 'OfferCatalog',
@@ -376,9 +382,9 @@ export const realEstateListingSchema = {
   '@id': `${SITE_URL}/#primary-listing`,
   name: 'Industrial Sheds & Warehouses for Lease & Sale in Changodar, Ahmedabad',
   description:
-    'Factory sheds and modern warehouses for lease and outright sale in Changodar (Moraiya), Ahmedabad on NH 47. 4,000 to 50,000 sq.ft units with 30-35 ft clear height, 60 ft heavy RCC roads, 24/7 CCTV security, and 6–8% net rental yield for investors.',
+    'Factory sheds and modern warehouses for lease and outright sale in Changodar (Moraiya), Ahmedabad on NH 47. 4,000 to 50,000 sq.ft units with high clear span structure, 60 ft heavy RCC roads, 24/7 CCTV security, and 6–8% net rental yield for investors.',
   url: `${SITE_URL}/metro-industrial-park`,
-  provider: { '@id': `${SITE_URL}/#metro-enterprise` },
+  provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: changodarPostalAddress,
   geo: geoCoordinates,
   containedInPlace: changodarContainedInPlace,
@@ -399,7 +405,7 @@ export const realEstateListingSchema = {
         description: 'Competitive per sq.ft monthly/annual industrial lease rates with structured 5–10 year corporate lease agreements.',
       },
       eligibleRegion: regionalCoverage,
-      seller: { '@id': `${SITE_URL}/#metro-enterprise` },
+      seller: { '@id': `${SITE_URL}/#metro-developers` },
     },
     {
       '@type': 'Offer',
@@ -416,7 +422,7 @@ export const realEstateListingSchema = {
         description: 'Outright purchase with 100% clear NA industrial title, immediate sale deed registration, and 90-day possession.',
       },
       eligibleRegion: regionalCoverage,
-      seller: { '@id': `${SITE_URL}/#metro-enterprise` },
+      seller: { '@id': `${SITE_URL}/#metro-developers` },
     },
   ],
   floorSize: {
@@ -427,7 +433,7 @@ export const realEstateListingSchema = {
     unitText: 'square feet',
   },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: '30 to 35 ft clear height', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'High clear span structure', value: true },
     { '@type': 'LocationFeatureSpecification', name: '60 ft RCC internal roads', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24x7 water supply', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'CCTV and security guards', value: true },
@@ -503,7 +509,7 @@ export const faqSchema = {
       name: 'What amenities are available at Metro Industrial Park?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The park offers 24x7 water supply, CCTV surveillance, security guards, a dedicated weigh bridge, 60 ft internal roads, waste management, and high ceilings of 30-35 feet.',
+        text: 'The park offers 24x7 water supply, CCTV surveillance, security guards, a dedicated weigh bridge, 60 ft internal roads, waste management, and high clear-span PEB ceilings.',
       },
     },
     {
@@ -694,10 +700,10 @@ export const createArticleSchema = ({ headline, description, path, keywords = []
   inLanguage: 'en-IN',
   keywords: Array.isArray(keywords) ? keywords.join(', ') : keywords,
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  publisher: { '@id': `${SITE_URL}/#metro-enterprise` },
+  publisher: { '@id': `${SITE_URL}/#metro-developers` },
   author: {
     '@type': 'Organization',
-    '@id': `${SITE_URL}/#metro-enterprise`,
+    '@id': `${SITE_URL}/#metro-developers`,
     name: 'Metro Developers',
     url: SITE_URL,
   },
@@ -737,7 +743,7 @@ export const metroEstateSchema = {
   containedInPlace: changodarContainedInPlace,
   areaServed: regionalCoverage,
   openingHoursSpecification: openingHoursSpec,
-  parentOrganization: { '@id': `${SITE_URL}/#metro-enterprise` },
+  parentOrganization: { '@id': `${SITE_URL}/#metro-developers` },
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'Build Your Own Shed Customization', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
@@ -757,7 +763,7 @@ export const metroEstateListingSchema = {
   description:
     'Premium clear-title industrial plots at Industrial Park 2, Moraiya, Changodar, Ahmedabad. Build your customized industrial shed with Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   url: `${SITE_URL}/metro-industrial-estate`,
-  provider: { '@id': `${SITE_URL}/#metro-enterprise` },
+  provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: changodarPostalAddress,
   geo: park2GeoCoordinates,
   containedInPlace: changodarContainedInPlace,
@@ -773,7 +779,7 @@ export const metroEstateListingSchema = {
       description: 'Contact for current plot rates and custom parcel configurations.',
     },
     eligibleRegion: regionalCoverage,
-    seller: { '@id': `${SITE_URL}/#metro-enterprise` },
+    seller: { '@id': `${SITE_URL}/#metro-developers` },
   },
   floorSize: {
     '@type': 'QuantitativeValue',
@@ -864,7 +870,7 @@ export const metroPark3Schema = {
   name: 'Metro Industrial Park 3',
   alternateName: ['Industrial Park 3', 'Metro Industrial Park 3', 'MIP 3', 'MIP-3', 'MIP3', 'Metro Industrial Park 3 Bavla Rajoda Road', 'Metro Park 3 Industrial Plots', 'MIP Bavla', 'Industrial Plots in Bavla Ahmedabad'],
   description:
-    'Clear-title NA industrial plots for "Build Your Own Shed" on Bavla – Rajoda Road, Bavla, Ahmedabad. Bookings open! Features developer-executed ground filling & precision leveling (Puran - ongoing), land possession soon, LED streetlights, 24/7 gated security, 18m/12m/9m wide roads, water, drainage, and power infrastructure across 77 plots.',
+    'Clear-title NA industrial plots (39 BYOS plots) and 38 industrial sheds (#24–#47 and #59–#72) on Bavla – Rajoda Road, Bavla, Ahmedabad. Features ground leveling / Puran, LED streetlights, 24/7 gated security, 18m/12m/9m wide roads, water, drainage, and power infrastructure.',
   url: `${SITE_URL}/metro-industrial-park-3`,
   telephone: '+919824235642',
   email: 'metrodevelopers26@gmail.com',
@@ -874,10 +880,10 @@ export const metroPark3Schema = {
   containedInPlace: bavlaContainedInPlace,
   areaServed: regionalCoverage,
   openingHoursSpecification: openingHoursSpec,
-  parentOrganization: { '@id': `${SITE_URL}/#metro-enterprise` },
+  parentOrganization: { '@id': `${SITE_URL}/#metro-developers` },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Precision Ground Filling & Leveling (Puran - Ongoing)', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Bookings Open — Land Possession Soon', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Ground Leveling / Puran Infrastructure', value: true },
+    { '@type': 'LocationFeatureSpecification', name: '39 BYOS Industrial Plots & 38 Industrial Sheds (#24–#47, #59–#72)', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'LED Streetlights Across Campus', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
     { '@type': 'LocationFeatureSpecification', name: '18 Meter & 12 Meter Wide Heavy-Duty Internal Roads', value: true },
@@ -892,11 +898,11 @@ export const metroPark3ListingSchema = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateListing',
   '@id': `${SITE_URL}/#metro-park-3-listing`,
-  name: 'Industrial Plots for Sale — Metro Industrial Park 3, Bavla, Ahmedabad',
+  name: 'Industrial Plots & Sheds for Sale — Metro Industrial Park 3, Bavla, Ahmedabad',
   description:
-    '77 premium clear-title industrial plots at Metro Industrial Park 3 on Bavla – Rajoda Road, Bavla, Ahmedabad. Bookings open, land possession soon! Build your customized industrial shed or warehouse with developer-provided ground filling & precision leveling (Puran work in progress), streetlights, 24/7 security, wide roads, water, and power.',
+    '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) at Metro Industrial Park 3 on Bavla – Rajoda Road, Bavla, Ahmedabad, featuring ground leveling / Puran, streetlights, 24/7 security, wide roads, water, and power.',
   url: `${SITE_URL}/metro-industrial-park-3`,
-  provider: { '@id': `${SITE_URL}/#metro-enterprise` },
+  provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: bavlaPostalAddress,
   geo: park3GeoCoordinates,
   containedInPlace: bavlaContainedInPlace,
@@ -909,10 +915,10 @@ export const metroPark3ListingSchema = {
       '@type': 'PriceSpecification',
       priceCurrency: 'INR',
       valueAddedTaxIncluded: false,
-      description: 'Contact for current plot rates and custom parcel configurations.',
+      description: 'Contact for current plot and shed rates and custom parcel configurations.',
     },
     eligibleRegion: regionalCoverage,
-    seller: { '@id': `${SITE_URL}/#metro-enterprise` },
+    seller: { '@id': `${SITE_URL}/#metro-developers` },
   },
   floorSize: {
     '@type': 'QuantitativeValue',
@@ -922,8 +928,8 @@ export const metroPark3ListingSchema = {
     unitText: 'square feet',
   },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Ground Filling & Precision Leveling (Puran - Ongoing)', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Bookings Open — Possession Soon', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Ground Leveling / Puran Infrastructure', value: true },
+    { '@type': 'LocationFeatureSpecification', name: '39 BYOS Industrial Plots & 38 Industrial Sheds', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'LED Streetlights', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
     { '@type': 'LocationFeatureSpecification', name: '18m & 12m wide internal roads', value: true },
@@ -933,11 +939,11 @@ export const metroPark3ListingSchema = {
     { '@type': 'LocationFeatureSpecification', name: 'Clear Title with Immediate Registration', value: true },
   ],
   additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Project Type', value: 'Industrial Plots / Land' },
-    { '@type': 'PropertyValue', name: 'Concept', value: 'Build Your Own Shed' },
-    { '@type': 'PropertyValue', name: 'Total Plots', value: '77' },
+    { '@type': 'PropertyValue', name: 'Project Type', value: 'Industrial Plots & Sheds' },
+    { '@type': 'PropertyValue', name: 'Concept', value: 'Build Your Own Shed & Industrial Sheds (#24–#47, #59–#72)' },
+    { '@type': 'PropertyValue', name: 'Total Inventory', value: '39 Industrial Plots + 38 Industrial Sheds' },
     { '@type': 'PropertyValue', name: 'Total Campus Area', value: '59,508 sq.yards (approx 60,000 SQYD)' },
-    { '@type': 'PropertyValue', name: 'Plot Area Range', value: '300 to 2,876 sq.yards' },
+    { '@type': 'PropertyValue', name: 'Unit Area Range', value: '285 to 2,876 sq.yards' },
     { '@type': 'PropertyValue', name: 'Location', value: 'Bavla – Rajoda Road, Bavla, Ahmedabad' },
   ],
 };
@@ -951,7 +957,7 @@ export const metroPark3FaqSchema = {
       name: 'What is Metro Industrial Park 3 on Bavla Rajoda Road?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Metro Industrial Park 3 is a 60,000 sq.yard industrial plotting project on Bavla – Rajoda Road, Ahmedabad. It offers 77 clear-title plots to "Build Your Own Shed" with ready developer facilities including Puran (ground leveling), LED streetlights, 24/7 security, 18m wide roads, water, and power.',
+        text: 'Metro Industrial Park 3 is a ~60,000 sq.yard industrial development on Bavla – Rajoda Road, Ahmedabad. It offers 39 clear-title NA industrial plots to "Build Your Own Shed" and 38 industrial sheds (#24–#47 and #59–#72) with Puran (ground leveling), LED streetlights, 24/7 security, 18m & 12m wide roads, and water infrastructure.',
       },
     },
     {
@@ -959,7 +965,7 @@ export const metroPark3FaqSchema = {
       name: 'What does "Puran Done" mean in Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '"Puran" (Gujarati: પૂરાણ) means comprehensive soil filling, compaction, and precision grading/leveling done across all plots. The land is elevated, flat, flood-safe, and ready for immediate shed plinth and column foundation casting without unexpected site preparation expenses.',
+        text: '"Puran" (Gujarati: પૂરાણ) means comprehensive soil filling, compaction, and precision grading/leveling done across all plots. The land is elevated, flat, flood-safe, and ready for shed plinth and column foundation casting without unexpected site preparation expenses.',
       },
     },
     {
@@ -967,15 +973,15 @@ export const metroPark3FaqSchema = {
       name: 'What facilities are provided at Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Facilities include LED streetlights, 24/7 gated security with CCTV, 18-meter and 12-meter wide heavy-duty roads, dedicated industrial water supply, underground drainage, and high-tension three-phase electrical power provisions.',
+        text: 'Facilities include LED streetlights, 24/7 gated security, 18-meter and 12-meter wide heavy-duty roads, dedicated industrial water supply, and underground drainage.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What plot sizes are available at Metro Industrial Park 3?',
+      name: 'What plot and shed sizes are available at Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The estate features 77 plots ranging from 300 sq.yards up to 2,876 sq.yards across an expansive 59,508 sq.yard campus.',
+        text: 'The estate features 39 BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 285 sq.yards up to 2,876 sq.yards across an expansive 59,508 sq.yard campus.',
       },
     },
     {
@@ -1000,7 +1006,7 @@ export const metroPark1IndividualUnitsSchema = {
   '@type': 'ItemList',
   '@id': `${SITE_URL}/metro-industrial-park#individual-units`,
   name: 'Available Industrial Shed & Warehouse Units at Metro Industrial Park 1',
-  description: 'Complete listing of ready-to-move factory sheds and warehousing units with discrete structural metrics, 30–35 ft ceiling clearance, 60 ft heavy RCC internal road access, and dual lease/purchase availability.',
+  description: 'Complete listing of ready-to-move factory sheds and warehousing units with discrete structural metrics, high clear span ceiling clearance, 60 ft heavy RCC internal road access, and dual lease/purchase availability.',
   numberOfItems: 5,
   itemListElement: [
     {
@@ -1010,7 +1016,7 @@ export const metroPark1IndividualUnitsSchema = {
         '@type': ['CommercialProperty', 'RealEstateListing'],
         '@id': `${SITE_URL}/metro-industrial-park#unit-4000-sqft`,
         name: '4,000 Sq.Ft Ready Industrial Shed / Warehouse Unit',
-        description: 'Ready manufacturing and warehousing shed unit with 30-35 ft clear height, 60 ft heavy RCC road access, 24/7 CCTV surveillance, and dedicated industrial water and power.',
+        description: 'Ready manufacturing and warehousing shed unit with high clear span ceiling height, 60 ft heavy RCC road access, 24/7 CCTV surveillance, and dedicated industrial water and power.',
         url: `${SITE_URL}/metro-industrial-park`,
         floorSize: {
           '@type': 'QuantitativeValue',
@@ -1026,7 +1032,7 @@ export const metroPark1IndividualUnitsSchema = {
           minValue: 1,
         },
         amenityFeature: [
-          { '@type': 'LocationFeatureSpecification', name: '30-35 ft clear ceiling height', value: true },
+          { '@type': 'LocationFeatureSpecification', name: 'High clear span structural height', value: true },
           { '@type': 'LocationFeatureSpecification', name: '60 ft RCC road front', value: true },
           { '@type': 'LocationFeatureSpecification', name: '24/7 CCTV security & guards', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Heavy vehicle turning radius', value: true },
@@ -1076,7 +1082,7 @@ export const metroPark1IndividualUnitsSchema = {
         '@type': ['CommercialProperty', 'RealEstateListing'],
         '@id': `${SITE_URL}/metro-industrial-park#unit-8500-sqft`,
         name: '8,500 Sq.Ft Industrial Factory Shed / Mid-Size Warehouse',
-        description: 'Mid-size production shed with dedicated loading bays, 35 ft clear height, heavy machine flooring, and high-tension three-phase electrical connections.',
+        description: 'Mid-size production shed with dedicated loading bays, high clear span height, heavy machine flooring, and high-tension UGVCL industrial electrical connections.',
         url: `${SITE_URL}/metro-industrial-park`,
         floorSize: {
           '@type': 'QuantitativeValue',
@@ -1088,7 +1094,7 @@ export const metroPark1IndividualUnitsSchema = {
         geo: geoCoordinates,
         containedInPlace: changodarContainedInPlace,
         amenityFeature: [
-          { '@type': 'LocationFeatureSpecification', name: '35 ft clear ceiling height', value: true },
+          { '@type': 'LocationFeatureSpecification', name: 'High clear-span structural clearance', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Dedicated truck dock leveler space', value: true },
           { '@type': 'LocationFeatureSpecification', name: '60 ft RCC internal roads', value: true },
           { '@type': 'LocationFeatureSpecification', name: '24/7 CCTV surveillance', value: true },
@@ -1193,7 +1199,7 @@ export const metroPark1IndividualUnitsSchema = {
         '@type': ['CommercialProperty', 'RealEstateListing'],
         '@id': `${SITE_URL}/metro-industrial-park#unit-50000-sqft`,
         name: '50,000 Sq.Ft Regional Mega Logistics & Distribution Center',
-        description: 'Flagship multi-bay industrial distribution center with full trailer turnaround, dedicated weigh bridge access, 24/7 security, and clear height up to 35 feet.',
+        description: 'Flagship multi-bay industrial distribution center with full trailer turnaround, dedicated weigh bridge access, 24/7 security, and high clear-span design.',
         url: `${SITE_URL}/metro-industrial-park`,
         floorSize: {
           '@type': 'QuantitativeValue',
@@ -1345,8 +1351,8 @@ export const metroPark3IndividualUnitsSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   '@id': `${SITE_URL}/metro-industrial-park-3#individual-plots`,
-  name: 'Available Industrial Land Plots at Metro Industrial Park 3 (Bavla)',
-  description: '77 clear-title industrial plots on Bavla – Rajoda Road, Ahmedabad across ~60,000 SQYD campus. Active ground filling & precision leveling (Puran ongoing), 18m wide roads, streetlights, and 24/7 security.',
+  name: 'Available Industrial Plots & Sheds at Metro Industrial Park 3 (Bavla)',
+  description: '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) on Bavla – Rajoda Road, Ahmedabad across ~60,000 SQYD campus with ground leveling / Puran, 18m wide roads, streetlights, and 24/7 security.',
   numberOfItems: 4,
   itemListElement: [
     {
@@ -1356,7 +1362,7 @@ export const metroPark3IndividualUnitsSchema = {
         '@type': ['CommercialProperty', 'RealEstateListing'],
         '@id': `${SITE_URL}/metro-industrial-park-3#plot-300-sqyd`,
         name: '300 Sq.Yard (~2,700 Sq.Ft) Plotted Industrial Land — Bavla',
-        description: 'Compact industrial plot with ongoing soil compaction (Puran), wide access roads, clear NA title, and land possession soon.',
+        description: 'Compact industrial plot with ground leveling / Puran infrastructure, wide access roads, and clear NA title.',
         url: `${SITE_URL}/metro-industrial-park-3`,
         floorSize: {
           '@type': 'QuantitativeValue',
@@ -1463,7 +1469,7 @@ export const metroLeaseLandingPageSchema = {
   '@id': `${SITE_URL}/industrial-shed-for-lease-ahmedabad#webpage`,
   name: 'Industrial Shed for Lease in Ahmedabad & Changodar | Factory Shed on Rent',
   description:
-    'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, 30–35 ft height, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
+    'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, high clear span structure, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
   url: `${SITE_URL}/industrial-shed-for-lease-ahmedabad`,
   inLanguage: 'en-IN',
   datePublished: '2026-01-01',
@@ -1474,7 +1480,7 @@ export const metroLeaseLandingPageSchema = {
     '@id': `${SITE_URL}/industrial-shed-for-lease-ahmedabad#commercial-property`,
     name: 'Industrial Sheds & Warehouses for Lease — Metro Industrial Park 1',
     description:
-      'High-specification industrial sheds and warehouses available for corporate lease in Changodar–Moraiya, Ahmedabad. 4,000 to 50,000 sq.ft with 30-35 ft clear height, 60 ft internal RCC roads, and heavy power.',
+      'High-specification industrial sheds and warehouses available for corporate lease in Changodar–Moraiya, Ahmedabad. 4,000 to 50,000 sq.ft with high clear span structure, 60 ft internal RCC roads, and heavy power.',
     address: changodarPostalAddress,
     geo: geoCoordinates,
     hasMap: MAPS_URL,
@@ -1495,9 +1501,9 @@ export const metroLeaseLandingPageSchema = {
       unitText: 'years',
     },
     amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: '30 to 35 ft clear ceiling height', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Column-free PEB & RCC shed options', value: true },
       { '@type': 'LocationFeatureSpecification', name: '60 ft heavy RCC internal roads', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '3-Phase HT UGVCL Power Load up to 100+ KVA', value: true },
+      { '@type': 'LocationFeatureSpecification', name: '24/7 Industrial Water Supply', value: true },
       { '@type': 'LocationFeatureSpecification', name: '5 to 8 Ton/m² Laser Screed VDF Flooring', value: true },
       { '@type': 'LocationFeatureSpecification', name: '14x16 ft Motorized Rolling Shutters', value: true },
       { '@type': 'LocationFeatureSpecification', name: '100% GST Input Tax Credit Eligible', value: true },
@@ -1640,7 +1646,7 @@ export const metroValuesSchema = {
   hasMap: 'https://share.google/23if2bcrZnDjK3gty',
   areaServed: regionalCoverage,
   openingHoursSpecification: openingHoursSpec,
-  parentOrganization: { '@id': `${SITE_URL}/#metro-enterprise` },
+  parentOrganization: { '@id': `${SITE_URL}/#metro-developers` },
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'Warehouse-01 — 68,432 sq.ft with 10 ft Wide Canopy', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Warehouse-02 — 42,150 sq.ft with Surround RCC Apron', value: true },
@@ -1660,7 +1666,7 @@ export const metroValuesListingSchema = {
   description:
     'New Launch logistics and industrial warehousing hub on NH 64 (Ahmedabad–Kheda Highway) comprising Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), 2,997 sq.ft Admin Office, 290 sq.ft Cafeteria, 3,157 sq.ft Garden, front truck bays, and staff quarters.',
   url: `${SITE_URL}/metro-values`,
-  provider: { '@id': `${SITE_URL}/#metro-enterprise` },
+  provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: khedaPostalAddress,
   areaServed: regionalCoverage,
   floorSize: {
@@ -1676,7 +1682,7 @@ export const metroValuesListingSchema = {
     priceCurrency: 'INR',
     description: 'New Launch — contact for leasing and outright purchase terms on Warehouse-01 (68,432 sq.ft) & Warehouse-02 (42,150 sq.ft).',
     eligibleRegion: regionalCoverage,
-    seller: { '@id': `${SITE_URL}/#metro-enterprise` },
+    seller: { '@id': `${SITE_URL}/#metro-developers` },
   },
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'Launch Status', value: 'New Launch' },
@@ -1686,4 +1692,34 @@ export const metroValuesListingSchema = {
     { '@type': 'PropertyValue', name: 'Admin Office & Cafeteria', value: '2,997 sq.ft Office + 290 sq.ft Cafeteria' },
     { '@type': 'PropertyValue', name: 'Garden & Parking', value: '3,157 sq.ft Garden + 5 Truck Bays + Car Parking' },
   ],
+};
+
+const DEFAULT_METRO_VALUES_VIDEO_URL =
+  'https://res.cloudinary.com/iz6nhmsy/video/upload/v1796494908/VID-20261202-WA0019.mp4';
+const ENV_METRO_VALUES_VIDEO_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_METRO_VALUES_VIDEO_URL) || '';
+export const METRO_VALUES_VIDEO_SRC =
+  ENV_METRO_VALUES_VIDEO_URL || DEFAULT_METRO_VALUES_VIDEO_URL;
+export const IS_METRO_VALUES_EMBED_VIDEO =
+  /(cloudflarestream\.com|videodelivery\.net|mediadelivery\.net|youtube\.com\/embed|youtu\.be|player\.vimeo\.com)/i.test(
+    METRO_VALUES_VIDEO_SRC,
+  );
+
+export const metroValuesVideoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': `${SITE_URL}/#metro-values-tour-video`,
+  name: 'Metro-Values Logistics & Industrial Hub — 3D Walkthrough Tour',
+  description:
+    '3D walkthrough tour of Metro-Values Logistics & Industrial Hub on NH 64 (Ahmedabad–Kheda Highway), showcasing Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Admin Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), truck parking bays, and staff quarters.',
+  thumbnailUrl: [`${SITE_URL}/images/metro-values-entrance-gate-day.jpg`],
+  uploadDate: '2026-04-01T10:00:00+05:30',
+  ...(IS_METRO_VALUES_EMBED_VIDEO
+    ? { embedUrl: METRO_VALUES_VIDEO_SRC }
+    : {
+        contentUrl: METRO_VALUES_VIDEO_SRC.startsWith('http')
+          ? METRO_VALUES_VIDEO_SRC
+          : `${SITE_URL}${METRO_VALUES_VIDEO_SRC}`,
+      }),
+  publisher: { '@id': `${SITE_URL}/#metro-developers` },
 };

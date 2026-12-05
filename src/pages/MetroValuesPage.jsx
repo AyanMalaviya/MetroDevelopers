@@ -1,6 +1,6 @@
 // src/pages/MetroValuesPage.jsx
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronRight, Truck, Phone, Maximize2,
   MapPin, ArrowRight, ArrowUpRight, ExternalLink,
@@ -20,20 +20,27 @@ import 'yet-another-react-lightbox/plugins/counter.css';
 
 import { useTheme } from '../context/ThemeContext';
 import SEO from '../components/SEO/SEO';
+import { METRO_VALUES_GALLERY_SLIDES } from '../data/projectGalleries';
 import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
 import { buildProjectShareUrl, buildGalleryShareUrl } from '../utils/shareLink';
-import { metroValuesSchema, metroValuesListingSchema } from '../utils/schemas';
+import {
+  metroValuesSchema,
+  metroValuesListingSchema,
+  metroValuesVideoSchema,
+  METRO_VALUES_VIDEO_SRC,
+  IS_METRO_VALUES_EMBED_VIDEO,
+} from '../utils/schemas';
 
 const GOOGLE_LOCATION_URL = 'https://share.google/23if2bcrZnDjK3gty';
 
 const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 const SectionHeading = ({ index, kicker, title, isDark }) => {
@@ -56,10 +63,26 @@ const MetroValuesPage = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
+  const { slideNum } = useParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const slides = METRO_VALUES_GALLERY_SLIDES;
+  const isGalleryRoute = /\/gallery(\/\d+)?\/?$/.test(pathname);
+  const parsedRouteSlide = slideNum ? Number.parseInt(slideNum, 10) - 1 : 0;
+  const galleryParam = searchParams.get('gallery');
+  const slideParam = searchParams.get('slide');
+  const parsedGallerySlide = Number.parseInt(slideParam || '0', 10);
+
+  const galleryOpen = isGalleryRoute || galleryParam === '1' || galleryParam === 'true';
+  const resolvedIdx = isGalleryRoute
+    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < slides.length ? parsedRouteSlide : 0)
+    : (Number.isFinite(parsedGallerySlide) && parsedGallerySlide >= 0 && parsedGallerySlide < slides.length ? parsedGallerySlide : 0);
+  const galleryIndex = galleryOpen ? resolvedIdx : 0;
+
+  const [currentSlide, setCurrentSlide] = useState(() => (galleryOpen ? resolvedIdx : 0));
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => !galleryOpen);
   const [activeDocTab, setActiveDocTab] = useState('aerial');
 
   const whatsappMessage = encodeURIComponent(
@@ -70,105 +93,29 @@ const MetroValuesPage = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const slides = useMemo(() => [
-    {
-      src: '/images/metro-values-entrance-gate-day.jpg',
-      alt: 'Metro-Values Logistics and Industrial Hub main entrance gate with dual boom barriers and NH 64 frontage',
-      title: 'Main Entrance Gate (Day View)',
-      description: 'Dual boom-barrier security archway off NH 64, Ahmedabad–Kheda Highway.',
-    },
-    {
-      src: '/images/metro-values-entrance-gate-night.jpg',
-      alt: 'Metro-Values Logistics and Industrial Hub illuminated entrance gate at night',
-      title: 'Illuminated Entrance Gate (Night View)',
-      description: 'Perimeter & archway LED illumination for 24/7 fleet operations.',
-    },
-    {
-      src: '/images/metro-values-site-map.jpg',
-      alt: 'Official CAD site map with area specifications — Warehouse-01 68,432 sq.ft, Warehouse-02 42,150 sq.ft, Office 2,997 sq.ft, Cafeteria 290 sq.ft, Garden 3,157 sq.ft',
-      title: 'Approved Site Map & Area Schedule',
-      description: 'Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) & Garden (3,157 sq.ft).',
-    },
-    {
-      src: '/images/metro-values-aerial-site-map.jpg',
-      alt: 'Metro-Values Logistics Hub realistic aerial site map showing warehouses, freight spine road, and staff quarters',
-      title: 'Aerial Site Map View',
-      description: 'Complete master overview of dual warehouses, wide cross road, and on-campus quarters.',
-    },
-    {
-      src: '/images/metro-values-loading-docks-3d-view.jpg',
-      alt: 'Warehouse-01 with 10 ft canopy and truck loading bays along wide cross road',
-      title: 'Warehouse-01 · 68,432 SQ.FT.',
-      description: 'Linear docking frontage with 10 ft canopy area along wide cross road.',
-    },
-    {
-      src: '/images/metro-values-warehouse-rear-3d-view.jpg',
-      alt: 'Warehouse-02 42,150 sq.ft with surround RCC apron',
-      title: 'Warehouse-02 · 42,150 SQ.FT.',
-      description: 'Dual-span warehousing block (207\'-4" × 210\') with surround RCC apron.',
-    },
-    {
-      src: '/images/metro-values-office-lawn-3d-view.jpg',
-      alt: 'Office 2,997 sq.ft, Cafeteria 290 sq.ft, Garden 3,157 sq.ft and car parking area',
-      title: 'Office, Cafeteria & Garden Plaza',
-      description: '2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden & front parking.',
-    },
-    {
-      src: '/images/metro-values-quarters-campus-aerial.jpg',
-      alt: 'Aerial spine corridor looking toward North staff quarters block',
-      title: 'Campus Corridor & Quarters Aerial',
-      description: 'Wide cross road connecting warehouse loading bays to staff quarters.',
-    },
-    {
-      src: '/images/metro-values-quarters-and-warehouse.jpg',
-      alt: 'On-campus staff quarters block beside Warehouse-01',
-      title: 'Staff Quarters & Utility Block',
-      description: 'Dedicated staff accommodation rooms and pantry units.',
-    },
-    {
-      src: '/images/metro-values-quarters-campus-3d-view.jpg',
-      alt: '3D elevation of Metro Values staff quarters',
-      title: 'Staff Housing Elevation',
-      description: 'Multi-room shift staff block inside compound wall.',
-    },
-    {
-      src: '/images/metro-values-site-plan-top-view.jpg',
-      alt: 'Top-view campus plan render',
-      title: 'Top Layout Render',
-      description: 'Rendered top view of entry gate, warehouses, and quarters.',
-    },
-  ], []);
-
-  const galleryParam = searchParams.get('gallery');
-  const slideParam = searchParams.get('slide');
-  const parsedGallerySlide = Number.parseInt(slideParam || '0', 10);
-  const galleryOpen = galleryParam === '1' || galleryParam === 'true';
-  const galleryIndex = Number.isFinite(parsedGallerySlide) && parsedGallerySlide >= 0 && parsedGallerySlide < slides.length
-    ? parsedGallerySlide
-    : 0;
-
   const openGallery = useCallback((index = 0) => {
     const safeIdx = Number.isFinite(index) && index >= 0 && index < slides.length ? index : 0;
-    const next = new URLSearchParams(searchParams);
-    next.set('gallery', '1');
-    next.set('slide', String(safeIdx));
-    setSearchParams(next, { replace: true });
-  }, [slides.length, searchParams, setSearchParams]);
+    setCurrentSlide(safeIdx);
+    setIsAutoPlaying(false);
+    navigate(`/metro-values/gallery/${safeIdx + 1}`, { replace: true });
+  }, [navigate, slides.length]);
 
   const updateGallerySlide = useCallback((index) => {
     if (!galleryOpen) return;
-    const next = new URLSearchParams(searchParams);
-    next.set('gallery', '1');
-    next.set('slide', String(index));
-    setSearchParams(next, { replace: true });
-  }, [galleryOpen, searchParams, setSearchParams]);
+    setCurrentSlide(index);
+    navigate(`/metro-values/gallery/${index + 1}`, { replace: true });
+  }, [galleryOpen, navigate]);
 
   const closeGallery = useCallback(() => {
+    if (isGalleryRoute) {
+      navigate('/metro-values', { replace: true });
+      return;
+    }
     const next = new URLSearchParams(searchParams);
     next.delete('gallery');
     next.delete('slide');
     setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+  }, [isGalleryRoute, navigate, searchParams, setSearchParams]);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -225,20 +172,22 @@ const MetroValuesPage = () => {
 
   const docTabs = [
     { key: 'aerial', label: 'Aerial Site Map' },
-    { key: 'top',    label: 'Top View' },
     { key: 'tour',   label: '3D Walkthrough' },
   ];
+
+  const activeGallerySlide = galleryOpen ? slides[galleryIndex] : null;
 
   return (
     <>
       <SEO
-        title="Metro Values Logistics & Industrial Hub | New Launch on NH 64, Kheda"
-        description="New Launch: Metro-Values Logistics & Industrial Hub on NH 64 (Ahmedabad–Kheda Highway). Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), truck parking & staff quarters."
+        title={activeGallerySlide ? `${activeGallerySlide.title} | Metro Values Logistics Hub` : 'Metro Values Logistics & Industrial Hub | New Launch on NH 64, Kheda'}
+        description={activeGallerySlide?.description || 'New Launch: Metro-Values Logistics & Industrial Hub on NH 64 (Ahmedabad–Kheda Highway). Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), truck parking & staff quarters.'}
         keywords="metro values logistics hub, metro values industrial hub, 68432 sqft warehouse ahmedabad kheda, 42150 sqft warehouse nh 64, logistics hub kheda, metro developers new launch"
         canonical="/metro-values"
-        ogImage="/images/metro-values-site-map.jpg"
-        ogImageAlt="Metro-Values Logistics Hub Official Site Map with Area Specifications"
-        schema={[metroValuesSchema, metroValuesListingSchema]}
+        ogUrl={isGalleryRoute ? pathname : '/metro-values'}
+        ogImage={activeGallerySlide?.src || '/images/metro-values-site-map.jpg'}
+        ogImageAlt={activeGallerySlide?.alt || 'Metro-Values Logistics Hub Official Site Map with Area Specifications'}
+        schema={[metroValuesSchema, metroValuesListingSchema, metroValuesVideoSchema]}
       />
 
       <div className={`min-h-screen ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}>
@@ -375,9 +324,9 @@ const MetroValuesPage = () => {
                     <span className={t.textMuted}>MVH — 01 · Logistics &amp; Industrial Hub</span>
                   </div>
 
-                  <h1 className={`text-3xl sm:text-5xl font-bold tracking-tight leading-[1.12] mb-2 ${t.textMain}`}>
+                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-2 ${t.textMain}`}>
                     Metro{' '}
-                    <span className="font-calligraphy font-normal text-[1.22em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
+                    <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block pr-2 -mr-1">
                       Values
                     </span>
                     <span className="text-brand-red">.</span>
@@ -539,11 +488,11 @@ const MetroValuesPage = () => {
                   </div>
                 </div>
 
-                {/* 03. Aerial Map, Top Render & 3D Walkthrough Video */}
+                {/* 03. Aerial Map & 3D Walkthrough Video */}
                 <div>
                   <SectionHeading
                     index="03"
-                    kicker="3D Renders & Tour"
+                    kicker="Aerial View & 3D Tour"
                     title={
                       <>
                         Visual{' '}
@@ -576,23 +525,38 @@ const MetroValuesPage = () => {
                     <div className={`border ${t.border} ${t.bgSurface}`}>
                       <div className={`px-4 sm:px-5 py-3 border-b ${t.border} flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em]`}>
                         <span className={t.textMuted}>Metro-Values 3D Flythrough</span>
-                        <span className="text-brand-red font-semibold">MP4 Video</span>
+                        <span className="text-brand-red font-semibold">
+                          {IS_METRO_VALUES_EMBED_VIDEO ? 'Cloud Stream' : 'HD Video'}
+                        </span>
                       </div>
                       <div className="bg-black">
-                        <video
-                          controls
-                          preload="metadata"
-                          playsInline
-                          poster="/images/metro-values-entrance-gate-day.jpg"
-                          className="w-full max-h-[480px] object-contain"
-                        >
-                          <source src="/images/metro-values-3d-flythrough-tour.mp4" type="video/mp4" />
-                        </video>
+                        {IS_METRO_VALUES_EMBED_VIDEO ? (
+                          <div className="relative w-full aspect-video max-h-[480px]">
+                            <iframe
+                              src={METRO_VALUES_VIDEO_SRC}
+                              title="Metro-Values Logistics & Industrial Hub 3D Walkthrough"
+                              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+                              allowFullScreen
+                              loading="lazy"
+                              className="w-full h-full border-0"
+                            />
+                          </div>
+                        ) : (
+                          <video
+                            controls
+                            preload="metadata"
+                            playsInline
+                            poster="/images/metro-values-entrance-gate-day.jpg"
+                            className="w-full max-h-[480px] object-contain"
+                          >
+                            <source src={METRO_VALUES_VIDEO_SRC} type="video/mp4" />
+                          </video>
+                        )}
                       </div>
                     </div>
                   ) : (
                     (() => {
-                      const targetSlide = activeDocTab === 'aerial' ? 3 : 10;
+                      const targetSlide = 3;
                       const img = slides[targetSlide];
                       return (
                         <div className={`border ${t.border} ${t.bgSurface}`}>
@@ -647,7 +611,7 @@ const MetroValuesPage = () => {
                           </dt>
                           <dd className={`font-semibold text-right tabular-nums ${
                             spec.label === 'Launch Status'
-                              ? 'text-emerald-500'
+                              ? isDark ? 'text-emerald-400' : 'text-emerald-700'
                               : t.textMain
                           }`}>
                             {spec.value}

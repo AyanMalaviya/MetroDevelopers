@@ -26,11 +26,11 @@ const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
   bgSubtle:  isDark ? 'bg-[#18181C]' : 'bg-[#F1F3F5]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 /* ─── About Us: Core Developer Pillars ─── */
@@ -55,21 +55,21 @@ const whyChoosePillars = [
     icon: <Building2 size={18} aria-hidden="true" />,
     title: 'Heavy Industrial Specifications',
     accentClass: 'text-brand-red',
-    desc: '30–35 ft clear ceiling sheds, 60 ft / 18m / 12m heavy RCC internal roads, laser-screed VDF flooring, and on-site weighbridge support.',
+    desc: 'Heavy PEB & custom RCC industrial sheds, 60 ft / 18m / 12m heavy RCC internal roads, laser-screed VDF flooring, and on-site weighbridge support.',
   },
   {
     code: 'CORE 03',
     icon: <Layers size={18} aria-hidden="true" />,
     title: 'Levelled Puran & Flexible Plotting',
     accentClass: 'text-brand-red',
-    desc: 'Park 2 & Park 3 provide pre-leveled Puran ground and flexible 300–2,876 sq.yd NA plots where owners can merge parcels or build immediately.',
+    desc: 'Park 2 & Park 3 provide pre-leveled Puran ground and flexible NA plots & ready sheds across Moraiya and Bavla.',
   },
   {
     code: 'CORE 04',
     icon: <ShieldCheck size={18} aria-hidden="true" />,
     title: '24/7 Security & Park Infrastructure',
     accentClass: 'text-brand-red',
-    desc: 'Dual boom-barrier manned gates, HD CCTV surveillance, perimeter compound walls, LED street lighting, water supply, and 3-phase power readiness.',
+    desc: 'Dual boom-barrier manned gates, HD CCTV surveillance, perimeter compound walls, LED street lighting, and 24/7 industrial water supply.',
   },
   {
     code: 'CORE 05',
@@ -101,6 +101,10 @@ const FALLBACK_ACTIVE_SALES = {
   park2SoldSqYd: 10852,
   park3Sold: 2,
   park3Total: 77,
+  park3PlotsSold: 2,
+  park3PlotsTotal: 39,
+  park3ShedsSold: 0,
+  park3ShedsTotal: 38,
   park3SoldSqYd: 2781,
 };
 
@@ -261,12 +265,16 @@ export default function WhyChooseUsPage() {
 
   const park3Sold = p3?.loaded && p3?.sold != null ? p3.sold : FALLBACK_ACTIVE_SALES.park3Sold;
   const park3Total = p3?.total || FALLBACK_ACTIVE_SALES.park3Total;
+  const park3PlotsSold = p3?.loaded && p3?.plotsSold != null ? p3.plotsSold : FALLBACK_ACTIVE_SALES.park3PlotsSold;
+  const park3PlotsTotal = p3?.plotsTotal || FALLBACK_ACTIVE_SALES.park3PlotsTotal;
+  const park3ShedsSold = p3?.loaded && p3?.shedsSold != null ? p3.shedsSold : FALLBACK_ACTIVE_SALES.park3ShedsSold;
+  const park3ShedsTotal = p3?.shedsTotal || FALLBACK_ACTIVE_SALES.park3ShedsTotal;
   const park3SoldSqYd = p3?.loaded && p3?.soldSqYd != null ? p3.soldSqYd : FALLBACK_ACTIVE_SALES.park3SoldSqYd;
 
   const activeSoldSqYd = park1SoldSqYd + park2SoldSqYd + park3SoldSqYd;
   const totalDeliveredSqYdK = Math.round((PRIOR_DELIVERED_SQYD + activeSoldSqYd) / 1000);
-  const totalShedsBuiltAndSold = PRIOR_SHEDS_BUILT_SOLD + park1Sold;
-  const totalByosPlotsSold = park2Sold + park3Sold;
+  const totalShedsBuiltAndSold = PRIOR_SHEDS_BUILT_SOLD + park1Sold + park3ShedsSold;
+  const totalByosPlotsSold = park2Sold + park3PlotsSold;
   const yearsSinceStart = Math.max(1, new Date().getFullYear() - COMPANY_START_YEAR);
 
   const stats = useMemo(() => [
@@ -282,14 +290,14 @@ export default function WhyChooseUsPage() {
       countEnd: totalShedsBuiltAndSold,
       suffix: '+',
       label: 'Sheds Built & Sold',
-      note: `${PRIOR_SHEDS_BUILT_SOLD} prior + ${park1Sold}/${park1Total} at MIP 1`,
+      note: `${PRIOR_SHEDS_BUILT_SOLD} prior + ${park1Sold}/${park1Total} MIP 1 + ${park3ShedsSold}/${park3ShedsTotal} MIP 3`,
     },
     {
       index: '03',
       countEnd: totalByosPlotsSold,
       suffix: '',
       label: 'BYOS Industrial Plots Sold',
-      note: `MIP 2 (${park2Sold}/${park2Total}) + MIP 3 (${park3Sold}/${park3Total})`,
+      note: `MIP 2 (${park2Sold}/${park2Total}) + MIP 3 (${park3PlotsSold}/${park3PlotsTotal})`,
     },
     {
       index: '04',
@@ -311,11 +319,13 @@ export default function WhyChooseUsPage() {
     totalShedsBuiltAndSold,
     park1Sold,
     park1Total,
+    park3ShedsSold,
+    park3ShedsTotal,
     totalByosPlotsSold,
     park2Sold,
     park2Total,
-    park3Sold,
-    park3Total,
+    park3PlotsSold,
+    park3PlotsTotal,
     yearsSinceStart,
   ]);
 
@@ -339,15 +349,15 @@ export default function WhyChooseUsPage() {
       to: '/metro-industrial-estate',
     },
     {
-      code: 'MIP 03 · BYOS PLOTS',
+      code: 'MIP 03 · PLOTS & SHEDS',
       name: 'Industrial Park 3',
-      location: 'Bavla – Rajoda Rd · NA Plots',
-      metric: `${park3Sold} / ${park3Total} BYOS Plots Sold`,
+      location: 'Bavla – Rajoda Rd · 39 Plots + 38 Sheds',
+      metric: `${park3Sold} / ${park3Total} Units Sold (${park3PlotsSold}P · ${park3ShedsSold}S)`,
       area: `${Math.round(park3SoldSqYd).toLocaleString('en-IN')} sq.yd sold`,
-      status: 'BYOS Plotting',
+      status: 'Mixed Plots & Sheds',
       to: '/metro-industrial-park-3',
     },
-  ], [park1Sold, park1Total, park1SoldSqYd, park2Sold, park2Total, park2SoldSqYd, park3Sold, park3Total, park3SoldSqYd]);
+  ], [park1Sold, park1Total, park1SoldSqYd, park2Sold, park2Total, park2SoldSqYd, park3Sold, park3Total, park3PlotsSold, park3ShedsSold, park3SoldSqYd]);
 
   const ledgerRef = useRef(null);
   const statsRef  = useRef(null);
@@ -442,7 +452,7 @@ export default function WhyChooseUsPage() {
 
                 <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-4 ${t.textMain}`}>
                   Why Choose{' '}
-                  <span className="font-calligraphy font-normal text-[1.24em] tracking-normal text-brand-red inline-block">
+                  <span className="font-serif-editorial italic font-normal text-[1.16em] text-brand-red inline-block pr-1.5">
                     Metro
                   </span>{' '}
                   Developers.
@@ -504,7 +514,7 @@ export default function WhyChooseUsPage() {
                     <strong className={t.textMain}>Metro Enterprise</strong>) specializes exclusively in purpose-built industrial infrastructure, factory sheds, commercial hubs, and clear-title NA plotting across Greater Ahmedabad&apos;s prime growth belts.
                   </p>
                   <p>
-                    Founded in <strong className={t.textMain}>2021</strong>, we progressed from <strong className={t.textMain}>30,000+ sq.yd</strong> and <strong className={t.textMain}>43 earlier sheds</strong> into active campuses spanning <strong className={t.textMain}>Park 1</strong> (63 ready sheds), <strong className={t.textMain}>Park 2</strong> (23 BYOS plots), <strong className={t.textMain}>Park 3</strong> (77 BYOS plots on Bavla–Rajoda Road), <strong className={t.textMain}>Metro Arcade</strong>, and our newest launch <strong className={t.textMain}>Metro Values Logistics Hub</strong> on NH 64.
+                    Founded in <strong className={t.textMain}>2021</strong>, we progressed from <strong className={t.textMain}>30,000+ sq.yd</strong> and <strong className={t.textMain}>43 earlier sheds</strong> into active campuses spanning <strong className={t.textMain}>Park 1</strong> (63 ready sheds), <strong className={t.textMain}>Park 2</strong> (23 BYOS plots), <strong className={t.textMain}>Park 3</strong> (39 BYOS plots &amp; 38 industrial sheds on Bavla–Rajoda Road), <strong className={t.textMain}>Metro Arcade</strong>, and our newest launch <strong className={t.textMain}>Metro Values Logistics Hub</strong> on NH 64.
                   </p>
                 </div>
               </div>
@@ -548,7 +558,7 @@ export default function WhyChooseUsPage() {
                 </div>
                 <h2 className={`text-3xl sm:text-5xl font-bold tracking-tight ${t.textMain}`}>
                   The{' '}
-                  <span className="font-calligraphy font-normal text-[1.22em] text-brand-red inline-block">
+                  <span className="font-serif-editorial italic font-normal text-[1.16em] text-brand-red inline-block pr-1.5">
                     Metro
                   </span>{' '}
                   Standard
@@ -661,7 +671,7 @@ export default function WhyChooseUsPage() {
                   <div>
                     <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] mb-3">
                       <span className="text-brand-red font-bold">{campus.code}</span>
-                      <span className="text-emerald-500 font-semibold">{campus.status}</span>
+                      <span className={`font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>{campus.status}</span>
                     </div>
                     <h3 className={`text-lg font-bold tracking-tight mb-1 group-hover:text-brand-red transition-colors ${t.textMain}`}>
                       {campus.name}
@@ -969,7 +979,7 @@ export default function WhyChooseUsPage() {
                 </div>
                 <h2 className={`text-2xl sm:text-4xl font-bold tracking-tight ${t.textMain}`}>
                   Ready to build or invest in{' '}
-                  <span className="font-calligraphy font-normal text-[1.22em] text-brand-red inline-block">
+                  <span className="font-serif-editorial italic font-normal text-[1.16em] text-brand-red inline-block pr-1.5">
                     Ahmedabad
                   </span>
                   ?

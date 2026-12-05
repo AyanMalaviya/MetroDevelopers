@@ -35,10 +35,10 @@ const MobileTabBar = () => {
   const bgHeader  = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
   const bgHover   = isDark ? 'active:bg-[#17171B]' : 'active:bg-[#E7E4DC]';
   const hoverItem = isDark ? 'hover:bg-[#18181C]' : 'hover:bg-gray-50';
-  const border    = isDark ? 'border-white/[0.12]' : 'border-black/[0.12]';
-  const divide    = isDark ? 'divide-white/[0.1]' : 'divide-black/[0.1]';
+  const border    = isDark ? 'border-white/[0.14]' : 'border-gray-300';
+  const divide    = isDark ? 'divide-white/[0.12]' : 'divide-gray-200';
   const textMain  = isDark ? 'text-[#F5F4F0]' : 'text-[#121214]';
-  const textMuted = isDark ? 'text-[#8E8E98]' : 'text-[#5C5B56]';
+  const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   const sideTabClass = ({ isActive }) =>
     `relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 transition-colors select-none ${bgHover} ${

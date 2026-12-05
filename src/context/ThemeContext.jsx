@@ -95,7 +95,10 @@ export const ThemeProvider = ({ children }) => {
     setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
   }, []);
 
-  const contextValue = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
+  const contextValue = useMemo(
+    () => ({ theme, isDark: theme === 'dark', toggleTheme }),
+    [theme, toggleTheme]
+  );
 
   return (
     <ThemeContext.Provider value={contextValue}>

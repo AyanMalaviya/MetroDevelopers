@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     question: 'What amenities are available?',
-    answer: 'The park offers 24x7 water supply, CCTV surveillance, security guards, a dedicated weigh bridge, 60ft internal roads, waste management system, and high ceilings of 30–35 feet.',
+    answer: 'The park offers 24x7 water supply, CCTV surveillance, security guards, a dedicated weigh bridge, 60ft internal roads, and an integrated waste management system.',
   },
   {
     question: 'Do you sell plots of land at Metro Industrial Park?',

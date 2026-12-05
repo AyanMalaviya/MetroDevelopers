@@ -1,8 +1,17 @@
 // src/data/park3PlotsData.js
-// Metro Industrial Park 3 — Bavla Rajoda Road (77 Plots)
+// Metro Industrial Park 3 — Bavla Rajoda Road (77 Units: 39 Industrial Plots + 38 Industrial Sheds)
+// Units 24–47 (24 units) and 59–72 (14 units) are Industrial Sheds; remaining 39 units are BYOS Industrial Plots.
 // Data extracted from official architectural schedule drawings (Tables 1 & 2)
 
-export const park3Plots = [
+export const isPark3Shed = (id) => {
+  const n = Number.parseInt(String(id), 10);
+  return (n >= 24 && n <= 47) || (n >= 59 && n <= 72);
+};
+
+export const PARK3_SHED_COUNT = 38;
+export const PARK3_PLOT_COUNT = 39;
+
+const rawPark3Units = [
   { id: '1',  carpetSqmt: 1841.84, superPct: '23.39%', totalSqmt: 2404.41, area: '2876 YD', status: 'available' },
   { id: '2',  carpetSqmt: 890.16,  superPct: '23.39%', totalSqmt: 1162.05, area: '1390 YD', status: 'available' },
   { id: '3',  carpetSqmt: 890.16,  superPct: '23.39%', totalSqmt: 1162.05, area: '1390 YD', status: 'available' },
@@ -82,6 +91,11 @@ export const park3Plots = [
   { id: '77', carpetSqmt: 747.69,  superPct: '23.39%', totalSqmt: 976.08,  area: '1167 YD', status: 'available' },
 ];
 
+export const park3Plots = rawPark3Units.map((unit) => ({
+  ...unit,
+  unitType: isPark3Shed(unit.id) ? 'shed' : 'plot',
+}));
+
 export const getPark3PlotMap = () => {
   const map = {};
   park3Plots.forEach((p) => {
@@ -89,6 +103,7 @@ export const getPark3PlotMap = () => {
       status: p.status,
       area: p.area,
       totalSqmt: p.totalSqmt,
+      unitType: p.unitType,
     };
   });
   return map;

@@ -25,9 +25,9 @@ const featuresData = [
       </>
     ),
     description:
-      'Built for heavy manufacturing and warehousing with 30–35 ft height.',
+      'Built for heavy manufacturing and warehousing with clear-span bay engineering.',
     details: [
-      '30–35 ft ceiling clearance',
+      'Column-free PEB bays',
       'Heavy industrial load flooring',
       'PEB & RCC options',
     ],
@@ -45,7 +45,7 @@ const featuresData = [
     icon: <Truck size={17} aria-hidden="true" />,
     title: (
       <>
-        Strategic <span className="font-calligraphy font-normal text-[1.18em] text-amber-500 inline-block">Location</span>
+        Strategic <span className="font-serif-editorial italic font-normal text-amber-500 inline-block pr-1">Location</span>
       </>
     ),
     description:
@@ -117,7 +117,7 @@ const featuresData = [
     icon: <Droplets size={17} aria-hidden="true" />,
     title: (
       <>
-        24/7 Water <span className="font-calligraphy font-normal text-[1.18em] text-cyan-500 inline-block">Supply</span>
+        24/7 Water <span className="font-serif-editorial italic font-normal text-cyan-500 inline-block pr-1">Supply</span>
       </>
     ),
     description:

@@ -26,11 +26,11 @@ const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
   bgSubtle:  isDark ? 'bg-[#18181C]' : 'bg-[#F1F3F5]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 /* ── Editorial Section Heading ── */
@@ -134,8 +134,8 @@ const MetroIndustrialEstate = () => {
     {
       code: 'INFRA 03',
       icon: <Layers size={18} aria-hidden="true" />,
-      title: 'Puran (Soil Filling & Leveling)',
-      description: 'Soil filling and leveling done. Ready to build.',
+      title: 'Leveling / Puran Completed',
+      description: 'Soil filling and precision ground leveling completed. Ready to build.',
     },
     {
       code: 'INFRA 04',
@@ -155,6 +155,7 @@ const MetroIndustrialEstate = () => {
     { label: 'Location',       value: 'Opp. Park 1, Moraiya' },
     { label: 'Concept',        value: 'Build Your Own Shed' },
     { label: 'Title Status',   value: '100% Clear NA Industrial' },
+    { label: 'Ground Work',    value: 'Leveling / Puran Completed' },
     { label: 'Plot Merging',   value: 'Contiguous Plots Eligible' },
     { label: 'Bank Finance',   value: 'Major Banks Approved' },
     { label: 'Status',         value: 'Bookings Open' },
@@ -167,8 +168,8 @@ const MetroIndustrialEstate = () => {
         description="Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad to Build Your Own Shed. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security."
         canonical="/metro-industrial-estate"
         keywords="industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, build your own shed ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2, industrial land changodar ahmedabad, industrial plots near nh 47"
-        ogImage="/images/metro-industrial-park-2-site-plan.jpg"
-        ogImageAlt="Industrial Park 2 Site Plan Changodar Moraiya Ahmedabad"
+        ogImage="/images/metro-industrial-park-2-byos-aerial.jpg"
+        ogImageAlt="Metro Industrial Park 2 BYOS plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad"
         schema={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, metroEstateFaqSchema]}
       />
 
@@ -180,7 +181,7 @@ const MetroIndustrialEstate = () => {
           <div className="relative overflow-hidden h-[44svh] sm:h-[56svh] lg:h-[66svh] bg-black">
             <img
               src="/images/metro-industrial-park-2-byos-aerial.jpg"
-              alt="Metro Industrial Park 2 build-your-own-shed NA plots aerial view in Moraiya, Changodar"
+              alt="Metro Industrial Park 2 build-your-own-shed NA plots aerial concept visual (AI-generated image) in Moraiya, Changodar"
               width={1200}
               height={896}
               loading="eager"
@@ -212,6 +213,16 @@ const MetroIndustrialEstate = () => {
                 </span>
               </div>
             </div>
+
+            {/* AI-Generated Visual Notice */}
+            <div className="absolute bottom-3 right-4 z-10 pointer-events-none">
+              <span
+                data-ai-badge
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em]"
+              >
+                AI-Generated Image · Illustrative Concept
+              </span>
+            </div>
           </div>
 
           {/* ── Architect's Title Block ── */}
@@ -235,9 +246,9 @@ const MetroIndustrialEstate = () => {
                     <ExternalLink size={11} aria-hidden="true" />
                   </a>
 
-                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.15] ${t.textMain}`}>
+                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] ${t.textMain}`}>
                     Metro{' '}
-                    <span className="font-serif-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
+                    <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block pr-2 -mr-1">
                       Industrial
                     </span>{' '}
                     Park 2<span className="text-brand-red">.</span>
@@ -476,7 +487,9 @@ const MetroIndustrialEstate = () => {
                             {spec.label}
                           </dt>
                           <dd className={`font-semibold text-right tabular-nums ${
-                            spec.label === 'Status' ? 'text-emerald-500' : t.textMain
+                            spec.label === 'Status'
+                              ? isDark ? 'text-emerald-400' : 'text-emerald-700'
+                              : t.textMain
                           }`}>
                             {spec.value}
                           </dd>

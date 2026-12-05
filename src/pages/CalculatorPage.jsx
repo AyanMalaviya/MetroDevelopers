@@ -34,11 +34,11 @@ const CALCULATOR_SCHEMA = {
 const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 /* ─── Hoisted Architectural Modal ─── */
@@ -128,6 +128,7 @@ const Calculator = () => {
         title="Industrial Shed ROI Calculator for Moraiya, Changodar, Ahmedabad"
         description="Calculate ROI, rental yield, and estimated returns for industrial sheds and warehouses in Moraiya, Changodar, and Ahmedabad."
         canonical="/calculator"
+        ogImage="/images/warehouse-unit-lease-changodar-ahmedabad.jpg"
         ogImageAlt="Industrial shed ROI calculator for Moraiya Changodar Ahmedabad"
         structuredData={[propertySchema, CALCULATOR_SCHEMA]}
       />
@@ -251,7 +252,7 @@ const Calculator = () => {
 
                 <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-4 ${t.textMain}`}>
                   Property{' '}
-                  <span className="font-calligraphy font-normal text-[1.25em] tracking-normal text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
+                  <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block pr-2 -mr-1">
                     Calculator
                   </span>
                   <span className="text-brand-red">.</span>

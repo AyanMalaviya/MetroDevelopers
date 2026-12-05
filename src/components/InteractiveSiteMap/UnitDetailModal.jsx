@@ -47,11 +47,11 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
     navigate('/calculator', { state: { prefillUnit: calculatorPrefill } });
   };
 
-  const border = isDark ? 'border-white/[0.12]' : 'border-gray-200';
+  const border = isDark ? 'border-white/[0.14]' : 'border-gray-300';
   const bgModal = isDark ? 'bg-[#121215]' : 'bg-white';
   const bgSub = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
-  const textMain = isDark ? 'text-white' : 'text-gray-900';
-  const textMuted = isDark ? 'text-gray-400' : 'text-gray-500';
+  const textMain = isDark ? 'text-white' : 'text-gray-950';
+  const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   return createPortal(
     <AnimatePresence>
@@ -74,6 +74,8 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.2 }}
           onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
           className={`w-full sm:max-w-[430px] sm:rounded-2xl rounded-t-2xl max-h-[90svh] overflow-y-auto shadow-2xl border ${border} ${bgModal}`}
         >
           {/* Header */}

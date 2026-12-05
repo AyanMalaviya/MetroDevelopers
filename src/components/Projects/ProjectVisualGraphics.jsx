@@ -6,11 +6,11 @@ import { park3Plots } from '../../data/park3PlotsData';
 const getVisualTokens = (isDark) => ({
   bgPage: isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
-  border: isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide: isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain: isDark ? 'text-white' : 'text-gray-900',
-  textBody: isDark ? 'text-gray-300' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border: isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide: isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain: isDark ? 'text-white' : 'text-gray-950',
+  textBody: isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 export const Park1ShedDiagram = ({ isDark = false }) => {
@@ -24,12 +24,12 @@ export const Park1ShedDiagram = ({ isDark = false }) => {
   ];
 
   const structuralSpecs = [
-    '30–35 ft Clear Eaves',
-    '38 ft Center Ridge',
     '14 × 16 ft Motorized Shutters',
     '5–8 Ton/m² VDF Floor',
     '60 ft Heavy RCC Road',
-    '3-Phase HT UGVCL Power',
+    '24/7 CCTV Gate Security',
+    '24/7 Industrial Water',
+    'On-Site Weighbridge',
   ];
 
   return (
@@ -140,8 +140,8 @@ export const ParkPlotSchematic = ({ variant = 'park2', isDark = false }) => {
       ]
     : [
         { value: '59,508', unit: 'SQ.YD (~12.3 AC)', label: 'Total Campus Land' },
-        { value: '77', unit: 'PLOTTED UNITS', label: 'Total Parcels' },
-        { value: '300 – 2,876', unit: 'SQ.YD RANGE', label: 'Multi-Scale Plots', accent: true },
+        { value: '39 + 38', unit: 'PLOTS + SHEDS', label: '77 Total Units' },
+        { value: '300 – 2,876', unit: 'SQ.YD RANGE', label: 'Plots & Sheds (#24–47, 59–72)', accent: true },
         { value: '18m & 12m', unit: 'HEAVY RCC', label: 'Trailer Road Spine' },
       ];
 

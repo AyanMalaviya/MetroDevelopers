@@ -2,9 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.metrodevelopers.co.in/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
+      <image:title>Metro Developers — Industrial Parks &amp; Logistics Hubs in Gujarat</image:title>
+      <image:caption>Metro Developers flagship industrial entrance across Moraiya, Changodar, Bavla, and Kheda.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
       <image:title>Metro Industrial Park Aerial Site View</image:title>
@@ -18,70 +23,206 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-park</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Metro Industrial Park 1 (MIP 1) Industrial Sheds</image:title>
-      <image:caption>Warehouse and industrial units in Changodar, Ahmedabad.</image:caption>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
+      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
+      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
+      <image:title>Metro Industrial Park Office</image:title>
+      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-park-3</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-byos-aerial.jpg</image:loc>
+      <image:title>MIP 3 Campus Aerial Concept View</image:title>
+      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 BYOS plots &amp; 38 sheds) on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent BYOS industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
-      <image:title>Metro Industrial Park 3 (MIP 3) Plots Bavla Rajoda Road</image:title>
+      <image:title>Metro Industrial Park 3 (MIP 3) Master Site Plan — 39 Plots &amp; 38 Sheds</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>Metro Industrial Park 3 Area Schedule Table 1 (Units 1–39)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>Metro Industrial Park 3 Area Schedule Table 2 (Units 40–77)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-estate</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park 2 (MIP 2) Plots Moraiya Changodar</image:title>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-byos-aerial.jpg</image:loc>
+      <image:title>Metro Industrial Park 2 (MIP 2) Plots Aerial Concept Visual (AI-Generated Image)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:title>Metro Industrial Park 2 (MIP 2) Plots Site Plan Moraiya Changodar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>Metro Industrial Park 2 (MIP 2) Area Details Table</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-arcade</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/arcade-top.jpeg</image:loc>
-      <image:title>Metro Arcade Commercial Project</image:title>
+      <image:title>Metro Arcade</image:title>
+      <image:caption>Modern commercial arcade on main road, Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/arcade-shops.jpeg</image:loc>
+      <image:title>Commercial Units</image:title>
+      <image:caption>Prime retail and office spaces with personal parking</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-values</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
-      <image:title>Metro-Values Logistics Hub Official Site Map — 68,432 &amp; 42,150 sq.ft Warehouses</image:title>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-entrance-gate-day.jpg</image:loc>
+      <image:title>Main Entrance Gate (Day View)</image:title>
+      <image:caption>Dual boom-barrier security archway off NH 64, Ahmedabad–Kheda Highway.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-entrance-gate-day.jpg</image:loc>
-      <image:title>Metro-Values Logistics &amp; Industrial Hub Entrance Gate on NH 64</image:title>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-entrance-gate-night.jpg</image:loc>
+      <image:title>Illuminated Entrance Gate (Night View)</image:title>
+      <image:caption>Perimeter &amp; archway LED illumination for 24/7 fleet operations.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
+      <image:title>Approved Site Map &amp; Area Schedule</image:title>
+      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
-      <image:title>Metro-Values Logistics &amp; Industrial Hub Aerial Site Map</image:title>
+      <image:title>Aerial Site Map View</image:title>
+      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-loading-docks-3d-view.jpg</image:loc>
-      <image:title>Metro-Values Warehouse-01 &amp; Truck Loading Bays</image:title>
+      <image:title>Warehouse-01 · 68,432 SQ.FT.</image:title>
+      <image:caption>Linear docking frontage with 10 ft canopy area along wide cross road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-warehouse-rear-3d-view.jpg</image:loc>
+      <image:title>Warehouse-02 · 42,150 SQ.FT.</image:title>
+      <image:caption>Dual-span warehousing block (207&apos;-4&quot; × 210&apos;) with surround RCC apron.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
+      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
+      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-campus-aerial.jpg</image:loc>
+      <image:title>Campus Corridor &amp; Quarters Aerial</image:title>
+      <image:caption>Wide cross road connecting warehouse loading bays to staff quarters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-and-warehouse.jpg</image:loc>
+      <image:title>Staff Quarters &amp; Utility Block</image:title>
+      <image:caption>Dedicated staff accommodation rooms and pantry units.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-campus-3d-view.jpg</image:loc>
+      <image:title>Staff Housing Elevation</image:title>
+      <image:caption>Multi-room shift staff block inside compound wall.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-plan-top-view.jpg</image:loc>
+      <image:title>Top Layout Render</image:title>
+      <image:caption>Rendered top view of entry gate, warehouses, and quarters.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/contact</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -91,13 +232,13 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/calculator</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/why-choose-us</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -107,7 +248,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/site-map</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -117,7 +258,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-lease-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -127,7 +268,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-moraiya</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -137,7 +278,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-changodar</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -147,7 +288,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/warehouses-in-changodar</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -157,7 +298,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-near-sarkhej-bavla-highway</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -167,7 +308,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -177,7 +318,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-rent-changodar</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -187,7 +328,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-sale-changodar</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -197,7 +338,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/godown-for-rent-changodar</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -207,7 +348,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-park-near-sanand</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -217,7 +358,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/investment-in-real-estate-in-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -227,7 +368,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-plots-in-bavla</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -237,7 +378,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-land-for-sale-bavla</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -247,7 +388,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/warehouse-for-rent-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -257,7 +398,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-rent-moraiya</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -267,7 +408,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/factory-shed-for-rent-changodar</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -277,7 +418,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/warehouse-for-sale-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -287,7 +428,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-sale-moraiya</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -297,7 +438,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-property-investment-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -307,7 +448,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/changodar/industrial-shed-for-lease</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -317,7 +458,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/changodar/industrial-shed-for-sale</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -327,7 +468,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/changodar/industrial-plots-for-sale</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -337,7 +478,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/bavla/industrial-plots-for-sale</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -347,7 +488,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/ahmedabad/warehouse-for-lease</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -357,7 +498,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/ahmedabad/factory-space-for-rent</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -367,7 +508,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/ahmedabad/industrial-plots-for-sale</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -377,7 +518,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/gst-input-credit-industrial-tenants-gujarat</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -387,7 +528,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/warehousing-yield-cagr-gujarat</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -397,7 +538,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/industrial-property-due-diligence-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -407,7 +548,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>

@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What amenities are included?',
-    a: '24×7 water, CCTV, security guards, weigh bridge, 60 ft RCC roads, 30–35 ft ceiling clearance.',
+    a: '24×7 water, CCTV, security guards, weigh bridge, and 60 ft heavy RCC internal roads.',
   },
   {
     q: 'Can I buy land to build my own shed?',
@@ -40,7 +40,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Where is Metro Industrial Park 3 and what are its features?',
-    a: 'Industrial Park 3 is located on Bavla – Rajoda Road, Ahmedabad. It features 77 industrial plots to "Build Your Own Shed" with bookings open, land possession soon, Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+    a: 'Industrial Park 3 is located on Bavla – Rajoda Road, Ahmedabad. It features 39 BYOS industrial plots and 38 industrial sheds (#24–#47 & #59–#72) with bookings open, Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   },
   {
     q: 'Where is the park located?',
@@ -76,10 +76,10 @@ const FaqRow = ({ item, index, isDark }) => {
   const [open, setOpen] = useState(false);
 
   const bgSurface = isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]';
-  const border    = isDark ? 'border-white/[0.1]' : 'border-black/[0.11]';
+  const border    = isDark ? 'border-white/[0.12]' : 'border-gray-300';
   const textMain  = isDark ? 'text-[#F5F4F0]' : 'text-[#121214]';
-  const textBody  = isDark ? 'text-[#A0A0A8]' : 'text-[#4E4E55]';
-  const textMuted = isDark ? 'text-[#6E6E77]' : 'text-[#73726C]';
+  const textBody  = isDark ? 'text-gray-300' : 'text-gray-700';
+  const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   return (
     <div className={`border-r border-b ${border} ${bgSurface}`}>
@@ -140,11 +140,12 @@ const Footer = () => {
 
   const bgPage    = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
   const bgSurface = isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]';
-  const border    = isDark ? 'border-white/[0.12]' : 'border-gray-200';
-  const divide    = isDark ? 'divide-white/[0.12]' : 'divide-gray-200';
-  const textMain  = isDark ? 'text-white' : 'text-gray-900';
-  const textBody  = isDark ? 'text-gray-200' : 'text-gray-700';
-  const textMuted = isDark ? 'text-gray-400' : 'text-gray-500';
+  const border    = isDark ? 'border-white/[0.14]' : 'border-gray-300';
+  const divide    = isDark ? 'divide-white/[0.14]' : 'divide-gray-200';
+  const textMain   = isDark ? 'text-white' : 'text-gray-950';
+  const textBody   = isDark ? 'text-gray-200' : 'text-gray-800';
+  const textMuted  = isDark ? 'text-gray-400' : 'text-gray-600';
+  const textAccent = isDark ? 'text-red-400' : 'text-red-700';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -165,7 +166,7 @@ const Footer = () => {
             className="w-full flex items-center justify-between py-4 sm:py-5 text-left group"
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-red">
+              <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${textAccent}`}>
                 FAQ
               </span>
               <span className={`w-5 h-px ${isDark ? 'bg-white/25' : 'bg-black/25'}`} aria-hidden="true" />
@@ -271,7 +272,7 @@ const Footer = () => {
               className={`block border ${border} ${bgSurface} hover:border-brand-red p-3.5 transition-colors group`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-amber-500 text-xs tracking-widest" aria-hidden="true">★★★★★</span>
+                <span className={`${isDark ? 'text-amber-400' : 'text-amber-700'} text-xs tracking-widest`} aria-hidden="true">★★★★★</span>
                 <ArrowUpRight size={13} className={`${textMuted} group-hover:text-brand-red transition-colors`} aria-hidden="true" />
               </div>
               <div className="flex items-baseline justify-between gap-2">
@@ -284,7 +285,7 @@ const Footer = () => {
           {/* Col 2 (5 cols) — Directory / Quick Links in 2 Sub-Columns */}
           <nav aria-label="Footer quick links" className="lg:col-span-5 py-10 lg:px-8">
             <div className="flex items-center gap-2.5 mb-5 font-mono text-[11px] uppercase tracking-[0.18em]">
-              <span className="text-brand-red font-semibold">01</span>
+              <span className={`${textAccent} font-semibold`}>01</span>
               <span className={textMuted}>Directory</span>
             </div>
 
@@ -317,7 +318,7 @@ const Footer = () => {
           {/* Col 3 (4 cols) — Site Office Contact & QR */}
           <div className="lg:col-span-4 py-10 lg:pl-8">
             <div className="flex items-center gap-2.5 mb-5 font-mono text-[11px] uppercase tracking-[0.18em]">
-              <span className="text-brand-red font-semibold">02</span>
+              <span className={`${textAccent} font-semibold`}>02</span>
               <span className={textMuted}>Site Office</span>
             </div>
 
@@ -377,7 +378,7 @@ const Footer = () => {
                 />
               </a>
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-brand-red mb-1">
+                <p className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${textAccent} mb-1`}>
                   Scan for Location
                 </p>
                 <p className={`text-[11px] leading-relaxed ${textBody}`}>
@@ -413,7 +414,7 @@ const Footer = () => {
                 href="https://www.instagram.com/ayanmalaviya"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-red font-semibold hover:underline underline-offset-2"
+                className={`${textAccent} font-semibold hover:underline underline-offset-2`}
               >
                 Ayan Malaviya
               </a>

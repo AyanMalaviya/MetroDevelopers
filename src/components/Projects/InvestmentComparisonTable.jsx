@@ -88,11 +88,12 @@ export default function InvestmentComparisonTable({ className = '' }) {
   const bgPage    = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F5F3EE]';
   const bgSurface = isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]';
   const bgTint    = isDark ? 'bg-[#171213]' : 'bg-[#FBF6F5]';
-  const border    = isDark ? 'border-white/[0.1]' : 'border-black/[0.11]';
-  const divide    = isDark ? 'divide-white/[0.1]' : 'divide-black/[0.11]';
+  const border    = isDark ? 'border-white/[0.14]' : 'border-gray-300';
+  const divide    = isDark ? 'divide-white/[0.12]' : 'divide-gray-200';
   const textMain  = isDark ? 'text-[#F5F4F0]' : 'text-[#121214]';
-  const textBody  = isDark ? 'text-[#A0A0A8]' : 'text-[#4E4E55]';
-  const textMuted = isDark ? 'text-[#6E6E77]' : 'text-[#73726C]';
+  const textBody  = isDark ? 'text-gray-200' : 'text-gray-800';
+  const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
+  const textAccent = isDark ? 'text-red-400' : 'text-red-700';
 
   return (
     <div className={`border ${border} ${bgSurface} ${className}`}>
@@ -101,7 +102,7 @@ export default function InvestmentComparisonTable({ className = '' }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-2.5 mb-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
-              <span className="text-brand-red font-semibold">Benchmark Analysis</span>
+              <span className={`${textAccent} font-semibold`}>Benchmark Analysis</span>
               <span className={textMuted}>/</span>
               <span className={textMuted}>Ahmedabad Real Estate</span>
             </div>
@@ -120,10 +121,10 @@ export default function InvestmentComparisonTable({ className = '' }) {
           <div className={`lg:col-span-5 grid grid-cols-2 border ${border} divide-x ${divide} ${bgSurface}`}>
             <div className={`p-4 sm:p-5 relative ${bgTint}`}>
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-red" aria-hidden="true" />
-              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-red font-semibold">
+              <div className={`font-mono text-[10px] uppercase tracking-[0.14em] ${textAccent} font-semibold`}>
                 Industrial ROI
               </div>
-              <div className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-brand-red mt-1">
+              <div className={`text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${textAccent} mt-1`}>
                 16–23%
               </div>
               <div className={`text-[11px] mt-0.5 ${textMuted}`}>Yield + Appreciation</div>
@@ -149,7 +150,7 @@ export default function InvestmentComparisonTable({ className = '' }) {
               <th className={`py-4 px-5 sm:px-6 w-1/4 font-semibold ${textMuted}`}>
                 Evaluation Metric
               </th>
-              <th className={`py-4 px-5 sm:px-6 w-[37.5%] font-bold text-brand-red border-x ${border} ${bgTint}`}>
+              <th className={`py-4 px-5 sm:px-6 w-[37.5%] font-bold ${textAccent} border-x ${border} ${bgTint}`}>
                 <span className="inline-flex items-center gap-2">
                   <Factory size={14} aria-hidden="true" />
                   Industrial Property (MIP)

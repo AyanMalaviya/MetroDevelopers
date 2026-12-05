@@ -1,6 +1,6 @@
 // src/data/park3PlotCoordinates.js
 // Exact coordinates mapped to 1200x893 master layout site plan (ratio matching 5933x4417 drawing)
-import { park3Plots } from './park3PlotsData';
+import { park3Plots, isPark3Shed } from './park3PlotsData';
 
 const centerMap = {
   '1':  { x: 930, y: 630 },
@@ -86,9 +86,11 @@ export const park3PlotCoordinates = {};
 
 park3Plots.forEach((plot) => {
   const pid = String(plot.id);
+  const shed = isPark3Shed(pid);
   park3PlotCoordinates[pid] = {
     ...plot,
-    name: `Plot ${pid}`,
+    unitType: shed ? 'shed' : 'plot',
+    name: `${shed ? 'Shed' : 'Plot'} ${pid}`,
     center: centerMap[pid] || { x: 0, y: 0 },
     carpet_sqmt: plot.carpetSqmt,
     total_sqmt: plot.totalSqmt,
@@ -102,6 +104,6 @@ export const getPark3PlotCenter = (plotNumber) => {
 
 export const getPark3PlotsBySection = (section) => {
   return Object.entries(park3PlotCoordinates)
-    .filter(([_, data]) => data.section === section)
+    .filter(([, data]) => data.section === section)
     .map(([number, data]) => ({ number, ...data }));
 };

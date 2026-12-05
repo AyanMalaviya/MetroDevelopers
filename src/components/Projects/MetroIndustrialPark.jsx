@@ -1,6 +1,6 @@
 // src/pages/MetroIndustrialPark/MetroIndustrialPark.jsx
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronRight, Truck, Phone,
   Maximize2, Factory, TrendingUp, MapPin,
@@ -21,6 +21,7 @@ import 'yet-another-react-lightbox/plugins/captions.css';
 import 'yet-another-react-lightbox/plugins/counter.css';
 import { useTheme } from '../../context/ThemeContext';
 import SEO from '../SEO/SEO';
+import { PARK1_GALLERY_SLIDES, PARK1_DRAWINGS } from '../../data/projectGalleries';
 import { GalleryShareButton, ShareActionButton } from '../UI/GalleryShareButton';
 import { Park1ShedDiagram } from './ProjectVisualGraphics';
 import { buildProjectShareUrl, buildGalleryShareUrl, buildDrawingShareUrl } from '../../utils/shareLink';
@@ -39,11 +40,11 @@ const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
   bgTint:    isDark ? 'bg-[#18181C]' : 'bg-[#F1F3F5]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 /* ── Editorial Section Heading ── */
@@ -110,78 +111,37 @@ const MetroIndustrialPark = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
+  const { slideNum, drawingKey: routeDrawingKey } = useParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [currentSlide, setCurrentSlide] = useState(() => {
-    const p = Number.parseInt(searchParams.get('slide') || '0', 10);
-    return (searchParams.get('gallery') === '1' || searchParams.get('gallery') === 'true') && Number.isFinite(p) && p >= 0 && p < 6 ? p : 0;
+  const images = PARK1_GALLERY_SLIDES;
+  const isGalleryRoute = /\/gallery(\/\d+)?\/?$/.test(pathname);
+  const isDrawingRoute = /\/drawing\/[^/]+\/?$/.test(pathname);
+
+  const parsedRouteSlide = slideNum ? Number.parseInt(slideNum, 10) - 1 : 0;
+  const legacyGalleryParam = searchParams.get('gallery');
+  const legacySlideParam = Number.parseInt(searchParams.get('slide') || '0', 10);
+  const galleryOpen = isGalleryRoute || legacyGalleryParam === '1' || legacyGalleryParam === 'true';
+
+  const resolvedGalleryIdx = isGalleryRoute
+    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < images.length ? parsedRouteSlide : 0)
+    : (Number.isFinite(legacySlideParam) && legacySlideParam >= 0 && legacySlideParam < images.length ? legacySlideParam : 0);
+
+  const [currentSlide, setCurrentSlide] = useState(() => (galleryOpen ? resolvedGalleryIdx : 0));
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => !galleryOpen);
+  const [activeTab, setActiveTab] = useState(() => {
+    const d = routeDrawingKey || searchParams.get('drawing');
+    return d === 'siteMap' ? 'siteMap' : 'areaTables';
   });
-  const [isAutoPlaying, setIsAutoPlaying] = useState(() => {
-    const g = searchParams.get('gallery');
-    return g !== '1' && g !== 'true';
-  });
-  const [activeTab,     setActiveTab]     = useState(() => (searchParams.get('drawing') === 'siteMap' ? 'siteMap' : 'areaTables'));
 
   const whatsappMessage = encodeURIComponent('Hello, I would like to inquire about the industrial sheds.');
 
-  const images = [
-    {
-      src:         '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
-      alt:         'Metro Industrial Park - Industrial shed for sale in Moraiya, Changodar, Ahmedabad',
-      title:       'Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad',
-      description: 'State-of-the-art industrial sheds with 30–35 ft clear ceiling height',
-    },
-    {
-      src:         '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-      alt:         'Metro Industrial Park - Warehouse unit available for lease near Changodar Ahmedabad',
-      title:       'Warehouse Unit Available for Lease near Changodar',
-      description: 'Spacious warehouse bays built for high-density pallet racking',
-    },
-    {
-      src:         '/images/metro-industrial-park-entrance-security-moraiya.jpg',
-      alt:         'Metro Industrial Park entrance with 24x7 CCTV security — Moraiya',
-      title:       'Metro Industrial Park Entrance — 24x7 Security',
-      description: 'Gated main entrance with round-the-clock CCTV and security personnel',
-    },
-    {
-      src:         '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
-      alt:         '60 ft wide internal road inside Metro Industrial Park Ahmedabad',
-      title:       '60ft RCC Road Inside Metro Industrial Park',
-      description: '60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers',
-    },
-    {
-      src:         '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
-      alt:         'Aerial drone view site map of Metro Industrial Park Moraiya Gujarat',
-      title:       'Metro Industrial Park — Aerial Site Map Moraiya Gujarat',
-      description: 'Master-planned 54,000 sq.yard industrial layout in Moraiya',
-    },
-    {
-      src:         '/images/metro-industrial-park-office-changodar.jpg',
-      alt:         'Office building at Metro Industrial Park Changodar Ahmedabad',
-      title:       'Metro Industrial Park Office',
-      description: 'Dedicated administrative office block within the industrial campus',
-    },
-  ];
-
   const layoutImages = useMemo(() => ({
-    areaTable1: {
-      key: 'areaTable1',
-      src: '/images/metro-industrial-park-area-details-table-1.jpg',
-      alt: 'Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad',
-      title: 'Area Details — Table 1',
-    },
-    areaTable2: {
-      key: 'areaTable2',
-      src: '/images/metro-industrial-park-area-details-table-2.jpg',
-      alt: 'Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad',
-      title: 'Area Details — Table 2',
-    },
-    siteMap: {
-      key: 'siteMap',
-      src: '/images/metro-industrial-park-site-plan-moraiya.jpg',
-      alt: 'Metro Industrial Park high-resolution site plan layout — Moraiya Changodar',
-      title: 'Master Site Plan Layout — 63 Units',
-    },
+    areaTable1: PARK1_DRAWINGS[0],
+    areaTable2: PARK1_DRAWINGS[1],
+    siteMap: PARK1_DRAWINGS[2],
   }), []);
 
   const drawingSlides = useMemo(
@@ -198,6 +158,7 @@ const MetroIndustrialPark = () => {
     { label: 'Tax Credit',     value: '18% GST ITC Eligible' },
     { label: 'Title Status',   value: '100% Clear NA Industrial' },
     { label: 'Custom RCC',     value: 'Available on Request' },
+    { label: 'Phase Status',   value: 'A Finished · B PEB · C/D Leveled' },
     { label: 'Status',         value: 'Available Now' },
   ];
 
@@ -211,15 +172,8 @@ const MetroIndustrialPark = () => {
     setIsAutoPlaying(false);
   }, [images.length]);
 
-  const galleryParam = searchParams.get('gallery');
-  const slideParam = searchParams.get('slide');
-  const drawingParam = searchParams.get('drawing');
-
-  const galleryOpen = galleryParam === '1' || galleryParam === 'true';
-  const parsedSlide = Number.parseInt(slideParam || '0', 10);
-  const galleryIndex = galleryOpen && Number.isFinite(parsedSlide) && parsedSlide >= 0 && parsedSlide < images.length
-    ? parsedSlide
-    : 0;
+  const drawingParam = routeDrawingKey || searchParams.get('drawing');
+  const galleryIndex = galleryOpen ? resolvedGalleryIdx : 0;
 
   const resolvedDrawingIdx = drawingParam
     ? drawingSlides.findIndex((item, i) => item.key === drawingParam || String(i) === drawingParam)
@@ -227,53 +181,51 @@ const MetroIndustrialPark = () => {
   const viewerOpen = resolvedDrawingIdx >= 0;
   const viewerIndex = viewerOpen ? resolvedDrawingIdx : 0;
 
-  const openGallery = useCallback((index) => {
-    const next = new URLSearchParams(searchParams);
-    next.delete('drawing');
-    next.set('gallery', '1');
-    next.set('slide', String(index));
-    setSearchParams(next, { replace: true });
+  const openGallery = useCallback((index = 0) => {
+    const safeIdx = Number.isFinite(index) && index >= 0 && index < images.length ? index : 0;
+    setCurrentSlide(safeIdx);
     setIsAutoPlaying(false);
-  }, [searchParams, setSearchParams]);
+    navigate(`/metro-industrial-park/gallery/${safeIdx + 1}`, { replace: true });
+  }, [images.length, navigate]);
 
   const updateGallerySlide = useCallback((index) => {
     if (!galleryOpen) return;
-    const next = new URLSearchParams(searchParams);
-    next.set('gallery', '1');
-    next.set('slide', String(index));
-    setSearchParams(next, { replace: true });
-  }, [galleryOpen, searchParams, setSearchParams]);
+    setCurrentSlide(index);
+    navigate(`/metro-industrial-park/gallery/${index + 1}`, { replace: true });
+  }, [galleryOpen, navigate]);
 
   const closeGallery = useCallback(() => {
+    if (isGalleryRoute) {
+      navigate('/metro-industrial-park', { replace: true });
+      return;
+    }
     const next = new URLSearchParams(searchParams);
     next.delete('gallery');
     next.delete('slide');
     setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+  }, [isGalleryRoute, navigate, searchParams, setSearchParams]);
 
   const openViewer = useCallback((keyOrSrc) => {
     const found = drawingSlides.find((s) => s.key === keyOrSrc || s.src === keyOrSrc) || drawingSlides[0];
-    const next = new URLSearchParams(searchParams);
-    next.delete('gallery');
-    next.delete('slide');
-    next.set('drawing', found.key);
-    setSearchParams(next, { replace: true });
-  }, [drawingSlides, searchParams, setSearchParams]);
+    navigate(`/metro-industrial-park/drawing/${found.key}`, { replace: true });
+  }, [drawingSlides, navigate]);
 
   const updateViewerSlide = useCallback((index) => {
     if (!viewerOpen) return;
     const slide = drawingSlides[index];
     if (!slide) return;
-    const next = new URLSearchParams(searchParams);
-    next.set('drawing', slide.key);
-    setSearchParams(next, { replace: true });
-  }, [viewerOpen, drawingSlides, searchParams, setSearchParams]);
+    navigate(`/metro-industrial-park/drawing/${slide.key}`, { replace: true });
+  }, [viewerOpen, drawingSlides, navigate]);
 
   const closeViewer = useCallback(() => {
+    if (isDrawingRoute) {
+      navigate('/metro-industrial-park', { replace: true });
+      return;
+    }
     const next = new URLSearchParams(searchParams);
     next.delete('drawing');
     setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+  }, [isDrawingRoute, navigate, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!isAutoPlaying || galleryOpen || viewerOpen) return;
@@ -293,15 +245,30 @@ const MetroIndustrialPark = () => {
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
+  const activeMedia = galleryOpen
+    ? images[galleryIndex]
+    : viewerOpen
+      ? drawingSlides[viewerIndex]
+      : null;
+  const seoTitle = activeMedia
+    ? `${activeMedia.title} | Metro Industrial Park 1`
+    : 'Industrial Sheds for Lease & Sale in Changodar, Ahmedabad | Metro Industrial Park 1';
+  const seoDescription = activeMedia?.description ||
+    'Ready industrial sheds & warehouses for lease and outright sale in Changodar (Moraiya), Ahmedabad on NH 47. 4,000 to 50,000 sq.ft, 60ft RCC roads, 24/7 security. Contact for per sq.ft lease rates & purchase pricing.';
+  const seoOgUrl = isGalleryRoute || isDrawingRoute ? pathname : '/metro-industrial-park';
+  const seoOgImage = activeMedia?.src || '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg';
+  const seoOgImageAlt = activeMedia?.alt || 'Industrial sheds for lease and sale in Changodar Ahmedabad — Metro Industrial Park 1';
+
   return (
     <>
       <SEO
-        title="Industrial Sheds for Lease & Sale in Changodar, Ahmedabad | Metro Industrial Park 1"
-        description="Ready industrial sheds & warehouses for lease and outright sale in Changodar (Moraiya), Ahmedabad on NH 47. 4,000 to 50,000 sq.ft, 30–35ft clear height, 60ft RCC roads, 24/7 security. Contact for per sq.ft lease rates & purchase pricing."
+        title={seoTitle}
+        description={seoDescription}
         keywords="industrial shed for rent changodar, industrial shed for lease changodar ahmedabad, warehouse for rent changodar, warehouse on lease ahmedabad, industrial shed for sale changodar, industrial shed in changodar, industrial shed in moraiya, industrial shed ahmedabad, factory shed for rent changodar, warehouse for sale ahmedabad, metro industrial park 1, MIP 1"
         canonical="/metro-industrial-park"
-        ogImage="/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg"
-        ogImageAlt="Industrial sheds for lease and sale in Changodar Ahmedabad — Metro Industrial Park 1"
+        ogUrl={seoOgUrl}
+        ogImage={seoOgImage}
+        ogImageAlt={seoOgImageAlt}
         schema={[
           metroPark1Schema,
           propertySchema,
@@ -435,9 +402,9 @@ const MetroIndustrialPark = () => {
                     <span className={t.textMuted}>For Lease &amp; Outright Sale · NH 47</span>
                   </div>
 
-                  <h1 className={`text-3xl sm:text-5xl font-bold tracking-tight leading-[1.15] mb-3 ${t.textMain}`}>
+                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-3 ${t.textMain}`}>
                     Metro{' '}
-                    <span className="font-calligraphy font-normal text-[1.25em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-red-500 to-amber-400 inline-block">
+                    <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-red-500 to-amber-400 inline-block pr-2 -mr-1">
                       Industrial
                     </span>{' '}
                     Park 1<span className="text-brand-red">.</span>
@@ -528,6 +495,33 @@ const MetroIndustrialPark = () => {
                     isDark={isDark}
                   />
                   <Park1ShedDiagram isDark={isDark} />
+
+                  {/* Phase-by-Phase Construction Status */}
+                  <div className={`mt-4 border ${t.border} ${t.bgSurface}`}>
+                    <div className={`px-4 sm:px-5 py-2.5 border-b ${t.border} ${t.bgTint} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]`}>
+                      <span className={`font-bold ${t.textMain}`}>Phase Development Status</span>
+                      <span className={`font-semibold ${isDark ? 'text-red-400' : 'text-red-700'}`}>MIP 01 · On-Ground</span>
+                    </div>
+                    <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${t.divide}`}>
+                      {[
+                        { phase: 'Phase A', units: 'Sheds #19–#33', status: 'Finished', dot: isDark ? 'bg-emerald-400' : 'bg-emerald-600' },
+                        { phase: 'Phase B', units: 'Sheds #1–#11', status: 'PEB Ongoing', dot: isDark ? 'bg-amber-400' : 'bg-amber-600' },
+                        { phase: 'Phase C', units: 'Sheds #15–18, #34–37', status: 'Leveling Completed for Floor Height', dot: isDark ? 'bg-sky-400' : 'bg-sky-600' },
+                        { phase: 'Phase D', units: 'Sheds #45–#58', status: 'Ground Leveling Done · Compound Walls Ongoing', dot: isDark ? 'bg-orange-400' : 'bg-orange-600' },
+                      ].map((p) => (
+                        <div key={p.phase} className="p-3.5 sm:p-4">
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[10px] uppercase tracking-wider">
+                            <span className={`w-1.5 h-1.5 rounded-full ${p.dot} shrink-0`} aria-hidden="true" />
+                            <span className={`font-bold whitespace-nowrap ${t.textMain}`}>{p.phase}</span>
+                            <span className={`${t.textMuted} whitespace-nowrap`}>· {p.units}</span>
+                          </div>
+                          <p className={`text-xs font-medium mt-1.5 leading-snug ${t.textBody}`}>
+                            {p.status}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* 02. Core Facilities Visual Grid */}
@@ -547,7 +541,7 @@ const MetroIndustrialPark = () => {
                   />
                   <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${t.border}`}>
                     {[
-                      { label: '30–35 ft PEB Sheds', src: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg' },
+                      { label: 'PEB & RCC Industrial Sheds', src: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg' },
                       { label: 'Direct NH 47 Access', src: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg' },
                       { label: '24/7 CCTV Gate Security', src: '/images/metro-industrial-park-entrance-security-moraiya.jpg' },
                       { label: '60 ft Heavy RCC Roads', src: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg' },
@@ -785,7 +779,9 @@ const MetroIndustrialPark = () => {
                             {spec.label}
                           </dt>
                           <dd className={`font-semibold text-right tabular-nums ${
-                            spec.label === 'Status' ? 'text-emerald-500' : t.textMain
+                            spec.label === 'Status'
+                              ? isDark ? 'text-emerald-400' : 'text-emerald-700'
+                              : t.textMain
                           }`}>
                             {spec.value}
                           </dd>

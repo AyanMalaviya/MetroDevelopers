@@ -1,18 +1,30 @@
 // src/pages/MetroIndustrialPark3.jsx
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import { ShareActionButton } from '../components/UI/GalleryShareButton';
-import { buildProjectShareUrl } from '../utils/shareLink';
+import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
+import { buildProjectShareUrl, buildGalleryShareUrl } from '../utils/shareLink';
 import { ParkPlotSchematic } from '../components/Projects/ProjectVisualGraphics';
 import {
+  ChevronLeft, ChevronRight, Maximize2,
   MapPin, Phone, ShieldCheck, ArrowRight, ArrowUpRight,
   Building2, Layers, ExternalLink, Lightbulb,
 } from 'lucide-react';
 import { FaRoad, FaWhatsapp } from 'react-icons/fa';
+import Lightbox from 'yet-another-react-lightbox';
+import Zoom from 'yet-another-react-lightbox/plugins/zoom';
+import Captions from 'yet-another-react-lightbox/plugins/captions';
+import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen';
+import Counter from 'yet-another-react-lightbox/plugins/counter';
+import Download from 'yet-another-react-lightbox/plugins/download';
+import Slideshow from 'yet-another-react-lightbox/plugins/slideshow';
+import 'yet-another-react-lightbox/styles.css';
+import 'yet-another-react-lightbox/plugins/captions.css';
+import 'yet-another-react-lightbox/plugins/counter.css';
 
 import SEO from '../components/SEO/SEO';
+import { PARK3_GALLERY_SLIDES } from '../data/projectGalleries';
 import {
   metroPark3Schema,
   metroPark3ListingSchema,
@@ -26,11 +38,11 @@ const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
   bgSubtle:  isDark ? 'bg-[#18181C]' : 'bg-[#F1F3F5]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 /* ── Editorial Section Heading ── */
@@ -85,13 +97,86 @@ const MetroIndustrialPark3 = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
-  const [searchParams] = useSearchParams();
+  const { slideNum } = useParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const slides = PARK3_GALLERY_SLIDES;
+  const shedSlides = useMemo(
+    () => slides.map((s, idx) => ({ ...s, slideIndex: idx })).filter((s) => s.category === 'sheds'),
+    [slides],
+  );
+
+  const isGalleryRoute = /\/gallery(\/\d+)?\/?$/.test(pathname);
+  const parsedRouteSlide = slideNum ? Number.parseInt(slideNum, 10) - 1 : 1;
+  const galleryParam = searchParams.get('gallery');
+  const slideParam = searchParams.get('slide');
+  const legacySlideIdx = Number.parseInt(slideParam || '0', 10);
+
+  const galleryOpen = isGalleryRoute || galleryParam === '1' || galleryParam === 'true';
+  const resolvedGalleryIdx = isGalleryRoute
+    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < slides.length ? parsedRouteSlide : 1)
+    : (Number.isFinite(legacySlideIdx) && legacySlideIdx >= 0 && legacySlideIdx < slides.length ? legacySlideIdx : 0);
+  const galleryIndex = galleryOpen ? resolvedGalleryIdx : 0;
+
+  const [currentSlide, setCurrentSlide] = useState(() => (galleryOpen ? resolvedGalleryIdx : 0));
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => !galleryOpen);
 
   const [activeTab, setActiveTab] = useState(() => {
-    const s = searchParams.get('slide');
     const d = searchParams.get('drawing');
-    return s === '2' || d === 'siteMap' ? 'siteMap' : 'areaTables';
+    return d === 'siteMap' ? 'siteMap' : 'areaTables';
   });
+
+  const openGallery = useCallback((index = 1) => {
+    const safeIdx = Number.isFinite(index) && index >= 0 && index < slides.length ? index : 0;
+    setCurrentSlide(safeIdx);
+    setIsAutoPlaying(false);
+    navigate(`/metro-industrial-park-3/gallery/${safeIdx + 1}`, { replace: true });
+  }, [navigate, slides.length]);
+
+  const updateGallerySlide = useCallback((index) => {
+    if (!galleryOpen) return;
+    setCurrentSlide(index);
+    navigate(`/metro-industrial-park-3/gallery/${index + 1}`, { replace: true });
+  }, [galleryOpen, navigate]);
+
+  const closeGallery = useCallback(() => {
+    if (isGalleryRoute) {
+      navigate('/metro-industrial-park-3', { replace: true });
+      return;
+    }
+    const next = new URLSearchParams(searchParams);
+    next.delete('gallery');
+    next.delete('slide');
+    setSearchParams(next, { replace: true });
+  }, [isGalleryRoute, navigate, searchParams, setSearchParams]);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((p) => (p + 1) % slides.length);
+    setIsAutoPlaying(false);
+  }, [slides.length]);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((p) => (p - 1 + slides.length) % slides.length);
+    setIsAutoPlaying(false);
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (!isAutoPlaying || galleryOpen) return;
+    const id = setInterval(() => setCurrentSlide((p) => (p + 1) % slides.length), 5500);
+    return () => clearInterval(id);
+  }, [isAutoPlaying, galleryOpen, slides.length]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (galleryOpen) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [galleryOpen, nextSlide, prevSlide]);
 
   const mapsUrl = 'https://maps.app.goo.gl/5SaRAjuzrQzLjoZh9';
 
@@ -140,8 +225,8 @@ const MetroIndustrialPark3 = () => {
     {
       code: 'INFRA 03',
       icon: <Layers size={18} aria-hidden="true" />,
-      title: 'Puran (Soil Filling & Leveling)',
-      description: 'High-grade soil filling and mechanical leveling ready for foundations.',
+      title: 'Leveling / Puran Ongoing',
+      description: 'High-grade soil filling and mechanical ground leveling underway across campus.',
     },
     {
       code: 'INFRA 04',
@@ -159,49 +244,76 @@ const MetroIndustrialPark3 = () => {
 
   const specifications = [
     { label: 'Location',      value: 'Bavla – Rajoda Rd, Ahmedabad' },
-    { label: 'Concept',       value: 'Build Your Own Shed' },
+    { label: 'BYOS Plots',    value: '39 Plots (#1–23, #48–58, #73–77)' },
+    { label: 'Ready Sheds',   value: '38 Sheds (#24–47 & #59–72)' },
     { label: 'Common Plot',   value: '851.31 sq.mt (1,018 sq.yd)' },
     { label: 'Title Status',  value: '100% Clear NA Industrial' },
-    { label: 'Ground Work',   value: 'Puran Filling Ongoing' },
+    { label: 'Ground Work',   value: 'Leveling / Puran Ongoing' },
     { label: 'Status',        value: 'Bookings Open' },
   ];
+
+  const activeGallerySlide = slides[galleryIndex];
+  const seoTitle = galleryOpen && activeGallerySlide
+    ? `${activeGallerySlide.title} | Metro Industrial Park 3`
+    : 'Industrial Plots & Sheds for Sale in Bavla, Ahmedabad | Metro Industrial Park 3';
+  const seoDescription = galleryOpen && activeGallerySlide
+    ? activeGallerySlide.description
+    : '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47, #59–#72) on Bavla–Rajoda Road, Ahmedabad. Wide heavy RCC roads, streetlights, Puran leveling, compound wall, 24/7 gated security.';
+  const seoOgUrl = isGalleryRoute ? pathname : '/metro-industrial-park-3';
+  const seoOgImage = galleryOpen && activeGallerySlide
+    ? activeGallerySlide.src
+    : '/images/metro-industrial-park-3-byos-aerial.jpg';
+  const seoOgImageAlt = galleryOpen && activeGallerySlide
+    ? activeGallerySlide.alt
+    : 'Metro Industrial Park 3 aerial concept visual (AI-generated image) for 39 plots & 38 sheds on Bavla Rajoda Road';
 
   return (
     <>
       <SEO
-        title="Industrial Plots for Sale in Bavla, Ahmedabad | Metro Industrial Park 3"
-        description="77 prime NA industrial plots (300 to 2,876 sq.yds) for sale on Bavla–Rajoda Road, Bavla, Ahmedabad. Bookings open! Wide Heavy RCC roads, Street lights, Puran (ground leveling), compound wall, 24/7 gated security."
+        title={seoTitle}
+        description={seoDescription}
         canonical="/metro-industrial-park-3"
-        keywords="industrial plots in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, industrial land bavla rajoda road, plots in bavla gidc, build your own shed bavla, metro industrial park 3, MIP 3, industrial property bavla ahmedabad, NA industrial plots bavla, industrial plots near nh 47"
-        ogImage="/images/metro-industrial-park-3-site-plan.jpg"
-        ogImageAlt="Metro Industrial Park 3 Master Layout Site Plan Bavla Rajoda Road Ahmedabad"
+        ogUrl={seoOgUrl}
+        keywords="industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, build your own shed bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road, industrial plots near nh 47"
+        ogImage={seoOgImage}
+        ogImageAlt={seoOgImageAlt}
         schema={[metroPark3Schema, metroPark3ListingSchema, metroPark3IndividualUnitsSchema, metroPark3FaqSchema]}
       />
 
       <div
         className={`min-h-screen ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}
       >
-        {/* ════════ ARCHITECTURAL PROJECT IMAGE HERO ════════ */}
+        {/* ════════ ARCHITECTURAL PROJECT IMAGE HERO & SLIDESHOW ════════ */}
         <section style={{ paddingTop: 'var(--navbar-height, 67px)' }}>
-          <div className="relative overflow-hidden h-[44svh] sm:h-[56svh] lg:h-[66svh] bg-black">
-            <img
-              src="/images/metro-industrial-park-3-byos-aerial.jpg"
-              alt="Metro Industrial Park 3 aerial view of 77 Build-Your-Own-Shed NA plots on Bavla Rajoda Road"
-              width={1200}
-              height={896}
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className={`absolute inset-0 ${
-                isDark
-                  ? 'bg-gradient-to-t from-black/80 via-black/15 to-black/35'
-                  : 'bg-gradient-to-t from-black/55 via-black/10 to-black/25'
-              }`}
-              aria-hidden="true"
-            />
+          <div className="relative overflow-hidden h-[46svh] sm:h-[58svh] lg:h-[68svh] bg-black">
+            {slides.map((slide, i) => (
+              <div
+                key={slide.src}
+                aria-hidden={i !== currentSlide}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                  i === currentSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={1280}
+                  height={720}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding={i === 0 ? 'sync' : 'async'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div
+                  className={`absolute inset-0 ${
+                    isDark
+                      ? 'bg-gradient-to-t from-black/80 via-black/15 to-black/35'
+                      : 'bg-gradient-to-t from-black/60 via-black/10 to-black/25'
+                  }`}
+                  aria-hidden="true"
+                />
+              </div>
+            ))}
 
             {/* Top Coordinate & Status Bar */}
             <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15">
@@ -210,12 +322,93 @@ const MetroIndustrialPark3 = () => {
                   <span className="w-1.5 h-1.5 bg-brand-red" aria-hidden="true" />
                   <span className="font-semibold text-white">MIP — 03</span>
                   <span className="text-white/50">/</span>
-                  <span>New Launch · 77 Industrial Plots · Build Your Own Shed</span>
+                  <span>New Launch · 39 Plots &amp; 38 Industrial Sheds</span>
                 </span>
-                <span className="inline-flex items-center gap-2 text-white/85">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                  <span>Puran Leveling Ongoing · Bookings Open</span>
+                <span className="inline-flex items-center gap-3 text-white/85">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-hidden="true" />
+                    <span>Leveling / Puran Ongoing · Bookings Open</span>
+                  </span>
+                  <span className="tabular-nums text-white/75">
+                    0{currentSlide + 1} / 0{slides.length}
+                  </span>
                 </span>
+              </div>
+            </div>
+
+            {/* AI-Generated Notice (only on Slide 0 BYOS aerial concept image) or Shed Render Tag */}
+            <div className="absolute top-12 sm:top-14 right-4 sm:right-6 z-10 pointer-events-none">
+              {slides[currentSlide]?.isAiGenerated ? (
+                <span
+                  data-ai-badge
+                  className="inline-flex items-center px-2.5 py-1 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em]"
+                >
+                  AI-Generated Image · Illustrative Concept
+                </span>
+              ) : (
+                <span className="inline-flex items-center px-2.5 py-1 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em]">
+                  Industrial Sheds (#24–#47, #59–#72) · 3D Render
+                </span>
+              )}
+            </div>
+
+            {/* Prev / Next Arrows */}
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous image"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next image"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronRight size={18} />
+            </button>
+
+            {/* Bottom Controls Bar */}
+            <div className="absolute bottom-4 inset-x-0 z-10">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+                <div className="inline-flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openGallery(currentSlide)}
+                    className="py-2 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
+                    aria-label="Open photo gallery"
+                  >
+                    <Maximize2 size={13} aria-hidden="true" />
+                    <span>Gallery</span>
+                  </button>
+                  <ShareActionButton
+                    label="Share Gallery"
+                    ariaLabel="Share direct MIP 3 photo gallery link"
+                    iconSize={13}
+                    getSharePayload={() => ({
+                      title: `${slides[currentSlide]?.title || 'MIP 3'} — Photo Gallery`,
+                      text: slides[currentSlide]?.description || 'Metro Industrial Park 3 — Industrial Sheds & Campus Gallery',
+                      url: buildGalleryShareUrl('/metro-industrial-park-3', currentSlide),
+                    })}
+                    className="py-2 px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  />
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {slides.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => { setCurrentSlide(i); setIsAutoPlaying(false); }}
+                      aria-label={`Go to image ${i + 1}`}
+                      className={`h-[3px] transition-all duration-300 ${
+                        i === currentSlide ? 'bg-brand-red w-8' : 'bg-white/45 hover:bg-white/80 w-3.5'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -241,16 +434,16 @@ const MetroIndustrialPark3 = () => {
                     <ExternalLink size={11} aria-hidden="true" />
                   </a>
 
-                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.15] ${t.textMain}`}>
+                  <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] ${t.textMain}`}>
                     Metro{' '}
-                    <span className="font-serif-editorial italic font-normal text-[1.18em] text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-brand-red inline-block">
+                    <span className="font-serif-editorial italic font-normal text-[1.16em] text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-brand-red inline-block pr-2 -mr-1">
                       Industrial
                     </span>{' '}
                     Park 3<span className="text-brand-red">.</span>
                   </h1>
 
                   <p className={`mt-3 text-sm sm:text-base max-w-2xl ${t.textBody}`}>
-                    300 to 2,876 sq.yd clear-title NA industrial plots on a ~60,000 sq.yd master-planned campus along Bavla–Rajoda Road.
+                    39 BYOS industrial plots and 38 industrial sheds (#24–#47 &amp; #59–#72) on a ~60,000 sq.yd master-planned campus along Bavla–Rajoda Road.
                   </p>
                 </div>
 
@@ -263,7 +456,7 @@ const MetroIndustrialPark3 = () => {
                   >
                     <span className="inline-flex items-center gap-2">
                       <MapPin size={15} aria-hidden="true" />
-                      <span>Open Interactive Plot Map</span>
+                      <span>Open Interactive Site Map</span>
                     </span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
@@ -294,7 +487,7 @@ const MetroIndustrialPark3 = () => {
                     iconSize={13}
                     getSharePayload={() => ({
                       title: 'Metro Industrial Park 3 — Bavla Rajoda Road',
-                      text: '77 NA industrial plots (300–2,876 sq.yd) across a ~60,000 sq.yd campus near Bavla GIDC.',
+                      text: '39 clear-title BYOS plots & 38 industrial sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus near Bavla GIDC.',
                       url: buildProjectShareUrl('/metro-industrial-park-3'),
                     })}
                     className={`w-full py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer`}
@@ -331,10 +524,102 @@ const MetroIndustrialPark3 = () => {
                   <ParkPlotSchematic variant="park3" isDark={isDark} />
                 </div>
 
-                {/* 02. Developer Infrastructure */}
+                {/* 02. Industrial Sheds Gallery (#24–#47, #59–#72) */}
                 <div>
                   <SectionHeader
                     index="02"
+                    kicker="3D Architectural Views · Sheds #24–#47 & #59–#72"
+                    title={
+                      <>
+                        Industrial Sheds{' '}
+                        <span className="font-serif-editorial italic text-brand-red inline-block">
+                          Gallery
+                        </span>
+                      </>
+                    }
+                    isDark={isDark}
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <p className={`text-xs sm:text-sm ${t.textBody}`}>
+                      38 planned PEB industrial sheds (<span className="font-mono font-semibold">#24–#47</span> &amp; <span className="font-mono font-semibold">#59–#72</span>) arranged in three parallel dock-accessible rows across the campus.
+                    </p>
+                    <div className="inline-flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => openGallery(1)}
+                        className={`px-3.5 py-2 border ${t.border} ${t.bgSurface} ${t.textMain} hover:border-brand-red hover:text-brand-red font-mono text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors`}
+                      >
+                        <Maximize2 size={13} aria-hidden="true" />
+                        <span>View Gallery ({shedSlides.length})</span>
+                      </button>
+                      <ShareActionButton
+                        label="Share Sheds Gallery"
+                        ariaLabel="Share direct MIP 3 Sheds gallery link"
+                        iconSize={13}
+                        getSharePayload={() => ({
+                          title: 'Metro Industrial Park 3 — Industrial Sheds Gallery',
+                          text: '3D views of 38 industrial sheds (#24–#47, #59–#72) at Metro Industrial Park 3, Bavla.',
+                          url: buildGalleryShareUrl('/metro-industrial-park-3', 1),
+                        })}
+                        className={`px-3.5 py-2 border ${t.border} ${t.bgSurface} ${t.textMain} hover:border-brand-red hover:text-brand-red font-mono text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors cursor-pointer`}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {shedSlides.map((shedImg, idx) => (
+                      <div
+                        key={shedImg.src}
+                        className={`group border ${t.border} ${t.bgSurface} overflow-hidden flex flex-col`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => openGallery(shedImg.slideIndex)}
+                          className="relative aspect-[16/10] w-full bg-black overflow-hidden cursor-zoom-in text-left focus:outline-none"
+                          aria-label={`Open ${shedImg.title} in fullscreen gallery`}
+                        >
+                          <img
+                            src={shedImg.src}
+                            alt={shedImg.alt}
+                            width={1280}
+                            height={720}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                          <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9.5px] uppercase tracking-[0.12em]">
+                            0{idx + 1} / 0{shedSlides.length}
+                          </span>
+                          <span className="absolute bottom-2 right-2 w-7 h-7 bg-black/75 border border-white/20 text-white flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red transition-colors">
+                            <Maximize2 size={12} aria-hidden="true" />
+                          </span>
+                        </button>
+                        <div className="p-3.5 flex items-center justify-between gap-2">
+                          <span className={`text-xs font-bold leading-snug ${t.textMain}`}>
+                            {shedImg.title.replace('Industrial Sheds — ', '')}
+                          </span>
+                          <ShareActionButton
+                            label="Share"
+                            ariaLabel={`Share ${shedImg.title}`}
+                            iconSize={11}
+                            getSharePayload={() => ({
+                              title: `Metro Industrial Park 3 — ${shedImg.title}`,
+                              text: shedImg.description,
+                              url: buildGalleryShareUrl('/metro-industrial-park-3', shedImg.slideIndex),
+                            })}
+                            className={`px-2 py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer`}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 03. Developer Infrastructure */}
+                <div>
+                  <SectionHeader
+                    index="03"
                     kicker="Master-Planned Campus"
                     title={
                       <>
@@ -368,10 +653,10 @@ const MetroIndustrialPark3 = () => {
                   </div>
                 </div>
 
-                {/* 03. Layout & Area Details */}
+                {/* 04. Layout & Area Details */}
                 <div>
                   <SectionHeader
-                    index="03"
+                    index="04"
                     kicker="Technical Drawings"
                     title={
                       <>
@@ -490,7 +775,9 @@ const MetroIndustrialPark3 = () => {
                             {spec.label}
                           </dt>
                           <dd className={`font-semibold text-right tabular-nums ${
-                            spec.label === 'Status' ? 'text-amber-500' : t.textMain
+                            spec.label === 'Status'
+                              ? isDark ? 'text-amber-400' : 'text-amber-700'
+                              : t.textMain
                           }`}>
                             {spec.value}
                           </dd>
@@ -542,6 +829,37 @@ const MetroIndustrialPark3 = () => {
             </div>
           </div>
         </section>
+
+        {/* ════════ GALLERY LIGHTBOX ════════ */}
+        <Lightbox
+          open={galleryOpen}
+          close={closeGallery}
+          index={galleryIndex}
+          slides={slides}
+          plugins={[Zoom, Captions, Fullscreen, Counter, Download, Slideshow]}
+          on={{ view: ({ index }) => updateGallerySlide(index) }}
+          toolbar={{
+            buttons: [
+              <GalleryShareButton
+                key="share-park3-gallery"
+                getSharePayload={() => ({
+                  title: `Metro Industrial Park 3 — ${slides[galleryIndex]?.title || 'Gallery'}`,
+                  text: slides[galleryIndex]?.description || 'Metro Industrial Park 3 Gallery',
+                  url: buildGalleryShareUrl('/metro-industrial-park-3', galleryIndex),
+                })}
+              />,
+              'close',
+            ],
+          }}
+          zoom={{ maxZoomPixelRatio: 5, zoomInMultiplier: 2, doubleTapDelay: 300, doubleClickDelay: 300, scrollToZoom: true }}
+          captions={{ descriptionTextAlign: 'center', descriptionMaxLines: 2, showToggle: true }}
+          counter={{ container: { style: { top: '44px' } } }}
+          slideshow={{ autoplay: false, delay: 4000 }}
+          carousel={{ finite: false, preload: 2 }}
+          styles={{
+            container: { backgroundColor: 'rgba(0,0,0,0.97)' },
+          }}
+        />
       </div>
     </>
   );

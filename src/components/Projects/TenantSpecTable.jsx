@@ -9,18 +9,16 @@ const TENANT_SPECS = [
     icon: Ruler,
     specs: [
       { label: 'Available Unit Sizes', value: '4,000 to 50,000 sq.ft',               note: 'Modular layout; customizable multi-bay units' },
-      { label: 'Clear Ceiling Height', value: '30 to 35 ft clearance',               note: 'Center height up to 38 ft; ideal for high-density racking' },
       { label: 'Structure Type',       value: 'Heavy Pre-Engineered Building (PEB)', note: 'High-tensile steel frame with insulated color-coated sheets' },
       { label: 'Bay Spacing',          value: 'Wide column-free work spans',         note: 'Unobstructed shop floor area for production & assembly' },
     ],
   },
   {
     code: '02',
-    category: 'Flooring, Loading & Power',
+    category: 'Flooring & Loading Infrastructure',
     icon: Zap,
     specs: [
       { label: 'Floor Load Capacity',    value: '5.0 – 8.0 Ton / m²',             note: 'Laser-screed VDF concrete floor; heavy machinery certified' },
-      { label: 'Electrical Power Load',  value: '3-Phase HT Power (UGVCL)',        note: 'Scalable to 100+ KVA per unit with dedicated transformer space' },
       { label: 'Rolling Shutters',       value: '14 ft (W) × 16 ft (H) Motorized', note: 'Wide entry for container trailers & forklifts' },
       { label: 'Docking & Loading Bays', value: 'Dedicated Dock Leveler Space',    note: 'Smooth simultaneous loading & unloading operations' },
     ],

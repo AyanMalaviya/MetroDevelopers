@@ -5,6 +5,7 @@ import SEO from '../components/SEO/SEO';
 import { useTheme } from '../context/ThemeContext';
 import { GUIDE_PAGES } from '../data/seoRoutes';
 import { createArticleSchema, createBreadcrumbSchema, propertySchema } from '../utils/schemas';
+import NotFound from './NotFound';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -23,7 +24,7 @@ const InsightGuidePage = () => {
   const page = GUIDE_PAGES.find((entry) => entry.path === pathname);
 
   if (!page) {
-    return null;
+    return <NotFound />;
   }
 
   const articleSchema = createArticleSchema({

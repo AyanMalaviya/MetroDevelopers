@@ -411,7 +411,7 @@ export default function LocalMarketPage() {
                   <dl className={`border-t ${t.border} divide-y ${t.divide} mt-5`}>
                     {[
                       ['Unit Sizes',     '4,000 – 50,000 sq.ft'],
-                      ['Ceiling Height', '30 – 35 ft clear height'],
+                      ['Structure',      'High Clear-Span PEB'],
                       ['Road Width',     '60 ft heavy RCC internally'],
                       ['Possession',     '90 days from agreement'],
                     ].map(([label, val]) => (
@@ -618,7 +618,7 @@ export default function LocalMarketPage() {
                 title={
                   <>
                     Frequently Asked{' '}
-                    <span className="font-calligraphy font-normal text-[1.18em] tracking-normal text-amber-500 inline-block">
+                    <span className="font-serif-editorial italic font-normal text-[1.16em] text-amber-500 inline-block pr-1.5">
                       Questions
                     </span>
                   </>

@@ -7,8 +7,14 @@ import {
   X, ChevronDown, Check, TrendingUp,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { calculateMultiplePlotArea } from '../../services/dataService';
+import { calculateCampusPlotArea } from '../../services/dataService';
 import { sqYdToSqMt, fmtNum } from '../../utils/areaConversions';
+
+const CAMPUS_SELECTOR_OPTIONS = [
+  { id: 'park-1', code: 'MIP 1', label: 'MIP 1 · Sheds',          placeholder: 'e.g. 1, 3, 5', hint: 'Sheds #1–#63 (Moraiya)' },
+  { id: 'park-2', code: 'MIP 2', label: 'MIP 2 · Plots',          placeholder: 'e.g. 1, 4',    hint: 'BYOS Plots #1–#23 (Moraiya)' },
+  { id: 'park-3', code: 'MIP 3', label: 'MIP 3 · Plots & Sheds',  placeholder: 'e.g. 24, 25',  hint: 'Plots #1–23, #48–58, #73–77 · Sheds #24–47, #59–72' },
+];
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -16,24 +22,29 @@ const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
   bgSurface: isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]',
   bgSubtle:  isDark ? 'bg-[#18181C]' : 'bg-[#F1F3F5]',
-  border:    isDark ? 'border-white/[0.12]' : 'border-gray-200',
-  divide:    isDark ? 'divide-white/[0.12]' : 'divide-gray-200',
-  textMain:  isDark ? 'text-white' : 'text-gray-900',
-  textBody:  isDark ? 'text-gray-200' : 'text-gray-700',
-  textMuted: isDark ? 'text-gray-400' : 'text-gray-500',
+  border:    isDark ? 'border-white/[0.14]' : 'border-gray-300',
+  divide:    isDark ? 'divide-white/[0.14]' : 'divide-gray-200',
+  textMain:  isDark ? 'text-white' : 'text-gray-950',
+  textBody:  isDark ? 'text-gray-200' : 'text-gray-800',
+  textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
 /* ══════════════════════════════════════════════
    INPUT FIELD
    ══════════════════════════════════════════════ */
+const sanitizeDecimalPaste = (raw) => {
+  const cleaned = String(raw || '').replace(/[^0-9.]/g, '');
+  const dotIdx = cleaned.indexOf('.');
+  if (dotIdx === -1) return cleaned;
+  return cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
+};
+
 const InputField = memo(({
-  label, field, value, onChange, onKeyDown,
+  label, field, value, onChange,
   suffix = '', highlighted = false,
   lockable = false, isLocked = false, onToggleLock,
-  helperText = null, isProcessing = false,
-  allowSpecialChars = false,
+  helperText = null,
   inputRef = null,
-  showButton = false, onButtonClick = null, buttonDisabled = false,
 }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -86,57 +97,37 @@ const InputField = memo(({
         )}
       </div>
 
-      {/* Input & Inline Plot Action */}
-      <div className="flex items-stretch gap-2">
-        <div className="relative flex-1">
-          <input
-            ref={inputRef}
-            id={field}
-            type="text"
-            inputMode={allowSpecialChars ? 'text' : 'decimal'}
-            value={value}
-            onChange={onChange}
-            onKeyDown={onKeyDown}
-            placeholder="0.00"
-            autoComplete="off"
-            className={`w-full px-3.5 py-2.5 border font-mono text-sm font-semibold tabular-nums transition-colors focus:outline-none ${inputStateCls} ${t.textMain} ${
-              isDark ? 'placeholder:text-[#45454D]' : 'placeholder:text-[#B5B3AC]'
-            } ${isProcessing || (suffix && !showButton) ? 'pr-12' : ''}`}
-          />
+      {/* Numeric-Only Input */}
+      <div className="relative">
+        <input
+          ref={inputRef}
+          id={field}
+          type="text"
+          inputMode="decimal"
+          pattern="[0-9]*[.]?[0-9]*"
+          value={value}
+          onChange={onChange}
+          onPaste={(e) => {
+            const pasted = e.clipboardData?.getData('text');
+            if (pasted != null) {
+              e.preventDefault();
+              const clean = sanitizeDecimalPaste(pasted);
+              onChange({ target: { value: clean } });
+            }
+          }}
+          placeholder="0.00"
+          autoComplete="off"
+          className={`w-full px-3.5 py-2.5 border font-mono text-sm font-semibold tabular-nums transition-colors focus:outline-none ${inputStateCls} ${t.textMain} ${
+            isDark ? 'placeholder:text-[#45454D]' : 'placeholder:text-[#B5B3AC]'
+          } ${suffix ? 'pr-12' : ''}`}
+        />
 
-          {/* Spinner */}
-          {isProcessing && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2" aria-hidden="true">
-              <span className="block w-4 h-4 border-2 border-brand-red border-t-transparent rounded-full animate-spin" />
-            </div>
-          )}
-
-          {/* Unit Suffix */}
-          {suffix && !showButton && !isProcessing && (
-            <span
-              className={`absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-semibold select-none ${t.textMuted}`}
-            >
-              {suffix}
-            </span>
-          )}
-        </div>
-
-        {/* Multi-Plot Trigger Button */}
-        {showButton && onButtonClick && (
-          <button
-            type="button"
-            onClick={onButtonClick}
-            disabled={buttonDisabled || isProcessing}
-            title="Calculate total area (or press Enter)"
-            aria-label="Calculate multiple plot area"
-            className={`px-3.5 border font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors ${
-              buttonDisabled || isProcessing
-                ? `${t.border} ${t.bgPage} ${t.textMuted} cursor-not-allowed`
-                : 'bg-brand-red border-brand-red hover:bg-red-700 text-white'
-            }`}
+        {suffix && (
+          <span
+            className={`absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-semibold select-none ${t.textMuted}`}
           >
-            <CalcIcon className="w-4 h-4" aria-hidden="true" />
-          </button>
+            {suffix}
+          </span>
         )}
       </div>
 
@@ -169,6 +160,9 @@ export default function CalculatorComponent({ prefillUnit = null }) {
     value: false, roi: false, yearlyRent: false, monthlyRent: false,
   });
   const [loadedUnit, setLoadedUnit]               = useState(null);
+  const [selectedPark, setSelectedPark]           = useState('park-1');
+  const [plotNumbersInput, setPlotNumbersInput]   = useState('');
+  const [plotLookupError, setPlotLookupError]     = useState(null);
   const [plotResult, setPlotResult]               = useState(null);
   const [isCalculatingPlots, setIsCalculatingPlots] = useState(false);
   const [showFormulas, setShowFormulas]             = useState(false);
@@ -265,24 +259,17 @@ export default function CalculatorComponent({ prefillUnit = null }) {
     }
   }, [historyIndex, history]);
 
-  const looksLikePlotNumbers = (value) => {
-    if (!value) return false;
-    if (/^\d+(\s*,\s*\d+)+$/.test(value)) return true;
-    const s = value.trim().split(/\s+/);
-    if (s.length >= 2 && s.every((n) => /^\d+$/.test(n))) return true;
-    return false;
-  };
-
   const calculateDependentFields = useCallback((field, value, currentData) => {
     const newData = { ...currentData };
-    const sqYard      = parseFloat(newData.sqYard)      || 0;
-    const sqFt        = parseFloat(newData.sqFt)        || 0;
-    const carpetArea  = parseFloat(newData.carpetArea)  || 0;
-    const rate        = parseFloat(newData.rate)        || 0;
-    const propValue   = parseFloat(newData.value)       || 0;
-    const roi         = parseFloat(newData.roi)         || 0;
-    const yearlyRent  = parseFloat(newData.yearlyRent)  || 0;
-    const monthlyRent = parseFloat(newData.monthlyRent) || 0;
+    const sqYard          = parseFloat(newData.sqYard)          || 0;
+    const sqFt            = parseFloat(newData.sqFt)            || 0;
+    const carpetArea      = parseFloat(newData.carpetArea)      || 0;
+    const carpetAreaSqFt  = parseFloat(newData.carpetAreaSqFt)  || 0;
+    const rate            = parseFloat(newData.rate)            || 0;
+    const propValue       = parseFloat(newData.value)           || 0;
+    const roi             = parseFloat(newData.roi)             || 0;
+    const yearlyRent      = parseFloat(newData.yearlyRent)      || 0;
+    const monthlyRent     = parseFloat(newData.monthlyRent)     || 0;
 
     switch (field) {
       case 'sqYard':
@@ -306,6 +293,15 @@ export default function CalculatorComponent({ prefillUnit = null }) {
           newData.sqYard = (carpetArea / (1 - LOADING_FACTOR)).toFixed(2);
           newData.sqFt = (parseFloat(newData.sqYard) * 9).toFixed(2);
           newData.carpetAreaSqFt = (carpetArea * 9).toFixed(2);
+          if (rate > 0 && !locks.value) newData.value = (parseFloat(newData.sqYard) * rate).toFixed(2);
+        }
+        break;
+      case 'carpetAreaSqFt':
+        if (carpetAreaSqFt > 0) {
+          const carpetYd = carpetAreaSqFt / 9;
+          newData.carpetArea = carpetYd.toFixed(2);
+          newData.sqYard = (carpetYd / (1 - LOADING_FACTOR)).toFixed(2);
+          newData.sqFt = (parseFloat(newData.sqYard) * 9).toFixed(2);
           if (rate > 0 && !locks.value) newData.value = (parseFloat(newData.sqYard) * rate).toFixed(2);
         }
         break;
@@ -384,64 +380,60 @@ export default function CalculatorComponent({ prefillUnit = null }) {
   }, [LOADING_FACTOR, locks]);
 
   const handlePlotCalculation = useCallback(async () => {
-    const value = data.sqYard;
-    if (!value || !looksLikePlotNumbers(value)) return;
+    const hasDigits = /\d+/.test(plotNumbersInput);
+    if (!hasDigits) return;
     setIsCalculatingPlots(true);
+    setPlotLookupError(null);
     try {
-      const result = await calculateMultiplePlotArea(value);
+      const result = await calculateCampusPlotArea(selectedPark, plotNumbersInput);
       if (result.plotCount > 0) {
         setPlotResult(result);
         setData((cur) => {
           const updated = { ...cur, sqYard: result.totalSqYd.toString() };
           return calculateDependentFields('sqYard', result.totalSqYd.toString(), updated);
         });
+        if (result.invalidPlots.length > 0) {
+          setPlotLookupError(
+            `Skipped unknown ID(s): ${result.invalidPlots.map((p) => `#${p.id}`).join(', ')}`
+          );
+        }
         setTimeout(() => {
           setData((cur) => { saveToHistory(cur); return cur; });
-        }, 500);
+        }, 300);
       } else {
         setPlotResult(null);
+        setPlotLookupError(
+          `No valid unit found in ${result.parkLabel} for "${plotNumbersInput.trim()}".`
+        );
       }
     } catch (e) {
       console.error('Plot calculation error:', e);
       setPlotResult(null);
+      setPlotLookupError('Unable to load unit areas right now. Please try again.');
     } finally {
       setIsCalculatingPlots(false);
     }
-  }, [data.sqYard, calculateDependentFields, saveToHistory]);
+  }, [plotNumbersInput, selectedPark, calculateDependentFields, saveToHistory]);
 
   const handleInputChange = useCallback((field) => (e) => {
     const value = e.target.value;
-    if (field === 'sqYard') {
-      if (value !== '' && !/^[\d,\s.]+$/.test(value)) return;
-      setData((cur) => ({ ...cur, sqYard: value }));
-      if (plotResult) setPlotResult(null);
-      if (!looksLikePlotNumbers(value)) {
-        const num = parseFloat(value);
-        if (!isNaN(num) && value !== '') {
-          setData((cur) => {
-            const updated = { ...cur, sqYard: value };
-            return calculateDependentFields('sqYard', value, updated);
-          });
-        }
-      }
-      return;
-    }
-    if (value !== '' && !/^-?\d*\.?\d*$/.test(value)) return;
+    // Pure positive decimal input only across all calculator area & financial fields
+    if (value !== '' && !/^\d*\.?\d*$/.test(value)) return;
     setData((cur) => {
       const updated = { ...cur, [field]: value };
       return calculateDependentFields(field, value, updated);
     });
     setTimeout(() => {
       setData((cur) => { saveToHistory(cur); return cur; });
-    }, 500);
-  }, [calculateDependentFields, saveToHistory, plotResult]);
+    }, 450);
+  }, [calculateDependentFields, saveToHistory]);
 
-  const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Enter' && looksLikePlotNumbers(data.sqYard)) {
+  const handlePlotSelectorKeyDown = useCallback((e) => {
+    if (e.key === 'Enter') {
       e.preventDefault();
       handlePlotCalculation();
     }
-  }, [data.sqYard, handlePlotCalculation]);
+  }, [handlePlotCalculation]);
 
   const clearAll = useCallback(() => {
     const empty = {
@@ -449,6 +441,8 @@ export default function CalculatorComponent({ prefillUnit = null }) {
       rate: '', value: '', roi: '', yearlyRent: '', monthlyRent: '',
     };
     setData(empty);
+    setPlotNumbersInput('');
+    setPlotLookupError(null);
     setPlotResult(null);
     setLoadedUnit(null);
     saveToHistory(empty);
@@ -485,8 +479,7 @@ export default function CalculatorComponent({ prefillUnit = null }) {
               </span>
             </h2>
             <p className={`text-xs mt-1 ${t.textBody}`}>
-              Lock any financial field to hold it constant · Enter plot numbers like{' '}
-              <span className={`font-mono font-bold ${t.textMain}`}>1,3,5</span> and press Enter.
+              Enter numeric values below or load unit areas directly from MIP 1, MIP 2, or MIP 3.
             </p>
           </div>
 
@@ -588,7 +581,7 @@ export default function CalculatorComponent({ prefillUnit = null }) {
                   <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-emerald-500 font-bold mb-2">
                     <Check size={13} aria-hidden="true" />
                     <span>
-                      {plotResult.plotCount} Plot{plotResult.plotCount > 1 ? 's' : ''} Summed
+                      {plotResult.parkLabel} · {plotResult.plotCount} Unit{plotResult.plotCount > 1 ? 's' : ''} Summed
                     </span>
                   </div>
 
@@ -609,20 +602,30 @@ export default function CalculatorComponent({ prefillUnit = null }) {
                         {plotResult.totalSqFt} <span className={`text-xs font-normal ${t.textMuted}`}>sq.ft</span>
                       </span>
                     </div>
+                    {plotResult.totalSqMt > 0 && (
+                      <div>
+                        <span className={`font-mono text-[10px] uppercase tracking-wider block ${t.textMuted}`}>
+                          Combined Sq. Mt
+                        </span>
+                        <span className={`font-mono text-lg font-bold tabular-nums ${t.textMain}`}>
+                          {plotResult.totalSqMt} <span className={`text-xs font-normal ${t.textMuted}`}>sq.mt</span>
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <details className="group">
                     <summary className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer select-none ${t.textMain} hover:text-brand-red`}>
                       <ChevronDown size={12} className="group-open:rotate-180 transition-transform" aria-hidden="true" />
-                      <span>Plot Breakdown</span>
+                      <span>Selected Units Breakdown</span>
                     </summary>
                     <div className={`mt-2.5 grid grid-cols-2 sm:grid-cols-3 border-t border-l ${t.border} ${t.bgSurface}`}>
-                      {plotResult.validPlots.map((plot) => (
+                      {plotResult.validPlots.map((plot, idx) => (
                         <div
-                          key={plot.id}
+                          key={`${plot.id}-${idx}`}
                           className={`flex justify-between gap-2 px-3 py-2 border-r border-b ${t.border} font-mono text-xs tabular-nums`}
                         >
-                          <span className="font-bold text-brand-red">Plot {plot.id}</span>
+                          <span className="font-bold text-brand-red">{plot.unitLabel || `Unit #${plot.id}`}</span>
                           <span className={t.textBody}>{plot.area}</span>
                         </div>
                       ))}
@@ -677,6 +680,91 @@ export default function CalculatorComponent({ prefillUnit = null }) {
         )}
       </AnimatePresence>
 
+      {/* ── Campus Plot / Shed Number Selector (MIP 1, 2, 3) ── */}
+      {(() => {
+        const activeCampus = CAMPUS_SELECTOR_OPTIONS.find((c) => c.id === selectedPark) || CAMPUS_SELECTOR_OPTIONS[0];
+        return (
+          <div className={`p-5 sm:p-6 border-b ${t.border} ${t.bgSubtle}`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand-red">
+                00 / Load Area by Unit Number (MIP 1, 2 &amp; 3)
+              </div>
+              <div
+                role="tablist"
+                aria-label="Select Industrial Park"
+                className={`inline-grid grid-cols-3 border ${t.border} divide-x ${t.divide} ${t.bgSurface}`}
+              >
+                {CAMPUS_SELECTOR_OPTIONS.map((campus) => {
+                  const active = selectedPark === campus.id;
+                  return (
+                    <button
+                      key={campus.id}
+                      role="tab"
+                      aria-selected={active}
+                      type="button"
+                      onClick={() => {
+                        setSelectedPark(campus.id);
+                        setPlotLookupError(null);
+                      }}
+                      className={`px-2.5 sm:px-3.5 py-2 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                        active ? 'bg-brand-red text-white' : `${t.textBody} hover:text-brand-red`
+                      }`}
+                    >
+                      {campus.code}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div className="relative flex-1">
+                <input
+                  id="campus-unit-numbers"
+                  type="text"
+                  inputMode="text"
+                  value={plotNumbersInput}
+                  onChange={(e) => {
+                    const nextVal = e.target.value;
+                    if (nextVal !== '' && !/^[\d,\s]*$/.test(nextVal)) return;
+                    setPlotNumbersInput(nextVal);
+                    if (plotLookupError) setPlotLookupError(null);
+                  }}
+                  onKeyDown={handlePlotSelectorKeyDown}
+                  placeholder={`Enter ${activeCampus.label} numbers (${activeCampus.placeholder})`}
+                  aria-label={`Enter unit numbers for ${activeCampus.label}`}
+                  autoComplete="off"
+                  className={`w-full px-3.5 py-2.5 border ${t.border} ${t.bgSurface} ${t.textMain} font-mono text-sm font-semibold tabular-nums focus:outline-none focus:border-brand-red`}
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={handlePlotCalculation}
+                disabled={isCalculatingPlots || !/\d+/.test(plotNumbersInput)}
+                className={`px-5 py-2.5 border font-mono text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 shrink-0 transition-colors ${
+                  isCalculatingPlots || !/\d+/.test(plotNumbersInput)
+                    ? `${t.border} ${t.bgSurface} ${t.textMuted} cursor-not-allowed`
+                    : 'bg-brand-red border-brand-red hover:bg-red-700 text-white cursor-pointer'
+                }`}
+              >
+                {isCalculatingPlots ? (
+                  <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                ) : (
+                  <CalcIcon size={14} aria-hidden="true" />
+                )}
+                <span>Load {activeCampus.code} Area</span>
+              </button>
+            </div>
+
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+              <span className={t.textMuted}>{activeCampus.label}: {activeCampus.hint}</span>
+              {plotLookupError && <span className="text-brand-red font-semibold">{plotLookupError}</span>}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* ── Main 2-Column Border-Collapsed Inputs Ledger ── */}
       <div className={`grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x ${t.divide}`}>
         {/* Left: Area Measurements */}
@@ -694,14 +782,9 @@ export default function CalculatorComponent({ prefillUnit = null }) {
               field="sqYard"
               value={data.sqYard}
               onChange={handleInputChange('sqYard')}
-              onKeyDown={handleKeyDown}
+              suffix="yd²"
               highlighted={plotResult !== null}
-              helperText="Enter comma-separated plot numbers (e.g. 1,3,5) and press Enter"
-              isProcessing={isCalculatingPlots}
-              allowSpecialChars={true}
-              showButton={looksLikePlotNumbers(data.sqYard)}
-              onButtonClick={handlePlotCalculation}
-              buttonDisabled={!looksLikePlotNumbers(data.sqYard)}
+              helperText="Numeric values only · Use 00 selector above to auto-fill from MIP 1, 2, or 3"
             />
             <InputField
               label="Sq. Ft"
