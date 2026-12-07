@@ -18,6 +18,7 @@ import {
   metroEstateListingSchema,
   metroEstateFaqSchema,
   metroEstateIndividualUnitsSchema,
+  park2GallerySchema,
 } from '../utils/schemas';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -170,7 +171,7 @@ const MetroIndustrialEstate = () => {
         keywords="industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, build your own shed ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2, industrial land changodar ahmedabad, industrial plots near nh 47"
         ogImage="/images/metro-industrial-park-2-byos-aerial.jpg"
         ogImageAlt="Metro Industrial Park 2 BYOS plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad"
-        schema={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, metroEstateFaqSchema]}
+        schema={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, park2GallerySchema, metroEstateFaqSchema]}
       />
 
       <div

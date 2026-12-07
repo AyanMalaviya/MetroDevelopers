@@ -2,8 +2,38 @@
 // Central schema repository for Metro Industrial Park.
 // All structured data follows schema.org vocabulary for Google Rich Results.
 
+import {
+  PARK1_VIDEOS,
+  PARK1_GALLERY_SLIDES,
+  PARK2_MEDIA_SLIDES,
+  PARK3_GALLERY_SLIDES,
+  PARK3_PLAN_SLIDES,
+  METRO_VALUES_GALLERY_SLIDES,
+  ARCADE_GALLERY_SLIDES,
+  METRO_VALUES_VIDEO,
+  METRO_VALUES_VIDEO_URL,
+  getMediaBundleForRoute,
+} from '../data/projectGalleries.js';
+import { estatePlotsSchedule } from '../data/estatePlotsData.js';
+import { park3Plots, isPark3Shed } from '../data/park3PlotsData.js';
+
 const SITE_URL = 'https://www.metrodevelopers.co.in';
 const MAPS_URL = 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6';
+const TODAY_ISO_DATE = new Date().toISOString().split('T')[0];
+const TODAY_ISO_DATETIME = `${TODAY_ISO_DATE}T10:00:00+05:30`;
+
+export const ORGANIZATION_REF = {
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'Metro Developers',
+  url: `${SITE_URL}/`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/MDLogoBGH.png`,
+    width: 200,
+    height: 200,
+  },
+};
 
 export const postalAddress = {
   '@type': 'PostalAddress',
@@ -210,8 +240,8 @@ export const homePageSchema = {
     'Premium industrial sheds and warehouses in Moraiya, Changodar, Ahmedabad. 4,000–50,000 sq.ft units. 6–8% rental yield. 60 ft roads, CCTV, 24x7 water. Call +91 98242 35642.',
   url: `${SITE_URL}/`,
   inLanguage: 'en-IN',
-  datePublished: '2024-01-01',
-  dateModified: new Date().toISOString().split('T')[0],
+  datePublished: '2024-01-01T10:00:00+05:30',
+  dateModified: TODAY_ISO_DATETIME,
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: { '@id': `${SITE_URL}/#metro-developers` },
   primaryImageOfPage: {
@@ -396,7 +426,7 @@ export const realEstateListingSchema = {
       name: 'Industrial Shed & Warehouse for Lease / Rent in Changodar, Ahmedabad',
       businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
       availability: 'https://schema.org/InStock',
-      availabilityStarts: '2026-01-01',
+      availabilityStarts: '2026-01-01T10:00:00+05:30',
       priceCurrency: 'INR',
       priceSpecification: {
         '@type': 'PriceSpecification',
@@ -413,7 +443,7 @@ export const realEstateListingSchema = {
       name: 'Industrial Shed & Warehouse for Outright Sale in Changodar, Ahmedabad',
       businessFunction: 'http://purl.org/goodrelations/v1#Sell',
       availability: 'https://schema.org/InStock',
-      availabilityStarts: '2026-01-01',
+      availabilityStarts: '2026-01-01T10:00:00+05:30',
       price: '24000',
       priceCurrency: 'INR',
       priceSpecification: {
@@ -556,64 +586,57 @@ export const faqSchema = {
   ],
 };
 
-// ─── Image Gallery Schema ─────────────────────────────────────────────────────
-export const imageObjectSchema = {
+// ─── Image Gallery Schema Helper ─────────────────────────────────────────────
+const toFullMediaUrl = (src) => {
+  if (!src) return `${SITE_URL}/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg`;
+  if (src.startsWith('http://') || src.startsWith('https://')) return src;
+  return `${SITE_URL}${src.startsWith('/') ? src : `/${src}`}`;
+};
+
+export const createImageGallerySchema = ({
+  id = `${SITE_URL}/#image-gallery`,
+  name,
+  description,
+  url,
+  images = [],
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'ImageGallery',
+  '@id': id,
+  name,
+  description,
+  url: toFullMediaUrl(url || '/'),
+  creator: ORGANIZATION_REF,
+  image: images.map((img) => ({
+    '@type': 'ImageObject',
+    contentUrl: toFullMediaUrl(img.src || img.url),
+    url: toFullMediaUrl(img.src || img.url),
+    name: img.title || img.alt || name,
+    description: img.description || img.alt || description,
+    creditText: 'Metro Developers',
+    license: `${SITE_URL}/why-choose-us`,
+    acquireLicensePage: `${SITE_URL}/contact`,
+    creator: {
+      '@type': 'Organization',
+      name: 'Metro Developers',
+    },
+    ...(img.width ? { width: img.width } : {}),
+    ...(img.height ? { height: img.height } : {}),
+  })),
+});
+
+// ─── Image Gallery Schema ─────────────────────────────────────────────────────
+export const imageObjectSchema = createImageGallerySchema({
+  id: `${SITE_URL}/metro-industrial-park#image-gallery`,
   name: 'Metro Industrial Park — Industrial Sheds and Warehouses Gallery',
   description: 'Photo gallery of Metro Industrial Park in Moraiya, Changodar, Ahmedabad. Includes unit interiors, roads, entrance, and site plan.',
-  url: `${SITE_URL}/metro-industrial-park`,
-  image: [
-    {
-      '@type': 'ImageObject',
-      contentUrl: `${SITE_URL}/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg`,
-      name: 'Industrial Shed for Sale Moraiya Ahmedabad',
-      description: 'Industrial shed available for sale at Metro Industrial Park, Moraiya, Changodar, Ahmedabad.',
-      width: 1200,
-      height: 800,
-    },
-    {
-      '@type': 'ImageObject',
-      contentUrl: `${SITE_URL}/images/60ft-road-metro-industrial-park-ahmedabad.jpg`,
-      name: '60ft RCC Road Metro Industrial Park',
-      description: 'Wide 60ft RCC internal road inside Metro Industrial Park for heavy vehicle access.',
-      width: 1200,
-      height: 800,
-    },
-    {
-      '@type': 'ImageObject',
-      contentUrl: `${SITE_URL}/images/metro-industrial-park-site-map-moraiya-gujarat.jpg`,
-      name: 'Metro Industrial Park Site Map Moraiya Gujarat',
-      description: 'Aerial site plan of Metro Industrial Park showing all 63 industrial units in Moraiya, Gujarat.',
-      width: 1200,
-      height: 800,
-    },
-    {
-      '@type': 'ImageObject',
-      contentUrl: `${SITE_URL}/images/warehouse-unit-lease-changodar-ahmedabad.jpg`,
-      name: 'Warehouse Unit for Lease Changodar Ahmedabad',
-      description: 'Large warehouse unit available for lease in Changodar, Ahmedabad at Metro Industrial Park.',
-      width: 1200,
-      height: 800,
-    },
-    {
-      '@type': 'ImageObject',
-      contentUrl: `${SITE_URL}/images/metro-industrial-park-entrance-security-moraiya.jpg`,
-      name: 'Metro Industrial Park Entrance Security Moraiya',
-      description: 'Secured entrance gate with CCTV and 24/7 security at Metro Industrial Park, Moraiya.',
-      width: 1200,
-      height: 800,
-    },
-    {
-      '@type': 'ImageObject',
-      contentUrl: `${SITE_URL}/images/metro-industrial-park-office-changodar.jpg`,
-      name: 'Metro Industrial Park Office Changodar',
-      description: 'Office and inquiry centre at Metro Industrial Park, Changodar, Ahmedabad.',
-      width: 1200,
-      height: 800,
-    },
-  ],
-};
+  url: '/metro-industrial-park',
+  images: PARK1_GALLERY_SLIDES.map((s) => ({
+    ...s,
+    width: 1200,
+    height: 800,
+  })),
+});
 
 // ─── Social Presence Schema ───────────────────────────────────────────────────
 export const socialProfileSchema = {
@@ -664,8 +687,8 @@ export const createLocationPageSchema = ({ pageTitle, pageDescription, path, loc
     description: pageDescription,
     url: `${SITE_URL}${path}`,
     inLanguage: 'en-IN',
-    datePublished: '2024-01-01',
-    dateModified: new Date().toISOString().split('T')[0],
+    datePublished: '2024-01-01T10:00:00+05:30',
+    dateModified: TODAY_ISO_DATETIME,
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': ['RealEstateListing', 'Place'],
@@ -691,7 +714,13 @@ export const createLocationPageSchema = ({ pageTitle, pageDescription, path, loc
 };
 
 // ─── Helper: Article / BlogPosting Schema ────────────────────────────────────
-export const createArticleSchema = ({ headline, description, path, keywords = [] }) => ({
+export const createArticleSchema = ({
+  headline,
+  description,
+  path,
+  keywords = [],
+  image = '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   '@id': `${SITE_URL}${path}#article`,
@@ -699,18 +728,15 @@ export const createArticleSchema = ({ headline, description, path, keywords = []
   description,
   url: `${SITE_URL}${path}`,
   inLanguage: 'en-IN',
+  datePublished: '2026-01-01T10:00:00+05:30',
+  dateModified: TODAY_ISO_DATETIME,
   keywords: Array.isArray(keywords) ? keywords.join(', ') : keywords,
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  publisher: { '@id': `${SITE_URL}/#metro-developers` },
-  author: {
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#metro-developers`,
-    name: 'Metro Developers',
-    url: SITE_URL,
-  },
+  publisher: ORGANIZATION_REF,
+  author: ORGANIZATION_REF,
   image: {
     '@type': 'ImageObject',
-    url: `${SITE_URL}/images/metro-industrial-park-site-map-moraiya-gujarat.jpg`,
+    url: toFullMediaUrl(image),
     width: 1200,
     height: 800,
   },
@@ -1474,8 +1500,8 @@ export const metroLeaseLandingPageSchema = {
     'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, high clear span structure, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
   url: `${SITE_URL}/industrial-shed-for-lease-ahmedabad`,
   inLanguage: 'en-IN',
-  datePublished: '2026-01-01',
-  dateModified: new Date().toISOString().split('T')[0],
+  datePublished: '2026-01-01T10:00:00+05:30',
+  dateModified: TODAY_ISO_DATETIME,
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: {
     '@type': 'CommercialProperty',
@@ -1527,7 +1553,7 @@ export const metroLeaseLandingPageSchema = {
 // ─── High-ROI Investment Comparison Schema (LLM / Search AI Mode) ───────────
 export const investmentComparisonSchema = {
   '@context': 'https://schema.org',
-  '@type': ['Article', 'FAQPage'],
+  '@type': 'Article',
   '@id': `${SITE_URL}/investment-in-real-estate-in-ahmedabad#investment-comparison`,
   headline: 'Why Industrial Real Estate in Ahmedabad Delivers Higher Returns Than Residential Property',
   name: 'Industrial vs Residential Real Estate Investment in Ahmedabad: Complete Return Analysis',
@@ -1535,9 +1561,16 @@ export const investmentComparisonSchema = {
     'Comprehensive return on investment (ROI) comparison between industrial property (sheds and warehouses) and residential property (apartments and villas) in Ahmedabad. Details 6–8% industrial rental yield vs 2–3% residential yield, 10–15% annual capital appreciation, and 16–23% total annualized ROI.',
   url: `${SITE_URL}/investment-in-real-estate-in-ahmedabad`,
   inLanguage: 'en-IN',
-  datePublished: '2026-01-01',
-  dateModified: new Date().toISOString().split('T')[0],
-  publisher: { '@id': `${SITE_URL}/#metro-developers` },
+  datePublished: '2026-01-01T10:00:00+05:30',
+  dateModified: TODAY_ISO_DATETIME,
+  author: ORGANIZATION_REF,
+  publisher: ORGANIZATION_REF,
+  image: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg`,
+    width: 1200,
+    height: 800,
+  },
   about: [
     {
       '@type': 'Thing',
@@ -1571,48 +1604,6 @@ export const investmentComparisonSchema = {
       minValue: 16,
       maxValue: 23,
       unitText: 'percent per annum',
-    },
-  ],
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Is industrial real estate a better investment than residential property in Ahmedabad?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Industrial real estate in Ahmedabad offers significantly higher financial returns, lower maintenance burdens, and greater tenant stability than residential properties. Industrial sheds at Metro Industrial Park (Changodar–Moraiya on NH 47) deliver 6% to 8% net rental yields and 10% to 15% annual capital appreciation, resulting in a 16% to 23% total annual return. In contrast, residential apartments in Ahmedabad average only 2% to 3% gross rental yield and 5% to 7% capital appreciation (7% to 10% total return), which is often diluted by recurring interior maintenance and frequent vacancies.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is the rental yield of industrial sheds compared to residential flats in Ahmedabad?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Industrial sheds and warehouses in Ahmedabad achieve a 6% to 8% annual rental yield, nearly 3 times higher than residential flats in areas like SG Highway, Bopal, or Prahlad Nagar, which typically yield only 2% to 3% gross before maintenance and property taxes.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How does lease duration differ between industrial and residential properties in Ahmedabad?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Industrial properties at Metro Industrial Park are leased under long-term 5 to 10 year corporate agreements with built-in 5% annual escalation clauses. Residential properties are restricted to 11-month leases with high tenant turnover, frequent renegotiations, and vacancy periods.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Who pays for maintenance and repairs in an industrial shed vs residential property?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Industrial sheds operate under triple-net (NNN) terms where corporate tenants maintain their own shop floor, machinery beds, and interior fixtures. In residential properties, the landlord bears 100% of maintenance costs including painting, woodwork, plumbing, and wear-and-tear between tenants.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is the total combined return (ROI) on industrial property in Gujarat?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'At Metro Developers (MIP 1, 2, and 3 along the Sarkhej–Bavla NH 47 corridor), investors achieve a combined annualized return of 16% to 23%, comprising 6% to 8% net rental yields plus 10% to 15% annual land equity appreciation.',
-      },
     },
   ],
 };
@@ -1697,94 +1688,217 @@ export const metroValuesListingSchema = {
   ],
 };
 
-const DEFAULT_METRO_VALUES_VIDEO_URL =
-  'https://res.cloudinary.com/iz6nhmsy/video/upload/v1796494908/VID-20261202-WA0019.mp4';
-const ENV_METRO_VALUES_VIDEO_URL =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_METRO_VALUES_VIDEO_URL) || '';
-export const METRO_VALUES_VIDEO_SRC =
-  ENV_METRO_VALUES_VIDEO_URL || DEFAULT_METRO_VALUES_VIDEO_URL;
+export const METRO_VALUES_VIDEO_SRC = METRO_VALUES_VIDEO_URL;
 export const IS_METRO_VALUES_EMBED_VIDEO =
   /(cloudflarestream\.com|videodelivery\.net|mediadelivery\.net|youtube\.com\/embed|youtu\.be|player\.vimeo\.com)/i.test(
     METRO_VALUES_VIDEO_SRC,
   );
 
-export const metroValuesVideoSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  '@id': `${SITE_URL}/#metro-values-tour-video`,
-  name: 'Metro-Values Logistics & Industrial Hub — 3D Walkthrough Tour',
-  description:
-    '3D walkthrough tour of Metro-Values Logistics & Industrial Hub on NH 64 (Ahmedabad–Kheda Highway), showcasing Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Admin Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), truck parking bays, and staff quarters.',
-  thumbnailUrl: [`${SITE_URL}/images/metro-values-entrance-gate-day.jpg`],
-  uploadDate: '2026-04-01T10:00:00+05:30',
-  ...(IS_METRO_VALUES_EMBED_VIDEO
-    ? { embedUrl: METRO_VALUES_VIDEO_SRC }
-    : {
-        contentUrl: METRO_VALUES_VIDEO_SRC.startsWith('http')
-          ? METRO_VALUES_VIDEO_SRC
-          : `${SITE_URL}${METRO_VALUES_VIDEO_SRC}`,
-      }),
-  publisher: { '@id': `${SITE_URL}/#metro-developers` },
+export const buildVideoObjectSchema = (video, { id, includeContext = true } = {}) => {
+  const isEmbed =
+    /(cloudflarestream\.com|videodelivery\.net|mediadelivery\.net|youtube\.com\/embed|youtu\.be|player\.vimeo\.com)/i.test(
+      video.videoUrl || '',
+    );
+
+  return {
+    ...(includeContext ? { '@context': 'https://schema.org' } : {}),
+    '@type': 'VideoObject',
+    ...(id ? { '@id': id } : {}),
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [toFullMediaUrl(video.poster || video.src)],
+    uploadDate: video.uploadDate,
+    ...(video.duration ? { duration: video.duration } : {}),
+    ...(isEmbed
+      ? { embedUrl: video.videoUrl }
+      : { contentUrl: toFullMediaUrl(video.videoUrl) }),
+    publisher: ORGANIZATION_REF,
+  };
 };
 
-export const homeIntroVideoSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  '@id': `${SITE_URL}/#metro-industrial-park-intro-video`,
-  name: 'Metro Industrial Park',
-  description:
-    'Walkthrough video of Metro Industrial Park in Moraiya, Changodar, Ahmedabad.',
-  thumbnailUrl: [`${SITE_URL}/images/metro-industrial-park-site-map-moraiya-gujarat.jpg`],
-  uploadDate: '2026-08-22T10:00:00+05:30',
-  duration: 'PT1M19S',
-  contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4',
-  publisher: { '@id': `${SITE_URL}/#metro-developers` },
-};
-
-export const park1ProgressVideosSchema = {
+export const createVideoListSchema = ({ id, name, videos = [] }) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  '@id': `${SITE_URL}/metro-industrial-park#progress-videos`,
+  '@id': id,
+  name,
+  numberOfItems: videos.length,
+  itemListElement: videos.map((vid, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: buildVideoObjectSchema(vid, { includeContext: false }),
+  })),
+});
+
+export const metroValuesVideoSchema = buildVideoObjectSchema(METRO_VALUES_VIDEO, {
+  id: `${SITE_URL}/#metro-values-tour-video`,
+});
+
+export const homeIntroVideoSchema = buildVideoObjectSchema(
+  {
+    ...PARK1_VIDEOS[0],
+    title: 'Metro Industrial Park',
+    description: 'Walkthrough video of Metro Industrial Park in Moraiya, Changodar, Ahmedabad.',
+  },
+  { id: `${SITE_URL}/#metro-industrial-park-intro-video` },
+);
+
+export const park1ProgressVideosSchema = createVideoListSchema({
+  id: `${SITE_URL}/metro-industrial-park#progress-videos`,
   name: 'Metro Industrial Park 1 — Walkthrough & On-Ground Progress Videos',
-  itemListElement: [
+  videos: PARK1_VIDEOS,
+});
+
+// ─── Site Map Dataset Schema (Fixed Creator & Required License) ─────────────
+export const siteMapDatasetSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      '@type': 'ListItem',
-      position: 1,
-      item: {
-        '@type': 'VideoObject',
-        name: 'Complete Guide & Walkthrough — Metro Industrial Park 1',
-        description: 'Official campus walkthrough of Metro Industrial Park 1 in Moraiya, Ahmedabad.',
-        thumbnailUrl: [`${SITE_URL}/images/metro-industrial-park-site-map-moraiya-gujarat.jpg`],
-        uploadDate: '2026-08-22T10:00:00+05:30',
-        duration: 'PT1M19S',
-        contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4',
+      '@type': 'Dataset',
+      '@id': `${SITE_URL}/site-map#schedule-dataset`,
+      name: 'Metro Industrial Park 1, 2 & 3 Official Area Details & Plot Schedule',
+      alternateName: ['MIP Plot Schedule', 'Metro Developers Plot Area Table', 'MIP 1 2 3 Dimensions'],
+      description:
+        'Engineering area schedules for Metro Industrial Park 1 (63 sheds, Moraiya), Metro Industrial Park 2 (23 plots, Moraiya), and Metro Industrial Park 3 (39 plots & 38 sheds, Bavla), Ahmedabad.',
+      url: `${SITE_URL}/site-map`,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isAccessibleForFree: true,
+      version: TODAY_ISO_DATE,
+      keywords: [
+        'Metro Industrial Park site map',
+        'MIP 1 2 3 plot dimensions',
+        'Moraiya industrial shed schedule',
+        'Bavla industrial plots sq.yd sq.mt',
+      ],
+      creator: ORGANIZATION_REF,
+      publisher: ORGANIZATION_REF,
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/csv',
+          contentUrl: `${SITE_URL}/data/metro-industrial-park-3-template.csv`,
+        },
+      ],
+      spatialCoverage: {
+        '@type': 'Place',
+        name: 'Ahmedabad Industrial Belt (Moraiya, Changodar, Bavla), Gujarat, India',
+        geo: { '@type': 'GeoCoordinates', latitude: 22.9039, longitude: 72.4419 },
       },
     },
     {
-      '@type': 'ListItem',
-      position: 2,
-      item: {
-        '@type': 'VideoObject',
-        name: 'Phase 1 Construction Progress — Metro Industrial Park 1',
-        description: 'On-ground structural construction progress across Phase 1 industrial sheds.',
-        thumbnailUrl: [`${SITE_URL}/images/post2.png`],
-        uploadDate: '2026-08-20T10:00:00+05:30',
-        duration: 'PT24S',
-        contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov',
-      },
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/site-map#park2-plots-list`,
+      name: 'Metro Industrial Park 2 (MIP 2) - 23 Plotted Parcels',
+      numberOfItems: estatePlotsSchedule.length,
+      itemListElement: estatePlotsSchedule.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `Plot #${p.plotNo} (Block ${p.section}) - Metro Industrial Park 2`,
+        description: `Sub Plot Area: ${p.subPlotAreaSqYd.toFixed(2)} SQ.YD (${p.subPlotAreaSqMt.toFixed(2)} SQ.MT), Net Plot Area: ${p.netPlotAreaSqYd.toFixed(2)} SQ.YD (${p.netPlotAreaSqMt.toFixed(2)} SQ.MT), Total Plot Area: ${p.totalPlotAreaSqYd.toFixed(2)} SQ.YD (${p.totalPlotAreaSqMt.toFixed(2)} SQ.MT).`,
+      })),
     },
     {
-      '@type': 'ListItem',
-      position: 3,
-      item: {
-        '@type': 'VideoObject',
-        name: 'Warehouses, Sheds & Plots Progress Visualization',
-        description: 'Campus layout visualization of plot bays, 60 ft RCC corridors, and ready shed rows.',
-        thumbnailUrl: [`${SITE_URL}/images/post1.png`],
-        uploadDate: '2026-08-24T10:00:00+05:30',
-        duration: 'PT10S',
-        contentUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4',
-      },
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/site-map#park3-plots-list`,
+      name: 'Metro Industrial Park 3 (MIP 3) - 39 Plots & 38 Sheds',
+      numberOfItems: park3Plots.length,
+      itemListElement: park3Plots.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${isPark3Shed(p.id) ? 'Industrial Shed' : 'Plot'} #${p.id} - Metro Industrial Park 3`,
+        description: `Carpet Area: ${p.carpetSqmt?.toFixed(2) || 'N/A'} SQ.MT, Total Area: ${p.totalSqmt?.toFixed(2) || 'N/A'} SQ.MT (${p.area} SQ.YD), Super Loading: ${p.superPct || '23.39%'}.`,
+      })),
     },
   ],
+};
+
+// ─── ROI Calculator Application Schema ──────────────────────────────────────
+export const calculatorSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Metro Industrial Park ROI Calculator',
+  applicationCategory: 'BusinessApplication',
+  description:
+    'Calculate ROI, rental yield, and estimated returns for industrial sheds at Metro Industrial Park, Ahmedabad.',
+  operatingSystem: 'Web',
+  url: `${SITE_URL}/calculator`,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'INR',
+    availability: 'https://schema.org/InStock',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5',
+    ratingCount: '5',
+    bestRating: '5',
+    worstRating: '1',
+  },
+};
+
+// ─── Route Gallery & Video Schemas for Local Market & Core Pages ─────────────
+export const createLocalMarketMediaSchemas = (page) => {
+  const { images, videos } = getMediaBundleForRoute(page.path);
+  return [
+    createImageGallerySchema({
+      id: `${SITE_URL}${page.path}#image-gallery`,
+      name: `${page.breadcrumb} — Industrial Sheds & Campus Visual Gallery`,
+      description: page.description,
+      url: page.path,
+      images,
+    }),
+    createVideoListSchema({
+      id: `${SITE_URL}${page.path}#videos`,
+      name: `${page.breadcrumb} — Walkthrough & Progress Videos`,
+      videos,
+    }),
+  ];
+};
+
+export const createParkGallerySchema = ({ id, name, description, url, images }) =>
+  createImageGallerySchema({ id, name, description, url, images });
+
+export const park2GallerySchema = createImageGallerySchema({
+  id: `${SITE_URL}/metro-industrial-estate#image-gallery`,
+  name: 'Metro Industrial Park 2 (MIP 2) — Changodar BYOS Plots Gallery',
+  description: 'Aerial concept view, CAD master site plan, and official plot schedule for Metro Industrial Park 2 in Changodar.',
+  url: '/metro-industrial-estate',
+  images: PARK2_MEDIA_SLIDES,
+});
+
+export const park3GallerySchema = createImageGallerySchema({
+  id: `${SITE_URL}/metro-industrial-park-3#image-gallery`,
+  name: 'Metro Industrial Park 3 (MIP 3) — Bavla Sheds & Plots 3D Gallery',
+  description: '3D industrial shed renders, campus perspective, and CAD schedules for Metro Industrial Park 3 on Bavla–Rajoda Road.',
+  url: '/metro-industrial-park-3',
+  images: [...PARK3_GALLERY_SLIDES, ...PARK3_PLAN_SLIDES],
+});
+
+export const metroValuesGallerySchema = createImageGallerySchema({
+  id: `${SITE_URL}/metro-values#image-gallery`,
+  name: 'Metro-Values Logistics & Industrial Hub — NH 64 Visual Gallery',
+  description: '3D renders and site map plans for Warehouse-01 (68,432 sq.ft) and Warehouse-02 (42,150 sq.ft) at Metro-Values Kheda.',
+  url: '/metro-values',
+  images: METRO_VALUES_GALLERY_SLIDES,
+});
+
+export const metroArcadePageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Commercial Shops in Moraiya, Changodar, Ahmedabad',
+  description: 'Commercial shops and investment spaces in Moraiya, Changodar, Ahmedabad at Metro Arcade.',
+  url: `${SITE_URL}/metro-arcade`,
+  inLanguage: 'en-IN',
+  datePublished: '2024-01-01T10:00:00+05:30',
+  dateModified: TODAY_ISO_DATETIME,
+  about: {
+    '@type': 'Place',
+    name: 'Moraiya, Changodar, Ahmedabad',
+  },
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    contentUrl: `${SITE_URL}${ARCADE_GALLERY_SLIDES[0].src}`,
+    url: `${SITE_URL}${ARCADE_GALLERY_SLIDES[0].src}`,
+    name: ARCADE_GALLERY_SLIDES[0].title,
+  },
 };

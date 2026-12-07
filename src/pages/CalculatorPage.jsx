@@ -11,7 +11,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import CalculatorComponent from '../components/Calculator/CalculatorComponent';
 import SimpleCalculator from '../components/Calculator/SimpleCalculator';
 import SEO from '../components/SEO/SEO';
-import { propertySchema } from '../utils/schemas.js';
+import { propertySchema, calculatorSchema, createBreadcrumbSchema } from '../utils/schemas.js';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -20,16 +20,10 @@ const TABLES = [
   { src: '/images/metro-industrial-park-area-details-table-2.jpg', alt: 'Area Sheet - Table 2' },
 ];
 
-const CALCULATOR_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Metro Industrial Park ROI Calculator',
-  applicationCategory: 'BusinessApplication',
-  description:
-    'Calculate ROI, rental yield, and property values for industrial sheds at Metro Industrial Park, Ahmedabad.',
-  operatingSystem: 'Web',
-  url: 'https://www.metrodevelopers.co.in/calculator',
-};
+const CALCULATOR_BREADCRUMB = createBreadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'ROI Calculator', path: '/calculator' },
+]);
 
 const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',
@@ -130,7 +124,7 @@ const Calculator = () => {
         canonical="/calculator"
         ogImage="/images/warehouse-unit-lease-changodar-ahmedabad.jpg"
         ogImageAlt="Industrial shed ROI calculator for Moraiya Changodar Ahmedabad"
-        structuredData={[propertySchema, CALCULATOR_SCHEMA]}
+        structuredData={[propertySchema, calculatorSchema, CALCULATOR_BREADCRUMB]}
       />
 
       <div

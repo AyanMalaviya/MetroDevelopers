@@ -6,7 +6,45 @@ import {
   GUIDE_PAGES,
   SITE_BASE_URL,
 } from '../src/data/seoRoutes.js';
-import { SSG_SHARE_ROUTES } from '../src/data/projectGalleries.js';
+import { SSG_SHARE_ROUTES, PARK1_VIDEOS } from '../src/data/projectGalleries.js';
+import {
+  websiteSchema,
+  homePageSchema,
+  propertySchema,
+  realEstateListingSchema,
+  faqSchema,
+  imageObjectSchema,
+  socialProfileSchema,
+  directorSchemas,
+  homeIntroVideoSchema,
+  park1ProgressVideosSchema,
+  metroPark1Schema,
+  metroPark1IndividualUnitsSchema,
+  metroEstateSchema,
+  metroEstateListingSchema,
+  metroEstateIndividualUnitsSchema,
+  metroEstateFaqSchema,
+  park2GallerySchema,
+  metroPark3Schema,
+  metroPark3ListingSchema,
+  metroPark3IndividualUnitsSchema,
+  metroPark3FaqSchema,
+  park3GallerySchema,
+  metroValuesSchema,
+  metroValuesListingSchema,
+  metroValuesVideoSchema,
+  metroValuesGallerySchema,
+  metroArcadePageSchema,
+  siteMapDatasetSchema,
+  calculatorSchema,
+  metroLeaseLandingPageSchema,
+  investmentComparisonSchema,
+  createBreadcrumbSchema,
+  createLocationPageSchema,
+  createLocalMarketMediaSchemas,
+  createArticleSchema,
+  buildVideoObjectSchema,
+} from '../src/utils/schemas.js';
 
 const distDir = path.resolve(process.cwd(), 'dist');
 const indexPath = path.join(distDir, 'index.html');
@@ -17,8 +55,18 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const template = fs.readFileSync(indexPath, 'utf8');
+const TODAY_ISO_DATETIME = `${new Date().toISOString().split('T')[0]}T10:00:00+05:30`;
 
 const CORE_ROUTE_META = {
+  '/': {
+    title: 'Metro Developers | Industrial Parks in Ahmedabad & Gujarat (MIP 1, 2, 3)',
+    description:
+      'Official website of Metro Developers — developers of Metro Industrial Park 1, 2, 3, Metro Values Logistics & Industrial Hub, and Metro Arcade across Moraiya, Changodar, Bavla, and Kheda, Gujarat.',
+    keywords:
+      'metro developers, metro industrial park, metro values, metro arcade, MIP 1, MIP 2, MIP 3, industrial sheds moraiya, industrial plots changodar, industrial plots bavla, logistics hub kheda',
+    ogImage: '/images/metro-industrial-park-entrance-dawn.jpg',
+    ogImageAlt: 'Metro Developers — Industrial Parks & Logistics Hubs in Gujarat',
+  },
   '/metro-industrial-park': {
     title: 'Industrial Sheds for Lease & Sale in Changodar, Ahmedabad | Metro Industrial Park 1',
     description:
@@ -112,6 +160,203 @@ const ROUTE_META_BY_PATH = {
   ),
 };
 
+const LOCAL_MARKET_BY_PATH = new Map(LOCAL_MARKET_PAGES.map((p) => [p.path, p]));
+const GUIDE_BY_PATH = new Map(GUIDE_PAGES.map((p) => [p.path, p]));
+
+const getSchemasForRoute = (routePath) => {
+  if (routePath === '/') {
+    return [
+      websiteSchema,
+      homePageSchema,
+      realEstateListingSchema,
+      metroPark1IndividualUnitsSchema,
+      metroEstateIndividualUnitsSchema,
+      metroPark3IndividualUnitsSchema,
+      metroValuesSchema,
+      homeIntroVideoSchema,
+      faqSchema,
+      imageObjectSchema,
+      socialProfileSchema,
+    ];
+  }
+  if (routePath === '/metro-industrial-park') {
+    return [
+      metroPark1Schema,
+      propertySchema,
+      realEstateListingSchema,
+      metroPark1IndividualUnitsSchema,
+      faqSchema,
+      imageObjectSchema,
+      park1ProgressVideosSchema,
+    ];
+  }
+  if (routePath === '/metro-industrial-estate') {
+    return [
+      metroEstateSchema,
+      metroEstateListingSchema,
+      metroEstateIndividualUnitsSchema,
+      park2GallerySchema,
+      metroEstateFaqSchema,
+    ];
+  }
+  if (routePath === '/metro-industrial-park-3') {
+    return [
+      metroPark3Schema,
+      metroPark3ListingSchema,
+      metroPark3IndividualUnitsSchema,
+      park3GallerySchema,
+      metroPark3FaqSchema,
+    ];
+  }
+  if (routePath === '/metro-values') {
+    return [
+      metroValuesSchema,
+      metroValuesListingSchema,
+      metroValuesVideoSchema,
+      metroValuesGallerySchema,
+    ];
+  }
+  if (routePath === '/metro-arcade') {
+    return [
+      metroArcadePageSchema,
+      propertySchema,
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Metro Arcade', path: '/metro-arcade' },
+      ]),
+    ];
+  }
+  if (routePath === '/site-map') {
+    return [
+      propertySchema,
+      siteMapDatasetSchema,
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Interactive Site Map', path: '/site-map' },
+      ]),
+    ];
+  }
+  if (routePath === '/calculator') {
+    return [
+      propertySchema,
+      calculatorSchema,
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'ROI Calculator', path: '/calculator' },
+      ]),
+    ];
+  }
+  if (routePath === '/contact') {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        '@id': `${SITE_BASE_URL}/contact#webpage`,
+        name: 'Contact Metro Industrial Park — Industrial Sheds in Moraiya, Ahmedabad',
+        description:
+          'Reach Metro Industrial Park by phone, WhatsApp, or visit our site in Moraiya, Changodar, Ahmedabad. Two directors available Mon–Sun, 11 AM–7 PM.',
+        url: `${SITE_BASE_URL}/contact`,
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': `${SITE_BASE_URL}/#website` },
+        about: { '@id': `${SITE_BASE_URL}/#metro-developers` },
+        mainEntity: { '@id': `${SITE_BASE_URL}/#metro-developers` },
+        datePublished: '2024-01-01T10:00:00+05:30',
+        dateModified: TODAY_ISO_DATETIME,
+      },
+      propertySchema,
+      ...directorSchemas,
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Contact Metro Industrial Park', path: '/contact' },
+      ]),
+    ];
+  }
+  if (routePath === '/why-choose-us') {
+    return [
+      propertySchema,
+      ...directorSchemas,
+      createArticleSchema({
+        headline: 'Why Choose Metro Developers & About Us | Industrial Real Estate in Ahmedabad',
+        description:
+          'Learn about Metro Enterprise & Metro Developers, founded in 2021 with 86+ industrial sheds built & sold and BYOS plots across Moraiya, Changodar, and Bavla, direct director leadership, clear-title NA compliance, and 16–20% total annual returns.',
+        path: '/why-choose-us',
+        keywords: [
+          'why choose metro developers',
+          'about metro developers ahmedabad',
+          'metro enterprise moraiya directors',
+          'industrial sheds ROI ahmedabad',
+          'clear title NA industrial plots gujarat',
+        ],
+      }),
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Why Choose Us & About', path: '/why-choose-us' },
+      ]),
+    ];
+  }
+
+  const localPage = LOCAL_MARKET_BY_PATH.get(routePath);
+  if (localPage) {
+    const schemas = [
+      propertySchema,
+      {
+        ...realEstateListingSchema,
+        name: localPage.schemaName,
+        description: localPage.description,
+        url: `${SITE_BASE_URL}${localPage.path}`,
+      },
+      createLocationPageSchema({
+        pageTitle: localPage.title,
+        pageDescription: localPage.description,
+        path: localPage.path,
+        locationName: localPage.locationName,
+        focusKeyword: localPage.focusKeyword,
+      }),
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: localPage.breadcrumb, path: localPage.path },
+      ]),
+      ...createLocalMarketMediaSchemas(localPage),
+    ];
+    if (localPage.isLeaseFocused) schemas.push(metroLeaseLandingPageSchema);
+    if (localPage.showInvestmentComparison || localPage.path === '/investment-in-real-estate-in-ahmedabad') {
+      schemas.push(investmentComparisonSchema);
+    }
+    if (localPage.faqs?.length) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: localPage.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      });
+    }
+    return schemas;
+  }
+
+  const guidePage = GUIDE_BY_PATH.get(routePath);
+  if (guidePage) {
+    return [
+      propertySchema,
+      createArticleSchema({
+        headline: guidePage.title,
+        description: guidePage.description,
+        path: guidePage.path,
+        keywords: guidePage.keywords.split(',').map((item) => item.trim()),
+        image: guidePage.image,
+      }),
+      createBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: guidePage.breadcrumb, path: guidePage.path },
+      ]),
+    ];
+  }
+
+  return [];
+};
+
 const escapeHtmlAttr = (str) =>
   String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -130,6 +375,9 @@ const toFullUrl = (routePath) =>
     ? `${SITE_BASE_URL}/`
     : `${SITE_BASE_URL}${routePath.startsWith('/') ? routePath : `/${routePath}`}`;
 
+const serializeJsonLd = (schema) =>
+  JSON.stringify(schema).replaceAll('<', '\\u003c');
+
 const applyRouteMeta = (html, {
   routePath,
   canonicalPath,
@@ -140,6 +388,7 @@ const applyRouteMeta = (html, {
   ogImage = '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
   ogImageAlt = 'Metro Developers — Industrial Sheds & Plots in Ahmedabad',
   noIndex = false,
+  schemas = [],
 }) => {
   const canonicalUrl = toFullUrl(canonicalPath || routePath);
   const ogUrl = toFullUrl(ogUrlPath || routePath);
@@ -220,29 +469,44 @@ const applyRouteMeta = (html, {
     `<meta data-rh="true" name="twitter:image:alt" content="${escapeHtmlAttr(ogImageAlt)}" />`,
   );
 
+  if (schemas.length > 0) {
+    const schemaScripts = schemas
+      .filter(Boolean)
+      .map(
+        (s) =>
+          `  <script data-rh="true" type="application/ld+json">${serializeJsonLd(s)}</script>`,
+      )
+      .join('\n');
+    out = out.replace('</head>', `${schemaScripts}\n</head>`);
+  }
+
   return out;
 };
 
 let generatedCount = 0;
 
 for (const route of SEO_ROUTES) {
-  if (route.path === '/') continue;
-
   const meta = ROUTE_META_BY_PATH[route.path];
   if (!meta) {
     console.warn(`Missing CORE_ROUTE_META for prerender route: ${route.path}`);
     continue;
   }
 
-  const cleanPath = route.path.startsWith('/') ? route.path.slice(1) : route.path;
+  const routeSchemas = getSchemasForRoute(route.path);
   const routeHtml = applyRouteMeta(template, {
     routePath: route.path,
     ...meta,
+    schemas: routeSchemas,
   });
 
-  const cleanHtmlFile = path.join(distDir, `${cleanPath}.html`);
-  fs.mkdirSync(path.dirname(cleanHtmlFile), { recursive: true });
-  fs.writeFileSync(cleanHtmlFile, routeHtml, 'utf8');
+  if (route.path === '/') {
+    fs.writeFileSync(indexPath, routeHtml, 'utf8');
+  } else {
+    const cleanPath = route.path.startsWith('/') ? route.path.slice(1) : route.path;
+    const cleanHtmlFile = path.join(distDir, `${cleanPath}.html`);
+    fs.mkdirSync(path.dirname(cleanHtmlFile), { recursive: true });
+    fs.writeFileSync(cleanHtmlFile, routeHtml, 'utf8');
+  }
 
   generatedCount++;
 }
@@ -250,6 +514,14 @@ for (const route of SEO_ROUTES) {
 let shareCount = 0;
 for (const shareRoute of SSG_SHARE_ROUTES) {
   const cleanPath = shareRoute.path.startsWith('/') ? shareRoute.path.slice(1) : shareRoute.path;
+  const park1VidMatch = /^\/metro-industrial-park\/gallery\/(\d+)$/.exec(shareRoute.path);
+  const slideOneBased = park1VidMatch ? Number.parseInt(park1VidMatch[1], 10) : 0;
+  const videoIdx = slideOneBased - 7; // Items 7, 8, 9 correspond to PARK1_VIDEOS[0..2]
+  const shareSchemas =
+    videoIdx >= 0 && videoIdx < PARK1_VIDEOS.length
+      ? [buildVideoObjectSchema(PARK1_VIDEOS[videoIdx])]
+      : [];
+
   const shareHtml = applyRouteMeta(template, {
     routePath: shareRoute.path,
     canonicalPath: shareRoute.canonical,
@@ -258,6 +530,7 @@ for (const shareRoute of SSG_SHARE_ROUTES) {
     description: shareRoute.description,
     ogImage: shareRoute.ogImage,
     ogImageAlt: shareRoute.ogImageAlt,
+    schemas: shareSchemas,
   });
 
   const shareHtmlFile = path.join(distDir, `${cleanPath}.html`);
@@ -277,5 +550,5 @@ const notFoundHtml = applyRouteMeta(template, {
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
 console.log(
-  `Successfully prerendered route-specific HTML for ${generatedCount} canonical routes + ${shareCount} gallery/drawing share pages + 404.html in dist/`
+  `Successfully prerendered route-specific HTML & JSON-LD for ${generatedCount} canonical routes + ${shareCount} gallery/drawing share pages + 404.html in dist/`
 );

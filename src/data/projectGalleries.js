@@ -42,15 +42,24 @@ export const PARK1_GALLERY_SLIDES = [
 export const HERO_INTRO_AD_VIDEO_URL =
   'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4';
 
+const ENV_METRO_VALUES_VIDEO_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_METRO_VALUES_VIDEO_URL) || '';
+
+export const METRO_VALUES_VIDEO_URL =
+  ENV_METRO_VALUES_VIDEO_URL ||
+  'https://res.cloudinary.com/iz6nhmsy/video/upload/v1796494908/VID-20261202-WA0019.mp4';
+
 export const PARK1_VIDEOS = [
   {
     type: 'video',
+    id: 'mip1-walkthrough',
     videoUrl: HERO_INTRO_AD_VIDEO_URL,
     poster: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
     src: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
     width: 1920,
     height: 1080,
     duration: 'PT1M19S',
+    durationSeconds: 79,
     uploadDate: '2026-08-22T10:00:00+05:30',
     title: 'Complete Guide & Walkthrough — Metro Industrial Park 1',
     alt: 'Full walkthrough video of Metro Industrial Park 1 in Moraiya, Ahmedabad',
@@ -58,12 +67,14 @@ export const PARK1_VIDEOS = [
   },
   {
     type: 'video',
+    id: 'mip1-progress-reel',
     videoUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov',
     poster: '/images/post2.png',
     src: '/images/post2.png',
     width: 1080,
     height: 1920,
     duration: 'PT24S',
+    durationSeconds: 24,
     uploadDate: '2026-08-20T10:00:00+05:30',
     title: 'Phase 1 Construction Progress — Metro Industrial Park 1',
     alt: 'On-ground construction progress reel across Phase 1 industrial sheds at Metro Industrial Park 1',
@@ -71,17 +82,41 @@ export const PARK1_VIDEOS = [
   },
   {
     type: 'video',
+    id: 'mip1-layout-viz',
     videoUrl: 'https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4',
     poster: '/images/post1.png',
     src: '/images/post1.png',
     width: 720,
     height: 1280,
     duration: 'PT10S',
+    durationSeconds: 10,
     uploadDate: '2026-08-24T10:00:00+05:30',
     title: 'Warehouses, Sheds & Plots Progress Visualization',
     alt: 'Digital layout visualization video of Metro Industrial Park sheds, warehouses, and plots',
     description: 'Visual layout breakdown of plot bays, 60 ft internal corridors, and ready industrial shed rows.',
   },
+];
+
+export const METRO_VALUES_VIDEO = {
+  type: 'video',
+  id: 'metro-values-tour',
+  videoUrl: METRO_VALUES_VIDEO_URL,
+  poster: '/images/metro-values-entrance-gate-day.jpg',
+  src: '/images/metro-values-entrance-gate-day.jpg',
+  width: 848,
+  height: 478,
+  duration: 'PT48S',
+  durationSeconds: 48,
+  uploadDate: '2026-04-01T10:00:00+05:30',
+  title: 'Metro-Values Logistics & Industrial Hub — 3D Walkthrough Tour',
+  alt: '3D walkthrough video of Metro-Values Logistics & Industrial Hub on NH 64, Kheda',
+  description:
+    '3D walkthrough tour of Metro-Values Logistics & Industrial Hub on NH 64 (Ahmedabad–Kheda Highway), showcasing Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Admin Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), truck parking bays, and staff quarters.',
+};
+
+export const ALL_PROJECT_VIDEOS = [
+  ...PARK1_VIDEOS,
+  METRO_VALUES_VIDEO,
 ];
 
 export const PARK1_GALLERY_ITEMS = [
@@ -415,3 +450,140 @@ export const SSG_SHARE_ROUTES = [
     ogImageAlt: d.alt,
   })),
 ];
+
+export const INFRASTRUCTURE_EXTRA_SLIDES = [
+  {
+    src: '/images/metro-industrial-park-entrance-dawn.jpg',
+    alt: 'Metro Industrial Park dawn panoramic entrance on NH 47 corridor, Ahmedabad',
+    title: 'Metro Industrial Park — NH 47 Corridor Dawn View',
+    description: 'Flagship gated entrance to Metro Developers industrial parks along Moraiya–Changodar corridor.',
+  },
+  {
+    src: '/images/feature-water-supply.jpg',
+    alt: '24/7 pressurized industrial water supply network at Metro Industrial Park Ahmedabad',
+    title: '24/7 Pressurized Industrial Water Supply',
+    description: 'Dedicated continuous water reserve and pressurized supply lines for manufacturing units.',
+  },
+  {
+    src: '/images/feature-weighbridge.jpg',
+    alt: 'On-site heavy truck weighbridge at Metro Industrial Park Changodar',
+    title: 'On-Site Heavy Freight Weighbridge',
+    description: 'Integrated campus weighbridge supporting inbound raw materials and outward freight dispatches.',
+  },
+  {
+    src: '/images/feature-drainage-system.jpg',
+    alt: 'Underground storm and industrial drainage network inside Metro Industrial Park',
+    title: 'Underground Industrial Drainage Network',
+    description: 'All-weather engineered storm and utility drainage preventing waterlogging year-round.',
+  },
+];
+
+export const PARK2_MEDIA_SLIDES = [
+  {
+    src: '/images/metro-industrial-park-2-byos-aerial.jpg',
+    alt: 'Metro Industrial Park 2 (MIP 2) BYOS industrial plots aerial concept visual (AI-generated image) in Changodar',
+    title: 'MIP 2 Changodar — BYOS Plots Aerial Concept',
+    description: 'Illustrative AI-generated aerial view of 23 Build-Your-Own-Shed clear-title NA industrial plots.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-site-plan.jpg',
+    alt: 'Metro Industrial Park 2 (MIP 2) master CAD site plan in Moraiya, Changodar, Ahmedabad',
+    title: 'MIP 2 — Master CAD Site Plan (23 Plots)',
+    description: 'Official CAD subdivision layout for 312 to 1,930 sq.yd plots opposite Park 1.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-area-table.png',
+    alt: 'Metro Industrial Park 2 (MIP 2) official plot area schedule in sq.yd and sq.mt',
+    title: 'MIP 2 — Plot Area Details Schedule',
+    description: 'Official engineering dimension schedule for all 23 BYOS plots across Blocks A, B, and C.',
+  },
+];
+
+export const PARK3_PLAN_SLIDES = [
+  {
+    src: '/images/metro-industrial-park-3-site-plan.jpg',
+    alt: 'Metro Industrial Park 3 (MIP 3) Bavla master CAD site plan for 39 plots and 38 sheds',
+    title: 'MIP 3 Bavla — Master CAD Site Plan (77 Units)',
+    description: 'Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.',
+  },
+  {
+    src: '/images/metro-industrial-park-3-area-table-1.png',
+    alt: 'Metro Industrial Park 3 (MIP 3) official area schedule Table 1 Units 1–39',
+    title: 'MIP 3 — Units 1–39 Area Schedule',
+    description: 'Official carpet and super-area schedule for Plots & Sheds #1–#39.',
+  },
+  {
+    src: '/images/metro-industrial-park-3-area-table-2.png',
+    alt: 'Metro Industrial Park 3 (MIP 3) official area schedule Table 2 Units 40–77',
+    title: 'MIP 3 — Units 40–77 Area Schedule',
+    description: 'Official carpet and super-area schedule for Plots & Sheds #40–#77.',
+  },
+];
+
+const dedupeMediaBySrc = (items) => {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = item?.src || item?.url;
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
+export const getMediaBundleForRoute = (routePath = '') => {
+  const p = routePath.toLowerCase();
+
+  if (p.includes('investment')) {
+    return {
+      images: dedupeMediaBySrc([
+        ...PARK1_GALLERY_SLIDES,
+        ...INFRASTRUCTURE_EXTRA_SLIDES,
+        ...PARK1_DRAWINGS,
+        ...PARK3_GALLERY_SLIDES,
+        ...PARK3_PLAN_SLIDES,
+        ...PARK2_MEDIA_SLIDES,
+        METRO_VALUES_GALLERY_SLIDES[2],
+        METRO_VALUES_GALLERY_SLIDES[3],
+        METRO_VALUES_GALLERY_SLIDES[4],
+        METRO_VALUES_GALLERY_SLIDES[6],
+      ]),
+      videos: ALL_PROJECT_VIDEOS,
+    };
+  }
+
+  if (p.includes('bavla')) {
+    return {
+      images: dedupeMediaBySrc([
+        ...PARK3_GALLERY_SLIDES,
+        ...PARK3_PLAN_SLIDES,
+        INFRASTRUCTURE_EXTRA_SLIDES[0],
+        INFRASTRUCTURE_EXTRA_SLIDES[1],
+        INFRASTRUCTURE_EXTRA_SLIDES[3],
+      ]),
+      videos: PARK1_VIDEOS,
+    };
+  }
+
+  if (p.includes('industrial-plots')) {
+    return {
+      images: dedupeMediaBySrc([
+        ...PARK2_MEDIA_SLIDES,
+        ...PARK3_GALLERY_SLIDES,
+        ...PARK3_PLAN_SLIDES,
+        ...INFRASTRUCTURE_EXTRA_SLIDES,
+      ]),
+      videos: PARK1_VIDEOS,
+    };
+  }
+
+  // Shed, Warehouse, Factory, Godown, Leasing, Sale & Corridor routes
+  return {
+    images: dedupeMediaBySrc([
+      ...PARK1_GALLERY_SLIDES,
+      ...INFRASTRUCTURE_EXTRA_SLIDES,
+      ...PARK1_DRAWINGS,
+      ...PARK3_GALLERY_SLIDES.slice(1, 7),
+    ]),
+    videos: PARK1_VIDEOS,
+  };
+};

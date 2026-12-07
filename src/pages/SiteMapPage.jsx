@@ -24,6 +24,7 @@ import { SITE_MAP_DRAWINGS } from '../data/projectGalleries';
 import SEO from '../components/SEO/SEO';
 import { estatePlotsSchedule, estateTotalStats } from '../data/estatePlotCoordinates';
 import { park3Plots, isPark3Shed } from '../data/park3PlotsData';
+import { siteMapDatasetSchema, propertySchema, createBreadcrumbSchema } from '../utils/schemas';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -49,53 +50,14 @@ const TABS = [
   { id: 'park3',  code: 'MIP 03', short: 'Park 3', count: '77', loc: 'Bavla',   area: '59.5K SQ.YD' },
 ];
 
-const TABLE_DATASET_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Dataset',
-      '@id': 'https://www.metrodevelopers.co.in/site-map#schedule-dataset',
-      name: 'Metro Industrial Park 1, 2 & 3 Official Area Details & Plot Schedule',
-      alternateName: ['MIP Plot Schedule', 'Metro Developers Plot Area Table', 'MIP 1 2 3 Dimensions'],
-      description:
-        'Engineering area schedules for Metro Industrial Park 1 (63 sheds, Moraiya), Metro Industrial Park 2 (23 plots, Moraiya), and Metro Industrial Park 3 (39 plots & 38 sheds, Bavla), Ahmedabad.',
-      creator: {
-        '@type': 'RealEstateAgent',
-        name: 'Metro Developers',
-        url: 'https://www.metrodevelopers.co.in',
-      },
-      spatialCoverage: {
-        '@type': 'Place',
-        name: 'Ahmedabad Industrial Belt (Moraiya, Changodar, Bavla), Gujarat, India',
-        geo: { '@type': 'GeoCoordinates', latitude: 22.9039, longitude: 72.4419 },
-      },
-    },
-    {
-      '@type': 'ItemList',
-      '@id': 'https://www.metrodevelopers.co.in/site-map#park2-plots-list',
-      name: 'Metro Industrial Park 2 (MIP 2) - 23 Plotted Parcels',
-      numberOfItems: estatePlotsSchedule.length,
-      itemListElement: estatePlotsSchedule.map((p, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: `Plot #${p.plotNo} (Block ${p.section}) - Metro Industrial Park 2`,
-        description: `Sub Plot Area: ${p.subPlotAreaSqYd.toFixed(2)} SQ.YD (${p.subPlotAreaSqMt.toFixed(2)} SQ.MT), Net Plot Area: ${p.netPlotAreaSqYd.toFixed(2)} SQ.YD (${p.netPlotAreaSqMt.toFixed(2)} SQ.MT), Total Plot Area: ${p.totalPlotAreaSqYd.toFixed(2)} SQ.YD (${p.totalPlotAreaSqMt.toFixed(2)} SQ.MT).`,
-      })),
-    },
-    {
-      '@type': 'ItemList',
-      '@id': 'https://www.metrodevelopers.co.in/site-map#park3-plots-list',
-      name: 'Metro Industrial Park 3 (MIP 3) - 39 Plots & 38 Sheds',
-      numberOfItems: park3Plots.length,
-      itemListElement: park3Plots.map((p, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: `${isPark3Shed(p.id) ? 'Industrial Shed' : 'Plot'} #${p.id} - Metro Industrial Park 3`,
-        description: `Carpet Area: ${p.carpetSqmt?.toFixed(2) || 'N/A'} SQ.MT, Total Area: ${p.totalSqmt?.toFixed(2) || 'N/A'} SQ.MT (${p.area} SQ.YD), Super Loading: ${p.superPct || '23.39%'}.`,
-      })),
-    },
-  ],
-};
+const TABLE_DATASET_SCHEMA = [
+  propertySchema,
+  siteMapDatasetSchema,
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Interactive Site Map', path: '/site-map' },
+  ]),
+];
 
 const getTokens = (isDark) => ({
   bgPage:    isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]',

@@ -27,6 +27,7 @@ import {
   metroValuesSchema,
   metroValuesListingSchema,
   metroValuesVideoSchema,
+  metroValuesGallerySchema,
   METRO_VALUES_VIDEO_SRC,
   IS_METRO_VALUES_EMBED_VIDEO,
 } from '../utils/schemas';
@@ -83,7 +84,7 @@ const MetroValuesPage = () => {
 
   const [currentSlide, setCurrentSlide] = useState(() => (galleryOpen ? resolvedIdx : 0));
   const [isAutoPlaying, setIsAutoPlaying] = useState(() => !galleryOpen);
-  const [activeDocTab, setActiveDocTab] = useState('aerial');
+  const [activeDocTab, setActiveDocTab] = useState('tour');
 
   const whatsappMessage = encodeURIComponent(
     'Hello, I am interested in Metro Values Logistics & Industrial Hub (Warehouse-01 68,432 sq.ft & Warehouse-02 42,150 sq.ft) on NH 64, Ahmedabad-Kheda Highway. Please share pricing and leasing terms.'
@@ -171,8 +172,8 @@ const MetroValuesPage = () => {
   ];
 
   const docTabs = [
-    { key: 'aerial', label: 'Aerial Site Map' },
     { key: 'tour',   label: '3D Walkthrough' },
+    { key: 'aerial', label: 'Aerial Site Map' },
   ];
 
   const activeGallerySlide = galleryOpen ? slides[galleryIndex] : null;
@@ -187,7 +188,7 @@ const MetroValuesPage = () => {
         ogUrl={isGalleryRoute ? pathname : '/metro-values'}
         ogImage={activeGallerySlide?.src || '/images/metro-values-site-map.jpg'}
         ogImageAlt={activeGallerySlide?.alt || 'Metro-Values Logistics Hub Official Site Map with Area Specifications'}
-        schema={[metroValuesSchema, metroValuesListingSchema, metroValuesVideoSchema]}
+        schema={[metroValuesSchema, metroValuesListingSchema, metroValuesVideoSchema, metroValuesGallerySchema]}
       />
 
       <div className={`min-h-screen ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}>

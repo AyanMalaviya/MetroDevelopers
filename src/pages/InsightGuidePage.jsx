@@ -32,6 +32,7 @@ const InsightGuidePage = () => {
     description: page.description,
     path: page.path,
     keywords: page.keywords.split(',').map((item) => item.trim()),
+    image: page.image,
   });
 
   const breadcrumbSchema = createBreadcrumbSchema([

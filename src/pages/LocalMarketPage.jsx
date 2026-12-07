@@ -5,15 +5,17 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Building2, Check, ExternalLink, MapPin, Phone,
   Factory, Truck, Shield, Droplets,
-  Award, Ruler, Plus, Minus,
+  Award, Ruler, Plus, Minus, Film, Camera,
 } from 'lucide-react';
 import { FaWhatsapp, FaRoad } from 'react-icons/fa';
 import SEO from '../components/SEO/SEO';
 import { useTheme } from '../context/ThemeContext';
 import { LOCAL_MARKET_PAGES } from '../data/seoRoutes';
+import { getMediaBundleForRoute } from '../data/projectGalleries';
 import {
   createBreadcrumbSchema,
   createLocationPageSchema,
+  createLocalMarketMediaSchemas,
   propertySchema,
   realEstateListingSchema,
   metroLeaseLandingPageSchema,
@@ -236,7 +238,16 @@ export default function LocalMarketPage() {
       }
     : null;
 
-  const structuredData = [propertySchema, listingSchema, locationPageSchema, breadcrumbSchema];
+  const mediaBundle = getMediaBundleForRoute(page.path);
+  const mediaSchemas = createLocalMarketMediaSchemas(page);
+
+  const structuredData = [
+    propertySchema,
+    listingSchema,
+    locationPageSchema,
+    breadcrumbSchema,
+    ...mediaSchemas,
+  ];
   if (page.isLeaseFocused && metroLeaseLandingPageSchema) structuredData.push(metroLeaseLandingPageSchema);
   if ((page.showInvestmentComparison || page.path === '/investment-in-real-estate-in-ahmedabad') && investmentComparisonSchema) {
     structuredData.push(investmentComparisonSchema);
@@ -575,6 +586,113 @@ export default function LocalMarketPage() {
                 <span>See {targetProjectName} Details &amp; Gallery</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════
+            03B. PROJECT PHOTO & VIDEO WALKTHROUGH SHOWCASE
+        ════════════════════════════════════════════════════════════════ */}
+        <section className={`py-14 sm:py-20 border-b ${t.border} ${t.bgSurface}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <SectionHeader
+              index="03B"
+              kicker="Site Visuals & Walkthrough Films"
+              title={
+                <>
+                  Campus Photos &amp;{' '}
+                  <span className="font-serif-editorial italic font-normal text-[1.14em] text-brand-red inline-block pr-1">
+                    Video Tours
+                  </span>
+                </>
+              }
+              description={`Explore real site photographs, 3D architectural perspectives, and walkthrough videos for ${page.locationName}.`}
+              isDark={isDark}
+            />
+
+            {/* Video Walkthrough Grid */}
+            <div className="mt-8">
+              <div className={`px-4 py-2.5 border border-b-0 ${t.border} ${t.bgSubtle} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]`}>
+                <span className={`inline-flex items-center gap-2 font-bold ${t.textMain}`}>
+                  <Film size={13} className="text-brand-red" aria-hidden="true" />
+                  <span>Walkthrough &amp; Progress Videos ({mediaBundle.videos.length})</span>
+                </span>
+                <span className={t.textMuted}>HD Video Tour</span>
+              </div>
+              <div
+                className={`grid grid-cols-1 ${
+                  mediaBundle.videos.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+                } border-t border-l ${t.border}`}
+              >
+                {mediaBundle.videos.map((vid, vIdx) => (
+                  <article key={vid.videoUrl} className={`border-r border-b ${t.border} ${t.bgPage} p-4 flex flex-col justify-between gap-3`}>
+                    <div className="aspect-video w-full bg-black overflow-hidden border border-white/10">
+                      <video
+                        controls
+                        preload="metadata"
+                        playsInline
+                        poster={vid.poster}
+                        width={vid.width}
+                        height={vid.height}
+                        aria-label={vid.alt}
+                        title={vid.title}
+                        className="w-full h-full object-cover"
+                      >
+                        <source src={vid.videoUrl} type="video/mp4" />
+                      </video>
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-red font-semibold mb-1">
+                        Film 0{vIdx + 1} · {vid.duration.replace('PT', '')}
+                      </div>
+                      <h3 className={`text-sm font-bold leading-snug mb-1 ${t.textMain}`}>
+                        {vid.title}
+                      </h3>
+                      <p className={`text-xs leading-relaxed ${t.textMuted}`}>
+                        {vid.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Project Photo Grid */}
+            <div className="mt-8">
+              <div className={`px-4 py-2.5 border border-b-0 ${t.border} ${t.bgSubtle} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]`}>
+                <span className={`inline-flex items-center gap-2 font-bold ${t.textMain}`}>
+                  <Camera size={13} className="text-brand-red" aria-hidden="true" />
+                  <span>Campus Photographs, 3D Views &amp; Master Plans ({mediaBundle.images.length})</span>
+                </span>
+                <span className={t.textMuted}>{page.locationName}</span>
+              </div>
+              <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${t.border}`}>
+                {mediaBundle.images.map((img) => (
+                  <figure key={img.src} className={`border-r border-b ${t.border} ${t.bgPage} overflow-hidden`}>
+                    <div className="aspect-[16/10] bg-neutral-950 overflow-hidden border-b border-white/10">
+                      <img
+                        src={img.src}
+                        alt={img.alt || img.title}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      />
+                    </div>
+                    <figcaption className="p-3.5">
+                      <div className={`text-xs font-bold leading-snug ${t.textMain}`}>
+                        {img.title}
+                      </div>
+                      {(img.description || img.alt) && (
+                        <p className={`text-[11px] leading-relaxed mt-1 ${t.textMuted}`}>
+                          {img.description || img.alt}
+                        </p>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
         </section>

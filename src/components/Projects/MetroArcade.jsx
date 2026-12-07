@@ -11,6 +11,7 @@ import SEO from '../SEO/SEO';
 import { ARCADE_GALLERY_SLIDES } from '../../data/projectGalleries';
 import { ShareActionButton } from '../UI/GalleryShareButton';
 import { buildProjectShareUrl, buildGalleryShareUrl } from '../../utils/shareLink';
+import { metroArcadePageSchema, propertySchema, createBreadcrumbSchema } from '../../utils/schemas';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -80,17 +81,14 @@ const MetroArcade = () => {
     { code: '06', icon: <Users size={16} aria-hidden="true" />,     title: 'Retail & Office Ready' },
   ];
 
-  const metroArcadePageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Commercial Shops in Moraiya, Changodar, Ahmedabad',
-    description: 'Commercial shops and investment spaces in Moraiya, Changodar, Ahmedabad at Metro Arcade.',
-    url: 'https://www.metrodevelopers.co.in/metro-arcade',
-    about: {
-      '@type': 'Place',
-      name: 'Moraiya, Changodar, Ahmedabad',
-    },
-  };
+  const arcadeSchemas = [
+    metroArcadePageSchema,
+    propertySchema,
+    createBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Metro Arcade', path: '/metro-arcade' },
+    ]),
+  ];
 
   const nextSlide = useCallback(() => {
     const nextIdx = (activeSlideIndex + 1) % images.length;
@@ -162,7 +160,7 @@ const MetroArcade = () => {
         ogUrl={isGalleryRoute ? pathname : '/metro-arcade'}
         ogImage={activeGallerySlide?.url || '/images/arcade-top.jpeg'}
         ogImageAlt={activeGallerySlide?.alt || 'Commercial shops and warehouses in Moraiya Changodar Ahmedabad'}
-        schema={metroArcadePageSchema}
+        schema={arcadeSchemas}
       />
 
       <div

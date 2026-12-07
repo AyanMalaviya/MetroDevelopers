@@ -572,12 +572,12 @@ const MetroIndustrialPark = () => {
                     ))}
                   </div>
 
-                  {/* Progress & Walkthrough Videos (Opens inside Gallery Lightbox) */}
+                  {/* Progress & Walkthrough Videos (Rendered directly on-page for instant playback & video indexing + Lightbox expand) */}
                   <div className={`mt-6 border ${t.border} ${t.bgSurface}`}>
                     <div className={`px-4 sm:px-5 py-3 border-b ${t.border} ${t.bgTint} flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em]`}>
                       <span className={`inline-flex items-center gap-2 font-bold ${t.textMain}`}>
                         <Film size={13} className="text-brand-red shrink-0" aria-hidden="true" />
-                        <span>Walkthrough &amp; Progress Videos Gallery ({PARK1_VIDEOS.length})</span>
+                        <span>Walkthrough &amp; Progress Videos ({PARK1_VIDEOS.length})</span>
                       </span>
                       <button
                         type="button"
@@ -585,54 +585,63 @@ const MetroIndustrialPark = () => {
                         className="text-brand-red font-semibold hover:underline inline-flex items-center gap-1"
                       >
                         <Play size={11} aria-hidden="true" />
-                        <span>Play Videos in Gallery</span>
+                        <span>Open in Gallery Lightbox</span>
                       </button>
                     </div>
                     <div className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x ${t.divide}`}>
                       {PARK1_VIDEOS.map((vid, idx) => {
                         const slideIdx = images.length + idx;
                         return (
-                          <div key={vid.videoUrl} className="flex flex-col justify-between p-3.5 gap-3">
-                            <button
-                              type="button"
-                              onClick={() => openGallery(slideIdx)}
-                              className="group relative aspect-[16/10] w-full bg-black overflow-hidden border border-white/10 text-left cursor-pointer focus:outline-none"
-                              aria-label={`Play video: ${vid.title}`}
-                            >
-                              <img
-                                src={vid.poster}
-                                alt={vid.alt}
-                                width={640}
-                                height={400}
-                                loading="lazy"
-                                className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-                              />
-                              <div className="absolute inset-0 flex items-center justify-center bg-black/35 group-hover:bg-black/20 transition-colors">
-                                <span className="w-10 h-10 bg-brand-red text-white flex items-center justify-center shadow-lg">
-                                  <Play size={16} className="ml-0.5" aria-hidden="true" />
-                                </span>
-                              </div>
-                              <span className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9px] uppercase tracking-[0.12em]">
-                                Progress Video 0{idx + 1}
-                              </span>
-                            </button>
-                            <div className="flex items-start justify-between gap-2">
-                              <span className={`text-xs font-bold leading-snug ${t.textMain}`}>
-                                {vid.title}
-                              </span>
-                              <ShareActionButton
-                                label="Share"
-                                ariaLabel={`Share ${vid.title}`}
-                                iconSize={11}
-                                getSharePayload={() => ({
-                                  title: vid.title,
-                                  text: vid.description,
-                                  url: buildGalleryShareUrl('/metro-industrial-park', slideIdx),
-                                })}
-                                className={`px-2 py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer`}
-                              />
+                          <article key={vid.videoUrl} className="flex flex-col justify-between p-3.5 gap-3">
+                            <div className="relative aspect-[16/10] w-full bg-black overflow-hidden border border-white/10">
+                              <video
+                                controls
+                                preload="metadata"
+                                playsInline
+                                poster={vid.poster}
+                                width={vid.width}
+                                height={vid.height}
+                                aria-label={vid.alt}
+                                title={vid.title}
+                                className="w-full h-full object-cover"
+                              >
+                                <source src={vid.videoUrl} type="video/mp4" />
+                              </video>
                             </div>
-                          </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-brand-red">
+                                <span>Video 0{idx + 1} · {vid.duration.replace('PT', '')}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => openGallery(slideIdx)}
+                                  className="inline-flex items-center gap-1 text-current hover:underline cursor-pointer"
+                                  aria-label={`Expand video: ${vid.title}`}
+                                >
+                                  <Maximize2 size={10} aria-hidden="true" />
+                                  <span>Expand</span>
+                                </button>
+                              </div>
+                              <div className="flex items-start justify-between gap-2">
+                                <h3 className={`text-xs font-bold leading-snug ${t.textMain}`}>
+                                  {vid.title}
+                                </h3>
+                                <ShareActionButton
+                                  label="Share"
+                                  ariaLabel={`Share ${vid.title}`}
+                                  iconSize={11}
+                                  getSharePayload={() => ({
+                                    title: vid.title,
+                                    text: vid.description,
+                                    url: buildGalleryShareUrl('/metro-industrial-park', slideIdx),
+                                  })}
+                                  className={`px-2 py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer`}
+                                />
+                              </div>
+                              <p className={`text-[11px] leading-relaxed ${t.textMuted}`}>
+                                {vid.description}
+                              </p>
+                            </div>
+                          </article>
                         );
                       })}
                     </div>

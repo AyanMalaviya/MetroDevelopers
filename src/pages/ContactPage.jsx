@@ -80,8 +80,8 @@ const ContactPage = () => {
     isPartOf: { '@id': 'https://www.metrodevelopers.co.in/#website' },
     about: { '@id': 'https://www.metrodevelopers.co.in/#metro-developers' },
     mainEntity: { '@id': 'https://www.metrodevelopers.co.in/#metro-developers' },
-    datePublished: '2024-01-01',
-    dateModified: new Date().toISOString().split('T')[0],
+    datePublished: '2024-01-01T10:00:00+05:30',
+    dateModified: `${new Date().toISOString().split('T')[0]}T10:00:00+05:30`,
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['h1', 'h2'],

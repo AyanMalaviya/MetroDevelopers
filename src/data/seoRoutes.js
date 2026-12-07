@@ -1,9 +1,15 @@
 import {
   PARK1_GALLERY_SLIDES,
+  PARK1_VIDEOS,
   PARK1_DRAWINGS,
+  PARK2_MEDIA_SLIDES,
   PARK3_GALLERY_SLIDES,
+  PARK3_PLAN_SLIDES,
   METRO_VALUES_GALLERY_SLIDES,
+  METRO_VALUES_VIDEO,
   ARCADE_GALLERY_SLIDES,
+  INFRASTRUCTURE_EXTRA_SLIDES,
+  getMediaBundleForRoute,
 } from './projectGalleries.js';
 
 export const SITE_BASE_URL = 'https://www.metrodevelopers.co.in';
@@ -596,6 +602,14 @@ export const LOCAL_MARKET_PAGES = [
       {
         q: 'What is the typical rental yield of an industrial shed vs a residential apartment in Ahmedabad?',
         a: 'In Ahmedabad, residential flats in prime areas like Bopal, Prahlad Nagar, or SG Highway generate an average rental yield of 2% to 3% gross before taxes and society maintenance. Industrial sheds at Metro Industrial Park in Changodar/Moraiya generate 6% to 8% net annual rental yields with corporate tenants paying on time.',
+      },
+      {
+        q: 'Is industrial real estate a better investment than residential property in Ahmedabad?',
+        a: 'Yes. Industrial sheds and NA plots at Metro Developers (Changodar–Moraiya and Bavla along NH 47) deliver 6% to 8% net rental yield plus 10% to 15% annual capital appreciation (16% to 23% combined annual ROI), compared to residential apartments averaging 2% to 3% gross rental yield.',
+      },
+      {
+        q: 'What is the rental yield of industrial sheds compared to residential flats in Ahmedabad?',
+        a: 'Industrial sheds and warehouses in Ahmedabad deliver 6% to 8% annual rental yields, nearly 3x higher than residential flats in SG Highway, Bopal, or Prahlad Nagar (typically 2% to 3% gross).',
       },
       {
         q: 'Who pays for maintenance and wear-and-tear in industrial sheds vs residential flats?',
@@ -1436,7 +1450,23 @@ export const SEO_ROUTES = [
         title: 'Industrial Sheds in Moraiya',
         caption: 'Industrial sheds for sale and lease in Moraiya, Ahmedabad.',
       },
+      {
+        loc: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
+        title: 'Warehouses for Lease in Changodar Ahmedabad',
+        caption: 'High clear-span industrial sheds and warehouses at Metro Industrial Park 1.',
+      },
+      {
+        loc: '/images/metro-industrial-park-3-byos-aerial.jpg',
+        title: 'Metro Industrial Park 3 — Bavla Industrial Estate',
+        caption: '39 BYOS industrial plots and 38 sheds on Bavla–Rajoda Road.',
+      },
+      {
+        loc: '/images/metro-values-aerial-site-map.jpg',
+        title: 'Metro-Values Logistics & Industrial Hub — NH 64',
+        caption: '1,10,582 sq.ft warehousing hub on Ahmedabad–Kheda Highway.',
+      },
     ],
+    videos: [PARK1_VIDEOS[0]],
   },
   {
     path: '/metro-industrial-park',
@@ -1448,12 +1478,18 @@ export const SEO_ROUTES = [
         title: s.title,
         caption: s.description,
       })),
+      ...INFRASTRUCTURE_EXTRA_SLIDES.map((s) => ({
+        loc: s.src,
+        title: s.title,
+        caption: s.description,
+      })),
       ...PARK1_DRAWINGS.map((d) => ({
         loc: d.src,
         title: d.title,
         caption: d.alt,
       })),
     ],
+    videos: PARK1_VIDEOS,
   },
   {
     path: '/metro-industrial-park-3',
@@ -1465,38 +1501,22 @@ export const SEO_ROUTES = [
         title: s.title,
         caption: s.description,
       })),
-      {
-        loc: '/images/metro-industrial-park-3-site-plan.jpg',
-        title: 'Metro Industrial Park 3 (MIP 3) Master Site Plan — 39 Plots & 38 Sheds',
-      },
-      {
-        loc: '/images/metro-industrial-park-3-area-table-1.png',
-        title: 'Metro Industrial Park 3 Area Schedule Table 1 (Units 1–39)',
-      },
-      {
-        loc: '/images/metro-industrial-park-3-area-table-2.png',
-        title: 'Metro Industrial Park 3 Area Schedule Table 2 (Units 40–77)',
-      },
+      ...PARK3_PLAN_SLIDES.map((s) => ({
+        loc: s.src,
+        title: s.title,
+        caption: s.description,
+      })),
     ],
   },
   {
     path: '/metro-industrial-estate',
     changefreq: 'weekly',
     priority: 0.9,
-    images: [
-      {
-        loc: '/images/metro-industrial-park-2-byos-aerial.jpg',
-        title: 'Metro Industrial Park 2 (MIP 2) Plots Aerial Concept Visual (AI-Generated Image)',
-      },
-      {
-        loc: '/images/metro-industrial-park-2-site-plan.jpg',
-        title: 'Metro Industrial Park 2 (MIP 2) Plots Site Plan Moraiya Changodar',
-      },
-      {
-        loc: '/images/metro-industrial-park-2-area-table.png',
-        title: 'Metro Industrial Park 2 (MIP 2) Area Details Table',
-      },
-    ],
+    images: PARK2_MEDIA_SLIDES.map((s) => ({
+      loc: s.src,
+      title: s.title,
+      caption: s.description,
+    })),
   },
   {
     path: '/metro-arcade',
@@ -1517,6 +1537,7 @@ export const SEO_ROUTES = [
       title: s.title,
       caption: s.description,
     })),
+    videos: [METRO_VALUES_VIDEO],
   },
   {
     path: '/contact',
@@ -1543,6 +1564,10 @@ export const SEO_ROUTES = [
         loc: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
         title: 'Why Choose Metro Developers & About Us — Industrial Property Ahmedabad',
       },
+      {
+        loc: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
+        title: 'Ready Industrial Sheds by Metro Developers in Moraiya Ahmedabad',
+      },
     ],
   },
   {
@@ -1554,25 +1579,57 @@ export const SEO_ROUTES = [
         loc: '/images/metro-industrial-park-site-plan-moraiya.jpg',
         title: 'Industrial Shed Site Plan',
       },
+      {
+        loc: '/images/metro-industrial-park-2-site-plan.jpg',
+        title: 'Metro Industrial Park 2 Site Plan',
+      },
+      {
+        loc: '/images/metro-industrial-park-3-site-plan.jpg',
+        title: 'Metro Industrial Park 3 Site Plan',
+      },
     ],
   },
-  ...LOCAL_MARKET_PAGES.map((page) => ({
-    path: page.path,
-    changefreq: 'weekly',
-    priority:
-      page.path === '/industrial-shed-for-lease-ahmedabad' ||
-      page.path === '/industrial-sheds-in-moraiya' ||
-      page.path === '/industrial-sheds-in-changodar' ||
-      page.path === '/industrial-shed-for-rent-changodar' ||
-      page.path === '/industrial-shed-for-sale-changodar'
-        ? 0.88
-        : 0.75,
-    images: [{ loc: page.image, title: page.breadcrumb }],
-  })),
+  ...LOCAL_MARKET_PAGES.map((page) => {
+    const bundle = getMediaBundleForRoute(page.path);
+    return {
+      path: page.path,
+      changefreq: 'weekly',
+      priority:
+        page.path === '/industrial-shed-for-lease-ahmedabad' ||
+        page.path === '/industrial-sheds-in-moraiya' ||
+        page.path === '/industrial-sheds-in-changodar' ||
+        page.path === '/industrial-shed-for-rent-changodar' ||
+        page.path === '/industrial-shed-for-sale-changodar' ||
+        page.path === '/investment-in-real-estate-in-ahmedabad' ||
+        page.path === '/industrial-sheds-in-ahmedabad'
+          ? 0.88
+          : 0.75,
+      images: [
+        { loc: page.image, title: page.breadcrumb, caption: page.ogImageAlt || page.title },
+        ...bundle.images
+          .filter((img) => img.src !== page.image)
+          .map((img) => ({
+            loc: img.src,
+            title: img.title || page.breadcrumb,
+            caption: img.description || img.alt || page.title,
+          })),
+      ],
+      videos: bundle.videos,
+    };
+  }),
   ...GUIDE_PAGES.map((page) => ({
     path: page.path,
     changefreq: 'monthly',
     priority: 0.64,
-    images: [{ loc: page.image, title: page.breadcrumb }],
+    images: [
+      { loc: page.image, title: page.breadcrumb, caption: page.ogImageAlt || page.title },
+      ...PARK1_GALLERY_SLIDES.slice(0, 3)
+        .filter((s) => s.src !== page.image)
+        .map((s) => ({
+          loc: s.src,
+          title: s.title,
+          caption: s.description,
+        })),
+    ],
   })),
 ];

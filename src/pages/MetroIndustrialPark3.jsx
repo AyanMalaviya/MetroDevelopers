@@ -30,6 +30,7 @@ import {
   metroPark3ListingSchema,
   metroPark3FaqSchema,
   metroPark3IndividualUnitsSchema,
+  park3GallerySchema,
 } from '../utils/schemas';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -277,7 +278,7 @@ const MetroIndustrialPark3 = () => {
         keywords="industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, build your own shed bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road, industrial plots near nh 47"
         ogImage={seoOgImage}
         ogImageAlt={seoOgImageAlt}
-        schema={[metroPark3Schema, metroPark3ListingSchema, metroPark3IndividualUnitsSchema, metroPark3FaqSchema]}
+        schema={[metroPark3Schema, metroPark3ListingSchema, metroPark3IndividualUnitsSchema, park3GallerySchema, metroPark3FaqSchema]}
       />
 
       <div
