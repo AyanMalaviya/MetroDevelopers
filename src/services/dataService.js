@@ -135,7 +135,7 @@ export const calculateMultiplePlotArea = async (plotInput) => {
 
 const CAMPUS_META = {
   'park-1': { label: 'MIP 1 · Ready Sheds',    rangeHint: '1–63' },
-  'park-2': { label: 'MIP 2 · BYOS Plots',     rangeHint: '1–23' },
+  'park-2': { label: 'MIP 2 · Industrial Plots', rangeHint: '1–23' },
   'park-3': { label: 'MIP 3 · Plots & Sheds',  rangeHint: '1–77' },
 };
 

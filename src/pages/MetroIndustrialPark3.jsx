@@ -182,7 +182,7 @@ const MetroIndustrialPark3 = () => {
   const mapsUrl = 'https://maps.app.goo.gl/5SaRAjuzrQzLjoZh9';
 
   const whatsappMessage = encodeURIComponent(
-    'Hello, I am interested in industrial plots at Industrial Park 3 on Bavla Rajoda Road to Build My Own Shed. Please share the layout, plot sizes, and pricing details.'
+    'Hello, I am interested in Industrial Plots & Sheds at Industrial Park 3 on Bavla Rajoda Road. Please share the layout, plot sizes, and pricing details.'
   );
 
   useEffect(() => {
@@ -226,8 +226,8 @@ const MetroIndustrialPark3 = () => {
     {
       code: 'INFRA 03',
       icon: <Layers size={18} aria-hidden="true" />,
-      title: 'Leveling / Puran Ongoing',
-      description: 'High-grade soil filling and mechanical ground leveling underway across campus.',
+      title: 'Plot Leveling / Puran',
+      description: 'Ground leveling and Puran specifically for the 39 Industrial Plots (#1–23, #48–58, #73–77).',
     },
     {
       code: 'INFRA 04',
@@ -245,11 +245,11 @@ const MetroIndustrialPark3 = () => {
 
   const specifications = [
     { label: 'Location',      value: 'Bavla – Rajoda Rd, Ahmedabad' },
-    { label: 'BYOS Plots',    value: '39 Plots (#1–23, #48–58, #73–77)' },
+    { label: 'Industrial Plots', value: '39 Plots (#1–23, #48–58, #73–77)' },
     { label: 'Ready Sheds',   value: '38 Sheds (#24–47 & #59–72)' },
     { label: 'Common Plot',   value: '851.31 sq.mt (1,018 sq.yd)' },
     { label: 'Title Status',  value: '100% Clear NA Industrial' },
-    { label: 'Ground Work',   value: 'Leveling / Puran Ongoing' },
+    { label: 'Plot Ground Work', value: 'Leveling / Puran (Industrial Plots)' },
     { label: 'Status',        value: 'Bookings Open' },
   ];
 
@@ -259,11 +259,11 @@ const MetroIndustrialPark3 = () => {
     : 'Industrial Plots & Sheds for Sale in Bavla, Ahmedabad | Metro Industrial Park 3';
   const seoDescription = galleryOpen && activeGallerySlide
     ? activeGallerySlide.description
-    : '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47, #59–#72) on Bavla–Rajoda Road, Ahmedabad. Wide heavy RCC roads, streetlights, Puran leveling, compound wall, 24/7 gated security.';
+    : '39 clear-title industrial plots and 38 industrial sheds (#24–#47, #59–#72) on Bavla–Rajoda Road, Ahmedabad. Wide heavy RCC roads, streetlights, Puran leveling, compound wall, 24/7 gated security.';
   const seoOgUrl = isGalleryRoute ? pathname : '/metro-industrial-park-3';
   const seoOgImage = galleryOpen && activeGallerySlide
     ? activeGallerySlide.src
-    : '/images/metro-industrial-park-3-byos-aerial.jpg';
+    : '/images/metro-industrial-park-3-industrial-plots-aerial.jpg';
   const seoOgImageAlt = galleryOpen && activeGallerySlide
     ? activeGallerySlide.alt
     : 'Metro Industrial Park 3 aerial concept visual (AI-generated image) for 39 plots & 38 sheds on Bavla Rajoda Road';
@@ -275,7 +275,7 @@ const MetroIndustrialPark3 = () => {
         description={seoDescription}
         canonical="/metro-industrial-park-3"
         ogUrl={seoOgUrl}
-        keywords="industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, build your own shed bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road, industrial plots near nh 47"
+        keywords="industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road, industrial plots near nh 47"
         ogImage={seoOgImage}
         ogImageAlt={seoOgImageAlt}
         schema={[metroPark3Schema, metroPark3ListingSchema, metroPark3IndividualUnitsSchema, park3GallerySchema, metroPark3FaqSchema]}
@@ -328,7 +328,7 @@ const MetroIndustrialPark3 = () => {
                 <span className="inline-flex items-center gap-3 text-white/85">
                   <span className="inline-flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                    <span>Leveling / Puran Ongoing · Bookings Open</span>
+                    <span>Bookings Open · Bavla</span>
                   </span>
                   <span className="tabular-nums text-white/75">
                     0{currentSlide + 1} / 0{slides.length}
@@ -337,7 +337,7 @@ const MetroIndustrialPark3 = () => {
               </div>
             </div>
 
-            {/* AI-Generated Notice (only on Slide 0 BYOS aerial concept image) or Shed Render Tag */}
+            {/* AI-Generated Notice (only on Slide 0 industrial plots aerial concept image) or Shed Render Tag */}
             <div className="absolute top-12 sm:top-14 right-4 sm:right-6 z-10 pointer-events-none">
               {slides[currentSlide]?.isAiGenerated ? (
                 <span
@@ -444,7 +444,7 @@ const MetroIndustrialPark3 = () => {
                   </h1>
 
                   <p className={`mt-3 text-sm sm:text-base max-w-2xl ${t.textBody}`}>
-                    39 BYOS industrial plots and 38 industrial sheds (#24–#47 &amp; #59–#72) on a ~60,000 sq.yd master-planned campus along Bavla–Rajoda Road.
+                    39 industrial plots and 38 industrial sheds (#24–#47 &amp; #59–#72) on a ~60,000 sq.yd master-planned campus along Bavla–Rajoda Road.
                   </p>
                 </div>
 
@@ -488,7 +488,7 @@ const MetroIndustrialPark3 = () => {
                     iconSize={13}
                     getSharePayload={() => ({
                       title: 'Metro Industrial Park 3 — Bavla Rajoda Road',
-                      text: '39 clear-title BYOS plots & 38 industrial sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus near Bavla GIDC.',
+                      text: '39 clear-title industrial plots & 38 industrial sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus near Bavla GIDC.',
                       url: buildProjectShareUrl('/metro-industrial-park-3'),
                     })}
                     className={`w-full py-3 px-4 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer`}

@@ -135,7 +135,7 @@ export const ParkPlotSchematic = ({ variant = 'park2', isDark = false }) => {
     ? [
         { value: '17,545', unit: 'SQ.YD CAMPUS', label: 'Total Project Land' },
         { value: '23', unit: 'CLEAR NA', label: 'Plotted Parcels' },
-        { value: '312 – 1,931', unit: 'SQ.YD RANGE', label: 'Custom Shed Plots', accent: true },
+        { value: '312 – 1,931', unit: 'SQ.YD RANGE', label: 'Industrial Plots', accent: true },
         { value: 'Heavy RCC', unit: 'TRAILER ROADS', label: 'Levelled Puran Campus' },
       ]
     : [

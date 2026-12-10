@@ -157,10 +157,10 @@ export const PARK1_DRAWINGS = [
 
 export const PARK3_GALLERY_SLIDES = [
   {
-    src: '/images/metro-industrial-park-3-byos-aerial.jpg',
+    src: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
     alt: 'Metro Industrial Park 3 aerial view of 39 industrial plots and 38 industrial sheds on Bavla Rajoda Road (AI-generated concept visual)',
     title: 'MIP 3 Campus Aerial Concept View',
-    description: 'Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 BYOS plots & 38 sheds) on Bavla–Rajoda Road.',
+    description: 'Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots & 38 sheds) on Bavla–Rajoda Road.',
     isAiGenerated: true,
     category: 'campus',
   },
@@ -198,9 +198,9 @@ export const PARK3_GALLERY_SLIDES = [
   },
   {
     src: '/images/metro-industrial-park-3-sheds-3d-block-overview.jpg',
-    alt: 'Metro Industrial Park 3 corner elevated 3D view of Shed Blocks #24–#47 and #59–#72 alongside adjacent BYOS plots',
+    alt: 'Metro Industrial Park 3 corner elevated 3D view of Shed Blocks #24–#47 and #59–#72 alongside adjacent industrial plots',
     title: 'Industrial Sheds — Corner 3-Block & Plot Overview',
-    description: '3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent BYOS industrial plot clusters.',
+    description: '3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.',
     isAiGenerated: false,
     category: 'sheds',
   },
@@ -480,10 +480,10 @@ export const INFRASTRUCTURE_EXTRA_SLIDES = [
 
 export const PARK2_MEDIA_SLIDES = [
   {
-    src: '/images/metro-industrial-park-2-byos-aerial.jpg',
-    alt: 'Metro Industrial Park 2 (MIP 2) BYOS industrial plots aerial concept visual (AI-generated image) in Changodar',
-    title: 'MIP 2 Changodar — BYOS Plots Aerial Concept',
-    description: 'Illustrative AI-generated aerial view of 23 Build-Your-Own-Shed clear-title NA industrial plots.',
+    src: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
+    alt: 'Metro Industrial Park 2 (MIP 2) industrial plots aerial concept visual (AI-generated image) in Changodar',
+    title: 'MIP 2 Changodar — Industrial Plots Aerial Concept',
+    description: 'Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.',
   },
   {
     src: '/images/metro-industrial-park-2-site-plan.jpg',
@@ -495,7 +495,7 @@ export const PARK2_MEDIA_SLIDES = [
     src: '/images/metro-industrial-park-2-area-table.png',
     alt: 'Metro Industrial Park 2 (MIP 2) official plot area schedule in sq.yd and sq.mt',
     title: 'MIP 2 — Plot Area Details Schedule',
-    description: 'Official engineering dimension schedule for all 23 BYOS plots across Blocks A, B, and C.',
+    description: 'Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.',
   },
 ];
 
@@ -556,11 +556,15 @@ export const getMediaBundleForRoute = (routePath = '') => {
       images: dedupeMediaBySrc([
         ...PARK3_GALLERY_SLIDES,
         ...PARK3_PLAN_SLIDES,
-        INFRASTRUCTURE_EXTRA_SLIDES[0],
-        INFRASTRUCTURE_EXTRA_SLIDES[1],
-        INFRASTRUCTURE_EXTRA_SLIDES[3],
       ]),
-      videos: PARK1_VIDEOS,
+      videos: [],
+    };
+  }
+
+  if (p.includes('changodar/industrial-plots')) {
+    return {
+      images: dedupeMediaBySrc([...PARK2_MEDIA_SLIDES]),
+      videos: [],
     };
   }
 
@@ -570,9 +574,8 @@ export const getMediaBundleForRoute = (routePath = '') => {
         ...PARK2_MEDIA_SLIDES,
         ...PARK3_GALLERY_SLIDES,
         ...PARK3_PLAN_SLIDES,
-        ...INFRASTRUCTURE_EXTRA_SLIDES,
       ]),
-      videos: PARK1_VIDEOS,
+      videos: [],
     };
   }
 

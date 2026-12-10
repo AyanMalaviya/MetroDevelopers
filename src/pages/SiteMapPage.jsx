@@ -816,7 +816,7 @@ const SiteMapPage = () => {
                       {[
                         { label: 'Campus Area',  value: '59,508 SQ.YD',      sub: '~12.3 Acres',             accent: true  },
                         { label: 'Unit Mix',     value: '39 Plots · 38 Sheds',sub: '300–2,876 YD',          accent: false },
-                        { label: 'Ground Work',  value: 'Leveling / Puran',  sub: 'Ongoing Across Campus',   accent: false },
+                        { label: 'Industrial Plots', value: 'Leveling / Puran',  sub: 'Plots #1–23, #48–58, #73–77', accent: false },
                         { label: 'Common Plot',  value: '851.31 SQ.MT',      sub: '1,018 SQ.YD · 18m/12m RCC',accent: false },
                       ].map((s) => (
                         <div key={s.label} className="p-3 sm:p-4">

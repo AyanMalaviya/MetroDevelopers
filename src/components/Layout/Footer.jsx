@@ -35,12 +35,12 @@ const FAQ_ITEMS = [
     a: '24×7 water, CCTV, security guards, weigh bridge, and 60 ft heavy RCC internal roads.',
   },
   {
-    q: 'Can I buy land to build my own shed?',
-    a: 'Yes. At Industrial Park 2 (opp. Industrial Park 1), we offer clear-title industrial plots to "Build Your Own Shed" with developer infrastructure: Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+    q: 'Are clear-title industrial plots available for sale?',
+    a: 'Yes. At Industrial Park 2 (opp. Industrial Park 1), we offer clear-title industrial plots with developer infrastructure: Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   },
   {
     q: 'Where is Metro Industrial Park 3 and what are its features?',
-    a: 'Industrial Park 3 is located on Bavla – Rajoda Road, Ahmedabad. It features 39 BYOS industrial plots and 38 industrial sheds (#24–#47 & #59–#72) with bookings open, Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+    a: 'Industrial Park 3 is located on Bavla – Rajoda Road, Ahmedabad. It features 39 industrial plots and 38 industrial sheds (#24–#47 & #59–#72) with bookings open, Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   },
   {
     q: 'Where is the park located?',

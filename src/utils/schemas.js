@@ -324,7 +324,7 @@ export const propertySchema = {
     '10-15% Industrial Land and Shed Capital Appreciation',
     'Industrial Shed for Lease and Sale',
     'Warehousing and Logistics Parks',
-    'Industrial Plots to Build Your Own Shed',
+    'Industrial Plots & Plotted Land',
     'Changodar Moraiya GIDC Industrial Belt',
     'Bavla Industrial Corridor NH 47',
     'Clear Title NA Industrial Land Gujarat',
@@ -341,7 +341,7 @@ export const propertySchema = {
       },
       {
         '@type': 'OfferCatalog',
-        name: 'Metro Industrial Park 2 — Clear-Title Plots ("Build Your Own Shed")',
+        name: 'Metro Industrial Park 2 — Clear-Title Industrial Plots',
         url: `${SITE_URL}/metro-industrial-estate`,
       },
       {
@@ -752,7 +752,7 @@ export const createArticleSchema = ({
 });
 
 
-// ─── Industrial Park 2 Schemas (Plots — "Build Your Own Shed") ────────
+// ─── Industrial Park 2 Schemas (Industrial Plots) ────────
 export const metroEstateSchema = {
   '@context': 'https://schema.org',
   '@type': ['Place', 'RealEstateAgent', 'LocalBusiness'],
@@ -760,7 +760,7 @@ export const metroEstateSchema = {
   name: 'Metro Industrial Park 2',
   alternateName: ['Industrial Park 2', 'Metro Industrial Park 2', 'MIP 2', 'MIP-2', 'MIP2', 'Metro Industrial Estate', 'Metro Park 2 Industrial Plots', 'MIP Moraiya 2', 'Industrial Plots in Changodar Ahmedabad'],
   description:
-    'Clear-title NA industrial plots for "Build Your Own Shed" opposite Industrial Park 1 in Moraiya, Changodar, Ahmedabad. Features Wide Heavy RCC internal roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+    'Clear-title NA industrial plots opposite Industrial Park 1 in Moraiya, Changodar, Ahmedabad. Features Wide Heavy RCC internal roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   url: `${SITE_URL}/metro-industrial-estate`,
   telephone: '+919824235642',
   email: 'metrodevelopers26@gmail.com',
@@ -772,7 +772,7 @@ export const metroEstateSchema = {
   openingHoursSpecification: openingHoursSpec,
   parentOrganization: { '@id': `${SITE_URL}/#metro-developers` },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Build Your Own Shed Customization', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Clear-Title NA Industrial Plots', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Wide Heavy-Duty RCC Internal Roads', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Industrial Water Supply', value: true },
@@ -786,9 +786,9 @@ export const metroEstateListingSchema = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateListing',
   '@id': `${SITE_URL}/#metro-estate-listing`,
-  name: 'Industrial Plots for Sale — Build Your Own Shed in Changodar, Ahmedabad',
+  name: 'Industrial Plots for Sale in Changodar, Ahmedabad',
   description:
-    'Premium clear-title industrial plots at Industrial Park 2, Moraiya, Changodar, Ahmedabad. Build your customized industrial shed with Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+    'Premium clear-title industrial plots at Industrial Park 2, Moraiya, Changodar, Ahmedabad with Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   url: `${SITE_URL}/metro-industrial-estate`,
   provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: changodarPostalAddress,
@@ -817,7 +817,7 @@ export const metroEstateListingSchema = {
     unitText: 'square feet',
   },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Build Your Own Shed layout freedom', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Flexible Plot Layout & Merging', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Heavy-duty RCC internal roads', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Dedicated industrial water connections', value: true },
@@ -827,7 +827,7 @@ export const metroEstateListingSchema = {
   ],
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'Project Type', value: 'Industrial Plots / Land' },
-    { '@type': 'PropertyValue', name: 'Concept', value: 'Build Your Own Shed' },
+    { '@type': 'PropertyValue', name: 'Category', value: 'Industrial Plots' },
     { '@type': 'PropertyValue', name: 'Total Plots', value: '23' },
     { '@type': 'PropertyValue', name: 'Plot Area Range', value: '312 to 1,930 sq.yards' },
     { '@type': 'PropertyValue', name: 'Location', value: 'Opp. Metro Industrial Park, Moraiya, Changodar, Ahmedabad' },
@@ -843,15 +843,15 @@ export const metroEstateFaqSchema = {
       name: 'What is Industrial Park 2 in Moraiya, Changodar?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Industrial Park 2 is an industrial plotting project located directly opposite Industrial Park 1 in Moraiya, Changodar, Ahmedabad. It provides clear-title industrial plots where businesses can "Build Your Own Shed" with ready developer infrastructure: Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+        text: 'Industrial Park 2 is an industrial plotting project located directly opposite Industrial Park 1 in Moraiya, Changodar, Ahmedabad. It provides clear-title industrial plots with ready developer infrastructure: Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What does "Build Your Own Shed" mean?',
+      name: 'What can Industrial Park 2 plots be used for?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '"Build Your Own Shed" allows clients to purchase an industrial plot and construct their own customized factory, warehouse, or workshop tailored to their exact operational needs (custom clear height up to 35-40 ft, specific crane capacities, heavy machine foundations, dock levelers, or custom office layouts).',
+        text: 'Metro Industrial Park 2 offers 100% clear-title NA industrial plots suited for factories, warehouses, workshops, and custom industrial units tailored to your operational height, crane, and layout requirements.',
       },
     },
     {
@@ -898,7 +898,7 @@ export const metroPark3Schema = {
   name: 'Metro Industrial Park 3',
   alternateName: ['Industrial Park 3', 'Metro Industrial Park 3', 'MIP 3', 'MIP-3', 'MIP3', 'Metro Industrial Park 3 Bavla Rajoda Road', 'Metro Park 3 Industrial Plots', 'MIP Bavla', 'Industrial Plots in Bavla Ahmedabad'],
   description:
-    'Clear-title NA industrial plots (39 BYOS plots) and 38 industrial sheds (#24–#47 and #59–#72) on Bavla – Rajoda Road, Bavla, Ahmedabad. Features ground leveling / Puran, LED streetlights, 24/7 gated security, 18m/12m/9m wide roads, water, drainage, and power infrastructure.',
+    'Clear-title NA industrial plots (39 industrial plots) and 38 industrial sheds (#24–#47 and #59–#72) on Bavla – Rajoda Road, Bavla, Ahmedabad. Features ground leveling / Puran, LED streetlights, 24/7 gated security, 18m/12m/9m wide roads, water, drainage, and power infrastructure.',
   url: `${SITE_URL}/metro-industrial-park-3`,
   telephone: '+919824235642',
   email: 'metrodevelopers26@gmail.com',
@@ -910,8 +910,8 @@ export const metroPark3Schema = {
   openingHoursSpecification: openingHoursSpec,
   parentOrganization: { '@id': `${SITE_URL}/#metro-developers` },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Ground Leveling / Puran Infrastructure', value: true },
-    { '@type': 'LocationFeatureSpecification', name: '39 BYOS Industrial Plots & 38 Industrial Sheds (#24–#47, #59–#72)', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Leveling & Puran (Industrial Plots)', value: true },
+    { '@type': 'LocationFeatureSpecification', name: '39 Industrial Plots & 38 Industrial Sheds (#24–#47, #59–#72)', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'LED Streetlights Across Campus', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
     { '@type': 'LocationFeatureSpecification', name: '18 Meter & 12 Meter Wide Heavy-Duty Internal Roads', value: true },
@@ -928,7 +928,7 @@ export const metroPark3ListingSchema = {
   '@id': `${SITE_URL}/#metro-park-3-listing`,
   name: 'Industrial Plots & Sheds for Sale — Metro Industrial Park 3, Bavla, Ahmedabad',
   description:
-    '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) at Metro Industrial Park 3 on Bavla – Rajoda Road, Bavla, Ahmedabad, featuring ground leveling / Puran, streetlights, 24/7 security, wide roads, water, and power.',
+    '39 clear-title industrial plots and 38 industrial sheds (#24–#47 and #59–#72) at Metro Industrial Park 3 on Bavla – Rajoda Road, Bavla, Ahmedabad, featuring ground leveling / Puran, streetlights, 24/7 security, wide roads, water, and power.',
   url: `${SITE_URL}/metro-industrial-park-3`,
   provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: bavlaPostalAddress,
@@ -956,8 +956,8 @@ export const metroPark3ListingSchema = {
     unitText: 'square feet',
   },
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Ground Leveling / Puran Infrastructure', value: true },
-    { '@type': 'LocationFeatureSpecification', name: '39 BYOS Industrial Plots & 38 Industrial Sheds', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Leveling & Puran (Industrial Plots)', value: true },
+    { '@type': 'LocationFeatureSpecification', name: '39 Industrial Plots & 38 Industrial Sheds', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'LED Streetlights', value: true },
     { '@type': 'LocationFeatureSpecification', name: '24/7 Gated Security (No CCTV)', value: true },
     { '@type': 'LocationFeatureSpecification', name: '18m & 12m wide internal roads', value: true },
@@ -968,7 +968,7 @@ export const metroPark3ListingSchema = {
   ],
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'Project Type', value: 'Industrial Plots & Sheds' },
-    { '@type': 'PropertyValue', name: 'Concept', value: 'Build Your Own Shed & Industrial Sheds (#24–#47, #59–#72)' },
+    { '@type': 'PropertyValue', name: 'Category', value: 'Industrial Plots & Industrial Sheds (#24–#47, #59–#72)' },
     { '@type': 'PropertyValue', name: 'Total Inventory', value: '39 Industrial Plots + 38 Industrial Sheds' },
     { '@type': 'PropertyValue', name: 'Total Campus Area', value: '59,508 sq.yards (approx 60,000 SQYD)' },
     { '@type': 'PropertyValue', name: 'Unit Area Range', value: '285 to 2,876 sq.yards' },
@@ -985,15 +985,15 @@ export const metroPark3FaqSchema = {
       name: 'What is Metro Industrial Park 3 on Bavla Rajoda Road?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Metro Industrial Park 3 is a ~60,000 sq.yard industrial development on Bavla – Rajoda Road, Ahmedabad. It offers 39 clear-title NA industrial plots to "Build Your Own Shed" and 38 industrial sheds (#24–#47 and #59–#72) with Puran (ground leveling), LED streetlights, 24/7 security, 18m & 12m wide roads, and water infrastructure.',
+        text: 'Metro Industrial Park 3 is a ~60,000 sq.yard industrial development on Bavla – Rajoda Road, Ahmedabad. It offers 39 clear-title NA industrial plots and 38 industrial sheds (#24–#47 and #59–#72) with Puran (ground leveling), LED streetlights, 24/7 security, 18m & 12m wide roads, and water infrastructure.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What does "Puran Done" mean in Metro Industrial Park 3?',
+      name: 'What does "Leveling / Puran" mean for Industrial Plots in Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '"Puran" (Gujarati: પૂરાણ) means comprehensive soil filling, compaction, and precision grading/leveling done across all plots. The land is elevated, flat, flood-safe, and ready for shed plinth and column foundation casting without unexpected site preparation expenses.',
+        text: '"Puran" (Gujarati: પૂરાણ) refers to soil filling and precision ground leveling specifically for the 39 Industrial Plots (#1–23, #48–58, #73–77) so plotted land sits elevated and level alongside the 38 Industrial Sheds (#24–#47 and #59–#72).',
       },
     },
     {
@@ -1009,7 +1009,7 @@ export const metroPark3FaqSchema = {
       name: 'What plot and shed sizes are available at Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The estate features 39 BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 285 sq.yards up to 2,876 sq.yards across an expansive 59,508 sq.yard campus.',
+        text: 'The estate features 39 industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 285 sq.yards up to 2,876 sq.yards across an expansive 59,508 sq.yard campus.',
       },
     },
     {
@@ -1265,7 +1265,7 @@ export const metroEstateIndividualUnitsSchema = {
   '@type': 'ItemList',
   '@id': `${SITE_URL}/metro-industrial-estate#individual-plots`,
   name: 'Available Industrial Land Plots at Metro Industrial Park 2 (Changodar)',
-  description: 'Clear-title NA industrial plots for "Build Your Own Shed" opposite Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad. Features wide RCC roads, streetlights, Puran (ground leveling), compound wall, and 24/7 security.',
+  description: 'Clear-title NA industrial plots opposite Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, with Leveling / Puran for Industrial Plots, wide RCC roads, streetlights, compound wall, and 24/7 security.',
   numberOfItems: 4,
   itemListElement: [
     {
@@ -1300,7 +1300,7 @@ export const metroEstateIndividualUnitsSchema = {
       item: {
         '@type': ['CommercialProperty', 'RealEstateListing'],
         '@id': `${SITE_URL}/metro-industrial-estate#plot-650-sqyd`,
-        name: '650 Sq.Yard (~5,850 Sq.Ft) Industrial Plot — Build Your Own Shed',
+        name: '650 Sq.Yard (~5,850 Sq.Ft) Industrial Plot — Changodar',
         description: 'Mid-size plot ideal for a 4,000–5,000 sq.ft custom factory shed or warehouse in Moraiya, Changodar industrial belt.',
         url: `${SITE_URL}/metro-industrial-estate`,
         floorSize: {
@@ -1380,7 +1380,7 @@ export const metroPark3IndividualUnitsSchema = {
   '@type': 'ItemList',
   '@id': `${SITE_URL}/metro-industrial-park-3#individual-plots`,
   name: 'Available Industrial Plots & Sheds at Metro Industrial Park 3 (Bavla)',
-  description: '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47 and #59–#72) on Bavla – Rajoda Road, Ahmedabad across ~60,000 SQYD campus with ground leveling / Puran, 18m wide roads, streetlights, and 24/7 security.',
+  description: '39 clear-title industrial plots and 38 industrial sheds (#24–#47 and #59–#72) on Bavla – Rajoda Road, Ahmedabad across ~60,000 SQYD campus with ground leveling / Puran, 18m wide roads, streetlights, and 24/7 security.',
   numberOfItems: 4,
   itemListElement: [
     {
@@ -1839,20 +1839,25 @@ export const calculatorSchema = {
 // ─── Route Gallery & Video Schemas for Local Market & Core Pages ─────────────
 export const createLocalMarketMediaSchemas = (page) => {
   const { images, videos } = getMediaBundleForRoute(page.path);
-  return [
+  const schemas = [
     createImageGallerySchema({
       id: `${SITE_URL}${page.path}#image-gallery`,
-      name: `${page.breadcrumb} — Industrial Sheds & Campus Visual Gallery`,
+      name: `${page.breadcrumb} — Campus & Visual Gallery`,
       description: page.description,
       url: page.path,
       images,
     }),
-    createVideoListSchema({
-      id: `${SITE_URL}${page.path}#videos`,
-      name: `${page.breadcrumb} — Walkthrough & Progress Videos`,
-      videos,
-    }),
   ];
+  if (videos?.length) {
+    schemas.push(
+      createVideoListSchema({
+        id: `${SITE_URL}${page.path}#videos`,
+        name: `${page.breadcrumb} — Walkthrough & Progress Videos`,
+        videos,
+      }),
+    );
+  }
+  return schemas;
 };
 
 export const createParkGallerySchema = ({ id, name, description, url, images }) =>
@@ -1860,7 +1865,7 @@ export const createParkGallerySchema = ({ id, name, description, url, images }) 
 
 export const park2GallerySchema = createImageGallerySchema({
   id: `${SITE_URL}/metro-industrial-estate#image-gallery`,
-  name: 'Metro Industrial Park 2 (MIP 2) — Changodar BYOS Plots Gallery',
+  name: 'Metro Industrial Park 2 (MIP 2) — Changodar Industrial Plots Gallery',
   description: 'Aerial concept view, CAD master site plan, and official plot schedule for Metro Industrial Park 2 in Changodar.',
   url: '/metro-industrial-estate',
   images: PARK2_MEDIA_SLIDES,

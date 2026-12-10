@@ -17,8 +17,8 @@ const CACHE_TTL_MS = 15000;
  * 1. Across project availability summaries, `sold` MUST also include `for-lease` units
  *    (`sold = rawSold + forLease`), because `for-lease` units are already sold/allocated
  *    inventory being offered for lease. `forLease` is still tracked independently for sheds (MIP 1 & MIP 3).
- * 2. Park 2 (`park-2`) is pure BYOS plotted development with no leasing model — hide `For Lease` (`showForLease: false`).
- * 3. Park 3 (`park-3`) combines 39 BYOS Plots and 38 Industrial Sheds (`#24–#47` & `#59–#72`), so it
+ * 2. Park 2 (`park-2`) is pure Industrial Plots development with no leasing model — hide `For Lease` (`showForLease: false`).
+ * 3. Park 3 (`park-3`) combines 39 Industrial Plots and 38 Industrial Sheds (`#24–#47` & `#59–#72`), so it
  *    uses the same Shed availability model (`showForLease: true`, `sold` includes `for-lease`) while
  *    separately reporting `plotsSold` / `shedsSold` and `plotsSoldSqYd` / `shedsSoldSqYd`.
  * 4. Metro Values Hub (`metro-values`) is `null` — no availability bar should be shown.

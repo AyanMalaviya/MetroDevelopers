@@ -274,7 +274,7 @@ export default function WhyChooseUsPage() {
   const activeSoldSqYd = park1SoldSqYd + park2SoldSqYd + park3SoldSqYd;
   const totalDeliveredSqYdK = Math.round((PRIOR_DELIVERED_SQYD + activeSoldSqYd) / 1000);
   const totalShedsBuiltAndSold = PRIOR_SHEDS_BUILT_SOLD + park1Sold + park3ShedsSold;
-  const totalByosPlotsSold = park2Sold + park3PlotsSold;
+  const totalIndustrialPlotsSold = park2Sold + park3PlotsSold;
   const yearsSinceStart = Math.max(1, new Date().getFullYear() - COMPANY_START_YEAR);
 
   const stats = useMemo(() => [
@@ -294,9 +294,9 @@ export default function WhyChooseUsPage() {
     },
     {
       index: '03',
-      countEnd: totalByosPlotsSold,
+      countEnd: totalIndustrialPlotsSold,
       suffix: '',
-      label: 'BYOS Industrial Plots Sold',
+      label: 'Industrial Plots Sold',
       note: `MIP 2 (${park2Sold}/${park2Total}) + MIP 3 (${park3PlotsSold}/${park3PlotsTotal})`,
     },
     {
@@ -321,7 +321,7 @@ export default function WhyChooseUsPage() {
     park1Total,
     park3ShedsSold,
     park3ShedsTotal,
-    totalByosPlotsSold,
+    totalIndustrialPlotsSold,
     park2Sold,
     park2Total,
     park3PlotsSold,
@@ -340,12 +340,12 @@ export default function WhyChooseUsPage() {
       to: '/metro-industrial-park',
     },
     {
-      code: 'MIP 02 · BYOS PLOTS',
+      code: 'MIP 02 · INDUSTRIAL PLOTS',
       name: 'Industrial Park 2',
       location: 'Moraiya · Clear-Title NA Plots',
-      metric: `${park2Sold} / ${park2Total} BYOS Plots Sold`,
+      metric: `${park2Sold} / ${park2Total} Industrial Plots Sold`,
       area: `${Math.round(park2SoldSqYd).toLocaleString('en-IN')} sq.yd sold`,
-      status: 'BYOS Plotting',
+      status: 'Industrial Plots',
       to: '/metro-industrial-estate',
     },
     {
@@ -383,7 +383,7 @@ export default function WhyChooseUsPage() {
     createArticleSchema({
       headline: 'Why Choose Metro Developers & About Us | Industrial Real Estate in Ahmedabad',
       description:
-        'Learn about Metro Enterprise & Metro Developers, founded in 2021 with 86+ industrial sheds built & sold and BYOS plots across Moraiya, Changodar, and Bavla, direct director leadership, clear-title NA compliance, and 16–20% total annual returns.',
+        'Learn about Metro Enterprise & Metro Developers, founded in 2021 with 86+ industrial sheds built & sold and industrial plots across Moraiya, Changodar, and Bavla, direct director leadership, clear-title NA compliance, and 16–20% total annual returns.',
       path: '/why-choose-us',
       keywords: [
         'why choose metro developers',
@@ -407,7 +407,7 @@ export default function WhyChooseUsPage() {
     <>
       <SEO
         title="Why Choose Us & About Metro Developers | Industrial Real Estate Ahmedabad"
-        description="Meet Metro Enterprise — founded in 2021 across Moraiya, Changodar, Bavla & NH 64. 86+ industrial sheds built & sold, BYOS NA plots sold, 100% clear titles, and 6–8% industrial rental yields."
+        description="Meet Metro Enterprise — founded in 2021 across Moraiya, Changodar, Bavla & NH 64. 86+ industrial sheds built & sold, clear-title NA industrial plots sold, 100% clear titles, and 6–8% industrial rental yields."
         keywords="why choose metro developers, about metro developers, metro enterprise ahmedabad, industrial shed developers moraiya changodar, industrial plots bavla, industrial real estate roi gujarat"
         canonical="/why-choose-us"
         ogImage="/images/metro-industrial-park-site-map-moraiya-gujarat.jpg"
@@ -514,7 +514,7 @@ export default function WhyChooseUsPage() {
                     <strong className={t.textMain}>Metro Enterprise</strong>) specializes exclusively in purpose-built industrial infrastructure, factory sheds, commercial hubs, and clear-title NA plotting across Greater Ahmedabad&apos;s prime growth belts.
                   </p>
                   <p>
-                    Founded in <strong className={t.textMain}>2021</strong>, we progressed from <strong className={t.textMain}>30,000+ sq.yd</strong> and <strong className={t.textMain}>43 earlier sheds</strong> into active campuses spanning <strong className={t.textMain}>Park 1</strong> (63 ready sheds), <strong className={t.textMain}>Park 2</strong> (23 BYOS plots), <strong className={t.textMain}>Park 3</strong> (39 BYOS plots &amp; 38 industrial sheds on Bavla–Rajoda Road), <strong className={t.textMain}>Metro Arcade</strong>, and our newest launch <strong className={t.textMain}>Metro Values Logistics Hub</strong> on NH 64.
+                    Founded in <strong className={t.textMain}>2021</strong>, we progressed from <strong className={t.textMain}>30,000+ sq.yd</strong> and <strong className={t.textMain}>43 earlier sheds</strong> into active campuses spanning <strong className={t.textMain}>Park 1</strong> (63 ready sheds), <strong className={t.textMain}>Park 2</strong> (23 industrial plots), <strong className={t.textMain}>Park 3</strong> (39 industrial plots &amp; 38 industrial sheds on Bavla–Rajoda Road), <strong className={t.textMain}>Metro Arcade</strong>, and our newest launch <strong className={t.textMain}>Metro Values Logistics Hub</strong> on NH 64.
                   </p>
                 </div>
               </div>

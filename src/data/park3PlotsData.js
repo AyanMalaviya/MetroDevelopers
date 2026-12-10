@@ -1,6 +1,6 @@
 // src/data/park3PlotsData.js
 // Metro Industrial Park 3 — Bavla Rajoda Road (77 Units: 39 Industrial Plots + 38 Industrial Sheds)
-// Units 24–47 (24 units) and 59–72 (14 units) are Industrial Sheds; remaining 39 units are BYOS Industrial Plots.
+// Units 24–47 (24 units) and 59–72 (14 units) are Industrial Sheds; remaining 39 units are Industrial Plots.
 // Data extracted from official architectural schedule drawings (Tables 1 & 2)
 
 export const isPark3Shed = (id) => {

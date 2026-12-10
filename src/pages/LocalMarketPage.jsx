@@ -1,11 +1,11 @@
 // src/pages/LocalMarketPage.jsx
 import { useRef, useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion as Motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Building2, Check, ExternalLink, MapPin, Phone,
-  Factory, Truck, Shield, Droplets,
-  Award, Ruler, Plus, Minus, Film, Camera,
+  Factory, Truck, Shield, ShieldCheck, Droplets,
+  Award, Ruler, Plus, Minus, Film, Camera, Layers, Lightbulb,
 } from 'lucide-react';
 import { FaWhatsapp, FaRoad } from 'react-icons/fa';
 import SEO from '../components/SEO/SEO';
@@ -18,6 +18,10 @@ import {
   createLocalMarketMediaSchemas,
   propertySchema,
   realEstateListingSchema,
+  metroEstateSchema,
+  metroEstateListingSchema,
+  metroPark3Schema,
+  metroPark3ListingSchema,
   metroLeaseLandingPageSchema,
   investmentComparisonSchema,
 } from '../utils/schemas';
@@ -29,58 +33,270 @@ import InvestmentComparisonTable from '../components/Projects/InvestmentComparis
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const MAP_EMBED_SRC =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.97909554353!2d72.41748307531053!3d22.914141879249897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9729d95d01c7%3A0xf5a131a39485c5f6!2sMetro%20industrial%20park%20moraiya!5e1!3m2!1sen!2sin!4v1767639082192!5m2!1sen!2sin';
-const MAP_DIRECTIONS_URL = 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6';
+const SITE_PROFILES = {
+  '/metro-industrial-park': {
+    corridorTag: 'Near NH 47 (Sarkhej–Bavla)',
+    statusLabel: 'Available Now · Moraiya',
+    overviewImage: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
+    overviewImageAiGenerated: false,
+    overviewAlt: 'Metro Industrial Park 1 entrance with 24/7 CCTV security in Moraiya, Changodar',
+    eyebrow: 'Metro Industrial Park 1 · Near NH 47',
+    headingStart: 'Premier Industrial Space on the',
+    headingAccent: 'Sarkhej–Bavla Corridor',
+    paragraphs: [
+      'Metro Industrial Park 1 is a fully-serviced industrial development spread across 54,000 sq. yards in Moraiya, Changodar — minutes from NH 47. It hosts 63 industrial units ranging from 4,000 to 50,000 sq.ft, built for manufacturing, logistics, and warehousing at every scale.',
+      'Investors target 6–8% annual rental yield alongside 10–12% yearly land appreciation in Ahmedabad\'s highest-velocity industrial belt.',
+    ],
+    specs: [
+      ['Unit Sizes', '4,000 – 50,000 sq.ft'],
+      ['Structure', 'High Clear-Span PEB'],
+      ['Road Width', '60 ft heavy RCC internally'],
+      ['Possession', '90 days from agreement'],
+    ],
+    features: [
+      {
+        code: 'SPEC 01',
+        icon: Ruler,
+        title: 'Flexible Unit Sizes',
+        desc: '4,000–50,000 sq.ft units for manufacturing and warehousing.',
+        img: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
+        imgAlt: 'Industrial shed units of various sizes at Metro Industrial Park 1 Moraiya',
+      },
+      {
+        code: 'SPEC 02',
+        icon: FaRoad,
+        title: '60 ft RCC Roads',
+        desc: '60 ft heavy RCC roads for multi-axle container trailers.',
+        img: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
+        imgAlt: '60 ft wide RCC road inside Metro Industrial Park 1 Ahmedabad',
+      },
+      {
+        code: 'SPEC 03',
+        icon: Shield,
+        title: '24/7 CCTV Security',
+        desc: 'Round-the-clock HD CCTV surveillance and gated security guards.',
+        img: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
+        imgAlt: 'CCTV security at Metro Industrial Park 1 entrance Moraiya Ahmedabad',
+      },
+      {
+        code: 'SPEC 04',
+        icon: Truck,
+        title: 'Highway Connectivity',
+        desc: 'Direct access to NH 47 and Changodar–Moraiya industrial belt.',
+        img: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+        imgAlt: 'Aerial layout showing highway connectivity of Metro Industrial Park 1 Moraiya',
+      },
+      {
+        code: 'SPEC 05',
+        icon: Droplets,
+        title: '24/7 Water Supply',
+        desc: 'Dedicated pressurized water supply for every unit.',
+        img: null,
+        imgAlt: null,
+      },
+      {
+        code: 'SPEC 06',
+        icon: Award,
+        title: 'Quick 90-Day Possession',
+        desc: 'Fast possession timeline from agreement to key handover.',
+        img: null,
+        imgAlt: null,
+      },
+    ],
+    faqSubtitle: 'Direct answers on titles, lease structures, sizing, and possession timelines.',
+    mapHeading: 'Moraiya, Changodar · Near NH 47 · Ahmedabad',
+    mapEmbedSrc:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.97909554353!2d72.41748307531053!3d22.914141879249897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9729d95d01c7%3A0xf5a131a39485c5f6!2sMetro%20industrial%20park%20moraiya!5e1!3m2!1sen!2sin!4v1767639082192!5m2!1sen!2sin',
+    mapTitle: 'Metro Industrial Park 1 location map — Moraiya Ahmedabad',
+    mapDirectionsUrl: 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6',
+    siteMapTab: 'park1',
+    featuredSummary: 'Review full MIP 1 unit schedules, site photography, live shed availability, and ROI calculator.',
+    ctaHighlight: 'NH 47 corridor',
+  },
+  '/metro-industrial-estate': {
+    corridorTag: 'Opp. MIP 1, Moraiya · Near NH 47',
+    statusLabel: 'Bookings Open · Moraiya Plots',
+    overviewImage: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
+    overviewImageAiGenerated: true,
+    overviewAlt: 'Metro Industrial Park 2 clear-title NA industrial plots aerial concept visual in Moraiya, Changodar',
+    eyebrow: 'Metro Industrial Park 2 · Moraiya, Changodar',
+    headingStart: 'Clear-Title NA Industrial Plots in',
+    headingAccent: 'Moraiya, Changodar',
+    paragraphs: [
+      'Metro Industrial Park 2 (MIP 2) is located directly opposite Metro Industrial Park 1 across a leveled 17,545 sq.yard campus in Moraiya, Changodar — near NH 47.',
+      'It provides 23 clear-title NA industrial plots from 312 to 1,931 sq.yd across Blocks A, B, and C, with Leveling / Puran completed and wide heavy RCC roads ready.',
+    ],
+    specs: [
+      ['Campus Area', '17,545 sq.yd'],
+      ['Total Units', '23 Industrial Plots (NA)'],
+      ['Plot Range', '312 – 1,931 sq.yd'],
+      ['Ground Work', 'Leveling / Puran Completed'],
+    ],
+    features: [
+      {
+        code: 'INFRA 01',
+        icon: Ruler,
+        title: '23 Clear-Title Industrial Plots',
+        desc: '312 to 1,931 sq.yd NA plots eligible for contiguous merging across Blocks A, B & C.',
+        img: '/images/metro-industrial-park-2-site-plan.jpg',
+        imgAlt: 'Metro Industrial Park 2 master CAD site plan for 23 industrial plots',
+      },
+      {
+        code: 'INFRA 02',
+        icon: FaRoad,
+        title: 'Wide Heavy RCC Roads',
+        desc: 'Wide heavy-duty internal RCC roads engineered for multi-axle industrial trucks.',
+        img: '/images/metro-industrial-park-2-area-table.png',
+        imgAlt: 'Metro Industrial Park 2 official plot area schedule in sq.yd and sq.mt',
+      },
+      {
+        code: 'INFRA 03',
+        icon: Layers,
+        title: 'Leveling / Puran Completed',
+        desc: 'Precision soil filling and mechanical ground leveling completed on site.',
+        img: null,
+        imgAlt: null,
+      },
+      {
+        code: 'INFRA 04',
+        icon: ShieldCheck,
+        title: '24/7 Gated Security',
+        desc: 'Dedicated entrance security cabin with trained round-the-clock guards.',
+        img: null,
+        imgAlt: null,
+      },
+      {
+        code: 'INFRA 05',
+        icon: Lightbulb,
+        title: 'Street Lights',
+        desc: 'Systematic street lighting installed across internal park roads.',
+        img: null,
+        imgAlt: null,
+      },
+      {
+        code: 'INFRA 06',
+        icon: Building2,
+        title: 'Compound Wall',
+        desc: 'Full perimeter boundary compound wall securing the 23-plot campus.',
+        img: null,
+        imgAlt: null,
+      },
+    ],
+    faqSubtitle: 'Direct answers on NA titles, plot dimensions, Leveling / Puran, and infrastructure.',
+    mapHeading: 'Opp. MIP 1 · Moraiya, Changodar · Ahmedabad',
+    mapEmbedSrc: 'https://maps.google.com/maps?q=22.9138011,72.4212934&z=16&output=embed',
+    mapTitle: 'Metro Industrial Park 2 location map — Moraiya, Changodar, Ahmedabad',
+    mapDirectionsUrl: 'https://maps.app.goo.gl/oBMDfb38sNuo4pjD9',
+    siteMapTab: 'estate',
+    featuredSummary: 'Inspect all 23 MIP 2 plot schedules, CAD site map, live plot status, and plot area calculator.',
+    ctaHighlight: 'Moraiya–Changodar belt',
+  },
+  '/metro-industrial-park-3': {
+    corridorTag: 'Bavla – Rajoda Road · Near NH 47',
+    statusLabel: 'Bookings Open · Bavla',
+    overviewImage: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
+    overviewImageAiGenerated: true,
+    overviewAlt: 'Metro Industrial Park 3 aerial concept visual showing 39 industrial plots and 38 sheds on Bavla Rajoda Road',
+    eyebrow: 'Metro Industrial Park 3 · Bavla – Rajoda Road',
+    headingStart: 'Master-Planned Plots & Sheds on',
+    headingAccent: 'Bavla–Rajoda Road',
+    paragraphs: [
+      'Metro Industrial Park 3 (MIP 3) is spread across 59,508 sq. yards (~60,000 SQYD) directly on Bavla – Rajoda Road, Ahmedabad — close to Bavla GIDC and NH 47.',
+      'The campus comprises 39 clear-title NA industrial plots (#1–23, #48–58, #73–77) and 38 industrial sheds (#24–47 & #59–72) from 300 to 2,876 sq.yd, with wide 18m & 12m heavy RCC roads and leveling & Puran for the Industrial Plots.',
+    ],
+    specs: [
+      ['Campus Area', '59,508 sq.yd (~60,000 SQYD)'],
+      ['Unit Mix', '39 Industrial Plots · 38 Sheds'],
+      ['Unit Size Range', '300 – 2,876 sq.yd'],
+      ['Road Width', '18m (~60 ft) & 12m heavy RCC'],
+      ['Plot Ground Work', 'Leveling / Puran (Industrial Plots)'],
+    ],
+    features: [
+      {
+        code: 'INFRA 01',
+        icon: Ruler,
+        title: '39 Industrial Plots & 38 Sheds',
+        desc: '300 to 2,876 sq.yd industrial plots plus 38 planned sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus.',
+        img: '/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg',
+        imgAlt: 'Metro Industrial Park 3 Sheds and Plots 3D aerial view on Bavla Rajoda Road',
+      },
+      {
+        code: 'INFRA 02',
+        icon: FaRoad,
+        title: '18m & 12m Heavy RCC Roads',
+        desc: '18.00-meter (~60 ft) main boulevard and 12.00-meter internal roads built for container trailers.',
+        img: '/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg',
+        imgAlt: 'Wide heavy internal road corridor inside Metro Industrial Park 3 Bavla',
+      },
+      {
+        code: 'INFRA 03',
+        icon: Layers,
+        title: 'Plot Leveling / Puran',
+        desc: 'Soil filling and mechanical ground leveling provided specifically for the 39 Industrial Plots (#1–23, #48–58, #73–77).',
+        img: '/images/metro-industrial-park-3-site-plan.jpg',
+        imgAlt: 'Metro Industrial Park 3 master CAD layout plan for 77 plots and sheds in Bavla',
+      },
+      {
+        code: 'INFRA 04',
+        icon: ShieldCheck,
+        title: '24/7 Gated Security',
+        desc: 'Dedicated gated entrance with security cabin and trained round-the-clock guards.',
+        img: null,
+        imgAlt: null,
+      },
+      {
+        code: 'INFRA 05',
+        icon: Lightbulb,
+        title: 'LED Street Lights & Compound Wall',
+        desc: 'High-lumen internal road lighting and full perimeter compound wall securing the park.',
+        img: null,
+        imgAlt: null,
+      },
+      {
+        code: 'INFRA 06',
+        icon: Building2,
+        title: '100% Clear NA Industrial Title',
+        desc: 'Approved Non-Agricultural industrial zone on Bavla–Rajoda Road near NH 47.',
+        img: null,
+        imgAlt: null,
+      },
+    ],
+    faqSubtitle: 'Direct answers on NA titles, plot & shed mix, Leveling / Puran, and Bavla connectivity.',
+    mapHeading: 'Bavla – Rajoda Road · Near NH 47 · Ahmedabad',
+    mapEmbedSrc: 'https://maps.google.com/maps?q=22.8443566,72.3762037&z=15&output=embed',
+    mapTitle: 'Metro Industrial Park 3 location map — Bavla Rajoda Road, Ahmedabad',
+    mapDirectionsUrl: 'https://maps.app.goo.gl/5SaRAjuzrQzLjoZh9',
+    siteMapTab: 'park3',
+    featuredSummary: 'Explore all 39 MIP 3 industrial plots, 38 industrial sheds (#24–#47, #59–#72), 3D renders, and Bavla site map.',
+    ctaHighlight: 'Bavla–Rajoda corridor',
+  },
+};
 
-const FEATURES = [
+const ALL_PROJECT_DIRECTORY = [
   {
-    code: 'SPEC 01',
-    icon: Ruler,
-    title: 'Flexible Unit Sizes',
-    desc: '4,000–50,000 sq.ft units for manufacturing and warehousing.',
-    img: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
-    imgAlt: 'Industrial shed units of various sizes at Metro Industrial Park Moraiya',
+    path: '/metro-industrial-park',
+    label: 'Industrial Park 1 (MIP 1)',
+    meta: 'Moraiya, NH 47 · 63 Ready Sheds (4,000–50,000 sq.ft · Lease & Sale)',
   },
   {
-    code: 'SPEC 02',
-    icon: FaRoad,
-    title: '60 ft RCC Roads',
-    desc: '60 ft heavy RCC roads for multi-axle container trailers.',
-    img: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
-    imgAlt: '60 ft wide RCC road inside Metro Industrial Park Ahmedabad',
+    path: '/metro-industrial-estate',
+    label: 'Industrial Park 2 (MIP 2)',
+    meta: 'Opp. MIP 1, Moraiya · 23 NA Industrial Plots (Puran Done · 312–1,931 sq.yd)',
   },
   {
-    code: 'SPEC 03',
-    icon: Shield,
-    title: '24/7 CCTV Security',
-    desc: 'Round-the-clock HD CCTV surveillance and gated security guards.',
-    img: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
-    imgAlt: 'CCTV security at Metro Industrial Park entrance Moraiya Ahmedabad',
+    path: '/metro-industrial-park-3',
+    label: 'Industrial Park 3 (MIP 3)',
+    meta: 'Bavla – Rajoda Rd · 39 NA Plots & 38 Sheds (~60,000 sq.yd campus)',
   },
   {
-    code: 'SPEC 04',
-    icon: Truck,
-    title: 'Highway Connectivity',
-    desc: 'Direct access to NH 47 and Changodar-Moraiya industrial belt.',
-    img: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
-    imgAlt: 'Location map showing highway connectivity of Metro Industrial Park Moraiya',
+    path: '/metro-values',
+    label: 'Metro Values Logistics Hub',
+    meta: 'NH 64, Kheda · 1,10,582 sq.ft Warehousing Campus (New Launch)',
   },
   {
-    code: 'SPEC 05',
-    icon: Droplets,
-    title: '24/7 Water Supply',
-    desc: 'Dedicated pressurized water supply for every unit.',
-    img: null,
-    imgAlt: null,
-  },
-  {
-    code: 'SPEC 06',
-    icon: Award,
-    title: 'Quick 90-Day Possession',
-    desc: 'Fast possession timeline from agreement to key handover.',
-    img: null,
-    imgAlt: null,
+    path: '/metro-arcade',
+    label: 'Metro Arcade Commercial',
+    meta: 'Main Road, Moraiya · 20 G+1 RCC Shops & Showrooms',
   },
 ];
 
@@ -156,7 +372,7 @@ function FaqItem({ faq, index, isDark }) {
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <Motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -166,7 +382,7 @@ function FaqItem({ faq, index, isDark }) {
             <div className={`px-5 sm:px-6 pb-5 pl-12 sm:pl-14 text-sm leading-relaxed ${t.textBody}`}>
               {faq.a}
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </div>
@@ -185,8 +401,16 @@ export default function LocalMarketPage() {
 
   const targetProjectUrl   = page?.targetProjectUrl || '/metro-industrial-park';
   const targetProjectName  = page?.targetProjectName || 'Metro Industrial Park';
+  const isBavlaRoute       = pathname.toLowerCase().includes('bavla') || targetProjectUrl === '/metro-industrial-park-3';
+  const resolvedProjectKey = isBavlaRoute
+    ? '/metro-industrial-park-3'
+    : SITE_PROFILES[targetProjectUrl]
+      ? targetProjectUrl
+      : '/metro-industrial-park';
+  const profile            = SITE_PROFILES[resolvedProjectKey];
+  const otherSites         = ALL_PROJECT_DIRECTORY.filter((item) => item.path !== resolvedProjectKey);
   const dynamicWhatsappUrl = `https://wa.me/919824235642?text=${encodeURIComponent(
-    `Hello, I want details regarding ${page?.focusKeyword || 'industrial space'} in ${page?.locationName || 'Ahmedabad'}.`
+    `Hello, I want details regarding ${page?.focusKeyword || 'industrial space'} at ${targetProjectName} (${page?.locationName || 'Ahmedabad'}).`
   )}`;
 
   const aboutRef    = useRef(null);
@@ -220,8 +444,20 @@ export default function LocalMarketPage() {
     locationName:    page.locationName,
     focusKeyword:    page.focusKeyword,
   });
+  const baseListingSchema =
+    resolvedProjectKey === '/metro-industrial-park-3'
+      ? metroPark3ListingSchema
+      : resolvedProjectKey === '/metro-industrial-estate'
+        ? metroEstateListingSchema
+        : realEstateListingSchema;
+  const primaryPlaceSchema =
+    resolvedProjectKey === '/metro-industrial-park-3'
+      ? metroPark3Schema
+      : resolvedProjectKey === '/metro-industrial-estate'
+        ? metroEstateSchema
+        : propertySchema;
   const listingSchema = {
-    ...realEstateListingSchema,
+    ...baseListingSchema,
     name:        page.schemaName,
     description: page.description,
     url:         `https://www.metrodevelopers.co.in${page.path}`,
@@ -242,7 +478,7 @@ export default function LocalMarketPage() {
   const mediaSchemas = createLocalMarketMediaSchemas(page);
 
   const structuredData = [
-    propertySchema,
+    primaryPlaceSchema,
     listingSchema,
     locationPageSchema,
     breadcrumbSchema,
@@ -294,13 +530,13 @@ export default function LocalMarketPage() {
               </nav>
               <span className={`hidden sm:inline-flex items-center gap-2 ${t.textMuted}`}>
                 <span className="w-1.5 h-1.5 bg-brand-red" aria-hidden="true" />
-                {page.locationName} · Near NH 47 (Sarkhej–Bavla)
+                {page.locationName} · {profile.corridorTag}
               </span>
             </div>
           </div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-14">
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE }}
@@ -355,7 +591,7 @@ export default function LocalMarketPage() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -364,7 +600,7 @@ export default function LocalMarketPage() {
         ════════════════════════════════════════════════════════════════ */}
         <section ref={aboutRef} className={`py-16 sm:py-24 border-b ${t.border} ${t.bgPage}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={aboutInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, ease: EASE }}
@@ -376,13 +612,13 @@ export default function LocalMarketPage() {
                   <span>01 / SITE OVERVIEW</span>
                   <span className="inline-flex items-center gap-1.5 text-brand-red font-semibold">
                     <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" aria-hidden="true" />
-                    Available Now · Moraiya
+                    {profile.statusLabel}
                   </span>
                 </div>
                 <div className="relative flex-1 min-h-[280px] sm:min-h-[360px] bg-neutral-950 overflow-hidden">
                   <img
-                    src="/images/metro-industrial-park-entrance-security-moraiya.jpg"
-                    alt={`Metro Industrial Park — industrial sheds near ${page.locationName}`}
+                    src={profile.overviewImage}
+                    alt={profile.overviewAlt}
                     width={800}
                     height={600}
                     loading="lazy"
@@ -390,6 +626,14 @@ export default function LocalMarketPage() {
                     className="absolute inset-0 w-full h-full object-cover"
                     onError={(e) => { e.currentTarget.style.opacity = '0'; }}
                   />
+                  {profile.overviewImageAiGenerated && (
+                    <span
+                      data-ai-badge
+                      className="pointer-events-none absolute top-3 right-3 z-10 px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] uppercase tracking-[0.12em] select-none"
+                    >
+                      AI-Generated Image
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -397,21 +641,17 @@ export default function LocalMarketPage() {
               <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-6">
                 <div>
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-red font-semibold mb-3">
-                    Metro Industrial Park · Near NH 47
+                    {profile.eyebrow}
                   </div>
                   <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-4 ${t.textMain}`}>
-                    Premier Industrial Space on the <span className="font-serif-editorial italic text-brand-red inline-block">Sarkhej–Bavla Corridor</span>
+                    {profile.headingStart}{' '}
+                    <span className="font-serif-editorial italic text-brand-red inline-block pr-1">{profile.headingAccent}</span>
                   </h2>
-                  <p className={`text-sm sm:text-base leading-relaxed mb-4 ${t.textBody}`}>
-                    Metro Industrial Park is a fully-serviced industrial development spread across{' '}
-                    <strong className={t.textMain}>54,000 sq. yards</strong> in Moraiya, Changodar — minutes from NH 47.
-                    It hosts <strong className={t.textMain}>63 industrial units</strong> ranging from 4,000 to 50,000 sq.ft,
-                    built for manufacturing, logistics, and warehousing at every scale.
-                  </p>
-                  <p className={`text-sm sm:text-base leading-relaxed mb-4 ${t.textBody}`}>
-                    Investors target <strong className={t.textMain}>6–8% annual rental yield</strong> alongside{' '}
-                    <strong className={t.textMain}>10–12% yearly land appreciation</strong> in Ahmedabad's highest-velocity industrial belt.
-                  </p>
+                  {profile.paragraphs.map((para) => (
+                    <p key={para} className={`text-sm sm:text-base leading-relaxed mb-4 ${t.textBody}`}>
+                      {para}
+                    </p>
+                  ))}
 
                   {page.localPitch && (
                     <blockquote className={`text-sm leading-relaxed border-l-2 border-brand-red pl-4 py-1 my-5 ${t.textMain}`}>
@@ -420,15 +660,10 @@ export default function LocalMarketPage() {
                   )}
 
                   <dl className={`border-t ${t.border} divide-y ${t.divide} mt-5`}>
-                    {[
-                      ['Unit Sizes',     '4,000 – 50,000 sq.ft'],
-                      ['Structure',      'High Clear-Span PEB'],
-                      ['Road Width',     '60 ft heavy RCC internally'],
-                      ['Possession',     '90 days from agreement'],
-                    ].map(([label, val]) => (
-                      <div key={label} className="flex items-center justify-between py-2.5 text-xs sm:text-sm">
+                    {profile.specs.map(([label, val]) => (
+                      <div key={label} className="flex items-center justify-between py-2.5 text-xs sm:text-sm gap-4">
                         <dt className={`font-mono uppercase tracking-wider text-[11px] ${t.textMuted}`}>{label}</dt>
-                        <dd className={`font-semibold tabular-nums ${t.textMain}`}>{val}</dd>
+                        <dd className={`font-semibold tabular-nums text-right ${t.textMain}`}>{val}</dd>
                       </div>
                     ))}
                   </dl>
@@ -442,7 +677,7 @@ export default function LocalMarketPage() {
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -466,7 +701,7 @@ export default function LocalMarketPage() {
               isDark={isDark}
             />
 
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={whyInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, ease: EASE }}
@@ -507,7 +742,7 @@ export default function LocalMarketPage() {
                   ))}
                 </ul>
               </article>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -532,11 +767,11 @@ export default function LocalMarketPage() {
             />
 
             <div className="mt-10 flex flex-col gap-6 sm:gap-8 w-full overflow-x-clip scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-              {FEATURES.map((feat, i) => {
+              {profile.features.map((feat, i) => {
                 const Icon = feat.icon;
                 const isEven = i % 2 === 0;
                 return (
-                  <motion.article
+                  <Motion.article
                     key={feat.title}
                     initial={{ opacity: 0, x: isEven ? -50 : 50 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -572,7 +807,7 @@ export default function LocalMarketPage() {
                       </h3>
                       <p className={`text-sm leading-relaxed ${t.textBody}`}>{feat.desc}</p>
                     </div>
-                  </motion.article>
+                  </Motion.article>
                 );
               })}
             </div>
@@ -597,65 +832,80 @@ export default function LocalMarketPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <SectionHeader
               index="03B"
-              kicker="Site Visuals & Walkthrough Films"
+              kicker={mediaBundle.videos?.length ? 'Site Visuals & Walkthrough Films' : 'Site Visuals & Master Plans'}
               title={
-                <>
-                  Campus Photos &amp;{' '}
-                  <span className="font-serif-editorial italic font-normal text-[1.14em] text-brand-red inline-block pr-1">
-                    Video Tours
-                  </span>
-                </>
+                mediaBundle.videos?.length ? (
+                  <>
+                    Campus Photos &amp;{' '}
+                    <span className="font-serif-editorial italic font-normal text-[1.14em] text-brand-red inline-block pr-1">
+                      Video Tours
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Campus Photos &amp;{' '}
+                    <span className="font-serif-editorial italic font-normal text-[1.14em] text-brand-red inline-block pr-1">
+                      Master Plans
+                    </span>
+                  </>
+                )
               }
-              description={`Explore real site photographs, 3D architectural perspectives, and walkthrough videos for ${page.locationName}.`}
+              description={
+                mediaBundle.videos?.length
+                  ? `Explore real site photographs, 3D architectural perspectives, and walkthrough videos for ${targetProjectName}.`
+                  : `Explore architectural renders, CAD site plans, and area schedules for ${targetProjectName} (${page.locationName}).`
+              }
               isDark={isDark}
             />
 
-            {/* Video Walkthrough Grid */}
-            <div className="mt-8">
-              <div className={`px-4 py-2.5 border border-b-0 ${t.border} ${t.bgSubtle} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]`}>
-                <span className={`inline-flex items-center gap-2 font-bold ${t.textMain}`}>
-                  <Film size={13} className="text-brand-red" aria-hidden="true" />
-                  <span>Walkthrough &amp; Progress Videos ({mediaBundle.videos.length})</span>
-                </span>
-                <span className={t.textMuted}>HD Video Tour</span>
-              </div>
-              <div
-                className={`grid grid-cols-1 ${
-                  mediaBundle.videos.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'
-                } border-t border-l ${t.border}`}
-              >
-                {mediaBundle.videos.map((vid, vIdx) => (
-                  <article key={vid.videoUrl} className={`border-r border-b ${t.border} ${t.bgPage} p-4 flex flex-col justify-between gap-3`}>
-                    <div className="aspect-video w-full bg-black overflow-hidden border border-white/10">
-                      <video
-                        controls
-                        preload="metadata"
-                        playsInline
-                        poster={vid.poster}
-                        width={vid.width}
-                        height={vid.height}
-                        aria-label={vid.alt}
-                        title={vid.title}
-                        className="w-full h-full object-cover"
-                      >
-                        <source src={vid.videoUrl} type="video/mp4" />
-                      </video>
-                    </div>
-                    <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-red font-semibold mb-1">
-                        Film 0{vIdx + 1} · {vid.duration.replace('PT', '')}
+            {/* Video Walkthrough Grid (shown only for projects with dedicated videos) */}
+            {mediaBundle.videos?.length > 0 && (
+              <div className="mt-8">
+                <div className={`px-4 py-2.5 border border-b-0 ${t.border} ${t.bgSubtle} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]`}>
+                  <span className={`inline-flex items-center gap-2 font-bold ${t.textMain}`}>
+                    <Film size={13} className="text-brand-red" aria-hidden="true" />
+                    <span>Walkthrough &amp; Progress Videos ({mediaBundle.videos.length})</span>
+                  </span>
+                  <span className={t.textMuted}>HD Video Tour</span>
+                </div>
+                <div
+                  className={`grid grid-cols-1 ${
+                    mediaBundle.videos.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+                  } border-t border-l ${t.border}`}
+                >
+                  {mediaBundle.videos.map((vid, vIdx) => (
+                    <article key={vid.videoUrl} className={`border-r border-b ${t.border} ${t.bgPage} p-4 flex flex-col justify-between gap-3`}>
+                      <div className="aspect-video w-full bg-black overflow-hidden border border-white/10">
+                        <video
+                          controls
+                          preload="metadata"
+                          playsInline
+                          poster={vid.poster}
+                          width={vid.width}
+                          height={vid.height}
+                          aria-label={vid.alt}
+                          title={vid.title}
+                          className="w-full h-full object-cover"
+                        >
+                          <source src={vid.videoUrl} type="video/mp4" />
+                        </video>
                       </div>
-                      <h3 className={`text-sm font-bold leading-snug mb-1 ${t.textMain}`}>
-                        {vid.title}
-                      </h3>
-                      <p className={`text-xs leading-relaxed ${t.textMuted}`}>
-                        {vid.description}
-                      </p>
-                    </div>
-                  </article>
-                ))}
+                      <div>
+                        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-red font-semibold mb-1">
+                          Film 0{vIdx + 1} · {vid.duration.replace('PT', '')}
+                        </div>
+                        <h3 className={`text-sm font-bold leading-snug mb-1 ${t.textMain}`}>
+                          {vid.title}
+                        </h3>
+                        <p className={`text-xs leading-relaxed ${t.textMuted}`}>
+                          {vid.description}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Project Photo Grid */}
             <div className="mt-8">
@@ -669,7 +919,7 @@ export default function LocalMarketPage() {
               <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${t.border}`}>
                 {mediaBundle.images.map((img) => (
                   <figure key={img.src} className={`border-r border-b ${t.border} ${t.bgPage} overflow-hidden`}>
-                    <div className="aspect-[16/10] bg-neutral-950 overflow-hidden border-b border-white/10">
+                    <div className="relative aspect-[16/10] bg-neutral-950 overflow-hidden border-b border-white/10">
                       <img
                         src={img.src}
                         alt={img.alt || img.title}
@@ -679,6 +929,14 @@ export default function LocalMarketPage() {
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                       />
+                      {img.isAiGenerated && (
+                        <span
+                          data-ai-badge
+                          className="pointer-events-none absolute top-2 right-2 z-10 px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[9px] uppercase tracking-[0.1em] select-none"
+                        >
+                          AI-Generated Image
+                        </span>
+                      )}
                     </div>
                     <figcaption className="p-3.5">
                       <div className={`text-xs font-bold leading-snug ${t.textMain}`}>
@@ -741,11 +999,11 @@ export default function LocalMarketPage() {
                     </span>
                   </>
                 }
-                description="Direct answers on titles, lease structures, sizing, and possession timelines."
+                description={profile.faqSubtitle}
                 isDark={isDark}
               />
 
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={faqInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, ease: EASE }}
@@ -754,7 +1012,7 @@ export default function LocalMarketPage() {
                 {page.faqs.map((faq, i) => (
                   <FaqItem key={i} faq={faq} index={i} isDark={isDark} />
                 ))}
-              </motion.div>
+              </Motion.div>
             </div>
           </section>
         )}
@@ -764,7 +1022,7 @@ export default function LocalMarketPage() {
         ════════════════════════════════════════════════════════════════ */}
         <section ref={mapRef} className={`py-16 sm:py-24 border-b ${t.border} ${t.bgSurface}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={mapInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, ease: EASE }}
@@ -778,23 +1036,23 @@ export default function LocalMarketPage() {
                       05 / Location
                     </div>
                     <h2 className={`text-lg font-bold tracking-tight ${t.textMain}`}>
-                      Moraiya, Changodar · Near NH 47 · Ahmedabad
+                      {profile.mapHeading}
                     </h2>
                   </div>
                 </div>
                 <div className="h-80 sm:h-96">
                   <iframe
-                    src={MAP_EMBED_SRC}
+                    src={profile.mapEmbedSrc}
                     className="h-full w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Metro Industrial Park location map — Moraiya Ahmedabad"
+                    title={profile.mapTitle}
                     allowFullScreen
                   />
                 </div>
                 <div className={`grid grid-cols-2 border-t ${t.border} divide-x ${t.divide}`}>
                   <a
-                    href={MAP_DIRECTIONS_URL}
+                    href={profile.mapDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-4 px-5 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors"
@@ -805,6 +1063,7 @@ export default function LocalMarketPage() {
                   </a>
                   <Link
                     to="/site-map"
+                    state={{ activeTab: profile.siteMapTab }}
                     className={`py-4 px-5 ${t.bgSurface} ${t.textMain} hover:text-brand-red text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 transition-colors`}
                   >
                     <span>Check Availability</span>
@@ -813,7 +1072,7 @@ export default function LocalMarketPage() {
                 </div>
               </article>
 
-              {/* Right 5 Cols: Project Card + Related Directory */}
+              {/* Right 5 Cols: Project Card + Explore Other Metro Sites */}
               <div className="lg:col-span-5 space-y-6">
                 <div className={`border ${t.border} ${t.bgPage} relative`}>
                   <div className="h-1 bg-brand-red w-full" aria-hidden="true" />
@@ -825,7 +1084,7 @@ export default function LocalMarketPage() {
                       {targetProjectName}
                     </h3>
                     <p className={`text-sm leading-relaxed mb-5 ${t.textBody}`}>
-                      Review full unit schedules, site photography, interactive plot availability, and the ROI calculator.
+                      {profile.featuredSummary}
                     </p>
 
                     <Link
@@ -857,32 +1116,41 @@ export default function LocalMarketPage() {
                   </div>
                 </div>
 
-                {/* Core Park & Tool Navigation */}
-                <article className={`border ${t.border} ${t.bgPage}`}>
-                  <div className={`px-5 py-3.5 border-b ${t.border} font-mono text-[10px] uppercase tracking-[0.16em] ${t.textMuted}`}>
-                    Explore Parks &amp; Tools
+                {/* Explore Other Metro Sites & Tools */}
+                <article className={`border ${t.border} ${t.bgPage}`} data-explore-other-sites>
+                  <div className={`px-5 py-3.5 border-b ${t.border} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] ${t.textMuted}`}>
+                    <span>Explore Other Metro Sites</span>
+                    <Link to="/" className="text-brand-red font-semibold hover:underline">
+                      Home Page →
+                    </Link>
                   </div>
                   <div className={`divide-y ${t.divide}`}>
-                    {[
-                      { path: '/metro-industrial-park', label: 'Industrial Park 1 — Ready Sheds' },
-                      { path: '/metro-industrial-estate', label: 'Industrial Park 2 — Moraiya Plots' },
-                      { path: '/metro-industrial-park-3', label: 'Industrial Park 3 — Bavla Plots' },
-                      { path: '/site-map', label: 'Live Availability Map' },
-                      { path: '/calculator', label: 'ROI Calculator' },
-                    ].map((item) => (
+                    {otherSites.map((item) => (
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`group flex items-center justify-between px-5 py-3 text-sm font-semibold ${t.bgSurface} ${t.textMain} hover:text-brand-red transition-colors`}
+                        className={`group flex items-center justify-between gap-3 px-5 py-3 ${t.bgSurface} ${t.textMain} hover:text-brand-red transition-colors`}
                       >
-                        <span>{item.label}</span>
-                        <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold leading-snug">{item.label}</div>
+                          <div className={`font-mono text-[10px] mt-0.5 truncate ${t.textMuted}`}>{item.meta}</div>
+                        </div>
+                        <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
                     ))}
+                    <Link
+                      to="/"
+                      className={`group flex items-center justify-between gap-3 px-5 py-3 ${t.bgPage} ${t.textMain} hover:text-brand-red transition-colors`}
+                    >
+                      <span className="text-xs font-mono uppercase tracking-[0.12em] font-semibold">
+                        All Projects · Home Page Showcase
+                      </span>
+                      <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -891,7 +1159,7 @@ export default function LocalMarketPage() {
         ════════════════════════════════════════════════════════════════ */}
         <section ref={ctaRef} className={`py-16 sm:py-24 ${t.bgPage}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={ctaInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, ease: EASE }}
@@ -903,8 +1171,8 @@ export default function LocalMarketPage() {
                 </div>
                 <h2 className={`text-3xl sm:text-4xl font-bold tracking-tight leading-[1.18] mb-4 ${t.textMain}`}>
                   Find your industrial space on the{' '}
-                  <span className="font-serif-editorial italic text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block">
-                    NH 47 corridor
+                  <span className="font-serif-editorial italic text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 inline-block pr-1">
+                    {profile.ctaHighlight}
                   </span>
                   <span className="text-brand-red">.</span>
                 </h2>
@@ -947,7 +1215,7 @@ export default function LocalMarketPage() {
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
       </div>

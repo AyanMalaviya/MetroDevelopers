@@ -79,19 +79,19 @@ const CORE_ROUTE_META = {
   '/metro-industrial-estate': {
     title: 'Industrial Plots for Sale in Changodar, Ahmedabad | Metro Industrial Park 2',
     description:
-      'Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad to Build Your Own Shed. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
+      'Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
     keywords:
-      'industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, build your own shed ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2',
-    ogImage: '/images/metro-industrial-park-2-byos-aerial.jpg',
-    ogImageAlt: 'Metro Industrial Park 2 BYOS plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad',
+      'industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2',
+    ogImage: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
+    ogImageAlt: 'Metro Industrial Park 2 industrial plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad',
   },
   '/metro-industrial-park-3': {
     title: 'Industrial Plots & Sheds for Sale in Bavla, Ahmedabad | Metro Industrial Park 3',
     description:
-      '39 clear-title BYOS industrial plots and 38 industrial sheds (#24–#47, #59–#72) on Bavla–Rajoda Road, Ahmedabad. Wide heavy RCC roads, streetlights, Puran leveling, compound wall, 24/7 gated security.',
+      '39 clear-title industrial plots and 38 industrial sheds (#24–#47, #59–#72) on Bavla–Rajoda Road, Ahmedabad. Wide heavy RCC roads, streetlights, Leveling & Puran for Industrial Plots, compound wall, 24/7 gated security.',
     keywords:
-      'industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, build your own shed bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road',
-    ogImage: '/images/metro-industrial-park-3-byos-aerial.jpg',
+      'industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road',
+    ogImage: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
     ogImageAlt: 'Metro Industrial Park 3 aerial concept visual (AI-generated image) for 39 plots & 38 sheds on Bavla Rajoda Road',
   },
   '/metro-values': {
@@ -129,7 +129,7 @@ const CORE_ROUTE_META = {
   '/why-choose-us': {
     title: 'Why Choose Us & About Metro Developers | Industrial Real Estate Ahmedabad',
     description:
-      'Meet Metro Enterprise — founded in 2021 across Moraiya, Changodar, Bavla & NH 64. 86+ industrial sheds built & sold, BYOS NA plots sold, 100% clear titles, and 6–8% industrial rental yields.',
+      'Meet Metro Enterprise — founded in 2021 across Moraiya, Changodar, Bavla & NH 64. 86+ industrial sheds built & sold, clear-title NA industrial plots sold, 100% clear titles, and 6–8% industrial rental yields.',
     keywords:
       'why choose metro developers, about metro developers, metro enterprise ahmedabad, industrial shed developers moraiya changodar, industrial plots bavla, industrial real estate roi gujarat',
     ogImage: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
@@ -278,7 +278,7 @@ const getSchemasForRoute = (routePath) => {
       createArticleSchema({
         headline: 'Why Choose Metro Developers & About Us | Industrial Real Estate in Ahmedabad',
         description:
-          'Learn about Metro Enterprise & Metro Developers, founded in 2021 with 86+ industrial sheds built & sold and BYOS plots across Moraiya, Changodar, and Bavla, direct director leadership, clear-title NA compliance, and 16–20% total annual returns.',
+          'Learn about Metro Enterprise & Metro Developers, founded in 2021 with 86+ industrial sheds built & sold and clear-title NA industrial plots across Moraiya, Changodar, and Bavla, direct director leadership, clear-title NA compliance, and 16–20% total annual returns.',
         path: '/why-choose-us',
         keywords: [
           'why choose metro developers',
@@ -297,10 +297,16 @@ const getSchemasForRoute = (routePath) => {
 
   const localPage = LOCAL_MARKET_BY_PATH.get(routePath);
   if (localPage) {
+    const baseListingSchema =
+      localPage.targetProjectUrl === '/metro-industrial-park-3'
+        ? metroPark3ListingSchema
+        : localPage.targetProjectUrl === '/metro-industrial-estate'
+          ? metroEstateListingSchema
+          : realEstateListingSchema;
     const schemas = [
       propertySchema,
       {
-        ...realEstateListingSchema,
+        ...baseListingSchema,
         name: localPage.schemaName,
         description: localPage.description,
         url: `${SITE_BASE_URL}${localPage.path}`,

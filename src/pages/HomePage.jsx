@@ -79,8 +79,8 @@ export default function HomePage() {
       isAiGenerated: true,
       neonClass:
         'from-pink-200 via-rose-200 to-amber-200 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(244,63,94,0.85))]',
-      image: '/images/metro-industrial-park-2-byos-aerial.jpg',
-      alt: 'Metro Industrial Park 2 build-your-own-shed plots aerial concept visual (AI-generated image) in Moraiya',
+      image: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
+      alt: 'Metro Industrial Park 2 industrial plots aerial concept visual (AI-generated image) in Moraiya',
       to: '/metro-industrial-estate',
     },
     {
@@ -88,12 +88,12 @@ export default function HomePage() {
       code: 'MIP 3',
       title: 'Industrial Park 3',
       location: 'Bavla – Rajoda Rd',
-      specs: '39 BYOS Plots · 38 Sheds · 300–2,876 sq.yd',
+      specs: '39 Industrial Plots · 38 Sheds · 300–2,876 sq.yd',
       showAvailBar: true,
       isAiGenerated: true,
       neonClass:
         'from-amber-100 via-yellow-200 to-orange-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(251,191,36,0.85))]',
-      image: '/images/metro-industrial-park-3-byos-aerial.jpg',
+      image: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
       alt: 'Metro Industrial Park 3 industrial plots and ready sheds aerial concept visual (AI-generated image) on Bavla Rajoda Road',
       to: '/metro-industrial-park-3',
     },
@@ -167,7 +167,7 @@ export default function HomePage() {
             Metro Developers — Industrial Parks (MIP 1, MIP 2, MIP 3), Metro Values Logistics Hub &amp; Metro Arcade
           </h1>
           <p>
-            Ready industrial sheds, clear-title NA build-your-own-shed plots, highway logistics warehousing, and commercial shops across Moraiya, Changodar, Bavla &amp; NH 64, Gujarat.
+            Ready industrial sheds, clear-title NA industrial plots, highway logistics warehousing, and commercial shops across Moraiya, Changodar, Bavla &amp; NH 64, Gujarat.
           </p>
           <Link to="/site-map">Site Maps &amp; Availability</Link>
           <Link to="/why-choose-us">Why Choose Us</Link>

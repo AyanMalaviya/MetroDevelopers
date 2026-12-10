@@ -97,7 +97,7 @@ const MetroIndustrialEstate = () => {
   const mapsUrl = 'https://maps.app.goo.gl/oBMDfb38sNuo4pjD9';
 
   const whatsappMessage = encodeURIComponent(
-    'Hello, I am interested in industrial plots at Industrial Park 2 (Moraiya, Changodar) to Build My Own Shed. Please share layout details, plot sizes, and pricing.'
+    'Hello, I am interested in Industrial Plots at Industrial Park 2 (Moraiya, Changodar). Please share layout details, plot sizes, and pricing.'
   );
 
   useEffect(() => {
@@ -154,7 +154,7 @@ const MetroIndustrialEstate = () => {
 
   const specifications = [
     { label: 'Location',       value: 'Opp. Park 1, Moraiya' },
-    { label: 'Concept',        value: 'Build Your Own Shed' },
+    { label: 'Category',       value: 'Industrial Plots' },
     { label: 'Title Status',   value: '100% Clear NA Industrial' },
     { label: 'Ground Work',    value: 'Leveling / Puran Completed' },
     { label: 'Plot Merging',   value: 'Contiguous Plots Eligible' },
@@ -166,11 +166,11 @@ const MetroIndustrialEstate = () => {
     <>
       <SEO
         title="Industrial Plots for Sale in Changodar, Ahmedabad | Metro Industrial Park 2"
-        description="Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad to Build Your Own Shed. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security."
+        description="Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security."
         canonical="/metro-industrial-estate"
-        keywords="industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, build your own shed ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2, industrial land changodar ahmedabad, industrial plots near nh 47"
-        ogImage="/images/metro-industrial-park-2-byos-aerial.jpg"
-        ogImageAlt="Metro Industrial Park 2 BYOS plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad"
+        keywords="industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2, industrial land changodar ahmedabad, industrial plots near nh 47"
+        ogImage="/images/metro-industrial-park-2-industrial-plots-aerial.jpg"
+        ogImageAlt="Metro Industrial Park 2 industrial plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad"
         schema={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, park2GallerySchema, metroEstateFaqSchema]}
       />
 
@@ -181,8 +181,8 @@ const MetroIndustrialEstate = () => {
         <section style={{ paddingTop: 'var(--navbar-height, 67px)' }}>
           <div className="relative overflow-hidden h-[44svh] sm:h-[56svh] lg:h-[66svh] bg-black">
             <img
-              src="/images/metro-industrial-park-2-byos-aerial.jpg"
-              alt="Metro Industrial Park 2 build-your-own-shed NA plots aerial concept visual (AI-generated image) in Moraiya, Changodar"
+              src="/images/metro-industrial-park-2-industrial-plots-aerial.jpg"
+              alt="Metro Industrial Park 2 clear-title NA industrial plots aerial concept visual (AI-generated image) in Moraiya, Changodar"
               width={1200}
               height={896}
               loading="eager"
@@ -206,7 +206,7 @@ const MetroIndustrialEstate = () => {
                   <span className="w-1.5 h-1.5 bg-brand-red" aria-hidden="true" />
                   <span className="font-semibold text-white">MIP — 02</span>
                   <span className="text-white/50">/</span>
-                  <span>23 Industrial Plots · Build Your Own Shed</span>
+                  <span>23 Industrial Plots</span>
                 </span>
                 <span className="inline-flex items-center gap-2 text-white/85">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
@@ -256,7 +256,7 @@ const MetroIndustrialEstate = () => {
                   </h1>
 
                   <p className={`mt-3 text-sm sm:text-base max-w-2xl ${t.textBody}`}>
-                    312 to 1,931 sq.yd clear-title NA industrial plots to build your own custom shed opposite Park 1, Moraiya.
+                    312 to 1,931 sq.yd clear-title NA industrial plots opposite Park 1, Moraiya.
                   </p>
                 </div>
 

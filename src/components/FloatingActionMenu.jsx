@@ -1,7 +1,7 @@
 // src/components/FloatingActionMenu.jsx
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, MapPin, ArrowRight, X, ChevronLeft } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
@@ -29,7 +29,7 @@ const FloatingActionMenu = () => {
       <AnimatePresence mode="wait">
         {isCollapsed ? (
           /* ─── Compact Collapsed Tag: NEW LAUNCH Tag instead of Industry Icon ─── */
-          <motion.button
+          <Motion.button
             key="collapsed-tag"
             onClick={() => setIsCollapsed(false)}
             initial={{ opacity: 0, x: 20 }}
@@ -64,10 +64,10 @@ const FloatingActionMenu = () => {
             </span>
 
             <ChevronLeft size={11} className="text-amber-500 group-hover:-translate-x-0.5 transition-transform" />
-          </motion.button>
+          </Motion.button>
         ) : (
           /* ─── Expanded Compact Card: Redesigned smaller & compact ─── */
-          <motion.div
+          <Motion.div
             key="expanded-card"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -120,7 +120,7 @@ const FloatingActionMenu = () => {
                 <span className={`text-[9px] font-bold ${
                   isDark ? 'text-amber-400' : 'text-amber-700'
                 }`}>
-                  Leveling / Puran Ongoing • Open
+                  Bookings Open · Bavla, NH 47
                 </span>
 
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-500 group-hover:translate-x-0.5 transition-transform">
@@ -128,7 +128,7 @@ const FloatingActionMenu = () => {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </aside>

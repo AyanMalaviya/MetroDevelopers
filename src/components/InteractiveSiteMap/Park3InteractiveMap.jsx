@@ -323,7 +323,7 @@ export default function Park3InteractiveMap() {
     ];
 
     const extraMetadata = [
-      { label: 'Unit Category', value: isShed ? 'Industrial Shed' : 'Industrial Plot (BYOS)' },
+      { label: 'Unit Category', value: isShed ? 'Industrial Shed' : 'Industrial Plot' },
       { label: 'Super Loading', value: superPct },
       { label: 'Road Access', value: '18m & 12m RCC' },
       live.monthlyRent ? { label: 'Monthly Rent', value: live.monthlyRent, accent: 'text-emerald-500' } : null,
@@ -351,7 +351,7 @@ export default function Park3InteractiveMap() {
       isOpen: true,
       unitNumber: selectedPlot,
       title: isShed ? `Industrial Shed #${selectedPlot}` : `Industrial Plot #${selectedPlot}`,
-      locationText: isShed ? 'MIP 03 · Bavla – Rajoda Rd · Shed' : 'MIP 03 · Bavla – Rajoda Rd · BYOS Plot',
+      locationText: isShed ? 'MIP 03 · Bavla – Rajoda Rd · Shed' : 'MIP 03 · Bavla – Rajoda Rd · Industrial Plot',
       statusLabel: getPark1StatusLabel(status),
       statusColor,
       badges: isShed
@@ -359,7 +359,7 @@ export default function Park3InteractiveMap() {
             { text: 'Industrial Shed', cls: 'bg-brand-red/15 text-brand-red border border-brand-red/30' },
             { text: '100% NA Industrial', cls: 'bg-blue-500/20 text-blue-400 border border-blue-500/30' },
           ]
-        : [{ text: '100% NA Industrial · BYOS Plot', cls: 'bg-blue-500/20 text-blue-400 border border-blue-500/30' }],
+        : [{ text: '100% NA Industrial Plot', cls: 'bg-blue-500/20 text-blue-400 border border-blue-500/30' }],
       primaryTotal: {
         heading: isShed ? 'Total Shed Area & Conversions' : 'Total Plot Area & Conversions',
         sqYd: fmtNum(sqYd),
@@ -457,7 +457,7 @@ export default function Park3InteractiveMap() {
                 </p>
               )}
               <p className={`font-mono text-[10px] mt-0.5 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
-                {isShed ? 'Industrial Shed · Bavla–Rajoda Rd' : 'BYOS Plot · Bavla–Rajoda Rd'}
+                {isShed ? 'Industrial Shed · Bavla–Rajoda Rd' : 'Industrial Plot · Bavla–Rajoda Rd'}
               </p>
             </div>
           );

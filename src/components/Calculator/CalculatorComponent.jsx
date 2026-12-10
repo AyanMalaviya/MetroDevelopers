@@ -12,7 +12,7 @@ import { sqYdToSqMt, fmtNum } from '../../utils/areaConversions';
 
 const CAMPUS_SELECTOR_OPTIONS = [
   { id: 'park-1', code: 'MIP 1', label: 'MIP 1 · Sheds',          placeholder: 'e.g. 1, 3, 5', hint: 'Sheds #1–#63 (Moraiya)' },
-  { id: 'park-2', code: 'MIP 2', label: 'MIP 2 · Plots',          placeholder: 'e.g. 1, 4',    hint: 'BYOS Plots #1–#23 (Moraiya)' },
+  { id: 'park-2', code: 'MIP 2', label: 'MIP 2 · Plots',          placeholder: 'e.g. 1, 4',    hint: 'Industrial Plots #1–#23 (Moraiya)' },
   { id: 'park-3', code: 'MIP 3', label: 'MIP 3 · Plots & Sheds',  placeholder: 'e.g. 24, 25',  hint: 'Plots #1–23, #48–58, #73–77 · Sheds #24–47, #59–72' },
 ];
 
