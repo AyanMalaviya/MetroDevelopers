@@ -82,8 +82,8 @@ const CORE_ROUTE_META = {
       'Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
     keywords:
       'industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2',
-    ogImage: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
-    ogImageAlt: 'Metro Industrial Park 2 industrial plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad',
+    ogImage: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    ogImageAlt: 'Metro Industrial Park 2 aerial 3D campus view of 23 clear-title NA industrial plots in Moraiya, Changodar, Ahmedabad',
   },
   '/metro-industrial-park-3': {
     title: 'Industrial Plots & Sheds for Sale in Bavla, Ahmedabad | Metro Industrial Park 3',
@@ -297,6 +297,12 @@ const getSchemasForRoute = (routePath) => {
 
   const localPage = LOCAL_MARKET_BY_PATH.get(routePath);
   if (localPage) {
+    const primaryPlaceSchema =
+      localPage.targetProjectUrl === '/metro-industrial-park-3'
+        ? metroPark3Schema
+        : localPage.targetProjectUrl === '/metro-industrial-estate'
+          ? metroEstateSchema
+          : propertySchema;
     const baseListingSchema =
       localPage.targetProjectUrl === '/metro-industrial-park-3'
         ? metroPark3ListingSchema
@@ -304,7 +310,7 @@ const getSchemasForRoute = (routePath) => {
           ? metroEstateListingSchema
           : realEstateListingSchema;
     const schemas = [
-      propertySchema,
+      primaryPlaceSchema,
       {
         ...baseListingSchema,
         name: localPage.schemaName,

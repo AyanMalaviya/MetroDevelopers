@@ -359,6 +359,90 @@ export const SITE_MAP_DRAWINGS = [
   },
 ];
 
+export const PARK2_3D_SLIDES = [
+  {
+    src: '/images/metro-industrial-park-2-3d-front-right-aerial.jpg',
+    alt: 'Metro Industrial Park 2 3D aerial view from highway approach showing compound layout and entrance gate',
+    title: 'MIP 2 — Front-Right 3D Campus Aerial',
+    description: '3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-aerial-front-angle.jpg',
+    alt: 'Metro Industrial Park 2 3D orbital view from highway frontage showing main gate and sheds',
+    title: 'MIP 2 — Highway Entrance Aerial 3D View',
+    description: 'Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-main-entrance-highway.jpg',
+    alt: 'Metro Industrial Park 2 3D straight entrance gate alignment from main road',
+    title: 'MIP 2 — Main Gate & 60 ft Entry Corridor',
+    description: 'Direct perspective down the central 60 ft heavy RCC road from the highway gate.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg',
+    alt: 'Metro Industrial Park 2 full 3D campus overview showing all blocks and internal roads',
+    title: 'MIP 2 — Complete Campus 3D Overview',
+    description: 'Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-campus-north-west.jpg',
+    alt: 'Metro Industrial Park 2 3D campus angle looking along west flank and highway',
+    title: 'MIP 2 — West Flank & Highway Axis View',
+    description: 'Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-wing-perspective.jpg',
+    alt: 'Metro Industrial Park 2 3D perspective down inner cross road and industrial units',
+    title: 'MIP 2 — Inner Wing & Road Network',
+    description: 'Elevated angle showing the T-junction cross road serving interior industrial plot blocks.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-rear-corridor-view.jpg',
+    alt: 'Metro Industrial Park 2 rear corridor 3D perspective showing perimeter compound wall',
+    title: 'MIP 2 — Rear Block Corridor 3D View',
+    description: 'Rear compound perspective showing continuous RCC internal roads and turning clearances.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-isometric-overview.jpg',
+    alt: 'Metro Industrial Park 2 isometric 3D layout highlighting corner plot access',
+    title: 'MIP 2 — L-Junction Isometric Perspective',
+    description: 'Isometric architectural angle across internal intersections and security gate access.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-3d-block-layout-view.jpg',
+    alt: 'Metro Industrial Park 2 long-axis 3D model view toward entrance road',
+    title: 'MIP 2 — Long-Axis Campus Elevation',
+    description: 'Full-length view looking back from the rear cluster toward the main highway entrance.',
+  },
+];
+
+export const PARK2_GALLERY_SLIDES = [
+  {
+    src: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    alt: 'Metro Industrial Park 2 (MIP 2) tree-lined aerial view opposite Park 1 in Moraiya, Changodar',
+    title: 'MIP 2 Moraiya — Aerial Campus Cover View',
+    description: 'Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.',
+    category: 'cover',
+  },
+  ...PARK2_3D_SLIDES.map((s) => ({ ...s, category: '3d' })),
+];
+
+export const PARK2_MEDIA_SLIDES = [
+  ...PARK2_GALLERY_SLIDES,
+  {
+    src: '/images/metro-industrial-park-2-site-plan.jpg',
+    alt: 'Metro Industrial Park 2 (MIP 2) master CAD site plan in Moraiya, Changodar, Ahmedabad',
+    title: 'MIP 2 — Master CAD Site Plan (23 Plots)',
+    description: 'Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.',
+  },
+  {
+    src: '/images/metro-industrial-park-2-area-table.png',
+    alt: 'Metro Industrial Park 2 (MIP 2) official plot area schedule in sq.yd and sq.mt',
+    title: 'MIP 2 — Plot Area Details Schedule',
+    description: 'Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.',
+  },
+];
+
 export const SSG_SHARE_ROUTES = [
   // MIP 1 Gallery & Drawings (6 photos + 3 progress/walkthrough videos)
   {
@@ -384,6 +468,24 @@ export const SSG_SHARE_ROUTES = [
     description: `Official engineering drawing & area schedule for ${d.title} at Metro Industrial Park 1, Moraiya.`,
     ogImage: d.src,
     ogImageAlt: d.alt,
+  })),
+
+  // MIP 2 Gallery (Cover + 9 3D Campus Views)
+  {
+    path: '/metro-industrial-estate/gallery',
+    canonical: '/metro-industrial-estate',
+    title: `${PARK2_GALLERY_SLIDES[0].title} — MIP 2 Gallery`,
+    description: PARK2_GALLERY_SLIDES[0].description,
+    ogImage: PARK2_GALLERY_SLIDES[0].src,
+    ogImageAlt: PARK2_GALLERY_SLIDES[0].alt,
+  },
+  ...PARK2_GALLERY_SLIDES.map((s, idx) => ({
+    path: `/metro-industrial-estate/gallery/${idx + 1}`,
+    canonical: '/metro-industrial-estate',
+    title: `${s.title} — MIP 2 Gallery (${idx + 1}/${PARK2_GALLERY_SLIDES.length})`,
+    description: s.description,
+    ogImage: s.src,
+    ogImageAlt: s.alt,
   })),
 
   // MIP 3 Gallery (Hero + Sheds 3D Renders)
@@ -478,27 +580,6 @@ export const INFRASTRUCTURE_EXTRA_SLIDES = [
   },
 ];
 
-export const PARK2_MEDIA_SLIDES = [
-  {
-    src: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
-    alt: 'Metro Industrial Park 2 (MIP 2) industrial plots aerial concept visual (AI-generated image) in Changodar',
-    title: 'MIP 2 Changodar — Industrial Plots Aerial Concept',
-    description: 'Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-site-plan.jpg',
-    alt: 'Metro Industrial Park 2 (MIP 2) master CAD site plan in Moraiya, Changodar, Ahmedabad',
-    title: 'MIP 2 — Master CAD Site Plan (23 Plots)',
-    description: 'Official CAD subdivision layout for 312 to 1,930 sq.yd plots opposite Park 1.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-area-table.png',
-    alt: 'Metro Industrial Park 2 (MIP 2) official plot area schedule in sq.yd and sq.mt',
-    title: 'MIP 2 — Plot Area Details Schedule',
-    description: 'Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.',
-  },
-];
-
 export const PARK3_PLAN_SLIDES = [
   {
     src: '/images/metro-industrial-park-3-site-plan.jpg',
@@ -551,7 +632,7 @@ export const getMediaBundleForRoute = (routePath = '') => {
     };
   }
 
-  if (p.includes('bavla')) {
+  if (p.includes('bavla') || p.includes('rajoda')) {
     return {
       images: dedupeMediaBySrc([
         ...PARK3_GALLERY_SLIDES,
@@ -561,7 +642,7 @@ export const getMediaBundleForRoute = (routePath = '') => {
     };
   }
 
-  if (p.includes('changodar/industrial-plots')) {
+  if ((p.includes('changodar') || p.includes('moraiya')) && p.includes('industrial-plots')) {
     return {
       images: dedupeMediaBySrc([...PARK2_MEDIA_SLIDES]),
       videos: [],
@@ -579,13 +660,17 @@ export const getMediaBundleForRoute = (routePath = '') => {
     };
   }
 
-  // Shed, Warehouse, Factory, Godown, Leasing, Sale & Corridor routes
+  // Shed, Warehouse, Factory, Godown, Industrial Park & Corridor routes
+  const includeMip2ParkPreview =
+    p.includes('industrial-park') && (p.includes('changodar') || p.includes('moraiya') || p.includes('ahmedabad') || p.includes('sanand'));
+
   return {
     images: dedupeMediaBySrc([
       ...PARK1_GALLERY_SLIDES,
       ...INFRASTRUCTURE_EXTRA_SLIDES,
       ...PARK1_DRAWINGS,
-      ...PARK3_GALLERY_SLIDES.slice(1, 7),
+      ...(includeMip2ParkPreview ? [PARK2_GALLERY_SLIDES[0], PARK2_3D_SLIDES[0], PARK2_3D_SLIDES[3]] : []),
+      ...(p.includes('ahmedabad') ? PARK3_GALLERY_SLIDES.slice(1, 7) : []),
     ]),
     videos: PARK1_VIDEOS,
   };

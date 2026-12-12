@@ -171,7 +171,7 @@ const MetroArcade = () => {
           className="relative"
           style={{ paddingTop: 'var(--navbar-height, 67px)' }}
         >
-          <div className="relative h-[52svh] sm:h-[64svh] lg:h-[72svh] overflow-hidden bg-black">
+          <div data-hero-gallery className="relative h-[52svh] sm:h-[64svh] lg:h-[72svh] overflow-hidden bg-black">
             {images.map((image, index) => (
               <div
                 key={image.url}
@@ -498,7 +498,7 @@ const MetroArcade = () => {
               <ChevronLeft size={20} />
             </button>
 
-            <div className="max-w-5xl mx-auto px-6 text-center">
+            <div data-custom-gallery-modal className="max-w-5xl mx-auto px-6 text-center">
               <img
                 src={images[activeSlideIndex].url}
                 alt={images[activeSlideIndex].alt}

@@ -5,6 +5,7 @@ import { Factory, Truck, LucideCctv, Droplets, Scale } from 'lucide-react';
 import { FaRoad, FaTrash } from 'react-icons/fa';
 import SlidingCardShell from './SlidingCardShell';
 import { useIsDesktop } from '../../hooks/useIsDesktop';
+import { toFastImage } from '../../utils/fastImages';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -41,7 +42,7 @@ const featuresData = [
     offsetClass: 'lg:mt-14',
     layout: 'tall',
     parallaxRange: [30, -30],
-    bgTexture: '/images/bg-industrial-park-aerial.jpg',
+    bgTexture: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
     icon: <Truck size={17} aria-hidden="true" />,
     title: (
       <>
@@ -137,7 +138,7 @@ const featuresData = [
     offsetClass: 'lg:mt-12',
     layout: 'tall',
     parallaxRange: [28, -28],
-    bgTexture: '/images/bg-industrial-park-aerial.jpg',
+    bgTexture: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
     icon: <FaTrash size={15} aria-hidden="true" />,
     title: (
       <>
@@ -282,7 +283,7 @@ const FeaturesSection = ({ isDark }) => {
       {/* ── PARALLAX BACKGROUND LAYER 1: Factory Interior ── */}
       <motion.div
         aria-hidden="true"
-        style={{ y: isDesktop ? bgTopY : undefined, backgroundImage: "url('/images/bg-factory-interior.jpg')" }}
+        style={{ y: isDesktop ? bgTopY : undefined, backgroundImage: `url('${toFastImage('/images/bg-factory-interior.jpg')}')` }}
         className={`absolute -top-24 inset-x-0 h-[62%] bg-cover bg-center pointer-events-none ${
           isDark
             ? 'opacity-[0.14] mix-blend-lighten'
@@ -293,7 +294,7 @@ const FeaturesSection = ({ isDark }) => {
       {/* ── PARALLAX BACKGROUND LAYER 2: Industrial Park Aerial ── */}
       <motion.div
         aria-hidden="true"
-        style={{ y: isDesktop ? bgBottomY : undefined, backgroundImage: "url('/images/bg-industrial-park-aerial.jpg')" }}
+        style={{ y: isDesktop ? bgBottomY : undefined, backgroundImage: `url('${toFastImage('/images/metro-industrial-park-2-moraiya-aerial.jpg')}')` }}
         className={`absolute -bottom-24 inset-x-0 h-[58%] bg-cover bg-center pointer-events-none ${
           isDark
             ? 'opacity-[0.12] mix-blend-lighten'

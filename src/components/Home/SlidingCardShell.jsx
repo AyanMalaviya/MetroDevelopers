@@ -1,6 +1,7 @@
 // src/components/Home/SlidingCardShell.jsx
 import { useRef, memo } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion as Motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { toFastImage } from '../../utils/fastImages';
 
 const SLIDE_EASE = [0.16, 1, 0.3, 1];
 
@@ -8,8 +9,6 @@ const OUTER_CLIP =
   'polygon(16px 0%, 100% 0%, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0% 100%, 0% 16px)';
 const INNER_CLIP =
   'polygon(15px 0%, 100% 0%, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0% 100%, 0% 15px)';
-const MEDIA_CLIP =
-  'polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px)';
 
 /**
  * Architectural alternating slide-in card used across Home Features and Developments Portfolio.
@@ -38,7 +37,6 @@ const SlidingCardShell = memo(({
   });
 
   const cardY  = useTransform(scrollYProgress, [0, 1], parallaxRange);
-  const imageY = useTransform(scrollYProgress, [0, 1], [-16, 16]);
 
   const borderCol = isDark ? 'border-white/[0.12]' : 'border-gray-200';
   const captionBg = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
@@ -55,7 +53,7 @@ const SlidingCardShell = memo(({
         : 'bg-gradient-to-br from-white/95 via-white/88 to-[#F5F3EE]/95');
 
   return (
-    <motion.article
+    <Motion.article
       ref={cardRef}
       style={isDesktop ? { y: cardY } : undefined}
       initial={{ opacity: 0, x: isEven ? -55 : 55 }}
@@ -100,7 +98,7 @@ const SlidingCardShell = memo(({
               className={`absolute inset-0 bg-cover bg-center pointer-events-none transition-transform duration-700 group-hover:scale-[1.04] ${
                 isDark ? 'opacity-[0.09] mix-blend-luminosity' : 'opacity-[0.045] grayscale'
               }`}
-              style={{ backgroundImage: `url(${bgTexture})` }}
+              style={{ backgroundImage: `url('${toFastImage(bgTexture)}')` }}
             />
           )}
 
@@ -121,7 +119,7 @@ const SlidingCardShell = memo(({
             {headerRight}
           </div>
 
-          {/* Card Body: Full-Width Uncropped Media OR Side-by-Side Clipped Parallax Media */}
+          {/* Card Body: Full-Width Uncropped Media OR Side-by-Side Uncropped Media */}
           <div
             className={`relative z-10 p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 ${
               media?.fullWidth ? '' : 'md:flex-row md:items-stretch'
@@ -131,7 +129,7 @@ const SlidingCardShell = memo(({
               media.fullWidth ? (
                 <div className={`relative w-full border ${borderCol} bg-neutral-950`}>
                   <img
-                    src={media.src}
+                    src={toFastImage(media.src)}
                     alt={media.alt}
                     width={media.width}
                     height={media.height}
@@ -152,8 +150,7 @@ const SlidingCardShell = memo(({
                 </div>
               ) : (
                 <div
-                  className={`relative overflow-hidden flex-shrink-0 border ${borderCol} bg-neutral-950 w-full md:w-[41%] aspect-[16/10] md:aspect-auto md:min-h-[220px]`}
-                  style={{ clipPath: MEDIA_CLIP }}
+                  className={`relative overflow-hidden flex-shrink-0 border ${borderCol} bg-neutral-950 w-full md:w-[41%] aspect-[16/10] flex items-center justify-center`}
                 >
                   {media.fallbackIcon && (
                     <div className="absolute inset-0 bg-[#17171B] flex items-center justify-center text-white/15">
@@ -161,21 +158,20 @@ const SlidingCardShell = memo(({
                     </div>
                   )}
 
-                  <motion.img
-                    src={media.src}
+                  <img
+                    src={toFastImage(media.src)}
                     alt={media.alt}
                     width={800}
                     height={600}
                     loading="lazy"
                     decoding="async"
-                    style={isDesktop ? { y: imageY, scale: 1.12 } : { scale: 1.04 }}
                     onError={(e) => { e.currentTarget.style.opacity = '0'; }}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="relative z-10 w-full h-full object-contain object-center"
                   />
 
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"
+                    className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent pointer-events-none z-10"
                   />
 
                   {media.overlay}
@@ -189,7 +185,7 @@ const SlidingCardShell = memo(({
           </div>
         </div>
       </div>
-    </motion.article>
+    </Motion.article>
   );
 });
 

@@ -32,7 +32,7 @@ export default defineConfig({
       includeAssets: [
         'favicon.ico', 'favicon.svg', 'robots.txt', 'apple-touch-icon.png',
         'icons/*.png', 'icons/*.svg',
-        'images/*.jpg', 'images/*.jpeg', 'images/*.png',
+        'images/opt/*.webp',
       ],
       manifest: {
         name: 'Metro Enterprise',
@@ -58,7 +58,8 @@ export default defineConfig({
       workbox: {
         navigateFallback: null,
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        globIgnores: ['images/*.jpg', 'images/*.jpeg', 'images/*.png'],
         runtimeCaching: [
           {
             urlPattern: /^\/.*\.html$/,
@@ -90,7 +91,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'images-cache',
-              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },
             },
           },
           {

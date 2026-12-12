@@ -9,6 +9,7 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import SeoHead from '../seo/SeoHead';
 import { createBreadcrumbSchema, propertySchema, directorSchemas } from '../utils/schemas.js';
+import { toFastImage } from '../utils/fastImages.js';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -275,9 +276,9 @@ const ContactPage = () => {
                         <div className={`w-16 h-16 border ${t.border} ${t.bgPage} overflow-hidden flex items-center justify-center shrink-0`}>
                           {partner.image ? (
                             <img
-                              src={partner.image}
+                              src={toFastImage(partner.image)}
                               alt={`${partner.name}, ${partner.role} at Metro Industrial Park`}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-contain"
                               loading="lazy"
                               width={64}
                               height={64}

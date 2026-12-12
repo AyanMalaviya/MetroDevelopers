@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { useTheme } from '../context/ThemeContext';
 import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
 import { buildProjectShareUrl, buildGalleryShareUrl } from '../utils/shareLink';
+import { toFastImage } from '../utils/fastImages';
 import { ParkPlotSchematic } from '../components/Projects/ProjectVisualGraphics';
 import {
   ChevronLeft, ChevronRight, Maximize2,
@@ -286,7 +287,7 @@ const MetroIndustrialPark3 = () => {
       >
         {/* ════════ ARCHITECTURAL PROJECT IMAGE HERO & SLIDESHOW ════════ */}
         <section style={{ paddingTop: 'var(--navbar-height, 67px)' }}>
-          <div className="relative overflow-hidden h-[46svh] sm:h-[58svh] lg:h-[68svh] bg-black">
+          <div data-hero-gallery className="relative overflow-hidden h-[46svh] sm:h-[58svh] lg:h-[68svh] bg-black">
             {slides.map((slide, i) => (
               <div
                 key={slide.src}
@@ -577,17 +578,17 @@ const MetroIndustrialPark3 = () => {
                         <button
                           type="button"
                           onClick={() => openGallery(shedImg.slideIndex)}
-                          className="relative aspect-[16/10] w-full bg-black overflow-hidden cursor-zoom-in text-left focus:outline-none"
+                          className="relative aspect-video w-full bg-black overflow-hidden cursor-zoom-in text-left focus:outline-none"
                           aria-label={`Open ${shedImg.title} in fullscreen gallery`}
                         >
                           <img
-                            src={shedImg.src}
+                            src={toFastImage(shedImg.src)}
                             alt={shedImg.alt}
                             width={1280}
                             height={720}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                            className="w-full h-full object-contain object-center"
                           />
                           <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9.5px] uppercase tracking-[0.12em]">
                             0{idx + 1} / 0{shedSlides.length}

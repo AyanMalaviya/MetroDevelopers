@@ -762,6 +762,7 @@ export const metroEstateSchema = {
   description:
     'Clear-title NA industrial plots opposite Industrial Park 1 in Moraiya, Changodar, Ahmedabad. Features Wide Heavy RCC internal roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   url: `${SITE_URL}/metro-industrial-estate`,
+  image: `${SITE_URL}/images/metro-industrial-park-2-moraiya-aerial.jpg`,
   telephone: '+919824235642',
   email: 'metrodevelopers26@gmail.com',
   address: changodarPostalAddress,
@@ -790,6 +791,7 @@ export const metroEstateListingSchema = {
   description:
     'Premium clear-title industrial plots at Industrial Park 2, Moraiya, Changodar, Ahmedabad with Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.',
   url: `${SITE_URL}/metro-industrial-estate`,
+  image: `${SITE_URL}/images/metro-industrial-park-2-moraiya-aerial.jpg`,
   provider: { '@id': `${SITE_URL}/#metro-developers` },
   address: changodarPostalAddress,
   geo: park2GeoCoordinates,
@@ -1865,8 +1867,8 @@ export const createParkGallerySchema = ({ id, name, description, url, images }) 
 
 export const park2GallerySchema = createImageGallerySchema({
   id: `${SITE_URL}/metro-industrial-estate#image-gallery`,
-  name: 'Metro Industrial Park 2 (MIP 2) — Changodar Industrial Plots Gallery',
-  description: 'Aerial concept view, CAD master site plan, and official plot schedule for Metro Industrial Park 2 in Changodar.',
+  name: 'Metro Industrial Park 2 (MIP 2) — Moraiya Changodar 3D Campus & Plot Gallery',
+  description: 'Aerial cover visual, 3D model views, CAD master site plan, and official plot schedule for Metro Industrial Park 2 in Moraiya, Changodar.',
   url: '/metro-industrial-estate',
   images: PARK2_MEDIA_SLIDES,
 });

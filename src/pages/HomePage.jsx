@@ -9,6 +9,7 @@ import { ShareActionButton } from '../components/UI/GalleryShareButton.jsx';
 import { useProjectsAvailability } from '../utils/projectAvailability.js';
 import { buildProjectShareUrl } from '../utils/shareLink.js';
 import { HERO_INTRO_AD_VIDEO_URL } from '../data/projectGalleries.js';
+import { toFastImage } from '../utils/fastImages.js';
 import {
   propertySchema,
   faqSchema,
@@ -58,11 +59,24 @@ export default function HomePage() {
   const projects = useMemo(() => [
     {
       id: 'park-1',
+      indexNo: '01',
+      category: 'Ready Sheds',
       code: 'MIP 1',
       title: 'Industrial Park 1',
+      titleLead: 'Industrial',
+      titleAccent: 'Park 1',
+      accentClass: isDark
+        ? 'from-emerald-300 via-teal-200 to-cyan-300'
+        : 'from-emerald-700 via-teal-700 to-cyan-700',
+      glowTint: 'from-emerald-500/[0.07] via-transparent to-transparent',
       location: 'Moraiya, NH 47',
       specs: '63 Sheds · 5,739–24,287 sq.ft',
+      unitInfo: '63 Sheds',
+      areaInfo: '5,739–24,287 sq.ft',
       showAvailBar: true,
+      imgWidth: 1600,
+      imgHeight: 900,
+      imagePos: 'object-center',
       neonClass:
         'from-emerald-200 via-teal-100 to-cyan-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(52,211,153,0.85))]',
       image: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
@@ -71,26 +85,51 @@ export default function HomePage() {
     },
     {
       id: 'park-2',
+      indexNo: '02',
+      category: 'NA Plots',
       code: 'MIP 2',
       title: 'Industrial Park 2',
+      titleLead: 'Industrial',
+      titleAccent: 'Park 2',
+      accentClass: isDark
+        ? 'from-rose-300 via-brand-red to-amber-300'
+        : 'from-red-700 via-rose-600 to-amber-600',
+      glowTint: 'from-rose-500/[0.07] via-transparent to-transparent',
       location: 'Opp. MIP 1, Moraiya',
       specs: '23 Plots · 312–1,931 sq.yd',
+      unitInfo: '23 Plots',
+      areaInfo: '312–1,931 sq.yd',
       showAvailBar: true,
-      isAiGenerated: true,
+      imgWidth: 1344,
+      imgHeight: 756,
+      imagePos: 'object-center',
       neonClass:
         'from-pink-200 via-rose-200 to-amber-200 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(244,63,94,0.85))]',
-      image: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
-      alt: 'Metro Industrial Park 2 industrial plots aerial concept visual (AI-generated image) in Moraiya',
+      image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+      alt: 'Metro Industrial Park 2 aerial 3D view showing gated industrial campus in Moraiya, Changodar',
       to: '/metro-industrial-estate',
     },
     {
       id: 'park-3',
+      indexNo: '03',
+      category: 'Plots & Sheds',
       code: 'MIP 3',
       title: 'Industrial Park 3',
+      titleLead: 'Industrial',
+      titleAccent: 'Park 3',
+      accentClass: isDark
+        ? 'from-amber-300 via-orange-400 to-brand-red'
+        : 'from-amber-700 via-orange-600 to-red-700',
+      glowTint: 'from-amber-500/[0.07] via-transparent to-transparent',
       location: 'Bavla – Rajoda Rd',
-      specs: '39 Industrial Plots · 38 Sheds · 300–2,876 sq.yd',
+      specs: '39 Plots · 38 Sheds · 300–2,876 sq.yd',
+      unitInfo: '39 Plots · 38 Sheds',
+      areaInfo: '300–2,876 sq.yd',
       showAvailBar: true,
       isAiGenerated: true,
+      imgWidth: 1200,
+      imgHeight: 896,
+      imagePos: 'object-[center_45%]',
       neonClass:
         'from-amber-100 via-yellow-200 to-orange-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(251,191,36,0.85))]',
       image: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
@@ -99,14 +138,27 @@ export default function HomePage() {
     },
     {
       id: 'metro-values',
+      indexNo: '04',
+      category: 'Logistics Hub',
       code: 'New Launch',
       title: 'Metro Values',
+      titleLead: 'Metro',
+      titleAccent: 'Values',
+      accentClass: isDark
+        ? 'from-sky-300 via-cyan-200 to-indigo-300'
+        : 'from-sky-700 via-blue-700 to-indigo-700',
+      glowTint: 'from-sky-500/[0.07] via-transparent to-transparent',
       location: 'NH 64, Kheda',
       specs: '1,10,582 sq.ft Warehouses · Logistics Hub',
+      unitInfo: '2 Warehouses',
+      areaInfo: '1,10,582 sq.ft',
       statusBadge: { text: 'Active Logistics Launch', tone: 'sky' },
       footerNote: 'Site Map Inside',
       footerCta: 'Explore Hub →',
       showAvailBar: false,
+      imgWidth: 1600,
+      imgHeight: 870,
+      imagePos: 'object-[62%_center]',
       neonClass:
         'from-cyan-100 via-sky-200 to-indigo-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(56,189,248,0.88))]',
       image: isDark
@@ -117,17 +169,30 @@ export default function HomePage() {
     },
     {
       id: 'metro-arcade',
+      indexNo: '05',
+      category: 'Commercial',
       code: 'Metro Arcade',
       title: 'Metro Arcade',
+      titleLead: 'Metro',
+      titleAccent: 'Arcade',
+      accentClass: isDark
+        ? 'from-fuchsia-300 via-rose-300 to-amber-300'
+        : 'from-rose-700 via-fuchsia-700 to-amber-700',
+      glowTint: 'from-fuchsia-500/[0.07] via-transparent to-transparent',
       location: 'Main Road, Moraiya',
       specs: '20 Commercial Units · G+1 RCC',
+      unitInfo: '20 Commercial Units',
+      areaInfo: 'G+1 RCC Complex',
       statusBadge: { text: 'Bookings Open', tone: 'amber' },
       footerNote: 'Retail & Office Units',
       footerCta: 'Explore Complex →',
       showAvailBar: false,
+      imgWidth: 1280,
+      imgHeight: 720,
+      imagePos: 'object-center',
       neonClass:
         'from-rose-200 via-fuchsia-200 to-amber-200 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(244,114,182,0.85))]',
-      badgeSizeClass: 'text-[22px] sm:text-3xl md:text-[36px]',
+      badgeSizeClass: 'text-[20px] sm:text-2xl lg:text-[32px]',
       image: '/images/arcade-top.jpeg',
       alt: 'Metro Arcade G+1 RCC commercial shops and showrooms on Moraiya main road',
       to: '/metro-arcade',
@@ -173,15 +238,14 @@ export default function HomePage() {
           <Link to="/why-choose-us">Why Choose Us</Link>
         </section>
 
-        {/* ════════ DIRECT ALTERNATING 2/3 IMAGE + 1/3 INFO BROCHURE CARDS (MOBILE & DESKTOP) ════════ */}
+        {/* ════════ COMPACT ARCHITECTURAL CARDS (IMAGE LEFT · INFO RIGHT) ════════ */}
         <section
           style={{ paddingTop: 'calc(var(--navbar-height, 67px) + 1rem)' }}
           aria-label="Our Projects — Industrial Park 1, 2, 3, Metro Values and Metro Arcade"
           className={`pb-10 sm:pb-14 ${t.bgPage}`}
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-8">
-            {projects.map((project, idx) => {
-              const imageRight = idx % 2 === 1;
+          <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-6">
+            {projects.map((project) => {
               const statusToneCls =
                 project.statusBadge?.tone === 'amber'
                   ? isDark ? 'text-amber-400' : 'text-amber-700'
@@ -195,27 +259,49 @@ export default function HomePage() {
                 <article
                   key={project.id}
                   data-project-card={project.id}
-                  className={`group relative grid grid-cols-12 border ${t.border} ${t.bgSurface} hover:border-brand-red transition-colors duration-300 overflow-hidden`}
+                  className={`group relative grid grid-cols-12 items-stretch border mx-2 cursor-pointer ${t.border} ${
+                    isDark
+                      ? 'bg-[#121215] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.85)] hover:shadow-[0_16px_40px_-14px_rgba(220,38,38,0.22)]'
+                      : 'bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_-10px_rgba(220,38,38,0.16)]'
+                  } hover:border-brand-red/80 transition-all duration-300`}
                 >
-                  {/* 2/3 Media Slot with Neon Calligraphy Overlay (Alternating Left <-> Right on Mobile & Desktop) */}
+                  {/* Full-Card Stretched Link Overlay (Image + Info Both Clickable) */}
+                  <Link
+                    to={project.to}
+                    aria-label={`Explore ${project.title} — ${project.location}`}
+                    className="absolute inset-0 z-[15] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                  />
+                  {/* Architectural Corner Registration Brackets */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-[1px] -left-[1px] w-2.5 h-2.5 sm:w-3 sm:h-3 border-t-2 border-l-2 transition-all duration-300 z-20 ${
+                      isDark ? 'border-white/30' : 'border-black/25'
+                    } group-hover:w-4 group-hover:h-4 sm:group-hover:w-5 sm:group-hover:h-5 group-hover:border-brand-red`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -bottom-[1px] -right-[1px] w-2.5 h-2.5 sm:w-3 sm:h-3 border-b-2 border-r-2 transition-all duration-300 z-20 ${
+                      isDark ? 'border-white/30' : 'border-black/25'
+                    } group-hover:w-4 group-hover:h-4 sm:group-hover:w-5 sm:group-hover:h-5 group-hover:border-brand-red`}
+                  />
+
+                  {/* Left Media Slot (Uniform 16:10 Homogeneous Ratio Across All Cards & Breakpoints) */}
                   <div
                     data-card-media
-                    className={`relative col-span-7 h-full min-h-[205px] sm:min-h-[250px] md:min-h-[285px] overflow-hidden ${
-                      isDark ? 'bg-[#09090B]' : 'bg-gray-100'
-                    } ${imageRight ? 'order-2' : 'order-1'}`}
+                    className={`relative col-span-8 w-full min-w-0 aspect-[16/10] overflow-hidden border-r ${t.border}`}
                   >
                     <img
-                      src={project.image}
+                      src={toFastImage(project.image)}
                       alt={project.alt}
-                      width={960}
-                      height={540}
+                      width={project.imgWidth}
+                      height={project.imgHeight}
                       loading="eager"
-                      className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                      className={`absolute inset-0 block w-full h-full object-cover ${project.imagePos || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                     />
                     {project.isAiGenerated && (
                       <span
                         data-ai-badge
-                        className="pointer-events-none absolute top-2 right-2 z-10 px-1 sm:px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[6px] sm:text-[7.5px] uppercase tracking-[0.1em] select-none"
+                        className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 px-1.5 sm:px-2 py-0.5 bg-black/75 backdrop-blur-sm border border-white/25 text-white/95 font-mono text-[6.5px] sm:text-[8.5px] uppercase tracking-[0.1em] select-none"
                       >
                         AI-IMG
                       </span>
@@ -223,26 +309,50 @@ export default function HomePage() {
                     {/* Subtle bottom edge vignette so glowing calligraphy stays sharp without any badge background */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
                     />
                     <span
                       data-card-badge
-                      className={`pointer-events-none absolute bottom-0.5 left-2 sm:bottom-1.5 sm:left-3.5 z-10 font-calligraphy font-normal tracking-[0.04em] ${project.badgeSizeClass || 'text-[28px] sm:text-4xl md:text-[44px]'} leading-[1.35] bg-transparent bg-gradient-to-r bg-clip-text text-transparent inline-block pl-1 pr-3 py-2 select-none whitespace-nowrap ${project.neonClass}`}
+                      className={`pointer-events-none absolute bottom-0 left-1.5 sm:bottom-1 sm:left-3 z-10 font-calligraphy font-normal tracking-[0.04em] ${project.badgeSizeClass || 'text-[22px] sm:text-2xl md:text-3xl lg:text-[34px]'} leading-[1.35] bg-transparent bg-gradient-to-r bg-clip-text text-transparent inline-block pl-1 pr-2.5 py-1.5 select-none whitespace-nowrap ${project.neonClass}`}
                     >
                       {project.code}
                     </span>
                   </div>
 
-                  {/* 1/3 Info Slot */}
+                  {/* Right Editorial Info Panel (col-span-4 Across All Screen Sizes) */}
                   <div
                     data-card-body
-                    className={`col-span-5 p-2.5 sm:p-5 flex flex-col justify-between gap-2 sm:gap-4 min-w-0 ${
-                      imageRight ? 'order-1' : 'order-2'
+                    className={`relative col-span-4 flex flex-col justify-between min-w-0 overflow-hidden ${
+                      isDark
+                        ? 'bg-gradient-to-br from-[#16161B] via-[#121215] to-[#0D0D10]'
+                        : 'bg-gradient-to-br from-white via-[#FCFBF9] to-[#F4F1EA]'
                     }`}
                   >
-                    <div className="min-w-0">
-                      {/* Top Action Row: Share + Explore Arrow */}
-                      <div className="flex items-center justify-between gap-1">
+                    {/* Subtle Ambient Accent Tint */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.glowTint}`}
+                    />
+
+                    {/* Top 2px Signal Red Hover Sweep Line */}
+                    <div
+                      aria-hidden="true"
+                      className="relative z-10 h-[2px] w-full bg-brand-red scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out"
+                    />
+
+                    {/* Tablet / Desktop Header Bar */}
+                    <div
+                      className={`relative hidden sm:flex items-center justify-between px-2.5 md:px-3.5 lg:px-5 py-1.5 lg:py-2.5 border-b ${t.border} ${
+                        isDark ? 'bg-white/[0.02]' : 'bg-black/[0.02]'
+                      }`}
+                    >
+                      <div className="inline-flex items-center gap-1 font-mono text-[9px] md:text-[10px] lg:text-[11px] uppercase tracking-[0.06em] lg:tracking-[0.1em] min-w-0">
+                        <span className="text-brand-red font-bold tabular-nums">{project.indexNo}</span>
+                        <span className={t.textMuted}>/</span>
+                        <span className={`font-semibold truncate ${t.textMuted}`}>{project.category}</span>
+                      </div>
+
+                      <div className="flex items-center gap-1 lg:gap-1.5 shrink-0">
                         <ShareActionButton
                           label="Share"
                           iconSize={10}
@@ -251,70 +361,95 @@ export default function HomePage() {
                             text: `${project.title} (${project.location}) — ${project.specs}`,
                             url: buildProjectShareUrl(project.to),
                           })}
-                          className={`relative z-20 px-1.5 py-0.5 sm:px-2.5 sm:py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.12em] inline-flex items-center gap-1 transition-colors cursor-pointer`}
+                          className={`relative z-20 px-1.5 py-0.5 lg:px-2 lg:py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[8px] md:text-[9px] lg:text-[10px] font-semibold uppercase tracking-[0.06em] inline-flex items-center gap-1 transition-colors cursor-pointer`}
                         />
                         <span
                           aria-hidden="true"
-                          className={`w-5 h-5 sm:w-7 sm:h-7 border ${t.border} ${t.bgPage} ${t.textMain} group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white flex items-center justify-center shrink-0 transition-colors`}
+                          className={`w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 border ${t.border} ${t.bgPage} ${t.textMain} group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white flex items-center justify-center shrink-0 transition-colors`}
                         >
-                          <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+                          <ArrowRight className="w-2.5 h-2.5 lg:w-3 lg:h-3 transition-transform group-hover:translate-x-0.5" />
                         </span>
                       </div>
-
-                      {/* Project Name */}
-                      <h2 className="font-bold tracking-tight leading-tight mt-1.5 sm:mt-2.5">
-                        <Link
-                          to={project.to}
-                          aria-label={`Explore ${project.title} — ${project.location}`}
-                          className={`block !text-[14px] sm:!text-lg md:!text-xl after:absolute after:inset-0 after:z-10 focus:outline-none ${t.textMain} group-hover:text-brand-red transition-colors`}
-                        >
-                          {project.title}
-                        </Link>
-                      </h2>
-
-                      {/* Normal-Font Location + Compact Specs */}
-                      <p className="mt-1 flex items-start sm:items-center gap-1 sm:gap-1.5">
-                        <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-brand-red shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-                        <span
-                          data-card-location
-                          className={`font-sans text-[10px] sm:text-xs font-medium leading-tight ${t.textBody}`}
-                        >
-                          {project.location}
-                        </span>
-                      </p>
-
-                      <p className={`mt-1 font-mono text-[9.5px] sm:text-[10.5px] leading-tight ${t.textMuted}`}>
-                        {project.specs}
-                      </p>
-
-                      {/* Launch / Booking Status */}
-                      {project.statusBadge && (
-                        <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.06em]">
-                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDotCls}`} aria-hidden="true" />
-                          <span className={statusToneCls}>{project.statusBadge.text}</span>
-                        </p>
-                      )}
                     </div>
 
-                    {/* Sleek Hairline Availability Ledger / Hub Action Strip */}
-                    {project.showAvailBar && availability[project.id] ? (
-                      <ProjectAvailabilityBar
-                        stats={availability[project.id]}
-                        isLoading={isLoading}
-                        variant="card"
-                        compactMobile
-                      />
-                    ) : (
-                      <div className={`pt-2 sm:pt-3 border-t ${t.border} flex items-center justify-between gap-1 font-mono text-[9px] sm:text-[10.5px] uppercase tracking-[0.08em] sm:tracking-[0.12em]`}>
-                        <span className={`hidden sm:inline ${t.textMuted} truncate`}>
-                          {project.footerNote || 'Site Map Inside'}
-                        </span>
-                        <span className={`${isDark ? 'text-red-400' : 'text-red-700'} font-semibold shrink-0`}>
-                          <span className="sm:hidden">Explore →</span>
-                          <span className="hidden sm:inline">{project.footerCta || 'Explore Hub →'}</span>
-                        </span>
+                    {/* Core Typography & Spec Block (Sheds/Plots + Area + Availability) */}
+                    <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between p-1.5 sm:p-2.5 md:p-3.5 lg:p-5 gap-0.5 sm:gap-1.5 md:gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-start justify-between gap-1">
+                          <h2 className={`font-bold tracking-tight leading-[1.08] min-w-0 !text-[13.5px] sm:!text-[18px] md:!text-[20px] lg:!text-[24px] ${t.textMain} group-hover:text-brand-red transition-colors`}>
+                            {project.titleLead}{' '}
+                            <span
+                              className={`font-serif-editorial italic font-normal text-[1.1em] text-transparent bg-clip-text bg-gradient-to-r ${project.accentClass} inline-block pr-1`}
+                            >
+                              {project.titleAccent}
+                            </span>
+                          </h2>
+                          <span
+                            aria-hidden="true"
+                            className={`sm:hidden w-3.5 h-3.5 border ${t.border} ${t.bgPage} ${t.textMain} flex items-center justify-center shrink-0 mt-0.5`}
+                          >
+                            <ArrowRight className="w-2.5 h-2.5" />
+                          </span>
+                        </div>
+
+                        <p className="mt-0.5 sm:mt-1 md:mt-1.5 flex items-center gap-1 min-w-0">
+                          <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 text-brand-red shrink-0" aria-hidden="true" />
+                          <span
+                            data-card-location
+                            className={`font-sans text-[9.5px] sm:text-[12px] md:text-[14px] lg:text-[15px] font-medium leading-tight truncate ${t.textBody}`}
+                          >
+                            {project.location}
+                          </span>
+                        </p>
+
+                        {/* Compact Units (Sheds/Plots) & Area Matrix */}
+                        <div className={`mt-1 sm:mt-1.5 md:mt-2.5 pt-1 sm:pt-1.5 md:pt-2.5 border-t ${t.border} flex flex-col gap-0 sm:grid sm:grid-cols-2 sm:gap-x-2 lg:gap-x-3`}>
+                          <div className="min-w-0">
+                            <span className={`hidden sm:block font-mono text-[10px] md:text-[11px] lg:text-[12px] uppercase tracking-[0.08em] ${t.textMuted}`}>
+                              Units
+                            </span>
+                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[13.5px] font-semibold tabular-nums leading-tight truncate sm:whitespace-normal ${t.textMain}`}>
+                              {project.unitInfo}
+                            </span>
+                          </div>
+                          <div className="min-w-0">
+                            <span className={`hidden sm:block font-mono text-[10px] md:text-[11px] lg:text-[12px] uppercase tracking-[0.08em] ${t.textMuted}`}>
+                              Area
+                            </span>
+                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[13.5px] font-semibold tabular-nums leading-tight truncate sm:whitespace-normal ${t.textMain}`}>
+                              {project.areaInfo}
+                            </span>
+                          </div>
+                        </div>
+
+                        {project.statusBadge && (
+                          <p className={`hidden md:inline-flex mt-2.5 items-center gap-1.5 px-2 py-0.5 lg:px-2.5 lg:py-1 border ${t.border} ${t.bgPage} font-mono text-[9px] lg:text-[10.5px] font-semibold uppercase tracking-[0.08em]`}>
+                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDotCls}`} aria-hidden="true" />
+                            <span className={statusToneCls}>{project.statusBadge.text}</span>
+                          </p>
+                        )}
                       </div>
-                    )}
+
+                      {/* Bottom Ledger / Availability Bar */}
+                      {project.showAvailBar && availability[project.id] ? (
+                        <ProjectAvailabilityBar
+                          stats={availability[project.id]}
+                          isLoading={isLoading}
+                          variant="card"
+                          compactMobile
+                        />
+                      ) : (
+                        <div className={`pt-1 sm:pt-1.5 md:pt-2.5 border-t ${t.border} flex items-center justify-between gap-1 font-mono text-[8.5px] sm:text-[10px] md:text-[10.5px] lg:text-[12px] uppercase tracking-[0.06em] lg:tracking-[0.08em]`}>
+                          <span className={`hidden md:inline ${t.textMuted} truncate`}>
+                            {project.footerNote || 'Site Map Inside'}
+                          </span>
+                          <span className={`${isDark ? 'text-red-400' : 'text-red-700'} font-semibold shrink-0 inline-flex items-center gap-1`}>
+                            <span className="md:hidden">Explore →</span>
+                            <span className="hidden md:inline">{project.footerCta || 'Explore Hub →'}</span>
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
@@ -338,9 +473,9 @@ export default function HomePage() {
                 controls={isVideoStarted}
                 playsInline
                 preload="metadata"
-                poster="/images/metro-industrial-park-site-map-moraiya-gujarat.jpg"
+                poster={toFastImage('/images/metro-industrial-park-site-map-moraiya-gujarat.jpg')}
                 onPlay={() => setIsVideoStarted(true)}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-contain object-center"
               >
                 <source src={HERO_INTRO_AD_VIDEO_URL} type="video/mp4" />
               </video>

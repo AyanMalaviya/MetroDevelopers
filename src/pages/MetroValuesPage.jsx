@@ -23,6 +23,7 @@ import SEO from '../components/SEO/SEO';
 import { METRO_VALUES_GALLERY_SLIDES } from '../data/projectGalleries';
 import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
 import { buildProjectShareUrl, buildGalleryShareUrl } from '../utils/shareLink';
+import { toFastImage } from '../utils/fastImages';
 import {
   metroValuesSchema,
   metroValuesListingSchema,
@@ -197,7 +198,7 @@ const MetroValuesPage = () => {
           style={{ paddingTop: 'var(--navbar-height, 67px)' }}
           className="relative"
         >
-          <div className="relative h-[50svh] sm:h-[60svh] lg:h-[72svh] overflow-hidden bg-black">
+          <div data-hero-gallery className="relative h-[50svh] sm:h-[60svh] lg:h-[72svh] overflow-hidden bg-black">
             {slides.map((img, idx) => (
               <div
                 key={img.src}
@@ -436,7 +437,7 @@ const MetroValuesPage = () => {
                     </div>
                     <div className="bg-white p-3 sm:p-5 flex justify-center">
                       <img
-                        src="/images/metro-values-site-map.jpg"
+                        src={toFastImage('/images/metro-values-site-map.jpg')}
                         alt="Metro-Values official site map showing Warehouse-01 68,432 sq.ft, Warehouse-02 42,150 sq.ft, Office 2,997 sq.ft, Cafeteria 290 sq.ft, Garden 3,157 sq.ft, and dimensions"
                         width={1400}
                         height={2100}
@@ -547,7 +548,7 @@ const MetroValuesPage = () => {
                             controls
                             preload="metadata"
                             playsInline
-                            poster="/images/metro-values-entrance-gate-day.jpg"
+                            poster={toFastImage('/images/metro-values-entrance-gate-day.jpg')}
                             className="w-full max-h-[480px] object-contain"
                           >
                             <source src={METRO_VALUES_VIDEO_SRC} type="video/mp4" />
@@ -574,7 +575,7 @@ const MetroValuesPage = () => {
                           </div>
                           <div className={`p-4 sm:p-6 ${isDark ? 'bg-[#09090B]' : 'bg-[#EFECE6]'}`}>
                             <img
-                              src={img.src}
+                              src={toFastImage(img.src)}
                               alt={img.alt}
                               width={1400}
                               height={900}

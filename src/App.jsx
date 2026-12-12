@@ -60,6 +60,8 @@ function AppShell() {
                 <Route path="/metro-industrial-park/drawing/:drawingKey" element={<MetroIndustrialPark />} />
                 <Route path="/metro-industrial-park-1" element={<Navigate to="/metro-industrial-park" replace />} />
                 <Route path="/metro-industrial-estate" element={<MetroIndustrialEstate />} />
+                <Route path="/metro-industrial-estate/gallery" element={<MetroIndustrialEstate />} />
+                <Route path="/metro-industrial-estate/gallery/:slideNum" element={<MetroIndustrialEstate />} />
                 <Route path="/metro-industrial-park-2" element={<Navigate to="/metro-industrial-estate" replace />} />
                 <Route path="/metro-industrial-park-3" element={<MetroIndustrialPark3 />} />
                 <Route path="/metro-industrial-park-3/gallery" element={<MetroIndustrialPark3 />} />
@@ -112,6 +114,19 @@ function AppShell() {
                 <Route path="/industrial-property-investment-ahmedabad" element={<LocalMarketPage />} />
                 <Route path="/industrial-plots-in-bavla" element={<LocalMarketPage />} />
                 <Route path="/industrial-land-for-sale-bavla" element={<LocalMarketPage />} />
+
+                {/* ── Dedicated Location x Type Matrix (Bavla, Rajoda, Moraiya, Changodar, Ahmedabad) ── */}
+                <Route path="/industrial-sheds-in-bavla" element={<LocalMarketPage />} />
+                <Route path="/industrial-park-in-bavla" element={<LocalMarketPage />} />
+                <Route path="/industrial-plots-in-rajoda" element={<LocalMarketPage />} />
+                <Route path="/industrial-sheds-in-rajoda" element={<LocalMarketPage />} />
+                <Route path="/industrial-park-in-rajoda" element={<LocalMarketPage />} />
+                <Route path="/industrial-plots-in-moraiya" element={<LocalMarketPage />} />
+                <Route path="/industrial-park-in-moraiya" element={<LocalMarketPage />} />
+                <Route path="/industrial-plots-in-changodar" element={<LocalMarketPage />} />
+                <Route path="/industrial-park-in-changodar" element={<LocalMarketPage />} />
+                <Route path="/industrial-plots-in-ahmedabad" element={<LocalMarketPage />} />
+                <Route path="/industrial-park-in-ahmedabad" element={<LocalMarketPage />} />
 
                 {/* ── Consolidated 301 Permanent Redirects ── */}
                 <Route path="/gidc-shed-for-rent-ahmedabad" element={<Navigate to="/industrial-shed-for-lease-ahmedabad" replace />} />

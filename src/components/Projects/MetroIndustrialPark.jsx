@@ -23,6 +23,7 @@ import 'yet-another-react-lightbox/plugins/counter.css';
 import { useTheme } from '../../context/ThemeContext';
 import SEO from '../SEO/SEO';
 import { PARK1_GALLERY_SLIDES, PARK1_VIDEOS, PARK1_GALLERY_ITEMS, PARK1_DRAWINGS } from '../../data/projectGalleries';
+import { toFastImage } from '../../utils/fastImages';
 import { GalleryShareButton, ShareActionButton } from '../UI/GalleryShareButton';
 import { Park1ShedDiagram } from './ProjectVisualGraphics';
 import { buildProjectShareUrl, buildGalleryShareUrl, buildDrawingShareUrl } from '../../utils/shareLink';
@@ -88,7 +89,7 @@ const ImageCard = ({ src, alt, title, onOpen, isDark, tall = false }) => {
         } flex flex-col items-center justify-center p-4 sm:p-6`}
       >
         <img
-          src={src}
+          src={toFastImage(src)}
           alt={alt}
           width={1200}
           height={800}
@@ -293,7 +294,7 @@ const MetroIndustrialPark = () => {
           className="flex flex-col"
           style={{ paddingTop: 'var(--navbar-height, 67px)' }}
         >
-          <div className="relative flex-shrink-0 overflow-hidden h-[50svh] sm:h-[60svh] lg:h-[72svh] bg-black">
+          <div data-hero-gallery className="relative flex-shrink-0 overflow-hidden h-[50svh] sm:h-[60svh] lg:h-[72svh] bg-black">
             {images.map((img, i) => (
               <div
                 key={img.src}
@@ -555,14 +556,14 @@ const MetroIndustrialPark = () => {
                       { label: 'On-Site Weighbridge', src: '/images/feature-weighbridge.jpg' },
                     ].map((tile) => (
                       <div key={tile.label} className={`border-r border-b ${t.border} ${t.bgSurface}`}>
-                        <div className="aspect-[16/10] overflow-hidden bg-black/20">
+                        <div className="aspect-[16/10] overflow-hidden bg-neutral-950 flex items-center justify-center">
                           <img
-                            src={tile.src}
+                            src={toFastImage(tile.src)}
                             alt={tile.label}
                             width={640}
                             height={400}
                             loading="lazy"
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain object-center"
                           />
                         </div>
                         <div className={`px-3.5 py-2.5 font-mono text-[11px] font-semibold ${t.textMain}`}>
@@ -598,12 +599,12 @@ const MetroIndustrialPark = () => {
                                 controls
                                 preload="metadata"
                                 playsInline
-                                poster={vid.poster}
+                                poster={toFastImage(vid.poster)}
                                 width={vid.width}
                                 height={vid.height}
                                 aria-label={vid.alt}
                                 title={vid.title}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-contain"
                               >
                                 <source src={vid.videoUrl} type="video/mp4" />
                               </video>

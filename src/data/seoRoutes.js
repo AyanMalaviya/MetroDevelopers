@@ -116,7 +116,7 @@ export const LOCAL_MARKET_PAGES = [
     schemaName: 'Industrial Sheds in Moraiya, Changodar, Ahmedabad',
     showInPrimaryNavigation: true,
     localPitch:
-      'Moraiya has emerged as one of Ahmedabad\'s most active industrial micro-markets, driven by direct access to the Sarkhej–Bavla Highway (NH 47) and proximity to GIDC clusters. Industrial sheds here attract consistent demand from logistics operators, manufacturers, and investors seeking stable lease income in a growth corridor.',
+      'Moraiya has emerged as one of Ahmedabad\'s most active industrial hubs, driven by direct access to the Sarkhej–Bavla Highway (NH 47) and proximity to GIDC clusters. Industrial sheds here attract consistent demand from logistics operators, manufacturers, and investors seeking stable lease income in a growth corridor.',
     demandDrivers: [
       'Direct Sarkhej–Bavla Highway (NH 47) access for faster truck turnaround',
       'Growing manufacturing and warehousing cluster in Moraiya–Changodar belt',
@@ -266,7 +266,7 @@ export const LOCAL_MARKET_PAGES = [
     ogImageAlt: 'Industrial sheds near NH 47 Ahmedabad',
     heading: 'Industrial Sheds Near NH 47 for Faster Turnaround',
     summary:
-      'If your operation depends on truck turnaround time and corridor access, the NH 47 / Sarkhej–Bavla Highway micro-market is one of the strongest in Ahmedabad. Metro Industrial Park delivers highway-adjacent sheds with 60 ft internal roads and 90-day possession.',
+      'If your operation depends on truck turnaround time and corridor access, the NH 47 / Sarkhej–Bavla Highway industrial belt is one of the strongest in Ahmedabad. Metro Industrial Park delivers highway-adjacent sheds with 60 ft internal roads and 90-day possession.',
     focusKeyword: 'Industrial sheds near NH 47',
     locationName: 'NH 47 Corridor, Ahmedabad',
     schemaName: 'Industrial sheds near NH 47, Ahmedabad',
@@ -337,7 +337,7 @@ export const LOCAL_MARKET_PAGES = [
     faqs: [
       {
         q: 'Which area of Ahmedabad is best for industrial sheds?',
-        a: "The Moraiya–Changodar corridor near NH 47 is Ahmedabad's most logistics-efficient industrial micro-market, combining highway access with proximity to GIDC zones and the international airport.",
+        a: "The Moraiya–Changodar corridor near NH 47 is Ahmedabad's most logistics-efficient industrial hub, combining highway access with proximity to GIDC zones and the international airport.",
       },
       {
         q: 'What sizes of industrial sheds are available in Ahmedabad?',
@@ -419,7 +419,7 @@ export const LOCAL_MARKET_PAGES = [
     heading: 'Industrial Shed for Sale in Changodar — Own Your Industrial Space',
     summary:
       'Metro Industrial Park in Moraiya, Changodar offers industrial sheds for outright sale. Units from 4,000 sq.ft to 50,000 sq.ft with strong investment fundamentals — 6–8% rental yield from day one and up to 10–12% annual appreciation in the Changodar corridor. Located on the Sarkhej–Bavla Highway (NH 947).',
-    focusKeyword: 'Industrial shed for sale in Changodar',
+    focusKeyword: 'Buy industrial shed in Changodar',
     locationName: 'Changodar, Moraiya, Ahmedabad',
     schemaName: 'Industrial shed for sale in Changodar, Ahmedabad',
     showInPrimaryNavigation: false,
@@ -633,16 +633,16 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/industrial-plots-in-bavla',
     breadcrumb: 'Industrial Plots in Bavla',
-    title: 'Industrial Plots & Sheds in Bavla Ahmedabad | 39 Plots & 38 Sheds — MIP 3',
+    title: 'Industrial Plots in Bavla Ahmedabad | 39 Clear-Title NA Plots — MIP 3',
     description:
-      'Explore 39 clear-title NA industrial plots and 38 industrial sheds (#24–#47, #59–#72) in Bavla, Ahmedabad on Bavla–Rajoda Road at Metro Industrial Park 3. Wide Heavy RCC roads, streetlights, ground leveling / Puran, compound wall, and 24/7 security near NH 47.',
+      'Buy clear-title NA industrial plots (#1–23, #48–58, #73–77) in Bavla, Ahmedabad on Bavla–Rajoda Road at Metro Industrial Park 3. Wide Heavy RCC roads, streetlights, ground leveling / Puran for Industrial Plots, compound wall, and 24/7 gated security near NH 47.',
     keywords:
-      'industrial plots in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, bavla rajoda road industrial plots, plots in bavla gidc, metro industrial park 3, industrial land bavla ahmedabad',
+      'industrial plots in bavla, industrial plots bavla ahmedabad, NA plots in bavla, bavla rajoda road industrial plots, plots near bavla gidc, metro industrial park 3 plots',
     image: '/images/metro-industrial-park-3-site-plan.jpg',
     ogImageAlt: 'Industrial plots in Bavla Ahmedabad at Metro Industrial Park 3',
-    heading: 'Industrial Plots in Bavla, Ahmedabad for Custom Shed Construction',
+    heading: 'Industrial Plots in Bavla, Ahmedabad (300–2,876 Sq.Yd NA Land)',
     summary:
-      'Metro Industrial Park 3 by Metro Developers is Bavla’s flagship industrial development — offering 39 clear-title NA industrial plots and 38 industrial sheds (#24–#47, #59–#72) across ~60,000 sq.yards on Bavla–Rajoda Road with developer infrastructure ready on-site.',
+      'Metro Industrial Park 3 offers 39 clear-title NA industrial plots (#1–23, #48–58, #73–77) on Bavla–Rajoda Road across ~60,000 sq.yards — complete with Leveling / Puran on plots, 18m & 12m RCC roads, street lights, compound wall, and 24/7 gated security.',
     focusKeyword: 'Industrial plots in Bavla',
     locationName: 'Bavla, Ahmedabad',
     schemaName: 'Industrial Plots in Bavla, Ahmedabad',
@@ -1088,7 +1088,8 @@ export const LOCAL_MARKET_PAGES = [
     focusKeyword: 'industrial plots for sale in Changodar',
     targetProjectUrl: '/metro-industrial-estate',
     targetProjectName: 'Metro Industrial Park 2',
-    image: '/images/metro-industrial-park-2-site-plan.jpg',
+    image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    ogImageAlt: 'Industrial plots for sale in Changodar at Metro Industrial Park 2',
     showInPrimaryNavigation: true,
     faqs: [
       {
@@ -1200,7 +1201,8 @@ export const LOCAL_MARKET_PAGES = [
     focusKeyword: 'industrial plots for sale in Ahmedabad',
     targetProjectUrl: '/metro-industrial-estate',
     targetProjectName: 'Metro Industrial Parks',
-    image: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    ogImageAlt: 'Clear-title NA industrial plots for sale in Ahmedabad at Metro Industrial Park 2',
     showInPrimaryNavigation: true,
     faqs: [
       {
@@ -1210,6 +1212,493 @@ export const LOCAL_MARKET_PAGES = [
       {
         q: 'Are all industrial plots approved for immediate registration?',
         a: 'Yes, all land parcels across both Park 2 and Park 3 are 100% Non-Agricultural (NA) approved with clear legal titles and immediate sale deed registration.',
+      },
+    ],
+  },
+
+  // ─── BAVLA: Sheds & Industrial Park (MIP 3) ───────────────────────────────
+  {
+    path: '/industrial-sheds-in-bavla',
+    breadcrumb: 'Industrial Sheds in Bavla',
+    title: 'Industrial Sheds in Bavla, Ahmedabad | 38 Units (#24–47 & #59–72) — MIP 3',
+    description:
+      'Book 38 planned industrial sheds (#24–#47 and #59–#72) in Bavla, Ahmedabad on Bavla–Rajoda Road at Metro Industrial Park 3. Direct 18m & 12m heavy RCC roads, clear NA title, compound wall, and 24/7 gated security.',
+    keywords:
+      'industrial sheds in bavla, industrial shed bavla ahmedabad, warehouse shed in bavla, factory shed bavla rajoda road, industrial shed near bavla gidc, metro industrial park 3 sheds',
+    image: '/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg',
+    ogImageAlt: 'Industrial sheds in Bavla at Metro Industrial Park 3',
+    heading: 'Industrial Sheds in Bavla for Manufacturing & Warehousing',
+    summary:
+      'Metro Industrial Park 3 features 38 dedicated Industrial Sheds (#24–#47 and #59–#72) across a ~60,000 sq.yard campus on Bavla–Rajoda Road — engineered for multi-axle freight movement on 18m & 12m heavy RCC roads near NH 47.',
+    focusKeyword: 'Industrial sheds in Bavla',
+    locationName: 'Bavla, Ahmedabad',
+    schemaName: 'Industrial Sheds in Bavla, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park-3',
+    targetProjectName: 'Metro Industrial Park 3 (Bavla)',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Manufacturing units, packaging firms, and warehouse operators expanding into Bavla benefit from lower land costs compared to central Changodar alongside seamless connectivity to NH 47, Sanand GIDC, and Saurashtra freight routes. Units #24–#47 and #59–#72 at Metro Industrial Park 3 sit directly on 18m & 12m internal RCC roads with gated security and LED street lighting.',
+    demandDrivers: [
+      '38 dedicated Industrial Shed units (#24–#47 and #59–#72) within an organized gated estate',
+      'Direct access to 18.00-meter and 12.00-meter heavy-duty RCC internal roads',
+      'Proximity to Bavla GIDC, NH 47 highway corridor, and western Ahmedabad markets',
+      'Compound wall boundary and 24/7 manned security cabin at park entry',
+    ],
+    bestFor: [
+      'Engineering, fabrication, and auto-ancillary factories operating in Bavla',
+      'Regional 3PL warehouses and distribution hubs serving NH 47 and Dholera corridors',
+      'Growing SMEs upgrading to wider roads and clear-title NA industrial facilities',
+    ],
+    faqs: [
+      {
+        q: 'Which unit numbers are designated as Industrial Sheds in Bavla at MIP 3?',
+        a: 'At Metro Industrial Park 3 on Bavla–Rajoda Road, unit numbers #24 to #47 and #59 to #72 (38 units total) are designated as Industrial Sheds.',
+      },
+      {
+        q: 'What road width serves the industrial sheds in Bavla?',
+        a: 'Internal access is built with 18.00-meter (~60 ft) main roads and 12.00-meter connecting roads designed for container trailers and heavy commercial vehicles.',
+      },
+      {
+        q: 'Do the industrial sheds carry clear Non-Agricultural (NA) titles?',
+        a: 'Yes. All sheds and plots inside Metro Industrial Park 3 hold clear Non-Agricultural (NA) Industrial titles for clean registration and bank finance.',
+      },
+    ],
+  },
+  {
+    path: '/industrial-park-in-bavla',
+    breadcrumb: 'Industrial Park in Bavla',
+    title: 'Industrial Park in Bavla, Ahmedabad | ~60,000 Sq.Yd Campus — MIP 3',
+    description:
+      'Metro Industrial Park 3 is a 59,508 sq.yd gated industrial park on Bavla–Rajoda Road, Ahmedabad. Features 39 NA plots, 38 sheds, 18m & 12m RCC roads, LED street lights, compound wall, and 24/7 security.',
+    keywords:
+      'industrial park in bavla, industrial estate bavla ahmedabad, gated industrial park bavla, private industrial park bavla rajoda, metro industrial park 3 bavla',
+    image: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
+    ogImageAlt: 'Metro Industrial Park 3 gated industrial park in Bavla Ahmedabad',
+    heading: 'Gated Industrial Park in Bavla Near NH 47 & Bavla GIDC',
+    summary:
+      'Spread across 59,508 sq.yards (~60,000 sq.yd) on Bavla–Rajoda Road, Metro Industrial Park 3 brings together 39 clear-title NA Industrial Plots, 38 Industrial Sheds, heavy RCC roads, LED street lighting, and round-the-clock gated security.',
+    focusKeyword: 'Industrial park in Bavla',
+    locationName: 'Bavla, Ahmedabad',
+    schemaName: 'Industrial Park in Bavla, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park-3',
+    targetProjectName: 'Metro Industrial Park 3 (Bavla)',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Private master-planned industrial parks in Bavla eliminate the uncertainty of unorganized roadside land parcels. Metro Industrial Park 3 combines clear NA industrial approvals, boundary walls, wide heavy-duty RCC internal roads, LED street lighting, and gated entry within one organized commercial campus on Bavla–Rajoda Road.',
+    demandDrivers: [
+      'Complete 59,508 sq.yd planned layout combining 39 Industrial Plots and 38 Industrial Sheds',
+      'Leveling / Puran executed on all 39 Industrial Plots (#1–23, #48–58, #73–77)',
+      '18m (~60 ft) main avenue and 12m internal RCC roads engineered for heavy containers',
+      '24/7 gated security cabin, perimeter compound wall, and LED street lights',
+    ],
+    bestFor: [
+      'Multi-unit industrial clusters, ancillary vendors, and manufacturing plants',
+      'Logistics and cold-storage operators seeking organized highway campus entry',
+      'Businesses relocating out of congested city pockets into clean NA estates',
+    ],
+    faqs: [
+      {
+        q: 'What makes Metro Industrial Park 3 different from unorganized land in Bavla?',
+        a: 'MIP 3 is a fully demarcated ~60,000 sq.yd NA Industrial Park with 18m & 12m heavy RCC roads, compound wall, LED streetlights, Leveling / Puran on plots, and 24/7 gated security.',
+      },
+      {
+        q: 'Are both industrial plots and sheds available inside the park?',
+        a: 'Yes. The master layout has 39 clear-title NA Industrial Plots (#1–23, #48–58, #73–77) and 38 Industrial Sheds (#24–47 & #59–72) from 300 to 2,876 sq.yd.',
+      },
+    ],
+  },
+
+  // ─── RAJODA: Plots, Sheds & Industrial Park (MIP 3 on Bavla–Rajoda Rd) ─────
+  {
+    path: '/industrial-plots-in-rajoda',
+    breadcrumb: 'Industrial Plots in Rajoda',
+    title: 'Industrial Plots in Rajoda, Bavla Road | 300–2,876 Sq.Yd NA Land — MIP 3',
+    description:
+      'Buy clear-title NA industrial plots in Rajoda on Bavla–Rajoda Road, Ahmedabad. 39 plots (#1–23, #48–58, #73–77) with Leveling / Puran done for plots, 18m & 12m RCC roads, compound wall, and 24/7 gated security.',
+    keywords:
+      'industrial plots in rajoda, NA industrial plots rajoda bavla, plots in rajoda ahmedabad, industrial land rajoda bavla road, metro industrial park 3 rajoda',
+    image: '/images/metro-industrial-park-3-site-plan.jpg',
+    ogImageAlt: 'Industrial plots in Rajoda Ahmedabad on Bavla Rajoda Road at MIP 3',
+    heading: 'Industrial Plots in Rajoda on Bavla–Rajoda Road',
+    summary:
+      'Directly located on Bavla–Rajoda Road near NH 47, Metro Industrial Park 3 offers 39 clear-title NA industrial plots ranging from 300 to 2,876 sq.yd with Leveling / Puran on the plots, wide RCC roads, and gated security.',
+    focusKeyword: 'Industrial plots in Rajoda',
+    locationName: 'Rajoda, Bavla Road',
+    schemaName: 'Industrial Plots in Rajoda, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park-3',
+    targetProjectName: 'Metro Industrial Park 3 (Bavla–Rajoda)',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Rajoda sits right along the fast-expanding Bavla–Rajoda industrial stretch linking NH 47 to established Bavla factories. Buying leveled NA industrial plots in Rajoda lets plant owners and investors enter Ahmedabad’s western industrial belt at competitive pricing with clear immediate titles.',
+    demandDrivers: [
+      'Direct frontage on Bavla–Rajoda Road just minutes from NH 47 highway',
+      'Leveling / Puran provided across all 39 Industrial Plots (#1–23, #48–58, #73–77)',
+      'Adjacent plots can be combined to achieve 3,000–5,000+ sq.yd manufacturing campuses',
+      '24/7 gated security, LED street lights, and full perimeter compound wall',
+    ],
+    bestFor: [
+      'Medium and large factory owners seeking leveled freehold industrial plots in Rajoda',
+      'Packaging, plastics, textile, and engineering manufacturers near Bavla–Sanand',
+      'Long-term industrial land buyers positioning along the Bavla–Rajoda growth belt',
+    ],
+    faqs: [
+      {
+        q: 'Which project offers clear-title industrial plots in Rajoda?',
+        a: 'Metro Industrial Park 3 sits directly on Bavla–Rajoda Road (Bavla, Ahmedabad) with 39 Non-Agricultural (NA) Industrial Plots from 300 to 2,876 sq.yd.',
+      },
+      {
+        q: 'Are plots in Rajoda leveled above surrounding road grade?',
+        a: 'Yes, soil filling and mechanical ground leveling (Puran) is specifically executed for the 39 Industrial Plots (#1–23, #48–58, #73–77).',
+      },
+    ],
+  },
+  {
+    path: '/industrial-sheds-in-rajoda',
+    breadcrumb: 'Industrial Sheds in Rajoda',
+    title: 'Industrial Sheds in Rajoda, Ahmedabad | 38 Units — Metro Industrial Park 3',
+    description:
+      'Explore 38 planned industrial sheds (#24–#47 and #59–#72) in Rajoda on Bavla–Rajoda Road, Ahmedabad. Wide 18m & 12m RCC roads, clear NA title, compound wall, and 24/7 gated security.',
+    keywords:
+      'industrial sheds in rajoda, shed in rajoda bavla, warehouse in rajoda ahmedabad, factory shed rajoda bavla road, metro industrial park 3 sheds rajoda',
+    image: '/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg',
+    ogImageAlt: 'Industrial sheds in Rajoda on Bavla Rajoda Road at MIP 3',
+    heading: 'Industrial Sheds in Rajoda for Factories & Distribution',
+    summary:
+      'Metro Industrial Park 3 includes 38 planned Industrial Sheds (#24–#47 and #59–#72) right on Bavla–Rajoda Road — built within an organized NA industrial campus with 18m & 12m RCC roads and round-the-clock security.',
+    focusKeyword: 'Industrial sheds in Rajoda',
+    locationName: 'Rajoda, Bavla Road',
+    schemaName: 'Industrial Sheds in Rajoda, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park-3',
+    targetProjectName: 'Metro Industrial Park 3 (Bavla–Rajoda)',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Businesses searching along Bavla–Rajoda Road gain wide container approach roads, straightforward NH 47 access toward Sarkhej and Saurashtra, and organized internal park planning. Sheds #24–#47 and #59–#72 offer practical unit dimensions for warehousing, machining, and assembly.',
+    demandDrivers: [
+      '38 organized Industrial Sheds (#24–#47 & #59–#72) inside an NA approved campus',
+      'Wide 18m (~60 ft) main boulevard and 12m connecting RCC roads for trailer turning',
+      'Clean connectivity between Bavla GIDC, Sanand, and Sarkhej–Bavla Highway (NH 47)',
+      'Compound wall enclosure and 24/7 manned security gate',
+    ],
+    bestFor: [
+      'Warehousing and wholesale distribution companies serving west Ahmedabad & Saurashtra',
+      'Precision machining, pharmaceutical packaging, and FMCG allied industries',
+      'Owners wanting ready-planned industrial shed units in a secured park',
+    ],
+    faqs: [
+      {
+        q: 'How many industrial sheds are planned at MIP 3 on Bavla–Rajoda Road?',
+        a: 'There are 38 Industrial Sheds (#24–#47 and #59–#72) alongside 39 Industrial Plots across the 59,508 sq.yd campus.',
+      },
+      {
+        q: 'Can heavy 40-foot containers enter the Rajoda campus easily?',
+        a: 'Yes. Internal roads measure 18.00 meters and 12.00 meters in heavy-duty RCC, giving full clearance for 40-foot containers.',
+      },
+    ],
+  },
+  {
+    path: '/industrial-park-in-rajoda',
+    breadcrumb: 'Industrial Park in Rajoda',
+    title: 'Industrial Park in Rajoda, Ahmedabad | Metro Industrial Park 3',
+    description:
+      'Metro Industrial Park 3 is a 59,508 sq.yd NA industrial park on Bavla–Rajoda Road, Ahmedabad. 77 total units (39 plots & 38 sheds) with heavy RCC roads, LED lights, compound wall, and 24/7 security.',
+    keywords:
+      'industrial park in rajoda, rajoda industrial estate, metro industrial park 3 rajoda, industrial estate bavla rajoda road ahmedabad',
+    image: '/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg',
+    ogImageAlt: 'Industrial park in Rajoda on Bavla Rajoda Road Ahmedabad',
+    heading: 'Master-Planned Industrial Park in Rajoda, Ahmedabad',
+    summary:
+      'Positioned directly on Bavla–Rajoda Road, Metro Industrial Park 3 is a 59,508 sq.yd private industrial estate featuring 39 NA Industrial Plots, 38 Industrial Sheds, 18m & 12m heavy RCC roads, LED street lights, and 24/7 gated security.',
+    focusKeyword: 'Industrial park in Rajoda',
+    locationName: 'Rajoda, Bavla Road',
+    schemaName: 'Industrial Park in Rajoda, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park-3',
+    targetProjectName: 'Metro Industrial Park 3 (Bavla–Rajoda)',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'A master-planned industrial park on Bavla–Rajoda Road saves industrialists months of infrastructure work. Instead of buying isolated raw land without roads or perimeter security, units inside MIP 3 benefit from wide RCC carriageways, uniform plot numbering (#1 to #77), and unified gate management.',
+    demandDrivers: [
+      'Integrated 77-unit industrial park spanning ~60,000 sq.yd on Bavla–Rajoda Road',
+      'Separate clearly mapped zones for 39 NA Industrial Plots and 38 Industrial Sheds',
+      'Full boundary compound wall, internal street lighting, and heavy RCC road network',
+      'Minutes from NH 47 connecting directly toward Changodar, Sarkhej, and Rajkot',
+    ],
+    bestFor: [
+      'Businesses wanting a self-contained gated industrial ecosystem in Rajoda–Bavla',
+      'Ancillary suppliers serving automotive, agro-processing, and packaging firms',
+      'Buyers comparing private NA parks against crowded GIDC estates',
+    ],
+    faqs: [
+      {
+        q: 'Where exactly is Metro Industrial Park 3 located relative to Rajoda?',
+        a: 'It sits directly on Bavla–Rajoda Road near NH 47 in Ahmedabad district (Bavla zone, PIN 382220).',
+      },
+      {
+        q: 'What security and road amenities are included inside the park?',
+        a: 'The campus includes 18m & 12m heavy RCC roads, LED streetlights, a full boundary compound wall, and a 24/7 manned security gate.',
+      },
+    ],
+  },
+
+  // ─── MORAIYA: Industrial Plots (MIP 2) & Industrial Park (MIP 1) ──────────
+  {
+    path: '/industrial-plots-in-moraiya',
+    breadcrumb: 'Industrial Plots in Moraiya',
+    title: 'Industrial Plots in Moraiya, Changodar | 23 Clear-Title NA Plots — MIP 2',
+    description:
+      'Buy clear-title NA industrial plots (312–1,931 sq.yd) in Moraiya, Changodar, Ahmedabad opposite MIP 1. 23 plots at Metro Industrial Park 2 with Leveling / Puran completed, heavy RCC roads, street lights, compound wall, and 24/7 security.',
+    keywords:
+      'industrial plots in moraiya, industrial land moraiya ahmedabad, plots in moraiya changodar, NA industrial plot moraiya, metro industrial park 2',
+    image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    ogImageAlt: 'Industrial plots in Moraiya Changodar at Metro Industrial Park 2',
+    heading: 'Clear-Title Industrial Plots in Moraiya, Changodar',
+    summary:
+      'Located directly opposite Metro Industrial Park 1 in Moraiya near NH 47, Metro Industrial Park 2 offers 23 clear-title NA Industrial Plots from 312 to 1,931 sq.yd with Leveling / Puran completed, heavy RCC roads, street lights, compound wall, and 24/7 gated security.',
+    focusKeyword: 'Industrial plots in Moraiya',
+    locationName: 'Moraiya, Changodar',
+    schemaName: 'Industrial Plots in Moraiya, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-estate',
+    targetProjectName: 'Metro Industrial Park 2 (MIP 2)',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Freehold NA plotted land right in established Moraiya is increasingly scarce. Metro Industrial Park 2 sits on a leveled 17,545 sq.yard campus opposite MIP 1, giving owners contiguous Blocks A, B, and C where adjoining plots can be combined for larger factories or distribution yards.',
+    demandDrivers: [
+      'Leveling / Puran completed across the 17,545 sq.yard Moraiya campus',
+      '23 Non-Agricultural (NA) plots from 312 to 1,931 sq.yd with clean registration titles',
+      'Wide internal RCC roads, LED street lighting, compound wall, and 24/7 gated security',
+      'Prime Moraiya address just off Sarkhej–Bavla Highway (NH 47)',
+    ],
+    bestFor: [
+      'Factory owners who prefer designing their own shed layout inside Moraiya',
+      'Engineering, pharma, and logistics firms expanding right opposite MIP 1',
+      'Investors holding scarce clear-title industrial land in Moraiya–Changodar',
+    ],
+    faqs: [
+      {
+        q: 'How many industrial plots are available at Metro Industrial Park 2 in Moraiya?',
+        a: 'MIP 2 comprises 23 clear-title NA Industrial Plots ranging from 312 sq.yd to 1,931 sq.yd across Blocks A, B, and C, directly opposite MIP 1 in Moraiya.',
+      },
+      {
+        q: 'Is ground leveling and Puran finished at Metro Industrial Park 2?',
+        a: 'Yes. Ground leveling / Puran work on the 17,545 sq.yd campus is completed alongside heavy RCC internal roads, compound wall, street lighting, and gated security.',
+      },
+    ],
+  },
+  {
+    path: '/industrial-park-in-moraiya',
+    breadcrumb: 'Industrial Park in Moraiya',
+    title: 'Industrial Park in Moraiya, Ahmedabad | 63 Units & 60 ft Roads — MIP 1',
+    description:
+      'Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad spans 54,000 sq.yd near NH 47 with 63 PEB & RCC units, 60 ft RCC roads, 24/7 CCTV security, 24/7 water, underground drainage, and on-site weighbridge.',
+    keywords:
+      'industrial park in moraiya, industrial estate moraiya, metro industrial park moraiya, industrial park near nh 47 moraiya ahmedabad',
+    image: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    ogImageAlt: 'Metro Industrial Park 1 gated campus in Moraiya Changodar Ahmedabad',
+    heading: 'Flagship Industrial Park in Moraiya Near NH 47',
+    summary:
+      'Across a 54,000 sq.yard master-planned estate in Moraiya, Metro Industrial Park 1 houses 63 industrial units (4,000 to 50,000 sq.ft) with 60 ft heavy RCC internal roads, 24/7 CCTV security, pressurized water supply, underground drainage, and an on-site weighbridge.',
+    focusKeyword: 'Industrial park in Moraiya',
+    locationName: 'Moraiya, Changodar',
+    schemaName: 'Industrial Park in Moraiya, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Unlike fragmented sheds built on narrow village lanes, Metro Industrial Park 1 is engineered as a full-scale industrial estate. Every operational pain point — container turning radius on 60 ft RCC roads, stormwater drainage, continuous water, security monitoring, and truck weighing — is handled inside the park perimeter.',
+    demandDrivers: [
+      '54,000 sq.yard gated industrial campus directly off NH 47 in Moraiya',
+      'Extra-wide 60-foot heavy RCC internal roads built for 40-foot containers',
+      'Complete utilities: 24/7 CCTV surveillance, continuous water supply, underground drainage & weighbridge',
+      'Units ranging from 4,000 to 50,000 sq.ft for both sale and long-term corporate lease',
+    ],
+    bestFor: [
+      'Enterprise manufacturing plants needing reliable daily truck turnaround & utilities',
+      'National FMCG, pharma, and 3PL companies establishing hubs in Moraiya',
+      'Industrial investors looking for institutional-grade leased sheds on NH 47',
+    ],
+    faqs: [
+      {
+        q: 'What infrastructure distinguishes Metro Industrial Park 1 in Moraiya?',
+        a: 'MIP 1 offers 60 ft heavy RCC internal roads, 24/7 HD CCTV gated security, dedicated 24/7 water supply, underground drainage, and a dedicated weighbridge on campus.',
+      },
+      {
+        q: 'What unit sizes are inside the Moraiya industrial park?',
+        a: 'The campus holds 63 industrial units spanning 4,000 sq.ft to 50,000 sq.ft for outright purchase or long-term lease.',
+      },
+    ],
+  },
+
+  // ─── CHANGODAR: Industrial Plots (MIP 2) & Industrial Park (MIP 1) ────────
+  {
+    path: '/industrial-plots-in-changodar',
+    breadcrumb: 'Industrial Plots in Changodar',
+    title: 'Industrial Plots in Changodar Ahmedabad | Puran Done NA Plots — MIP 2',
+    description:
+      'NA Industrial Plots (312–1,931 sq.yd) in the Moraiya–Changodar corridor at Metro Industrial Park 2. Leveling / Puran done, wide RCC roads, street lights, perimeter wall, and 24/7 gated security near NH 47.',
+    keywords:
+      'industrial plots in changodar, plots in changodar ahmedabad, industrial land changodar moraiya, NA plot changodar gidc corridor, metro industrial park 2',
+    image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    ogImageAlt: 'Aerial view of NA industrial plots in Changodar at MIP 2',
+    heading: 'NA Leveled Industrial Plots in the Changodar Belt',
+    summary:
+      'Adjacent to Changodar in Moraiya opposite MIP 1, Metro Industrial Park 2 provides 23 leveled Non-Agricultural (NA) plots from 312 to 1,931 sq.yd with Puran work finished, wide heavy RCC internal roads, and compound wall security.',
+    focusKeyword: 'Industrial plots in Changodar',
+    locationName: 'Changodar, Ahmedabad',
+    schemaName: 'Industrial Plots in Changodar, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-estate',
+    targetProjectName: 'Metro Industrial Park 2 (MIP 2)',
+    showInPrimaryNavigation: false,
+    localPitch:
+      'Businesses operating in Changodar GIDC frequently hit expansion limits with zero room for adjacent yards. Metro Industrial Park 2 delivers leveled freehold plots where single or combined units (across Blocks A, B, and C) accommodate customized plant footprints close to Changodar Circle and Sanand.',
+    demandDrivers: [
+      'Immediate proximity to Changodar industrial hub and Sarkhej–Bavla Highway (NH 47)',
+      'Ground Leveling / Puran completed on site with wide RCC road access',
+      '23 demarcated NA plots (312 to 1,931 sq.yd) eligible for contiguous merging',
+      'Full boundary compound wall, internal street lights, and 24/7 manned security',
+    ],
+    bestFor: [
+      'Growing factories outgrowing rented galas inside busy Changodar lanes',
+      'Logistics yards, equipment depots, and specialized fabrication units',
+      'Investors holding freehold industrial land in west Ahmedabad’s core belt',
+    ],
+    faqs: [
+      {
+        q: 'Can adjacent plots in MIP 2 Changodar–Moraiya be combined?',
+        a: 'Yes. Multiple adjacent NA plots across Blocks A, B, or C (312–1,931 sq.yd each) can be merged into larger consolidated footprints.',
+      },
+      {
+        q: 'What civil infrastructure is completed at MIP 2?',
+        a: 'Ground Leveling / Puran, heavy RCC internal roads, street lighting, boundary compound wall, and gated security cabin infrastructure are planned and executed on site.',
+      },
+    ],
+  },
+  {
+    path: '/industrial-park-in-changodar',
+    breadcrumb: 'Industrial Park in Changodar',
+    title: 'Industrial Park in Changodar | Integrated Gated Estate Near NH 47',
+    description:
+      'Discover Metro Industrial Park along the Changodar–Moraiya NH 47 belt in Ahmedabad. 60 ft heavy RCC roads, high clear-span PEB sheds, 24/7 CCTV security, weighbridge, and rapid highway connectivity.',
+    keywords:
+      'industrial park in changodar, private industrial park changodar, gated industrial estate changodar ahmedabad, industrial campus changodar nh 47',
+    image: '/images/metro-industrial-park-entrance-dawn.jpg',
+    ogImageAlt: 'Metro Industrial Park entrance campus serving Changodar Ahmedabad',
+    heading: 'Gated Industrial Park Serving Changodar on NH 47',
+    summary:
+      'Positioned along the Changodar–Moraiya freight corridor off NH 47, Metro Industrial Park offers 63 ready-to-fit industrial units backed by 60 ft heavy RCC roads, 24/7 CCTV surveillance, pressurized water, underground drainage, and an in-campus weighbridge.',
+    focusKeyword: 'Industrial park in Changodar',
+    locationName: 'Changodar Corridor, Ahmedabad',
+    schemaName: 'Industrial Park in Changodar, Ahmedabad',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    showInPrimaryNavigation: false,
+    localPitch:
+      'Changodar is western Ahmedabad’s busiest manufacturing corridor, yet older estates struggle with congested 20–30 ft streets and waterlogging. Metro Industrial Park solves those structural bottlenecks with wide 60 ft heavy RCC carriageways, clean underground storm drainage, and dedicated weighbridge facilities.',
+    demandDrivers: [
+      '60-foot heavy RCC internal roads built for smooth dual-lane container movement',
+      'Minutes from Changodar Circle, Sanand automotive zone, and SG Highway',
+      'Round-the-clock CCTV security gate, pressurized water lines & dedicated weighbridge',
+      'Flexible units from 4,000 to 50,000 sq.ft available with 90-day possession',
+    ],
+    bestFor: [
+      'Regional distributors requiring reliable 24/7 multi-axle dock turnaround',
+      'Pharmaceutical, engineering, and FMCG companies seeking clean corporate campuses',
+      'Long-term corporate tenants moving out of cramped interior estates',
+    ],
+    faqs: [
+      {
+        q: 'How close is Metro Industrial Park to Changodar GIDC?',
+        a: 'It lies directly on the Changodar–Moraiya NH 47 stretch, minutes from Changodar Circle and within quick reach of Sanand and Sarkhej.',
+      },
+      {
+        q: 'Are there amenities for heavy freight vehicles inside the park?',
+        a: 'Yes — 60 ft heavy RCC internal roads, generous turning geometry, and an on-site weighbridge support heavy trailer operations.',
+      },
+    ],
+  },
+
+  // ─── AHMEDABAD: Dedicated Plots Page & Industrial Park Hub ────────────────
+  {
+    path: '/industrial-plots-in-ahmedabad',
+    breadcrumb: 'Industrial Plots in Ahmedabad',
+    title: 'Industrial Plots in Ahmedabad | NH 47 Corridor Estates (300–2,876 Sq.Yd)',
+    description:
+      'Clear-title NA industrial plots in Ahmedabad across Moraiya–Changodar (312–1,931 sq.yd) and Bavla–Rajoda (300–2,876 sq.yd). Puran completed on plots, heavy RCC roads, street lights, and 24/7 gated security.',
+    keywords:
+      'industrial plots in ahmedabad, buy industrial plot ahmedabad, NA industrial plots west ahmedabad, industrial land nh 47 ahmedabad, factory plot ahmedabad',
+    image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    ogImageAlt: 'Clear-title NA industrial plots in Ahmedabad near NH 47',
+    heading: 'NA Industrial Plots in Ahmedabad Along the NH 47 Belt',
+    summary:
+      'Choose clear-title Non-Agricultural (NA) Industrial Plots across Metro Developers’ west Ahmedabad estates — MIP 2 in Moraiya–Changodar (23 plots) and MIP 3 on Bavla–Rajoda Road (39 plots), complete with heavy RCC roads and Leveling / Puran.',
+    focusKeyword: 'Industrial plots in Ahmedabad',
+    locationName: 'Ahmedabad West (NH 47)',
+    schemaName: 'Industrial Plots in Ahmedabad',
+    targetProjectUrl: '/metro-industrial-estate',
+    targetProjectName: 'Metro Industrial Park 2 (MIP 2)',
+    showInPrimaryNavigation: false,
+    localPitch:
+      'Demand for clear-title industrial plotted land in Ahmedabad has surged alongside auto, pharma, and logistics expansion along NH 47. Whether your business needs 312 sq.yd in Moraiya–Changodar opposite MIP 1 or up to 2,876+ sq.yd on Bavla–Rajoda Road, organized NA parks eliminate title risk and civil bottlenecks.',
+    demandDrivers: [
+      'Immediate Non-Agricultural (NA) Industrial approvals with clean transferable titles',
+      'Choice of established Moraiya–Changodar (MIP 2) or high-growth Bavla–Rajoda (MIP 3)',
+      'Heavy-duty RCC internal roads, LED street lights, compound wall & 24/7 security',
+      'Ground Leveling / Puran specifically provided for Industrial Plots across both sites',
+    ],
+    bestFor: [
+      'Manufacturers planning custom greenfield factories near Ahmedabad GIDC belts',
+      'Cold-storage, warehousing, and fleet operators requiring open yard + build area',
+      'Investors allocating into west Ahmedabad industrial real estate',
+    ],
+    faqs: [
+      {
+        q: 'What sizes of industrial plots are available in Ahmedabad with Metro Developers?',
+        a: 'MIP 2 (Moraiya, Changodar) offers 23 plots from 312 to 1,931 sq.yd, while MIP 3 (Bavla–Rajoda Road) offers 39 plots from 300 to 2,876 sq.yd — with multi-plot merging allowed.',
+      },
+      {
+        q: 'Is soil leveling / Puran handled by the developer?',
+        a: 'Yes, Leveling / Puran is completed on MIP 2 plots and provided for the 39 Industrial Plots (#1–23, #48–58, #73–77) at MIP 3.',
+      },
+    ],
+  },
+  {
+    path: '/industrial-park-in-ahmedabad',
+    breadcrumb: 'Industrial Park in Ahmedabad',
+    title: 'Industrial Park in Ahmedabad | Planned Parks on NH 47 — Metro Developers',
+    description:
+      'Explore Metro Developers’ gated industrial parks in Ahmedabad across Moraiya–Changodar (MIP 1 & MIP 2) and Bavla–Rajoda Road (MIP 3). Heavy RCC roads, PEB sheds, NA plots, weighbridge, and 24/7 security.',
+    keywords:
+      'industrial park in ahmedabad, best industrial park ahmedabad, private industrial estate ahmedabad, industrial hub nh 47 ahmedabad, metro industrial park ahmedabad',
+    image: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    ogImageAlt: 'Metro Developers planned industrial park in Ahmedabad NH 47 corridor',
+    heading: 'Master-Planned Industrial Parks in Ahmedabad Along NH 47',
+    summary:
+      'Metro Developers delivers integrated industrial parks across Ahmedabad’s primary manufacturing belt — combining 60 ft / 18m heavy RCC internal roads, clear-title PEB sheds, leveled NA plots, and gated 24/7 campus management.',
+    focusKeyword: 'Industrial park in Ahmedabad',
+    locationName: 'Ahmedabad (Moraiya · Changodar · Bavla)',
+    schemaName: 'Industrial Park in Ahmedabad — Metro Developers',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    showInPrimaryNavigation: true,
+    localPitch:
+      'Operating inside a master-planned private industrial park in Ahmedabad protects uptime, streamlines logistics compliance, and preserves long-term asset value. From ready 4,000–50,000 sq.ft PEB sheds at MIP 1 to clear-title NA plotting & shed estates at MIP 2 and MIP 3, every campus is built directly on the NH 47 growth corridor.',
+    demandDrivers: [
+      'Three contiguous NH 47 corridor hubs across Moraiya–Changodar and Bavla–Rajoda',
+      'Wide 60 ft / 18m internal heavy RCC roads engineered for multi-axle freight trucks',
+      'Clear Non-Agricultural (NA) titles with rapid registration and project finance access',
+      'Organized estate utilities: 24/7 security, compound walls, street lights & weighbridge (MIP 1)',
+    ],
+    bestFor: [
+      'Corporate logistics hubs and multi-city manufacturers expanding in Gujarat',
+      'SMEs upgrading from narrow unorganized zones into modern gated estates',
+      'Institutional & HNI investors targeting steady lease income plus land appreciation',
+    ],
+    faqs: [
+      {
+        q: 'Which industrial parks does Metro Developers operate around Ahmedabad?',
+        a: 'Metro Developers operates Industrial Park 1 (63 sheds, Moraiya), Industrial Park 2 (23 NA plots, Opp. MIP 1 Moraiya), Industrial Park 3 (39 plots & 38 sheds, Bavla–Rajoda Road), Metro Values Logistics Hub (NH 64 Kheda), and Metro Arcade (Moraiya).',
+      },
+      {
+        q: 'Are internal roads suitable for 40-foot shipping containers?',
+        a: 'Yes. MIP 1 provides 60 ft heavy RCC roads and MIP 3 provides 18m (~60 ft) & 12m heavy RCC roads across the campus.',
       },
     ],
   },
@@ -1272,7 +1761,7 @@ export const GUIDE_PAGES = [
       {
         title: 'Return stack: yield plus appreciation',
         body: [
-          'In industrial micro-markets with sustained demand, investors can target rental yield in the 6-8% range and combine it with long-term appreciation as infrastructure and tenant demand deepen.',
+          'In industrial locations with sustained demand, investors can target rental yield in the 6-8% range and combine it with long-term appreciation as infrastructure and tenant demand deepen.',
           'This blended approach is one reason industrial assets often outperform passive alternatives in inflationary cycles.',
         ],
         points: [
@@ -1289,7 +1778,7 @@ export const GUIDE_PAGES = [
         points: [
           'Prefer assets with established connectivity and truck movement efficiency',
           'Track lease tenor and escalation quality, not just initial rent',
-          'Favor micro-markets with durable manufacturing and logistics demand',
+          'Favor established industrial belts with durable manufacturing and logistics demand',
         ],
       },
     ],
@@ -1367,7 +1856,7 @@ export const GUIDE_PAGES = [
       {
         title: 'Choose the right location in Gujarat — Ahmedabad leads',
         body: [
-          'Gujarat\'s industrial belt stretches across Surat, Rajkot, Vadodara, and Ahmedabad — but Ahmedabad consistently attracts the highest industrial demand due to its international airport, national highway connectivity, and deep GIDC ecosystem. Within Ahmedabad, the Moraiya–Changodar corridor along NH 947 (Sarkhej–Bavla Highway) is the city\'s most active micro-market for industrial sheds.',
+          'Gujarat\'s industrial belt stretches across Surat, Rajkot, Vadodara, and Ahmedabad — but Ahmedabad consistently attracts the highest industrial demand due to its international airport, national highway connectivity, and deep GIDC ecosystem. Within Ahmedabad, the Moraiya–Changodar corridor along NH 947 (Sarkhej–Bavla Highway) is the city\'s most active industrial hub for sheds and warehouses.',
           'NH 947 connects western Ahmedabad directly toward Rajkot and Bavla, creating a logistics spine that reduces fleet operating costs and improves turnaround time. Sheds within 3–5 km of this highway consistently show stronger occupancy rates, faster lease absorption, and higher capital appreciation than interior zones.',
         ],
         points: [
@@ -1375,7 +1864,7 @@ export const GUIDE_PAGES = [
           'Distance to GIDC clusters, labour markets, and vendor hubs in Moraiya–Changodar',
           'Access to Ahmedabad international airport for time-sensitive or export-linked operations',
           'Proximity to Sanand EV and automotive manufacturing zone — growing demand driver',
-          'Avoid interior micro-markets with narrow approach roads or restricted HCV movement',
+          'Avoid interior areas with narrow approach roads or restricted HCV movement',
         ],
       },
       {
@@ -1454,6 +1943,11 @@ export const SEO_ROUTES = [
         loc: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
         title: 'Warehouses for Lease in Changodar Ahmedabad',
         caption: 'High clear-span industrial sheds and warehouses at Metro Industrial Park 1.',
+      },
+      {
+        loc: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+        title: 'Metro Industrial Park 2 — NA Industrial Plots Moraiya, Changodar',
+        caption: 'Aerial campus view of 23 clear-title NA industrial plots opposite MIP 1 in Moraiya.',
       },
       {
         loc: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',

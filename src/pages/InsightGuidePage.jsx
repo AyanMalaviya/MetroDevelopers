@@ -133,7 +133,7 @@ const InsightGuidePage = () => {
                 </span>
               </h2>
               <p className={`mt-2 text-sm leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-                Validate numbers using the ROI calculator and then shortlist units based on your ideal micro-market.
+                Validate numbers using the ROI calculator and then shortlist units in your preferred industrial location.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
@@ -153,7 +153,7 @@ const InsightGuidePage = () => {
                   }`}
                 >
                   <Factory size={15} />
-                  Explore Inventory
+                  View Projects
                 </Link>
               </div>
             </article>

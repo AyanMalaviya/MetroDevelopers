@@ -13,6 +13,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 import SEO from '../components/SEO/SEO.jsx';
 import InvestmentComparisonTable from '../components/Projects/InvestmentComparisonTable.jsx';
 import { useProjectsAvailability } from '../utils/projectAvailability.js';
+import { toFastImage } from '../utils/fastImages.js';
 import {
   createArticleSchema,
   createBreadcrumbSchema,
@@ -891,7 +892,7 @@ export default function WhyChooseUsPage() {
                   <div key={dir.name} className={`p-5 border-r border-b ${t.border} ${t.bgSurface} flex items-center gap-4`}>
                     <div className={`w-12 h-12 border ${t.border} ${t.bgPage} overflow-hidden flex items-center justify-center shrink-0`}>
                       {dir.image ? (
-                        <img src={dir.image} alt={dir.name} width={48} height={48} loading="lazy" className="w-full h-full object-cover" />
+                        <img src={toFastImage(dir.image)} alt={dir.name} width={48} height={48} loading="lazy" className="w-full h-full object-contain" />
                       ) : (
                         <User size={20} className={t.textMuted} aria-hidden="true" />
                       )}

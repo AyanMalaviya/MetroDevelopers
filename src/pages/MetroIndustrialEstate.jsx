@@ -1,18 +1,31 @@
 // src/pages/MetroIndustrialEstate.jsx
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import { ShareActionButton } from '../components/UI/GalleryShareButton';
-import { buildProjectShareUrl } from '../utils/shareLink';
+import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
+import { buildProjectShareUrl, buildGalleryShareUrl } from '../utils/shareLink';
+import { toFastImage } from '../utils/fastImages';
 import { ParkPlotSchematic } from '../components/Projects/ProjectVisualGraphics';
 import {
+  ChevronLeft, ChevronRight, Maximize2,
   MapPin, Phone, ShieldCheck, ArrowRight, ArrowUpRight,
   Building2, Layers, ExternalLink, Lightbulb,
 } from 'lucide-react';
 import { FaRoad, FaWhatsapp } from 'react-icons/fa';
+import Lightbox from 'yet-another-react-lightbox';
+import Zoom from 'yet-another-react-lightbox/plugins/zoom';
+import Captions from 'yet-another-react-lightbox/plugins/captions';
+import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen';
+import Counter from 'yet-another-react-lightbox/plugins/counter';
+import Download from 'yet-another-react-lightbox/plugins/download';
+import Slideshow from 'yet-another-react-lightbox/plugins/slideshow';
+import 'yet-another-react-lightbox/styles.css';
+import 'yet-another-react-lightbox/plugins/captions.css';
+import 'yet-another-react-lightbox/plugins/counter.css';
 
 import SEO from '../components/SEO/SEO';
+import { PARK2_GALLERY_SLIDES } from '../data/projectGalleries';
 import {
   metroEstateSchema,
   metroEstateListingSchema,
@@ -86,13 +99,86 @@ const MetroIndustrialEstate = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const t = getTokens(isDark);
-  const [searchParams] = useSearchParams();
+  const { slideNum } = useParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const slides = PARK2_GALLERY_SLIDES;
+  const views3D = useMemo(
+    () => slides.map((s, idx) => ({ ...s, slideIndex: idx })).filter((s) => s.category === '3d'),
+    [slides],
+  );
+
+  const isGalleryRoute = /\/gallery(\/\d+)?\/?$/.test(pathname);
+  const parsedRouteSlide = slideNum ? Number.parseInt(slideNum, 10) - 1 : 0;
+  const galleryParam = searchParams.get('gallery');
+  const slideParam = searchParams.get('slide');
+  const legacySlideIdx = Number.parseInt(slideParam || '0', 10);
+
+  const galleryOpen = isGalleryRoute || galleryParam === '1' || galleryParam === 'true';
+  const resolvedGalleryIdx = isGalleryRoute
+    ? (Number.isFinite(parsedRouteSlide) && parsedRouteSlide >= 0 && parsedRouteSlide < slides.length ? parsedRouteSlide : 0)
+    : (Number.isFinite(legacySlideIdx) && legacySlideIdx >= 0 && legacySlideIdx < slides.length ? legacySlideIdx : 0);
+  const galleryIndex = galleryOpen ? resolvedGalleryIdx : 0;
+
+  const [currentSlide, setCurrentSlide] = useState(() => (galleryOpen ? resolvedGalleryIdx : 0));
+  const [isAutoPlaying, setIsAutoPlaying] = useState(() => !galleryOpen);
 
   const [activeTab, setActiveTab] = useState(() => {
-    const s = searchParams.get('slide');
     const d = searchParams.get('drawing');
-    return s === '1' || d === 'siteMap' ? 'siteMap' : 'areaTables';
+    return d === 'siteMap' ? 'siteMap' : 'areaTables';
   });
+
+  const openGallery = useCallback((index = 0) => {
+    const safeIdx = Number.isFinite(index) && index >= 0 && index < slides.length ? index : 0;
+    setCurrentSlide(safeIdx);
+    setIsAutoPlaying(false);
+    navigate(`/metro-industrial-estate/gallery/${safeIdx + 1}`, { replace: true });
+  }, [navigate, slides.length]);
+
+  const updateGallerySlide = useCallback((index) => {
+    if (!galleryOpen) return;
+    setCurrentSlide(index);
+    navigate(`/metro-industrial-estate/gallery/${index + 1}`, { replace: true });
+  }, [galleryOpen, navigate]);
+
+  const closeGallery = useCallback(() => {
+    if (isGalleryRoute) {
+      navigate('/metro-industrial-estate', { replace: true });
+      return;
+    }
+    const next = new URLSearchParams(searchParams);
+    next.delete('gallery');
+    next.delete('slide');
+    setSearchParams(next, { replace: true });
+  }, [isGalleryRoute, navigate, searchParams, setSearchParams]);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((p) => (p + 1) % slides.length);
+    setIsAutoPlaying(false);
+  }, [slides.length]);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((p) => (p - 1 + slides.length) % slides.length);
+    setIsAutoPlaying(false);
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (!isAutoPlaying || galleryOpen) return;
+    const id = setInterval(() => setCurrentSlide((p) => (p + 1) % slides.length), 5500);
+    return () => clearInterval(id);
+  }, [isAutoPlaying, galleryOpen, slides.length]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (galleryOpen) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [galleryOpen, nextSlide, prevSlide]);
 
   const mapsUrl = 'https://maps.app.goo.gl/oBMDfb38sNuo4pjD9';
 
@@ -162,42 +248,68 @@ const MetroIndustrialEstate = () => {
     { label: 'Status',         value: 'Bookings Open' },
   ];
 
+  const activeGallerySlide = slides[galleryIndex];
+  const seoTitle = galleryOpen && activeGallerySlide
+    ? `${activeGallerySlide.title} | Metro Industrial Park 2`
+    : 'Industrial Plots for Sale in Changodar, Ahmedabad | Metro Industrial Park 2';
+  const seoDescription = galleryOpen && activeGallerySlide
+    ? activeGallerySlide.description
+    : 'Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security.';
+  const seoOgUrl = isGalleryRoute ? pathname : '/metro-industrial-estate';
+  const seoOgImage = galleryOpen && activeGallerySlide
+    ? activeGallerySlide.src
+    : '/images/metro-industrial-park-2-moraiya-aerial.jpg';
+  const seoOgImageAlt = galleryOpen && activeGallerySlide
+    ? activeGallerySlide.alt
+    : 'Metro Industrial Park 2 aerial 3D campus view of 23 clear-title NA industrial plots in Moraiya, Changodar, Ahmedabad';
+
   return (
     <>
       <SEO
-        title="Industrial Plots for Sale in Changodar, Ahmedabad | Metro Industrial Park 2"
-        description="Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad. Wide Heavy RCC roads, Street lights, Puran (Soil filling), Compound wall, and 24/7 Gated security."
+        title={seoTitle}
+        description={seoDescription}
         canonical="/metro-industrial-estate"
+        ogUrl={seoOgUrl}
         keywords="industrial plots in changodar, industrial land for sale changodar, industrial plots in moraiya, industrial plots ahmedabad, NA industrial plots changodar, metro industrial park 2, MIP 2, industrial land changodar ahmedabad, industrial plots near nh 47"
-        ogImage="/images/metro-industrial-park-2-industrial-plots-aerial.jpg"
-        ogImageAlt="Metro Industrial Park 2 industrial plots aerial concept visual (AI-generated image) in Moraiya, Changodar, Ahmedabad"
+        ogImage={seoOgImage}
+        ogImageAlt={seoOgImageAlt}
         schema={[metroEstateSchema, metroEstateListingSchema, metroEstateIndividualUnitsSchema, park2GallerySchema, metroEstateFaqSchema]}
       />
 
       <div
         className={`min-h-screen ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}
       >
-        {/* ════════ ARCHITECTURAL PROJECT IMAGE HERO ════════ */}
+        {/* ════════ ARCHITECTURAL PROJECT IMAGE HERO & SLIDESHOW ════════ */}
         <section style={{ paddingTop: 'var(--navbar-height, 67px)' }}>
-          <div className="relative overflow-hidden h-[44svh] sm:h-[56svh] lg:h-[66svh] bg-black">
-            <img
-              src="/images/metro-industrial-park-2-industrial-plots-aerial.jpg"
-              alt="Metro Industrial Park 2 clear-title NA industrial plots aerial concept visual (AI-generated image) in Moraiya, Changodar"
-              width={1200}
-              height={896}
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className={`absolute inset-0 ${
-                isDark
-                  ? 'bg-gradient-to-t from-black/80 via-black/15 to-black/35'
-                  : 'bg-gradient-to-t from-black/55 via-black/10 to-black/25'
-              }`}
-              aria-hidden="true"
-            />
+          <div data-hero-gallery className="relative overflow-hidden h-[46svh] sm:h-[58svh] lg:h-[68svh] bg-black">
+            {slides.map((slide, i) => (
+              <div
+                key={slide.src}
+                aria-hidden={i !== currentSlide}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                  i === currentSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={1344}
+                  height={756}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding={i === 0 ? 'sync' : 'async'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div
+                  className={`absolute inset-0 ${
+                    isDark
+                      ? 'bg-gradient-to-t from-black/80 via-black/15 to-black/35'
+                      : 'bg-gradient-to-t from-black/55 via-black/10 to-black/25'
+                  }`}
+                  aria-hidden="true"
+                />
+              </div>
+            ))}
 
             {/* Top Coordinate & Status Bar */}
             <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15">
@@ -208,21 +320,76 @@ const MetroIndustrialEstate = () => {
                   <span className="text-white/50">/</span>
                   <span>23 Industrial Plots</span>
                 </span>
-                <span className="inline-flex items-center gap-2 text-white/85">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  <span>100% Clear NA Industrial</span>
+                <span className="inline-flex items-center gap-3 text-white/85">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                    <span>100% Clear NA Industrial</span>
+                  </span>
+                  <span className="tabular-nums text-white/75">
+                    {String(currentSlide + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                  </span>
                 </span>
               </div>
             </div>
 
-            {/* AI-Generated Visual Notice */}
-            <div className="absolute bottom-3 right-4 z-10 pointer-events-none">
-              <span
-                data-ai-badge
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em]"
-              >
-                AI-Generated Image · Illustrative Concept
-              </span>
+            {/* Prev / Next Arrows */}
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous image"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next image"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+            >
+              <ChevronRight size={18} />
+            </button>
+
+            {/* Bottom Controls Bar */}
+            <div className="absolute bottom-4 inset-x-0 z-10">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+                <div className="inline-flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openGallery(currentSlide)}
+                    className="py-2 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
+                    aria-label="Open photo gallery"
+                  >
+                    <Maximize2 size={13} aria-hidden="true" />
+                    <span>Gallery</span>
+                  </button>
+                  <ShareActionButton
+                    label="Share Gallery"
+                    ariaLabel="Share direct MIP 2 photo gallery link"
+                    iconSize={13}
+                    getSharePayload={() => ({
+                      title: `${slides[currentSlide]?.title || 'MIP 2'} — Photo Gallery`,
+                      text: slides[currentSlide]?.description || 'Metro Industrial Park 2 — 3D Campus & Plot Gallery',
+                      url: buildGalleryShareUrl('/metro-industrial-estate', currentSlide),
+                    })}
+                    className="py-2 px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  />
+                </div>
+
+                <div className="hidden sm:flex items-center gap-1.5">
+                  {slides.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => { setCurrentSlide(i); setIsAutoPlaying(false); }}
+                      aria-label={`Go to image ${i + 1}`}
+                      className={`h-[3px] transition-all duration-300 ${
+                        i === currentSlide ? 'bg-brand-red w-8' : 'bg-white/45 hover:bg-white/80 w-3.5'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
@@ -374,10 +541,75 @@ const MetroIndustrialEstate = () => {
                   </div>
                 </div>
 
-                {/* 03. Layout & Area Details */}
+                {/* 03. 3D Campus Perspectives */}
                 <div>
                   <SectionHeader
                     index="03"
+                    kicker="Visual Gallery"
+                    title={
+                      <>
+                        3D Campus{' '}
+                        <span className="font-serif-editorial italic text-brand-red inline-block">
+                          Views
+                        </span>
+                      </>
+                    }
+                    isDark={isDark}
+                  />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {views3D.map((view, idx) => (
+                      <div
+                        key={view.src}
+                        className={`group border ${t.border} ${t.bgSurface} overflow-hidden flex flex-col`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => openGallery(view.slideIndex)}
+                          className="relative aspect-video w-full bg-black overflow-hidden cursor-zoom-in text-left focus:outline-none"
+                          aria-label={`Open ${view.title} in fullscreen gallery`}
+                        >
+                          <img
+                            src={toFastImage(view.src)}
+                            alt={view.alt}
+                            width={1280}
+                            height={720}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-contain object-center"
+                          />
+                          <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9.5px] uppercase tracking-[0.12em]">
+                            0{idx + 1} / 0{views3D.length}
+                          </span>
+                          <span className="absolute bottom-2 right-2 w-7 h-7 bg-black/75 border border-white/20 text-white flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red transition-colors">
+                            <Maximize2 size={12} aria-hidden="true" />
+                          </span>
+                        </button>
+                        <div className="p-3.5 flex items-center justify-between gap-2">
+                          <span className={`text-xs font-bold leading-snug ${t.textMain}`}>
+                            {view.title.replace('MIP 2 — ', '')}
+                          </span>
+                          <ShareActionButton
+                            label="Share"
+                            ariaLabel={`Share ${view.title}`}
+                            iconSize={11}
+                            getSharePayload={() => ({
+                              title: `Metro Industrial Park 2 — ${view.title}`,
+                              text: view.description,
+                              url: buildGalleryShareUrl('/metro-industrial-estate', view.slideIndex),
+                            })}
+                            className={`px-2 py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer`}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 04. Layout & Area Details */}
+                <div>
+                  <SectionHeader
+                    index="04"
                     kicker="Technical Drawings"
                     title={
                       <>
@@ -542,6 +774,37 @@ const MetroIndustrialEstate = () => {
             </div>
           </div>
         </section>
+
+        {/* ════════ GALLERY LIGHTBOX ════════ */}
+        <Lightbox
+          open={galleryOpen}
+          close={closeGallery}
+          index={galleryIndex}
+          slides={slides}
+          plugins={[Zoom, Captions, Fullscreen, Counter, Download, Slideshow]}
+          on={{ view: ({ index }) => updateGallerySlide(index) }}
+          toolbar={{
+            buttons: [
+              <GalleryShareButton
+                key="share-park2-gallery"
+                getSharePayload={() => ({
+                  title: `Metro Industrial Park 2 — ${slides[galleryIndex]?.title || 'Gallery'}`,
+                  text: slides[galleryIndex]?.description || 'Metro Industrial Park 2 Gallery',
+                  url: buildGalleryShareUrl('/metro-industrial-estate', galleryIndex),
+                })}
+              />,
+              'close',
+            ],
+          }}
+          zoom={{ maxZoomPixelRatio: 5, zoomInMultiplier: 2, doubleTapDelay: 300, doubleClickDelay: 300, scrollToZoom: true }}
+          captions={{ descriptionTextAlign: 'center', descriptionMaxLines: 2, showToggle: true }}
+          counter={{ container: { style: { top: '44px' } } }}
+          slideshow={{ autoplay: false, delay: 4000 }}
+          carousel={{ finite: false, preload: 2 }}
+          styles={{
+            container: { backgroundColor: 'rgba(0,0,0,0.97)' },
+          }}
+        />
       </div>
     </>
   );

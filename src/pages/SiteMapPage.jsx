@@ -21,6 +21,7 @@ import ParkDirectionsDropdown from '../components/Layout/ParkDirectionsDropdown'
 import { GalleryShareButton } from '../components/UI/GalleryShareButton';
 import { buildDrawingShareUrl } from '../utils/shareLink';
 import { SITE_MAP_DRAWINGS } from '../data/projectGalleries';
+import { toFastImage } from '../utils/fastImages';
 import SEO from '../components/SEO/SEO';
 import { estatePlotsSchedule, estateTotalStats } from '../data/estatePlotCoordinates';
 import { park3Plots, isPark3Shed } from '../data/park3PlotsData';
@@ -87,7 +88,7 @@ const DrawingCard = ({ src, alt, title, onOpen, isDark }) => {
       </div>
       <div className={`p-2 sm:p-3 ${t.bgSubtle}`}>
         <img
-          src={src}
+          src={toFastImage(src)}
           alt={alt}
           className={`w-full h-auto cursor-zoom-in border ${t.border}`}
           onClick={onOpen}

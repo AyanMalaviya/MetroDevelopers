@@ -12,6 +12,7 @@ import SEO from '../components/SEO/SEO';
 import { useTheme } from '../context/ThemeContext';
 import { LOCAL_MARKET_PAGES } from '../data/seoRoutes';
 import { getMediaBundleForRoute } from '../data/projectGalleries';
+import { toFastImage } from '../utils/fastImages';
 import {
   createBreadcrumbSchema,
   createLocationPageSchema,
@@ -116,9 +117,9 @@ const SITE_PROFILES = {
   '/metro-industrial-estate': {
     corridorTag: 'Opp. MIP 1, Moraiya · Near NH 47',
     statusLabel: 'Bookings Open · Moraiya Plots',
-    overviewImage: '/images/metro-industrial-park-2-industrial-plots-aerial.jpg',
-    overviewImageAiGenerated: true,
-    overviewAlt: 'Metro Industrial Park 2 clear-title NA industrial plots aerial concept visual in Moraiya, Changodar',
+    overviewImage: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
+    overviewImageAiGenerated: false,
+    overviewAlt: 'Metro Industrial Park 2 clear-title NA industrial plots aerial 3D campus view in Moraiya, Changodar',
     eyebrow: 'Metro Industrial Park 2 · Moraiya, Changodar',
     headingStart: 'Clear-Title NA Industrial Plots in',
     headingAccent: 'Moraiya, Changodar',
@@ -138,48 +139,48 @@ const SITE_PROFILES = {
         icon: Ruler,
         title: '23 Clear-Title Industrial Plots',
         desc: '312 to 1,931 sq.yd NA plots eligible for contiguous merging across Blocks A, B & C.',
-        img: '/images/metro-industrial-park-2-site-plan.jpg',
-        imgAlt: 'Metro Industrial Park 2 master CAD site plan for 23 industrial plots',
+        img: '/images/metro-industrial-park-2-3d-front-right-aerial.jpg',
+        imgAlt: 'Metro Industrial Park 2 3D aerial view of 23 clear-title industrial plots in Moraiya',
       },
       {
         code: 'INFRA 02',
         icon: FaRoad,
         title: 'Wide Heavy RCC Roads',
         desc: 'Wide heavy-duty internal RCC roads engineered for multi-axle industrial trucks.',
-        img: '/images/metro-industrial-park-2-area-table.png',
-        imgAlt: 'Metro Industrial Park 2 official plot area schedule in sq.yd and sq.mt',
+        img: '/images/metro-industrial-park-2-3d-main-entrance-highway.jpg',
+        imgAlt: 'Metro Industrial Park 2 main gate and 60 ft heavy RCC entry corridor',
       },
       {
         code: 'INFRA 03',
         icon: Layers,
         title: 'Leveling / Puran Completed',
         desc: 'Precision soil filling and mechanical ground leveling completed on site.',
-        img: null,
-        imgAlt: null,
+        img: '/images/metro-industrial-park-2-site-plan.jpg',
+        imgAlt: 'Metro Industrial Park 2 master CAD site plan for 23 industrial plots',
       },
       {
         code: 'INFRA 04',
         icon: ShieldCheck,
         title: '24/7 Gated Security',
         desc: 'Dedicated entrance security cabin with trained round-the-clock guards.',
-        img: null,
-        imgAlt: null,
+        img: '/images/metro-industrial-park-2-3d-aerial-front-angle.jpg',
+        imgAlt: 'Metro Industrial Park 2 highway entrance gate and 24/7 security archway',
       },
       {
         code: 'INFRA 05',
         icon: Lightbulb,
         title: 'Street Lights',
         desc: 'Systematic street lighting installed across internal park roads.',
-        img: null,
-        imgAlt: null,
+        img: '/images/metro-industrial-park-2-area-table.png',
+        imgAlt: 'Metro Industrial Park 2 official plot area schedule in sq.yd and sq.mt',
       },
       {
         code: 'INFRA 06',
         icon: Building2,
         title: 'Compound Wall',
         desc: 'Full perimeter boundary compound wall securing the 23-plot campus.',
-        img: null,
-        imgAlt: null,
+        img: '/images/metro-industrial-park-2-3d-campus-north-west.jpg',
+        imgAlt: 'Metro Industrial Park 2 full perimeter compound wall and west flank road view',
       },
     ],
     faqSubtitle: 'Direct answers on NA titles, plot dimensions, Leveling / Puran, and infrastructure.',
@@ -401,7 +402,7 @@ export default function LocalMarketPage() {
 
   const targetProjectUrl   = page?.targetProjectUrl || '/metro-industrial-park';
   const targetProjectName  = page?.targetProjectName || 'Metro Industrial Park';
-  const isBavlaRoute       = pathname.toLowerCase().includes('bavla') || targetProjectUrl === '/metro-industrial-park-3';
+  const isBavlaRoute       = pathname.toLowerCase().includes('bavla') || pathname.toLowerCase().includes('rajoda') || targetProjectUrl === '/metro-industrial-park-3';
   const resolvedProjectKey = isBavlaRoute
     ? '/metro-industrial-park-3'
     : SITE_PROFILES[targetProjectUrl]
@@ -547,7 +548,7 @@ export default function LocalMarketPage() {
                   <MapPin size={12} className="text-brand-red shrink-0" aria-hidden="true" />
                   <span className="text-brand-red font-semibold">{page.locationName}</span>
                   <span className={t.textMuted}>/</span>
-                  <span className={t.textMuted}>Market Brief</span>
+                  <span className={t.textMuted}>{targetProjectName}</span>
                 </div>
 
                 <h1 className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.15] mb-5 ${t.textMain}`}>
@@ -615,25 +616,31 @@ export default function LocalMarketPage() {
                     {profile.statusLabel}
                   </span>
                 </div>
-                <div className="relative flex-1 min-h-[280px] sm:min-h-[360px] bg-neutral-950 overflow-hidden">
-                  <img
-                    src={profile.overviewImage}
-                    alt={profile.overviewAlt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    onError={(e) => { e.currentTarget.style.opacity = '0'; }}
-                  />
-                  {profile.overviewImageAiGenerated && (
-                    <span
-                      data-ai-badge
-                      className="pointer-events-none absolute top-3 right-3 z-10 px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] uppercase tracking-[0.12em] select-none"
-                    >
-                      AI-Generated Image
-                    </span>
-                  )}
+                <div className="flex-1 bg-neutral-950 flex flex-col justify-between p-3 sm:p-4">
+                  <div className="relative w-full overflow-hidden">
+                    <img
+                      src={toFastImage(profile.overviewImage)}
+                      alt={profile.overviewAlt}
+                      width={1344}
+                      height={756}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain block"
+                      onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                    />
+                    {profile.overviewImageAiGenerated && (
+                      <span
+                        data-ai-badge
+                        className="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] uppercase tracking-[0.12em] select-none"
+                      >
+                        AI-Generated Image
+                      </span>
+                    )}
+                  </div>
+                  <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-400">
+                    <span className="truncate">{profile.eyebrow}</span>
+                    <span className="text-brand-red font-semibold shrink-0">{profile.ctaHighlight}</span>
+                  </div>
                 </div>
               </div>
 
@@ -688,7 +695,7 @@ export default function LocalMarketPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <SectionHeader
               index="02"
-              kicker="Regional Fundamentals"
+              kicker="Location Benefits"
               title={
                 <>
                   Why Businesses Choose{' '}
@@ -697,7 +704,7 @@ export default function LocalMarketPage() {
                   </span>
                 </>
               }
-              description="Key commercial demand catalysts and operational sectors best suited to this micro-market."
+              description="Key location advantages and the types of industrial businesses well suited to this area."
               isDark={isDark}
             />
 
@@ -707,11 +714,11 @@ export default function LocalMarketPage() {
               transition={{ duration: 0.65, ease: EASE }}
               className={`mt-10 border ${t.border} grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x ${t.divide}`}
             >
-              {/* Demand Drivers */}
+              {/* Location Advantages */}
               <article className={`p-6 sm:p-9 ${t.bgPage}`}>
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-current/10">
                   <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${t.textMain}`}>
-                    Demand Drivers in This Market
+                    Location Advantages
                   </h3>
                   <span className="font-mono text-xs text-brand-red font-semibold">01</span>
                 </div>
@@ -725,11 +732,11 @@ export default function LocalMarketPage() {
                 </ul>
               </article>
 
-              {/* Best Fit */}
+              {/* Ideal Uses */}
               <article className={`p-6 sm:p-9 ${t.bgPage}`}>
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-current/10">
                   <h3 className={`text-lg sm:text-xl font-bold tracking-tight ${t.textMain}`}>
-                    Best Fit Sectors
+                    Ideal Businesses &amp; Uses
                   </h3>
                   <span className="font-mono text-xs text-brand-red font-semibold">02</span>
                 </div>
@@ -753,7 +760,7 @@ export default function LocalMarketPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <SectionHeader
               index="03"
-              kicker="Master-Planned Infrastructure"
+              kicker="Site Infrastructure"
               title={
                 <>
                   Everything Your Business{' '}
@@ -787,15 +794,15 @@ export default function LocalMarketPage() {
                     </div>
 
                     {feat.img && (
-                      <div className={`aspect-[16/9] overflow-hidden border-b ${t.border} bg-neutral-950`}>
+                      <div className={`overflow-hidden border-b ${t.border} bg-neutral-950 flex items-center justify-center p-2`}>
                         <img
-                          src={feat.img}
+                          src={toFastImage(feat.img)}
                           alt={feat.imgAlt}
                           width={800}
                           height={450}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          className="w-full h-auto max-h-[340px] object-contain"
                           onError={(e) => { e.currentTarget.parentElement.style.display = 'none'; }}
                         />
                       </div>
@@ -832,7 +839,7 @@ export default function LocalMarketPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <SectionHeader
               index="03B"
-              kicker={mediaBundle.videos?.length ? 'Site Visuals & Walkthrough Films' : 'Site Visuals & Master Plans'}
+              kicker={mediaBundle.videos?.length ? 'Photos & Videos' : 'Photos & Site Plans'}
               title={
                 mediaBundle.videos?.length ? (
                   <>
@@ -880,12 +887,12 @@ export default function LocalMarketPage() {
                           controls
                           preload="metadata"
                           playsInline
-                          poster={vid.poster}
+                          poster={toFastImage(vid.poster)}
                           width={vid.width}
                           height={vid.height}
                           aria-label={vid.alt}
                           title={vid.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain"
                         >
                           <source src={vid.videoUrl} type="video/mp4" />
                         </video>
@@ -919,15 +926,15 @@ export default function LocalMarketPage() {
               <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l ${t.border}`}>
                 {mediaBundle.images.map((img) => (
                   <figure key={img.src} className={`border-r border-b ${t.border} ${t.bgPage} overflow-hidden`}>
-                    <div className="relative aspect-[16/10] bg-neutral-950 overflow-hidden border-b border-white/10">
+                    <div className="relative aspect-[4/3] sm:aspect-[16/10] bg-neutral-950 overflow-hidden border-b border-white/10 flex items-center justify-center">
                       <img
-                        src={img.src}
+                        src={toFastImage(img.src)}
                         alt={img.alt || img.title}
                         width={800}
                         height={500}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                        className="w-full h-full object-contain"
                       />
                       {img.isAiGenerated && (
                         <span
@@ -990,7 +997,7 @@ export default function LocalMarketPage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <SectionHeader
                 index="04"
-                kicker="Investor & Tenant Desk"
+                kicker="Common Questions"
                 title={
                   <>
                     Frequently Asked{' '}
@@ -1167,7 +1174,7 @@ export default function LocalMarketPage() {
             >
               <div className="lg:col-span-7 p-7 sm:p-12">
                 <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-red font-semibold mb-4">
-                  Direct Site Inspection
+                  Book a Site Visit
                 </div>
                 <h2 className={`text-3xl sm:text-4xl font-bold tracking-tight leading-[1.18] mb-4 ${t.textMain}`}>
                   Find your industrial space on the{' '}

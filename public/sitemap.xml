@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.metrodevelopers.co.in/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -24,6 +24,11 @@
       <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
       <image:title>Warehouses for Lease in Changodar Ahmedabad</image:title>
       <image:caption>High clear-span industrial sheds and warehouses at Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>Metro Industrial Park 2 — NA Industrial Plots Moraiya, Changodar</image:title>
+      <image:caption>Aerial campus view of 23 clear-title NA industrial plots opposite MIP 1 in Moraiya.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
@@ -48,7 +53,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-park</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -149,7 +154,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-park-3</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -205,18 +210,63 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-estate</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-industrial-plots-aerial.jpg</image:loc>
-      <image:title>MIP 2 Changodar — Industrial Plots Aerial Concept</image:title>
-      <image:caption>Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
       <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
-      <image:caption>Official CAD subdivision layout for 312 to 1,930 sq.yd plots opposite Park 1.</image:caption>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
@@ -226,7 +276,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-arcade</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -242,7 +292,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-values</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -313,7 +363,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/contact</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -323,13 +373,13 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/calculator</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/why-choose-us</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -343,7 +393,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/site-map</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -361,7 +411,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-lease-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -492,7 +542,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-moraiya</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -560,36 +610,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -623,7 +643,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-changodar</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -691,36 +711,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -754,7 +744,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/warehouses-in-changodar</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -822,36 +812,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -885,7 +845,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-near-sarkhej-bavla-highway</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -946,7 +906,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1077,7 +1037,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-rent-changodar</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1145,36 +1105,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -1208,7 +1138,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-sale-changodar</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1276,36 +1206,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -1339,7 +1239,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/godown-for-rent-changodar</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1407,36 +1307,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -1470,7 +1340,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-park-near-sanand</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1539,34 +1409,19 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
     </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
@@ -1601,7 +1456,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/investment-in-real-estate-in-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1720,14 +1575,59 @@
       <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-industrial-plots-aerial.jpg</image:loc>
-      <image:title>MIP 2 Changodar — Industrial Plots Aerial Concept</image:title>
-      <image:caption>Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
       <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
-      <image:caption>Official CAD subdivision layout for 312 to 1,930 sq.yd plots opposite Park 1.</image:caption>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
@@ -1797,7 +1697,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-plots-in-bavla</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1853,7 +1753,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-land-for-sale-bavla</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1909,7 +1809,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/warehouse-for-rent-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2040,7 +1940,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-rent-moraiya</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2108,36 +2008,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -2171,7 +2041,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/factory-shed-for-rent-changodar</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2239,36 +2109,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -2302,7 +2142,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/warehouse-for-sale-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2433,7 +2273,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-shed-for-sale-moraiya</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2501,36 +2341,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -2564,7 +2374,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/industrial-property-investment-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2683,14 +2493,59 @@
       <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-industrial-plots-aerial.jpg</image:loc>
-      <image:title>MIP 2 Changodar — Industrial Plots Aerial Concept</image:title>
-      <image:caption>Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
       <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
-      <image:caption>Official CAD subdivision layout for 312 to 1,930 sq.yd plots opposite Park 1.</image:caption>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
@@ -2760,7 +2615,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/changodar/industrial-shed-for-lease</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2828,36 +2683,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -2891,7 +2716,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/changodar/industrial-shed-for-sale</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2959,36 +2784,6 @@
       <image:title>Master Site Plan Layout — 63 Units</image:title>
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
       <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
@@ -3022,18 +2817,63 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/changodar/industrial-plots-for-sale</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>Changodar / Industrial Plots For Sale</image:title>
-      <image:caption>Industrial Plots for Sale in Changodar, Ahmedabad | Metro Industrial Park 2</image:caption>
+      <image:caption>Industrial plots for sale in Changodar at Metro Industrial Park 2</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-industrial-plots-aerial.jpg</image:loc>
-      <image:title>MIP 2 Changodar — Industrial Plots Aerial Concept</image:title>
-      <image:caption>Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
@@ -3043,7 +2883,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/bavla/industrial-plots-for-sale</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -3099,7 +2939,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/ahmedabad/warehouse-for-lease</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -3230,7 +3070,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/ahmedabad/factory-space-for-rent</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -3361,23 +3201,63 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/commercial/ahmedabad/industrial-plots-for-sale</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>Ahmedabad / Industrial Plots For Sale</image:title>
-      <image:caption>Industrial Plots for Sale in Ahmedabad (Changodar &amp; Bavla) | Metro Developers</image:caption>
+      <image:caption>Clear-title NA industrial plots for sale in Ahmedabad at Metro Industrial Park 2</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-industrial-plots-aerial.jpg</image:loc>
-      <image:title>MIP 2 Changodar — Industrial Plots Aerial Concept</image:title>
-      <image:caption>Illustrative AI-generated aerial view of 23 clear-title NA industrial plots.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
       <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
-      <image:caption>Official CAD subdivision layout for 312 to 1,930 sq.yd plots opposite Park 1.</image:caption>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
@@ -3436,8 +3316,914 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-bavla</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds in Bavla</image:title>
+      <image:caption>Industrial sheds in Bavla at Metro Industrial Park 3</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
+      <image:title>MIP 3 Campus Aerial Concept View</image:title>
+      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots &amp; 38 sheds) on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-park-in-bavla</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
+      <image:title>Industrial Park in Bavla</image:title>
+      <image:caption>Metro Industrial Park 3 gated industrial park in Bavla Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-plots-in-rajoda</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>Industrial Plots in Rajoda</image:title>
+      <image:caption>Industrial plots in Rajoda Ahmedabad on Bavla Rajoda Road at MIP 3</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
+      <image:title>MIP 3 Campus Aerial Concept View</image:title>
+      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots &amp; 38 sheds) on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-sheds-in-rajoda</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds in Rajoda</image:title>
+      <image:caption>Industrial sheds in Rajoda on Bavla Rajoda Road at MIP 3</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
+      <image:title>MIP 3 Campus Aerial Concept View</image:title>
+      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots &amp; 38 sheds) on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-park-in-rajoda</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Park in Rajoda</image:title>
+      <image:caption>Industrial park in Rajoda on Bavla Rajoda Road Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
+      <image:title>MIP 3 Campus Aerial Concept View</image:title>
+      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots &amp; 38 sheds) on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-plots-in-moraiya</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>Industrial Plots in Moraiya</image:title>
+      <image:caption>Industrial plots in Moraiya Changodar at Metro Industrial Park 2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-park-in-moraiya</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Industrial Park in Moraiya</image:title>
+      <image:caption>Metro Industrial Park 1 gated campus in Moraiya Changodar Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
+      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
+      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
+      <image:title>Metro Industrial Park Office</image:title>
+      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
+      <image:title>Metro Industrial Park — NH 47 Corridor Dawn View</image:title>
+      <image:caption>Flagship gated entrance to Metro Developers industrial parks along Moraiya–Changodar corridor.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-water-supply.jpg</image:loc>
+      <image:title>24/7 Pressurized Industrial Water Supply</image:title>
+      <image:caption>Dedicated continuous water reserve and pressurized supply lines for manufacturing units.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-weighbridge.jpg</image:loc>
+      <image:title>On-Site Heavy Freight Weighbridge</image:title>
+      <image:caption>Integrated campus weighbridge supporting inbound raw materials and outward freight dispatches.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
+      <image:title>Underground Industrial Drainage Network</image:title>
+      <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
+      <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
+      <video:description>Official campus film showcasing 60 ft heavy RCC roads, ready PEB/RCC sheds, and NH 47 access.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4</video:content_loc>
+      <video:duration>79</video:duration>
+      <video:publication_date>2026-08-22T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post2.png</video:thumbnail_loc>
+      <video:title>Phase 1 Construction Progress — Metro Industrial Park 1</video:title>
+      <video:description>On-ground structural construction progress across Metro Industrial Park 1 industrial sheds and utilities.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-08-20T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post1.png</video:thumbnail_loc>
+      <video:title>Warehouses, Sheds &amp; Plots Progress Visualization</video:title>
+      <video:description>Visual layout breakdown of plot bays, 60 ft internal corridors, and ready industrial shed rows.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-08-24T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-plots-in-changodar</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>Industrial Plots in Changodar</image:title>
+      <image:caption>Aerial view of NA industrial plots in Changodar at MIP 2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-park-in-changodar</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
+      <image:title>Industrial Park in Changodar</image:title>
+      <image:caption>Metro Industrial Park entrance campus serving Changodar Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
+      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
+      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
+      <image:title>Metro Industrial Park Office</image:title>
+      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-water-supply.jpg</image:loc>
+      <image:title>24/7 Pressurized Industrial Water Supply</image:title>
+      <image:caption>Dedicated continuous water reserve and pressurized supply lines for manufacturing units.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-weighbridge.jpg</image:loc>
+      <image:title>On-Site Heavy Freight Weighbridge</image:title>
+      <image:caption>Integrated campus weighbridge supporting inbound raw materials and outward freight dispatches.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
+      <image:title>Underground Industrial Drainage Network</image:title>
+      <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
+      <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
+      <video:description>Official campus film showcasing 60 ft heavy RCC roads, ready PEB/RCC sheds, and NH 47 access.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4</video:content_loc>
+      <video:duration>79</video:duration>
+      <video:publication_date>2026-08-22T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post2.png</video:thumbnail_loc>
+      <video:title>Phase 1 Construction Progress — Metro Industrial Park 1</video:title>
+      <video:description>On-ground structural construction progress across Metro Industrial Park 1 industrial sheds and utilities.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-08-20T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post1.png</video:thumbnail_loc>
+      <video:title>Warehouses, Sheds &amp; Plots Progress Visualization</video:title>
+      <video:description>Visual layout breakdown of plot bays, 60 ft internal corridors, and ready industrial shed rows.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-08-24T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-plots-in-ahmedabad</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>Industrial Plots in Ahmedabad</image:title>
+      <image:caption>Clear-title NA industrial plots in Ahmedabad near NH 47</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
+      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
+      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
+      <image:title>MIP 2 — Main Gate &amp; 60 ft Entry Corridor</image:title>
+      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
+      <image:title>MIP 2 — West Flank &amp; Highway Axis View</image:title>
+      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
+      <image:title>MIP 2 — Inner Wing &amp; Road Network</image:title>
+      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
+      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
+      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
+      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
+      <image:caption>Isometric architectural angle across internal intersections and security gate access.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
+      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
+      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
+      <image:title>MIP 3 Campus Aerial Concept View</image:title>
+      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots &amp; 38 sheds) on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.metrodevelopers.co.in/industrial-park-in-ahmedabad</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Industrial Park in Ahmedabad</image:title>
+      <image:caption>Metro Developers planned industrial park in Ahmedabad NH 47 corridor</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
+      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
+      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
+      <image:title>Metro Industrial Park Office</image:title>
+      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
+      <image:title>Metro Industrial Park — NH 47 Corridor Dawn View</image:title>
+      <image:caption>Flagship gated entrance to Metro Developers industrial parks along Moraiya–Changodar corridor.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-water-supply.jpg</image:loc>
+      <image:title>24/7 Pressurized Industrial Water Supply</image:title>
+      <image:caption>Dedicated continuous water reserve and pressurized supply lines for manufacturing units.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-weighbridge.jpg</image:loc>
+      <image:title>On-Site Heavy Freight Weighbridge</image:title>
+      <image:caption>Integrated campus weighbridge supporting inbound raw materials and outward freight dispatches.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
+      <image:title>Underground Industrial Drainage Network</image:title>
+      <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
+      <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
+      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
+      <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
+      <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
+      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
+      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
+      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
+      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
+      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
+      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
+      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
+      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
+      <image:title>Industrial Sheds — Corner 3-Block &amp; Plot Overview</image:title>
+      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
+      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
+      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
+      <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
+      <video:description>Official campus film showcasing 60 ft heavy RCC roads, ready PEB/RCC sheds, and NH 47 access.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4</video:content_loc>
+      <video:duration>79</video:duration>
+      <video:publication_date>2026-08-22T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post2.png</video:thumbnail_loc>
+      <video:title>Phase 1 Construction Progress — Metro Industrial Park 1</video:title>
+      <video:description>On-ground structural construction progress across Metro Industrial Park 1 industrial sheds and utilities.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-08-20T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post1.png</video:thumbnail_loc>
+      <video:title>Warehouses, Sheds &amp; Plots Progress Visualization</video:title>
+      <video:description>Visual layout breakdown of plot bays, 60 ft internal corridors, and ready industrial shed rows.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-08-24T10:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.metrodevelopers.co.in/guides/gst-input-credit-industrial-tenants-gujarat</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -3463,7 +4249,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/warehousing-yield-cagr-gujarat</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -3489,7 +4275,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/industrial-property-due-diligence-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -3515,7 +4301,7 @@
   </url>
   <url>
     <loc>https://www.metrodevelopers.co.in/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
