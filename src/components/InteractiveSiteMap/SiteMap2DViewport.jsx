@@ -6,6 +6,7 @@ import {
   X, RefreshCw, RotateCcw, Maximize2, ExternalLink,
   Plus, Minus, Search, Layers, Ruler,
 } from 'lucide-react';
+import { ShareActionButton } from '../UI/GalleryShareButton';
 
 /**
  * Shared mobile-first interactive 2D site map viewport with inline + fullscreen pan/pinch-zoom,
@@ -36,6 +37,7 @@ export default function SiteMap2DViewport({
   plotIds = [],
   onSelectPlot,
   getPlotCenter,
+  getSharePayload,
 }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -84,12 +86,12 @@ export default function SiteMap2DViewport({
   return (
     <>
       <div className="w-full flex flex-col">
-        {/* ── Single-Line Map Utility Bar (Search + Filters + Edit/Sync/Expand) ── */}
+        {/* ── Map Utility Bar (2 clean rows on Mobile <640px, single horizontal line on Tablet/Desktop) ── */}
         <div
-          className={`px-2.5 sm:px-3.5 py-2 border-b ${border} ${bgBar} flex items-center justify-between gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`}
+          className={`px-2.5 sm:px-3.5 py-2 border-b ${border} ${bgBar} flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 sm:gap-2`}
         >
           {/* Left: Quick Plot/Shed Jump + Optional Phases Toggle */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-1.5 min-w-0">
             <form onSubmit={handleSearchSubmit} className="relative">
               <Search
                 size={11}
@@ -160,8 +162,8 @@ export default function SiteMap2DViewport({
             )}
           </div>
 
-          {/* Right: Edit / Sync / Expand (single compact horizontal line) */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Right: Edit / Sync / Share / Expand */}
+          <div className="w-full sm:w-auto flex items-center justify-end gap-1.5 shrink-0">
             <a
               href={adminSheetUrl}
               target="_blank"
@@ -189,6 +191,18 @@ export default function SiteMap2DViewport({
               <RefreshCw size={11} className={loading ? 'animate-spin text-brand-red' : ''} aria-hidden="true" />
               <span className="hidden sm:inline">Sync</span>
             </button>
+
+            {getSharePayload && (
+              <ShareActionButton
+                getSharePayload={getSharePayload}
+                label="Share"
+                copiedLabel="Copied"
+                compactOnMobile
+                iconSize={11}
+                ariaLabel={`Share ${fullscreenTitle || 'site map'}`}
+                className={`h-7 px-2 border ${border} ${bgSub} ${textMain} hover:border-brand-red inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors`}
+              />
+            )}
 
             <button
               type="button"
@@ -354,6 +368,15 @@ export default function SiteMap2DViewport({
                   >
                     <RefreshCw size={12} className={loading ? 'animate-spin text-brand-red' : ''} />
                   </button>
+                  {getSharePayload && (
+                    <ShareActionButton
+                      getSharePayload={getSharePayload}
+                      iconOnly
+                      iconSize={12}
+                      ariaLabel={`Share ${fullscreenTitle || 'site map'}`}
+                      className={`h-7 w-7 border ${border} ${bgSub} ${textMain} hover:border-brand-red inline-flex items-center justify-center`}
+                    />
+                  )}
                   <button
                     type="button"
                     onClick={() => setIsFullscreen(false)}

@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { X, MapPin, Calculator, ArrowUpRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { ShareActionButton } from '../UI/GalleryShareButton';
+import { buildSiteMapShareUrl } from '../../utils/shareLink';
 
 /**
  * Shared mobile-first bottom-sheet / desktop modal showing complete unit dimensions,
@@ -25,6 +27,7 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
   extraMetadata = [],
   calculatorPrefill,
   whatsappMessage,
+  sharePayload,
   portalContainer,
 }) {
   const navigate = useNavigate();
@@ -227,10 +230,26 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
                   <FaWhatsapp size={13} aria-hidden="true" />
                   <span>WhatsApp</span>
                 </a>
+                <ShareActionButton
+                  getSharePayload={() =>
+                    sharePayload || {
+                      title: `${title} — ${unitNumber} | Metro Developers`,
+                      text: `${title} (${statusLabel}) at ${locationText}.`,
+                      url: buildSiteMapShareUrl({ unit: unitNumber }),
+                    }
+                  }
+                  label="Share"
+                  copiedLabel="Copied"
+                  iconSize={13}
+                  ariaLabel={`Share ${title} ${unitNumber} availability`}
+                  className={`py-2 px-3 border ${border} ${bgSub} ${
+                    isDark ? 'text-gray-200 hover:text-white hover:border-brand-red/60' : 'text-gray-800 hover:text-gray-950 hover:border-brand-red/60'
+                  } font-mono text-[11px] font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap`}
+                />
                 <button
                   type="button"
                   onClick={onClose}
-                  className={`py-2 px-4 border ${border} ${bgSub} font-mono text-[11px] font-bold uppercase ${
+                  className={`py-2 px-3.5 border ${border} ${bgSub} font-mono text-[11px] font-bold uppercase ${
                     isDark ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-gray-900'
                   }`}
                 >

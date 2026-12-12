@@ -22,6 +22,7 @@ import {
 import SiteMap2DViewport from './SiteMap2DViewport';
 import DimensionOverlay from './DimensionOverlay';
 import UnitDetailModal from './UnitDetailModal';
+import { buildSiteMapShareUrl } from '../../utils/shareLink';
 
 const PLOT_ENTRIES = PARK1_PLOT_ENTRIES;
 const PLOT_IDS = PARK1_PLOT_IDS;
@@ -126,12 +127,14 @@ const PlotDot = React.memo(function PlotDot({
   );
 });
 
-export default function InteractiveSiteMap() {
+export default function InteractiveSiteMap({ initialUnitId = null }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
   const [plotData, setPlotData] = useState({});
-  const [selectedPlot, setSelectedPlot] = useState(null);
+  const [selectedPlot, setSelectedPlot] = useState(() =>
+    initialUnitId && PLOT_IDS.includes(String(initialUnitId)) ? String(initialUnitId) : null
+  );
   const [hoveredPlot, setHoveredPlot] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [loading, setLoading] = useState(true);
@@ -205,6 +208,11 @@ export default function InteractiveSiteMap() {
         loading={loading}
         onSync={() => loadData(false, true)}
         fullscreenTitle="MIP 01 · Industrial Park 1"
+        getSharePayload={() => ({
+          title: 'Metro Industrial Park 1 — Live 2D Site Map Availability',
+          text: 'Inspect live shed availability across all 63 sheds in Metro Industrial Park 1, Moraiya.',
+          url: buildSiteMapShareUrl({ tab: 'park', view: 'map', dim: '2d' }),
+        })}
         hoveredPlot={hoveredPlot}
         plotIds={PLOT_IDS}
         onSelectPlot={setSelectedPlot}

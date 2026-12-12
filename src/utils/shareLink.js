@@ -26,6 +26,18 @@ export const buildDrawingShareUrl = (path, drawingKey) => {
   return `${getShareOrigin()}${cleanPath}/drawing/${encodeURIComponent(drawingKey)}`;
 };
 
+export const buildSiteMapShareUrl = ({ tab, view, dim, unit } = {}) => {
+  const params = new URLSearchParams();
+  if (tab) params.set('tab', tab);
+  if (view) params.set('view', view);
+  if (dim && view !== 'table') params.set('dim', dim);
+  if (unit !== undefined && unit !== null && unit !== '') {
+    params.set('unit', String(unit));
+  }
+  const query = params.toString();
+  return `${getShareOrigin()}/site-map${query ? `?${query}` : ''}`;
+};
+
 const copyTextFallback = (text) => {
   if (typeof document === 'undefined') return false;
   const textarea = document.createElement('textarea');

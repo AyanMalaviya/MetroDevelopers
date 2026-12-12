@@ -11,6 +11,7 @@ import {
   fmtNum,
   buildCalculatorPrefill,
 } from './areaConversions';
+import { buildSiteMapShareUrl } from './shareLink';
 
 export const PARK1_ADMIN_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/100fiyz86pBVkMlU_Em8Veedqdhr-hV9yb1GrwD95n5w/edit';
@@ -28,8 +29,8 @@ export const normalizePark1Status = (status) => {
 
 export const getPark1StatusColor = (status, isDark = false) => {
   switch (normalizePark1Status(status)) {
-    case 'sold':       return '#808080';
-    case 'for-lease':  return isDark ? '#EF4444' : '#DC2626';
+    case 'sold':       return isDark ? '#EF4444' : '#DC2626';
+    case 'for-lease':  return isDark ? '#F97316' : '#EA580C';
     case 'pre-leased': return isDark ? '#60A5FA' : '#3B82F6';
     default:           return isDark ? '#34D399' : '#10B981';
   }
@@ -37,8 +38,8 @@ export const getPark1StatusColor = (status, isDark = false) => {
 
 export const getPark1StatusHex = (status) => {
   switch (normalizePark1Status(status)) {
-    case 'sold':       return '#808080';
-    case 'for-lease':  return '#DC2626';
+    case 'sold':       return '#DC2626';
+    case 'for-lease':  return '#EA580C';
     case 'pre-leased': return '#3B82F6';
     default:           return '#10B981';
   }
@@ -101,8 +102,8 @@ export const getPark1StatItems = (stats, isDark) => [
   { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'All Units', numClass: isDark ? 'text-white' : 'text-gray-950', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#E11D48' },
   { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: isDark ? 'text-emerald-400' : 'text-emerald-700', lblClass: isDark ? 'text-emerald-400' : 'text-emerald-700', accentHex: '#10B981' },
   { key: 'pre-leased', filterKey: 'pre-leased', value: stats.preLeased, label: 'Pre-Leased', numClass: isDark ? 'text-blue-400' : 'text-blue-700', lblClass: isDark ? 'text-blue-400' : 'text-blue-700', accentHex: '#3B82F6' },
-  { key: 'for-lease', filterKey: 'for-lease', value: stats.forLease, label: 'For Lease', numClass: isDark ? 'text-red-400' : 'text-red-700', lblClass: isDark ? 'text-red-400' : 'text-red-700', accentHex: '#EF4444' },
-  { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-300' : 'text-gray-700', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#6B7280' },
+  { key: 'for-lease', filterKey: 'for-lease', value: stats.forLease, label: 'For Lease', numClass: isDark ? 'text-orange-400' : 'text-orange-600', lblClass: isDark ? 'text-orange-400' : 'text-orange-600', accentHex: '#F97316' },
+  { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-red-400' : 'text-red-600', lblClass: isDark ? 'text-red-400' : 'text-red-600', accentHex: '#EF4444' },
 ];
 
 export const getPark1HoverSummary = ({ shedId, plotData = {}, isDark = false }) => {
@@ -141,7 +142,7 @@ export const getPark1HoverSummary = ({ shedId, plotData = {}, isDark = false }) 
  * Builds canonical UnitDetailModal props for any Park 1 shed (#1-#63)
  * so both 2D and 3D maps present the exact same fields and sequence.
  */
-export const buildPark1ModalProps = ({ shedId, plotData = {}, isDark = false }) => {
+export const buildPark1ModalProps = ({ shedId, plotData = {}, isDark = false, shareDim = '2d' }) => {
   const id = shedId ? String(shedId) : null;
   if (!id || !plotCoordinates[id]) return { isOpen: false };
 
@@ -217,5 +218,10 @@ export const buildPark1ModalProps = ({ shedId, plotData = {}, isDark = false }) 
     extraMetadata,
     calculatorPrefill,
     whatsappMessage,
+    sharePayload: {
+      title: `Industrial Shed #${id} — Metro Industrial Park 1`,
+      text: `Shed #${id} (${getPark1StatusLabel(status)}${sqYd ? `, ${fmtNum(sqYd)} SQ.YD` : ''}) at Metro Industrial Park 1, Moraiya.`,
+      url: buildSiteMapShareUrl({ tab: 'park', view: 'map', dim: shareDim, unit: id }),
+    },
   };
 };

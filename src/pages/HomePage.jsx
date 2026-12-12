@@ -298,6 +298,17 @@ export default function HomePage() {
                       loading="eager"
                       className={`absolute inset-0 block w-full h-full object-cover ${project.imagePos || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                     />
+                    <ShareActionButton
+                      iconOnly
+                      iconSize={12}
+                      getSharePayload={() => ({
+                        title: `${project.title} — Metro Developers`,
+                        text: `${project.title} (${project.location}) — ${project.specs}`,
+                        url: buildProjectShareUrl(project.to),
+                      })}
+                      ariaLabel={`Share ${project.title}`}
+                      className="sm:hidden absolute top-1.5 left-1.5 z-20 w-6 h-6 bg-black/75 backdrop-blur-sm border border-white/25 text-white hover:bg-brand-red hover:border-brand-red flex items-center justify-center transition-colors cursor-pointer"
+                    />
                     {project.isAiGenerated && (
                       <span
                         data-ai-badge
@@ -342,26 +353,26 @@ export default function HomePage() {
 
                     {/* Tablet / Desktop Header Bar */}
                     <div
-                      className={`relative hidden sm:flex items-center justify-between px-2.5 md:px-3.5 lg:px-5 py-1.5 lg:py-2.5 border-b ${t.border} ${
+                      className={`relative hidden sm:flex items-center justify-between px-2.5 md:px-3.5 lg:px-5 py-1.5 md:py-2 lg:py-2.5 border-b ${t.border} ${
                         isDark ? 'bg-white/[0.02]' : 'bg-black/[0.02]'
                       }`}
                     >
-                      <div className="inline-flex items-center gap-1 font-mono text-[9px] md:text-[10px] lg:text-[11px] uppercase tracking-[0.06em] lg:tracking-[0.1em] min-w-0">
+                      <div className="inline-flex items-center gap-1 font-mono text-[9px] md:text-[9.5px] lg:text-[12.5px] uppercase tracking-[0.05em] lg:tracking-[0.08em] min-w-0">
                         <span className="text-brand-red font-bold tabular-nums">{project.indexNo}</span>
                         <span className={t.textMuted}>/</span>
                         <span className={`font-semibold truncate ${t.textMuted}`}>{project.category}</span>
                       </div>
 
-                      <div className="flex items-center gap-1 lg:gap-1.5 shrink-0">
+                      <div className="flex items-center gap-1 md:gap-1.5 lg:gap-2 shrink-0">
                         <ShareActionButton
                           label="Share"
-                          iconSize={10}
+                          iconSize={11}
                           getSharePayload={() => ({
                             title: `${project.title} — Metro Developers`,
                             text: `${project.title} (${project.location}) — ${project.specs}`,
                             url: buildProjectShareUrl(project.to),
                           })}
-                          className={`relative z-20 px-1.5 py-0.5 lg:px-2 lg:py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[8px] md:text-[9px] lg:text-[10px] font-semibold uppercase tracking-[0.06em] inline-flex items-center gap-1 transition-colors cursor-pointer`}
+                          className={`relative z-20 px-1.5 py-0.5 lg:px-2.5 lg:py-1 border ${t.border} ${t.bgPage} ${t.textMuted} hover:border-brand-red hover:text-brand-red font-mono text-[8.5px] md:text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.06em] inline-flex items-center gap-1 transition-colors cursor-pointer`}
                         />
                         <span
                           aria-hidden="true"
@@ -373,13 +384,13 @@ export default function HomePage() {
                     </div>
 
                     {/* Core Typography & Spec Block (Sheds/Plots + Area + Availability) */}
-                    <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between p-1.5 sm:p-2.5 md:p-3.5 lg:p-5 gap-0.5 sm:gap-1.5 md:gap-2">
+                    <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between p-1.5 sm:p-2.5 md:p-3.5 lg:p-5 gap-0.5 sm:gap-1 md:gap-1.5 lg:gap-2">
                       <div className="min-w-0">
                         <div className="flex items-start justify-between gap-1">
-                          <h2 className={`font-bold tracking-tight leading-[1.08] min-w-0 !text-[13.5px] sm:!text-[18px] md:!text-[20px] lg:!text-[24px] ${t.textMain} group-hover:text-brand-red transition-colors`}>
+                          <h2 className={`font-bold tracking-tight leading-[1.04] lg:leading-[1.06] min-w-0 !text-[14px] sm:!text-[18.5px] md:!text-[22px] lg:!text-[33px] ${t.textMain} group-hover:text-brand-red transition-colors`}>
                             {project.titleLead}{' '}
                             <span
-                              className={`font-serif-editorial italic font-normal text-[1.1em] text-transparent bg-clip-text bg-gradient-to-r ${project.accentClass} inline-block pr-1`}
+                              className={`font-serif-editorial italic font-normal text-[1.12em] text-transparent bg-clip-text bg-gradient-to-r ${project.accentClass} inline-block pr-1`}
                             >
                               {project.titleAccent}
                             </span>
@@ -392,39 +403,39 @@ export default function HomePage() {
                           </span>
                         </div>
 
-                        <p className="mt-0.5 sm:mt-1 md:mt-1.5 flex items-center gap-1 min-w-0">
-                          <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 text-brand-red shrink-0" aria-hidden="true" />
+                        <p className="mt-0.5 sm:mt-1 md:mt-1.5 lg:mt-2.5 flex items-center gap-1 lg:gap-1.5 min-w-0">
+                          <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 lg:w-4.5 lg:h-4.5 text-brand-red shrink-0" aria-hidden="true" />
                           <span
                             data-card-location
-                            className={`font-sans text-[9.5px] sm:text-[12px] md:text-[14px] lg:text-[15px] font-medium leading-tight truncate ${t.textBody}`}
+                            className={`font-sans text-[9.5px] sm:text-[12.5px] md:text-[14.5px] lg:text-[18.5px] font-medium leading-tight truncate ${t.textBody}`}
                           >
                             {project.location}
                           </span>
                         </p>
 
-                        {/* Compact Units (Sheds/Plots) & Area Matrix */}
-                        <div className={`mt-1 sm:mt-1.5 md:mt-2.5 pt-1 sm:pt-1.5 md:pt-2.5 border-t ${t.border} flex flex-col gap-0 sm:grid sm:grid-cols-2 sm:gap-x-2 lg:gap-x-3`}>
+                        {/* Compact Units (Sheds/Plots) & Area Matrix — stacked cleanly on Desktop to prevent hyphen wrapping & fill vertical space */}
+                        <div className={`mt-1 sm:mt-1.5 md:mt-2 lg:mt-3.5 pt-1 sm:pt-1.5 md:pt-2 lg:pt-3.5 border-t ${t.border} flex flex-col gap-0 sm:grid sm:grid-cols-2 sm:gap-x-2 lg:grid-cols-1 lg:gap-y-2`}>
                           <div className="min-w-0">
-                            <span className={`hidden sm:block font-mono text-[10px] md:text-[11px] lg:text-[12px] uppercase tracking-[0.08em] ${t.textMuted}`}>
+                            <span className={`hidden sm:block font-mono text-[9.5px] md:text-[10.5px] lg:text-[12.5px] uppercase tracking-[0.08em] ${t.textMuted}`}>
                               Units
                             </span>
-                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[13.5px] font-semibold tabular-nums leading-tight truncate sm:whitespace-normal ${t.textMain}`}>
+                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[20px] font-semibold tabular-nums leading-tight sm:leading-snug truncate sm:whitespace-normal lg:whitespace-nowrap ${t.textMain}`}>
                               {project.unitInfo}
                             </span>
                           </div>
                           <div className="min-w-0">
-                            <span className={`hidden sm:block font-mono text-[10px] md:text-[11px] lg:text-[12px] uppercase tracking-[0.08em] ${t.textMuted}`}>
+                            <span className={`hidden sm:block font-mono text-[9.5px] md:text-[10.5px] lg:text-[12.5px] uppercase tracking-[0.08em] ${t.textMuted}`}>
                               Area
                             </span>
-                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[13.5px] font-semibold tabular-nums leading-tight truncate sm:whitespace-normal ${t.textMain}`}>
+                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[20px] font-semibold tabular-nums leading-tight sm:leading-snug truncate sm:whitespace-normal lg:whitespace-nowrap ${t.textMain}`}>
                               {project.areaInfo}
                             </span>
                           </div>
                         </div>
 
                         {project.statusBadge && (
-                          <p className={`hidden md:inline-flex mt-2.5 items-center gap-1.5 px-2 py-0.5 lg:px-2.5 lg:py-1 border ${t.border} ${t.bgPage} font-mono text-[9px] lg:text-[10.5px] font-semibold uppercase tracking-[0.08em]`}>
-                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDotCls}`} aria-hidden="true" />
+                          <p className={`hidden md:inline-flex mt-2 lg:mt-3 items-center gap-1.5 px-2 py-0.5 lg:px-2.5 lg:py-1 border ${t.border} ${t.bgPage} font-mono text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.06em]`}>
+                            <span className={`w-1.5 h-1.5 lg:w-2 lg:h-2 rounded-full shrink-0 ${statusDotCls}`} aria-hidden="true" />
                             <span className={statusToneCls}>{project.statusBadge.text}</span>
                           </p>
                         )}
@@ -439,7 +450,7 @@ export default function HomePage() {
                           compactMobile
                         />
                       ) : (
-                        <div className={`pt-1 sm:pt-1.5 md:pt-2.5 border-t ${t.border} flex items-center justify-between gap-1 font-mono text-[8.5px] sm:text-[10px] md:text-[10.5px] lg:text-[12px] uppercase tracking-[0.06em] lg:tracking-[0.08em]`}>
+                        <div className={`pt-1 sm:pt-1.5 md:pt-2 lg:pt-3.5 border-t ${t.border} flex items-center justify-between gap-1 font-mono text-[8.5px] sm:text-[10.5px] md:text-[11.5px] lg:text-[15px] uppercase tracking-[0.06em] lg:tracking-[0.08em]`}>
                           <span className={`hidden md:inline ${t.textMuted} truncate`}>
                             {project.footerNote || 'Site Map Inside'}
                           </span>

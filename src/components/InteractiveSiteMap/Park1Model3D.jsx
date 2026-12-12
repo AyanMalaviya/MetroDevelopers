@@ -17,6 +17,8 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import { getPlotData } from '../../services/dataService';
 import UnitDetailModal from './UnitDetailModal';
+import { ShareActionButton } from '../UI/GalleryShareButton';
+import { buildSiteMapShareUrl } from '../../utils/shareLink';
 import {
   PARK1_ADMIN_SHEET_URL,
   PARK1_PLOT_ENTRIES,
@@ -334,7 +336,7 @@ function buildBoxBatch(items, material, parent, castShadow = false, receiveShado
   return im;
 }
 
-export default function Park1Model3D() {
+export default function Park1Model3D({ initialUnitId = null }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
@@ -344,7 +346,9 @@ export default function Park1Model3D() {
   const [searchTerm, setSearchTerm] = useState('');
   const [plotData, setPlotData] = useState({});
   const [loading, setLoading] = useState(true);
-  const [selectedEntity, setSelectedEntity] = useState(null);
+  const [selectedEntity, setSelectedEntity] = useState(() =>
+    initialUnitId ? MASTER_PLOTS.find((p) => p.id === String(initialUnitId)) || null : null
+  );
   const [hoveredEntity, setHoveredEntity] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
 
@@ -1212,7 +1216,7 @@ export default function Park1Model3D() {
   const shedModalProps = useMemo(
     () =>
       selectedEntity?.kind === 'plot'
-        ? buildPark1ModalProps({ shedId: selectedEntity.id, plotData, isDark })
+        ? buildPark1ModalProps({ shedId: selectedEntity.id, plotData, isDark, shareDim: '3d' })
         : { isOpen: false },
     [selectedEntity, plotData, isDark]
   );
@@ -1251,13 +1255,13 @@ export default function Park1Model3D() {
           : 'h-[62svh] min-h-[420px] sm:h-[68svh] sm:min-h-[580px]'
       }`}
     >
-      {/* ── Single-Line 3D Utility Bar (Matching 2D sequence: Search on Left, Edit/Sync/Reset/Expand on Right) ── */}
+      {/* ── 3D Utility Bar (Clean wrap on Mobile <640px, single line on Tablet/Desktop) ── */}
       <div
-        className={`px-2.5 sm:px-3.5 py-2 border-b transition-colors z-10 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+        className={`px-2.5 sm:px-3.5 py-2 border-b transition-colors z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 ${
           isDark ? 'border-white/[0.14] bg-[#121215]/95 backdrop-blur-md' : 'border-gray-300 bg-white/95 backdrop-blur-md'
         }`}
       >
-        <div className="flex items-center gap-2 min-w-0 shrink-0">
+        <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2 min-w-0">
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search
               size={11}
@@ -1285,8 +1289,8 @@ export default function Park1Model3D() {
           </span>
         </div>
 
-        {/* Right: Actions (Edit, Sync, Reset View, Fullscreen) */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        {/* Right: Actions (Edit, Sync, Reset View, Share, Fullscreen) */}
+        <div className="w-full sm:w-auto flex items-center justify-end gap-1.5 shrink-0">
           <a
             href={PARK1_ADMIN_SHEET_URL}
             target="_blank"
@@ -1332,6 +1336,24 @@ export default function Park1Model3D() {
             <RotateCcw size={11} />
             <span className="hidden sm:inline">Reset</span>
           </button>
+
+          <ShareActionButton
+            getSharePayload={() => ({
+              title: 'Metro Industrial Park 1 — Live 3D Availability (63 Sheds)',
+              text: 'Explore live 3D availability across all 63 sheds in Metro Industrial Park 1, Moraiya.',
+              url: buildSiteMapShareUrl({ tab: 'park', view: 'map', dim: '3d' }),
+            })}
+            label="Share"
+            copiedLabel="Copied"
+            compactOnMobile
+            iconSize={11}
+            ariaLabel="Share Park 1 3D live availability"
+            className={`h-7 px-2 border inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+              isDark
+                ? 'bg-[#0B0B0D] text-gray-300 hover:text-white border-white/[0.12]'
+                : 'bg-[#F8F9FA] text-gray-700 hover:text-gray-900 border-gray-200'
+            }`}
+          />
 
           <button
             type="button"

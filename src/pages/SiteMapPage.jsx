@@ -18,8 +18,8 @@ const Park1Model3D = lazy(() => import('../components/InteractiveSiteMap/Park1Mo
 import MetroEstateInteractiveMap from '../components/InteractiveSiteMap/MetroEstateInteractiveMap';
 import Park3InteractiveMap from '../components/InteractiveSiteMap/Park3InteractiveMap';
 import ParkDirectionsDropdown from '../components/Layout/ParkDirectionsDropdown';
-import { GalleryShareButton } from '../components/UI/GalleryShareButton';
-import { buildDrawingShareUrl } from '../utils/shareLink';
+import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
+import { buildDrawingShareUrl, buildSiteMapShareUrl } from '../utils/shareLink';
 import { SITE_MAP_DRAWINGS } from '../data/projectGalleries';
 import { toFastImage } from '../utils/fastImages';
 import SEO from '../components/SEO/SEO';
@@ -71,20 +71,33 @@ const getTokens = (isDark) => ({
   textMuted: isDark ? 'text-gray-400' : 'text-gray-600',
 });
 
-const DrawingCard = ({ src, alt, title, onOpen, isDark }) => {
+const DrawingCard = ({ src, alt, title, onOpen, isDark, sharePayload }) => {
   const t = getTokens(isDark);
   return (
     <div className={`border ${t.border} ${t.bgSurface}`}>
       <div className={`flex items-center justify-between gap-2 px-3 sm:px-4 py-2 border-b ${t.border} font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em]`}>
         <span className={`truncate ${t.textMuted}`}>{title}</span>
-        <button
-          type="button"
-          onClick={onOpen}
-          className="inline-flex items-center gap-1 text-brand-red font-bold hover:underline shrink-0"
-        >
-          <Maximize2 size={11} aria-hidden="true" />
-          <span>Expand</span>
-        </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          {sharePayload && (
+            <ShareActionButton
+              getSharePayload={() => sharePayload}
+              label="Share"
+              copiedLabel="Copied"
+              compactOnMobile
+              iconSize={11}
+              ariaLabel={`Share ${title}`}
+              className={`inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] transition-colors ${isDark ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-gray-950'}`}
+            />
+          )}
+          <button
+            type="button"
+            onClick={onOpen}
+            className="inline-flex items-center gap-1 text-brand-red font-bold hover:underline shrink-0"
+          >
+            <Maximize2 size={11} aria-hidden="true" />
+            <span>Expand</span>
+          </button>
+        </div>
       </div>
       <div className={`p-2 sm:p-3 ${t.bgSubtle}`}>
         <img
@@ -111,6 +124,8 @@ const SiteMapPage = () => {
 
   const tabParam = searchParams.get('tab');
   const viewParam = searchParams.get('view');
+  const dimParam = searchParams.get('dim');
+  const unitParam = searchParams.get('unit');
   const drawingParam = routeDrawingKey || searchParams.get('drawing');
   const isDrawingRoute = Boolean(routeDrawingKey);
 
@@ -125,7 +140,9 @@ const SiteMapPage = () => {
   const [viewModeState, setViewModeState] = useState(
     () => (viewParam === 'table' || viewParam === 'map' ? viewParam : location.state?.viewMode || 'map')
   );
-  const [mapDimension, setMapDimension] = useState(location.state?.mapDimension || '3d');
+  const [mapDimension, setMapDimension] = useState(
+    () => (dimParam === '2d' || dimParam === '3d' ? dimParam : location.state?.mapDimension || '3d')
+  );
 
   const activeTab = urlDrawingMatch?.tab || (tabParam && TABS.some((tab) => tab.id === tabParam) ? tabParam : activeTabState);
   const viewMode = urlDrawingMatch ? 'table' : (viewParam === 'table' || viewParam === 'map' ? viewParam : viewModeState);
@@ -146,10 +163,25 @@ const SiteMapPage = () => {
 
   const setViewMode = useCallback((mode) => {
     setViewModeState(mode);
-    if (searchParams.has('view') || searchParams.has('drawing')) {
+    if (searchParams.has('view') || searchParams.has('drawing') || searchParams.has('unit')) {
       const next = new URLSearchParams(searchParams);
       next.delete('drawing');
+      next.delete('unit');
       next.set('view', mode);
+      if (mode === 'table') next.delete('dim');
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
+
+  const handleDimensionChange = useCallback((dim) => {
+    setViewModeState('map');
+    setMapDimension(dim);
+    if (searchParams.has('dim') || searchParams.has('view') || searchParams.has('tab') || searchParams.has('unit')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('drawing');
+      next.delete('unit');
+      next.set('view', 'map');
+      next.set('dim', dim);
       setSearchParams(next, { replace: true });
     }
   }, [searchParams, setSearchParams]);
@@ -158,9 +190,11 @@ const SiteMapPage = () => {
     setActiveTabState(id);
     setSearchQuery('');
     setDirectionsOpen(false);
-    if (searchParams.has('tab') || searchParams.has('drawing')) {
+    if (searchParams.has('tab') || searchParams.has('drawing') || searchParams.has('unit') || searchParams.has('dim')) {
       const next = new URLSearchParams(searchParams);
       next.delete('drawing');
+      next.delete('unit');
+      if (id !== 'park') next.delete('dim');
       next.set('tab', id);
       setSearchParams(next, { replace: true });
     }
@@ -205,11 +239,45 @@ const SiteMapPage = () => {
 
   const activeTabMeta = TABS.find((tab) => tab.id === activeTab);
 
+  const getCurrentSharePayload = useCallback(() => {
+    const labelMap = {
+      park: viewMode === 'table'
+        ? 'Metro Industrial Park 1 — 63 Sheds Availability & Schedule'
+        : `Metro Industrial Park 1 — Live ${mapDimension.toUpperCase()} Shed Availability`,
+      estate: viewMode === 'table'
+        ? 'Metro Industrial Park 2 — 23 Plots Availability & Schedule'
+        : 'Metro Industrial Park 2 — Live 2D Plot Availability',
+      park3: viewMode === 'table'
+        ? 'Metro Industrial Park 3 — 39 Plots & 38 Sheds Schedule'
+        : 'Metro Industrial Park 3 — Live 2D Plot & Shed Availability',
+    };
+    const title = labelMap[activeTab] || 'Interactive Site Map | Metro Developers';
+    return {
+      title,
+      text: `${title} (${activeTabMeta?.loc || 'Ahmedabad'}).`,
+      url: buildSiteMapShareUrl({
+        tab: activeTab,
+        view: viewMode,
+        dim: activeTab === 'park' && viewMode === 'map' ? mapDimension : undefined,
+      }),
+    };
+  }, [activeTab, activeTabMeta?.loc, mapDimension, viewMode]);
+
+  const getDrawingSharePayload = useCallback((src, fallbackTitle) => {
+    const match = DRAWING_LIST.find((d) => d.src === src);
+    const title = match?.title || fallbackTitle || 'Metro Developers Engineering Drawing';
+    return {
+      title: `${title} | Metro Developers`,
+      text: match?.alt || `Inspect ${title} from Metro Developers.`,
+      url: buildDrawingShareUrl('/site-map', match?.key),
+    };
+  }, []);
+
   // Unified compact mode switcher: [3D | 2D | Table] on Park 1, [2D Map | Table] on Park 2 & 3
   const modePills = activeTab === 'park'
     ? [
-        { id: '3d',    label: '3D',    icon: Box,   active: viewMode === 'map' && mapDimension === '3d', onClick: () => { setViewMode('map'); setMapDimension('3d'); } },
-        { id: '2d',    label: '2D',    icon: Map,   active: viewMode === 'map' && mapDimension === '2d', onClick: () => { setViewMode('map'); setMapDimension('2d'); } },
+        { id: '3d',    label: '3D',    icon: Box,   active: viewMode === 'map' && mapDimension === '3d', onClick: () => handleDimensionChange('3d') },
+        { id: '2d',    label: '2D',    icon: Map,   active: viewMode === 'map' && mapDimension === '2d', onClick: () => handleDimensionChange('2d') },
         { id: 'table', label: 'Table', icon: Table, active: viewMode === 'table',                        onClick: () => setViewMode('table') },
       ]
     : [
@@ -314,25 +382,37 @@ const SiteMapPage = () => {
                 />
               </div>
 
-              <div className={`inline-flex border ${t.border} divide-x ${t.divide} ${t.bgPage} shrink-0`}>
-                {modePills.map((pill) => {
-                  const Icon = pill.icon;
-                  return (
-                    <button
-                      key={pill.id}
-                      type="button"
-                      onClick={pill.onClick}
-                      className={`h-7 sm:h-8 px-2.5 sm:px-3 inline-flex items-center justify-center gap-1 font-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
-                        pill.active
-                          ? 'bg-brand-red text-white'
-                          : `${t.textBody} hover:text-brand-red`
-                      }`}
-                    >
-                      <Icon size={11} aria-hidden="true" />
-                      <span>{pill.label}</span>
-                    </button>
-                  );
-                })}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <div className={`inline-flex border ${t.border} divide-x ${t.divide} ${t.bgPage} shrink-0`}>
+                  {modePills.map((pill) => {
+                    const Icon = pill.icon;
+                    return (
+                      <button
+                        key={pill.id}
+                        type="button"
+                        onClick={pill.onClick}
+                        className={`h-7 sm:h-8 px-2.5 sm:px-3 inline-flex items-center justify-center gap-1 font-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
+                          pill.active
+                            ? 'bg-brand-red text-white'
+                            : `${t.textBody} hover:text-brand-red`
+                        }`}
+                      >
+                        <Icon size={11} aria-hidden="true" />
+                        <span>{pill.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <ShareActionButton
+                  getSharePayload={getCurrentSharePayload}
+                  label="Share"
+                  copiedLabel="Copied"
+                  compactOnMobile
+                  iconSize={12}
+                  ariaLabel={`Share ${activeTabMeta?.short || 'Park'} availability`}
+                  className={`h-7 sm:h-8 px-2 sm:px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red hover:border-brand-red/60 inline-flex items-center justify-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors`}
+                />
               </div>
             </div>
           </div>
@@ -363,15 +443,15 @@ const SiteMapPage = () => {
                           </div>
                         }
                       >
-                        <Park1Model3D />
+                        <Park1Model3D initialUnitId={activeTab === 'park' ? unitParam : null} />
                       </Suspense>
                     ) : (
-                      <InteractiveSiteMap />
+                      <InteractiveSiteMap initialUnitId={activeTab === 'park' ? unitParam : null} />
                     )
                   ) : activeTab === 'estate' ? (
-                    <MetroEstateInteractiveMap />
+                    <MetroEstateInteractiveMap initialUnitId={activeTab === 'estate' ? unitParam : null} />
                   ) : (
-                    <Park3InteractiveMap />
+                    <Park3InteractiveMap initialUnitId={activeTab === 'park3' ? unitParam : null} />
                   )}
                 </motion.div>
               </AnimatePresence>
@@ -394,14 +474,25 @@ const SiteMapPage = () => {
                         <span className="text-brand-red">MIP 01</span>
                         <span className={t.textMain}>· 63 Sheds Schedule</span>
                       </div>
-                      <Link
-                        to="/metro-industrial-park"
-                        className="h-7 px-2.5 bg-brand-red hover:bg-red-700 text-white font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 shrink-0 transition-colors"
-                      >
-                        <Factory size={11} aria-hidden="true" />
-                        <span>Park 1</span>
-                        <ExternalLink size={10} aria-hidden="true" />
-                      </Link>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <ShareActionButton
+                          getSharePayload={getCurrentSharePayload}
+                          label="Share"
+                          copiedLabel="Copied"
+                          compactOnMobile
+                          iconSize={11}
+                          ariaLabel="Share MIP 1 63 Sheds Schedule"
+                          className={`h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 transition-colors`}
+                        />
+                        <Link
+                          to="/metro-industrial-park"
+                          className="h-7 px-2.5 bg-brand-red hover:bg-red-700 text-white font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 shrink-0 transition-colors"
+                        >
+                          <Factory size={11} aria-hidden="true" />
+                          <span>Park 1</span>
+                          <ExternalLink size={10} aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
 
                     <div className={`grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 ${t.divide} ${t.bgPage}`}>
@@ -439,6 +530,7 @@ const SiteMapPage = () => {
                       alt="Industrial Park 1 Area Table 1"
                       title="Table 1 · Units 1–32"
                       onOpen={() => openViewer(PARK1_IMAGES.table1.src, PARK1_IMAGES.table1.title)}
+                      sharePayload={getDrawingSharePayload(PARK1_IMAGES.table1.src, PARK1_IMAGES.table1.title)}
                       isDark={isDark}
                     />
                     <DrawingCard
@@ -446,6 +538,7 @@ const SiteMapPage = () => {
                       alt="Industrial Park 1 Area Table 2"
                       title="Table 2 · Units 33–63"
                       onOpen={() => openViewer(PARK1_IMAGES.table2.src, PARK1_IMAGES.table2.title)}
+                      sharePayload={getDrawingSharePayload(PARK1_IMAGES.table2.src, PARK1_IMAGES.table2.title)}
                       isDark={isDark}
                     />
                   </div>
@@ -458,9 +551,20 @@ const SiteMapPage = () => {
                   <div className={`border ${t.border} ${t.bgSurface}`}>
                     {/* Single-Row Scrollable Controls Header */}
                     <div className={`px-3 sm:px-4 py-2.5 border-b ${t.border} flex flex-wrap items-center justify-between gap-2`}>
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                        <span className="text-brand-red">MIP 02</span>
-                        <span className={t.textMain}>· 23 Plots Data</span>
+                      <div className="w-full lg:w-auto flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
+                          <span className="text-brand-red">MIP 02</span>
+                          <span className={t.textMain}>· 23 Plots Data</span>
+                        </div>
+                        <ShareActionButton
+                          getSharePayload={getCurrentSharePayload}
+                          label="Share"
+                          copiedLabel="Copied"
+                          compactOnMobile
+                          iconSize={11}
+                          ariaLabel="Share MIP 2 23 Plots Schedule"
+                          className={`lg:hidden h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 transition-colors`}
+                        />
                       </div>
 
                       <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none">
@@ -510,6 +614,16 @@ const SiteMapPage = () => {
                             className={`h-7 pl-6 pr-2 border ${t.border} ${t.bgPage} ${t.textMain} font-mono text-[11px] focus:outline-none focus:border-brand-red w-16 sm:w-24`}
                           />
                         </div>
+
+                        <ShareActionButton
+                          getSharePayload={getCurrentSharePayload}
+                          label="Share"
+                          copiedLabel="Copied"
+                          compactOnMobile
+                          iconSize={11}
+                          ariaLabel="Share MIP 2 23 Plots Schedule"
+                          className={`hidden lg:inline-flex h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider items-center gap-1.5 shrink-0 transition-colors`}
+                        />
                       </div>
                     </div>
 
@@ -591,15 +705,28 @@ const SiteMapPage = () => {
                                   <td className="py-2.5 px-3 text-right font-mono font-bold text-brand-red whitespace-nowrap">{plot.totalPlotAreaSqYd.toFixed(2)}</td>
                                 )}
                                 <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                  <a
-                                    href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Plot #${plot.plotNo} (${plot.totalPlotAreaSqYd.toFixed(2)} sq.yds / ${plot.totalPlotAreaSqMt.toFixed(2)} sq.mtr) in Industrial Park 2.`)}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`WhatsApp inquiry for Plot ${plot.plotNo}`}
-                                    className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
-                                  >
-                                    <FaWhatsapp size={12} aria-hidden="true" />
-                                  </a>
+                                  <div className="inline-flex items-center gap-1">
+                                    <ShareActionButton
+                                      getSharePayload={() => ({
+                                        title: `Plot #${plot.plotNo} — Metro Industrial Park 2`,
+                                        text: `Industrial Plot #${plot.plotNo} (${plot.totalPlotAreaSqYd.toFixed(2)} sq.yds) at Metro Industrial Park 2, Moraiya.`,
+                                        url: buildSiteMapShareUrl({ tab: 'estate', view: 'map', unit: plot.plotNo }),
+                                      })}
+                                      iconOnly
+                                      iconSize={11}
+                                      ariaLabel={`Share Plot ${plot.plotNo} availability link`}
+                                      className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} ${t.textBody} hover:text-brand-red hover:border-brand-red/60 transition-colors`}
+                                    />
+                                    <a
+                                      href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Plot #${plot.plotNo} (${plot.totalPlotAreaSqYd.toFixed(2)} sq.yds / ${plot.totalPlotAreaSqMt.toFixed(2)} sq.mtr) in Industrial Park 2.`)}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      aria-label={`WhatsApp inquiry for Plot ${plot.plotNo}`}
+                                      className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
+                                    >
+                                      <FaWhatsapp size={12} aria-hidden="true" />
+                                    </a>
+                                  </div>
                                 </td>
                               </tr>
                             ))
@@ -658,6 +785,7 @@ const SiteMapPage = () => {
                     alt="Industrial Park 2 Area Table"
                     title="MIP 2 Official Area Table"
                     onOpen={() => openViewer(PARK2_IMAGES.table.src, PARK2_IMAGES.table.title)}
+                    sharePayload={getDrawingSharePayload(PARK2_IMAGES.table.src, PARK2_IMAGES.table.title)}
                     isDark={isDark}
                   />
                 </div>
@@ -668,9 +796,20 @@ const SiteMapPage = () => {
                 <div className="space-y-4">
                   <div className={`border ${t.border} ${t.bgSurface}`}>
                     <div className={`px-3 sm:px-4 py-2.5 border-b ${t.border} flex flex-wrap items-center justify-between gap-2`}>
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                        <span className="text-brand-red">MIP 03</span>
-                        <span className={t.textMain}>· 39 Plots &amp; 38 Sheds</span>
+                      <div className="w-full lg:w-auto flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
+                          <span className="text-brand-red">MIP 03</span>
+                          <span className={t.textMain}>· 39 Plots &amp; 38 Sheds</span>
+                        </div>
+                        <ShareActionButton
+                          getSharePayload={getCurrentSharePayload}
+                          label="Share"
+                          copiedLabel="Copied"
+                          compactOnMobile
+                          iconSize={11}
+                          ariaLabel="Share MIP 3 77 Units Schedule"
+                          className={`lg:hidden h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 transition-colors`}
+                        />
                       </div>
 
                       <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none">
@@ -727,6 +866,16 @@ const SiteMapPage = () => {
                             className={`h-7 pl-6 pr-2 border ${t.border} ${t.bgPage} ${t.textMain} font-mono text-[11px] focus:outline-none focus:border-brand-red w-16 sm:w-24`}
                           />
                         </div>
+
+                        <ShareActionButton
+                          getSharePayload={getCurrentSharePayload}
+                          label="Share"
+                          copiedLabel="Copied"
+                          compactOnMobile
+                          iconSize={11}
+                          ariaLabel="Share MIP 3 77 Units Schedule"
+                          className={`hidden lg:inline-flex h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider items-center gap-1.5 shrink-0 transition-colors`}
+                        />
                       </div>
                     </div>
 
@@ -795,15 +944,28 @@ const SiteMapPage = () => {
                                   </span>
                                 </td>
                                   <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                    <a
-                                      href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Industrial ${isShed ? 'Shed' : 'Plot'} #${plot.id} (${plot.area} / ${plot.totalSqmt?.toFixed(2)} sq.mtr) in Industrial Park 3.`)}`}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      aria-label={`WhatsApp inquiry for ${isShed ? 'Shed' : 'Plot'} ${plot.id}`}
-                                      className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
-                                    >
-                                      <FaWhatsapp size={12} aria-hidden="true" />
-                                    </a>
+                                    <div className="inline-flex items-center gap-1">
+                                      <ShareActionButton
+                                        getSharePayload={() => ({
+                                          title: `${isShed ? 'Shed' : 'Plot'} #${plot.id} — Metro Industrial Park 3`,
+                                          text: `Industrial ${isShed ? 'Shed' : 'Plot'} #${plot.id} (${plot.area}) at Metro Industrial Park 3, Bavla.`,
+                                          url: buildSiteMapShareUrl({ tab: 'park3', view: 'map', unit: plot.id }),
+                                        })}
+                                        iconOnly
+                                        iconSize={11}
+                                        ariaLabel={`Share ${isShed ? 'Shed' : 'Plot'} ${plot.id} availability link`}
+                                        className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} ${t.textBody} hover:text-brand-red hover:border-brand-red/60 transition-colors`}
+                                      />
+                                      <a
+                                        href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Industrial ${isShed ? 'Shed' : 'Plot'} #${plot.id} (${plot.area} / ${plot.totalSqmt?.toFixed(2)} sq.mtr) in Industrial Park 3.`)}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`WhatsApp inquiry for ${isShed ? 'Shed' : 'Plot'} ${plot.id}`}
+                                        className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
+                                      >
+                                        <FaWhatsapp size={12} aria-hidden="true" />
+                                      </a>
+                                    </div>
                                   </td>
                                 </tr>
                               );
@@ -835,6 +997,7 @@ const SiteMapPage = () => {
                       alt="Industrial Park 3 Area Table 1"
                       title="Table 1 · Plots 1–39"
                       onOpen={() => openViewer(PARK3_IMAGES.table1.src, PARK3_IMAGES.table1.title)}
+                      sharePayload={getDrawingSharePayload(PARK3_IMAGES.table1.src, PARK3_IMAGES.table1.title)}
                       isDark={isDark}
                     />
                     <DrawingCard
@@ -842,6 +1005,7 @@ const SiteMapPage = () => {
                       alt="Industrial Park 3 Area Table 2"
                       title="Table 2 · Plots 40–77"
                       onOpen={() => openViewer(PARK3_IMAGES.table2.src, PARK3_IMAGES.table2.title)}
+                      sharePayload={getDrawingSharePayload(PARK3_IMAGES.table2.src, PARK3_IMAGES.table2.title)}
                       isDark={isDark}
                     />
                   </div>

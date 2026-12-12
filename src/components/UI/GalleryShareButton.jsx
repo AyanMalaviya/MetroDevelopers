@@ -25,17 +25,26 @@ export const GalleryShareButton = ({ getSharePayload }) => {
 export const ShareActionButton = ({
   getSharePayload,
   label = 'Share',
+  copiedLabel = 'Link Copied',
   ariaLabel,
   className = '',
   iconSize = 14,
+  compactOnMobile = false,
+  iconOnly = false,
 }) => {
   const { shareStatus, triggerShare } = useShareAction();
   const isDone = shareStatus === 'copied' || shareStatus === 'shared';
+  const labelClassName = iconOnly
+    ? 'sr-only'
+    : compactOnMobile
+      ? 'hidden sm:inline'
+      : '';
 
   return (
     <button
       type="button"
-      aria-label={isDone ? 'Link copied' : (ariaLabel || (label === 'Share' ? 'Share project link' : label))}
+      aria-label={isDone ? 'Link copied' : (ariaLabel || (label === 'Share' ? 'Share link' : label))}
+      title={isDone ? 'Link copied' : (ariaLabel || (label === 'Share' ? 'Share link' : label))}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -44,7 +53,7 @@ export const ShareActionButton = ({
       className={className}
     >
       {isDone ? <Check size={iconSize} className="text-emerald-500 shrink-0" /> : <Share2 size={iconSize} className="shrink-0" />}
-      <span>{isDone ? 'Link Copied' : label}</span>
+      <span className={labelClassName}>{isDone ? copiedLabel : label}</span>
     </button>
   );
 };

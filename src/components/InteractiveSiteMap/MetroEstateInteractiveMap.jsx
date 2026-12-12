@@ -13,12 +13,13 @@ import {
 } from '../../utils/areaConversions';
 import SiteMap2DViewport from './SiteMap2DViewport';
 import UnitDetailModal from './UnitDetailModal';
+import { buildSiteMapShareUrl } from '../../utils/shareLink';
 
 const ADMIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1Xu3J7wNp5Q7BanTlbLNeOrpRNpSP1UQGYFWbfQ1Hs9c/edit';
 const ESTATE_PLOT_ENTRIES = Object.entries(estatePlotCoordinates);
 const ESTATE_PLOT_IDS = ESTATE_PLOT_ENTRIES.map(([id]) => id);
 
-const getStatusColor = (status, isDark) => (status === 'sold' ? '#808080' : isDark ? '#34D399' : '#10B981');
+const getStatusColor = (status, isDark) => (status === 'sold' ? (isDark ? '#EF4444' : '#DC2626') : (isDark ? '#34D399' : '#10B981'));
 const getStatusLabel = (status) => (status === 'sold' ? 'Sold' : 'Available');
 
 const EstatePlotDot = React.memo(function EstatePlotDot({
@@ -74,12 +75,14 @@ const EstatePlotDot = React.memo(function EstatePlotDot({
   );
 });
 
-export default function MetroEstateInteractiveMap() {
+export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
   const [plotData, setPlotData] = useState({});
-  const [selectedPlot, setSelectedPlot] = useState(null);
+  const [selectedPlot, setSelectedPlot] = useState(() =>
+    initialUnitId && ESTATE_PLOT_IDS.includes(String(initialUnitId)) ? String(initialUnitId) : null
+  );
   const [hoveredPlot, setHoveredPlot] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [loading, setLoading] = useState(true);
@@ -127,7 +130,7 @@ export default function MetroEstateInteractiveMap() {
     () => [
       { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'Total Plots', numClass: isDark ? 'text-white' : 'text-gray-950', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#E11D48' },
       { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: isDark ? 'text-emerald-400' : 'text-emerald-700', lblClass: isDark ? 'text-emerald-400' : 'text-emerald-700', accentHex: '#10B981' },
-      { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-gray-300' : 'text-gray-700', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#6B7280' },
+      { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-red-400' : 'text-red-600', lblClass: isDark ? 'text-red-400' : 'text-red-600', accentHex: '#EF4444' },
       { key: 'title', filterKey: null, value: '100% NA', label: 'Clear Title', numClass: isDark ? 'text-blue-400' : 'text-blue-700', lblClass: isDark ? 'text-blue-400' : 'text-blue-700' },
     ],
     [stats, isDark]
@@ -213,6 +216,11 @@ export default function MetroEstateInteractiveMap() {
       extraMetadata,
       calculatorPrefill,
       whatsappMessage,
+      sharePayload: {
+        title: `Industrial Plot #${selectedPlot} — Metro Industrial Park 2`,
+        text: `Plot #${selectedPlot} (${getStatusLabel(status)}, ${fmtNum(totalYd)} SQ.YD) at Metro Industrial Park 2, Moraiya.`,
+        url: buildSiteMapShareUrl({ tab: 'estate', view: 'map', unit: selectedPlot }),
+      },
     };
   }, [selectedPlot, plotData, isDark]);
 
@@ -232,6 +240,11 @@ export default function MetroEstateInteractiveMap() {
         loading={loading}
         onSync={loadData}
         fullscreenTitle="MIP 02 · Industrial Park 2"
+        getSharePayload={() => ({
+          title: 'Metro Industrial Park 2 — Live 2D Plot Availability',
+          text: 'Inspect live availability across 23 industrial plots in Metro Industrial Park 2, Moraiya.',
+          url: buildSiteMapShareUrl({ tab: 'estate', view: 'map' }),
+        })}
         hoveredPlot={hoveredPlot}
         plotIds={ESTATE_PLOT_IDS}
         onSelectPlot={setSelectedPlot}

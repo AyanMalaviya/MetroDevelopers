@@ -35,8 +35,12 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
     ? (isDark ? 'text-emerald-400' : 'text-emerald-700')
     : (stats.hasSheet ? mutedValueCls : (isDark ? 'text-emerald-400' : 'text-emerald-700'));
 
+  const soldHighlight = stats.hasSheet && stats.loaded && stats.sold > 0
+    ? (isDark ? 'text-red-400' : 'text-red-600')
+    : (stats.hasSheet ? (isDark ? 'text-red-400' : 'text-red-600') : valueCls);
+
   const leaseHighlight = stats.hasSheet && stats.loaded && stats.forLease > 0
-    ? (isDark ? 'text-amber-400' : 'text-amber-700')
+    ? (isDark ? 'text-orange-400' : 'text-orange-600')
     : mutedValueCls;
 
   const items = [
@@ -44,8 +48,8 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
       key: 'sold',
       label: 'Sold',
       value: soldText,
-      valueCls: valueCls,
-      dotCls: isDark ? 'bg-gray-400' : 'bg-gray-500',
+      valueCls: soldHighlight,
+      dotCls: isDark ? 'bg-red-500' : 'bg-red-600',
     },
     {
       key: 'sale',
@@ -61,7 +65,7 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
             label: 'For Lease',
             value: leaseText,
             valueCls: leaseHighlight,
-            dotCls: isDark ? 'bg-amber-400' : 'bg-amber-600',
+            dotCls: isDark ? 'bg-orange-400' : 'bg-orange-600',
           },
         ]
       : []),
@@ -80,8 +84,8 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
         key: 'p-sold',
         label: 'Sold',
         value: pLoaded ? `${stats.plots.sold}/${stats.plots.total}` : `—/${stats.plots.total}`,
-        valCls: valueCls,
-        dotCls: isDark ? 'bg-gray-400' : 'bg-gray-500',
+        valCls: isDark ? 'text-red-400' : 'text-red-600',
+        dotCls: isDark ? 'bg-red-500' : 'bg-red-600',
       },
       {
         key: 'p-avail',
@@ -97,8 +101,8 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
         key: 's-sold',
         label: 'Sold',
         value: sLoaded ? `${stats.sheds.sold}/${stats.sheds.total}` : `—/${stats.sheds.total}`,
-        valCls: valueCls,
-        dotCls: isDark ? 'bg-gray-400' : 'bg-gray-500',
+        valCls: isDark ? 'text-red-400' : 'text-red-600',
+        dotCls: isDark ? 'bg-red-500' : 'bg-red-600',
       },
       {
         key: 's-sale',
@@ -111,8 +115,8 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
         key: 's-lease',
         label: 'Lease',
         value: sLoaded && stats.sheds.forLease !== null ? String(stats.sheds.forLease) : '—',
-        valCls: sLoaded && stats.sheds.forLease > 0 ? (isDark ? 'text-amber-400' : 'text-amber-700') : mutedValueCls,
-        dotCls: isDark ? 'bg-amber-400' : 'bg-amber-600',
+        valCls: sLoaded && stats.sheds.forLease > 0 ? (isDark ? 'text-orange-400' : 'text-orange-600') : mutedValueCls,
+        dotCls: isDark ? 'bg-orange-400' : 'bg-orange-600',
       },
     ];
 
@@ -126,13 +130,13 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
         <div className="flex flex-col gap-0 sm:gap-0.5 lg:gap-1">
           {groupItems.map((it) => (
             <div key={it.key} className="flex items-center justify-between gap-1 min-w-0 leading-tight">
-              <div className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-                <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full shrink-0 ${it.dotCls}`} aria-hidden="true" />
-                <span className={`font-mono text-[7px] sm:text-[8px] md:text-[9px] lg:text-[10px] uppercase tracking-[0.02em] ${labelCls}`}>
+              <div className="inline-flex items-center gap-0.5 sm:gap-1 lg:gap-1.5 whitespace-nowrap">
+                <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 lg:w-2 lg:h-2 rounded-full shrink-0 ${it.dotCls}`} aria-hidden="true" />
+                <span className={`font-mono text-[7px] sm:text-[8px] md:text-[9px] lg:text-[11.5px] uppercase tracking-[0.02em] ${labelCls}`}>
                   {it.label}
                 </span>
               </div>
-              <div className={`font-mono text-[8.5px] sm:text-[10px] md:text-[11px] lg:text-[13.5px] font-bold ${it.valCls} tabular-nums whitespace-nowrap`}>
+              <div className={`font-mono text-[8.5px] sm:text-[10.5px] md:text-[11.5px] lg:text-[16px] font-bold ${it.valCls} tabular-nums whitespace-nowrap`}>
                 {it.value}
               </div>
             </div>
@@ -143,12 +147,12 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
 
     return (
       <div
-        className={`border-t ${topBorderCls} ${isHero ? 'pt-3' : 'pt-1 sm:pt-1.5 md:pt-2'}`}
+        className={`border-t ${topBorderCls} ${isHero ? 'pt-3' : 'pt-1 sm:pt-1.5 md:pt-2 lg:pt-3'}`}
         aria-label="Live unit availability summary"
       >
         <div className={`grid grid-cols-2 divide-x ${divideCls}`}>
-          {renderGroup(``, labelAccentCls, plotItems, 'pr-1 sm:pr-2 lg:pr-2.5')}
-          {renderGroup(``, shedAccentCls, shedItems, 'pl-1 sm:pl-2 lg:pl-2.5')}
+          {renderGroup(``, labelAccentCls, plotItems, 'pr-1 sm:pr-2 lg:pr-3')}
+          {renderGroup(``, shedAccentCls, shedItems, 'pl-1 sm:pl-2 lg:pl-3')}
         </div>
       </div>
     );
@@ -157,7 +161,7 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
   // Compact hairline architectural ledger (replaces bulky bordered cards)
   return (
     <div
-      className={`border-t ${topBorderCls} ${isHero ? 'pt-3' : 'pt-1 sm:pt-1.5 md:pt-2'}`}
+      className={`border-t ${topBorderCls} ${isHero ? 'pt-3' : 'pt-1 sm:pt-1.5 md:pt-2 lg:pt-3'}`}
       aria-label="Live unit availability summary"
     >
       <div
@@ -174,25 +178,25 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
             key={item.key}
             className={
               compactMobile
-                ? `flex items-center justify-between gap-1 sm:block ${idx === 0 ? 'sm:pr-2' : 'sm:px-2'} ${
+                ? `flex items-center justify-between gap-1 sm:block ${idx === 0 ? 'sm:pr-2 lg:pr-3' : 'sm:px-2 lg:px-3'} ${
                     idx === items.length - 1 ? 'sm:pr-0' : ''
                   } min-w-0 leading-tight`
                 : `min-w-0 ${idx === 0 ? 'pr-2' : 'px-2'} ${idx === items.length - 1 ? 'pr-0' : ''}`
             }
           >
-            <div className="inline-flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-              <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full shrink-0 ${item.dotCls}`} aria-hidden="true" />
+            <div className="inline-flex items-center gap-0.5 sm:gap-1 lg:gap-1.5 whitespace-nowrap">
+              <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 lg:w-2 lg:h-2 rounded-full shrink-0 ${item.dotCls}`} aria-hidden="true" />
               <span
                 className={`font-mono ${
-                  compactMobile ? 'text-[7.5px] sm:text-[7.5px] md:text-[8.5px] lg:text-[9.5px]' : 'text-[10px]'
-                } uppercase tracking-[0.03em] ${labelCls}`}
+                  compactMobile ? 'text-[7.5px] sm:text-[8px] md:text-[9px] lg:text-[11.5px]' : 'text-[10px]'
+                } uppercase tracking-[0.02em] ${labelCls}`}
               >
                 {item.label}
               </span>
             </div>
             <div
               className={`font-mono ${
-                compactMobile ? 'text-[9px] sm:text-[11px] md:text-[12.5px] lg:text-[15.5px] sm:mt-0.5' : isHero ? 'text-sm sm:text-base mt-0.5' : 'text-sm sm:text-base mt-0.5'
+                compactMobile ? 'text-[9px] sm:text-[11.5px] md:text-[13.5px] lg:text-[24px] sm:mt-0.5 lg:mt-1' : isHero ? 'text-sm sm:text-base mt-0.5' : 'text-sm sm:text-base mt-0.5'
               } font-bold ${item.valueCls} tabular-nums whitespace-nowrap`}
             >
               {item.value}

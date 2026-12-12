@@ -23,6 +23,7 @@ import {
 } from '../../utils/areaConversions';
 import SiteMap2DViewport from './SiteMap2DViewport';
 import UnitDetailModal from './UnitDetailModal';
+import { buildSiteMapShareUrl } from '../../utils/shareLink';
 
 const ADMIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1om2y2hG15CsH39lIIPtdiLrsAncSOSe0tYx6H3ih-1A/edit';
 const PARK3_PLOT_ENTRIES = Object.entries(park3PlotCoordinates);
@@ -108,12 +109,14 @@ const Park3PlotDot = React.memo(function Park3PlotDot({
   );
 });
 
-export default function Park3InteractiveMap() {
+export default function Park3InteractiveMap({ initialUnitId = null }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
   const [plotData, setPlotData] = useState({});
-  const [selectedPlot, setSelectedPlot] = useState(null);
+  const [selectedPlot, setSelectedPlot] = useState(() =>
+    initialUnitId && PARK3_PLOT_IDS.includes(String(initialUnitId)) ? String(initialUnitId) : null
+  );
   const [hoveredPlot, setHoveredPlot] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('all'); // 'all' | 'plot' | 'shed'
@@ -222,16 +225,16 @@ export default function Park3InteractiveMap() {
 
     const plotCells = [
       { key: 'ALL', label: 'Plots', val: stats.plots.total, numCls: textMain, accent: '#E11D48' },
-      { key: 'available', label: 'Avail', val: stats.plots.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
-      { key: 'sold', label: 'Sold', val: stats.plots.sold, numCls: isDark ? 'text-gray-300' : 'text-gray-700', accent: '#6B7280' },
+      { key: 'available', label: 'Avail', val: stats.plots.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', lblCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
+      { key: 'sold', label: 'Sold', val: stats.plots.sold, numCls: isDark ? 'text-red-400' : 'text-red-600', lblCls: isDark ? 'text-red-400' : 'text-red-600', accent: '#EF4444' },
     ];
 
     const shedCells = [
       { key: 'ALL', label: 'Sheds', val: stats.sheds.total, numCls: textMain, accent: '#E11D48' },
-      { key: 'available', label: 'Avail', val: stats.sheds.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
-      { key: 'pre-leased', label: 'Pre-Leased', val: stats.sheds.preLeased, numCls: isDark ? 'text-blue-400' : 'text-blue-700', accent: '#3B82F6' },
-      { key: 'for-lease', label: 'For Lease', val: stats.sheds.forLease, numCls: isDark ? 'text-red-400' : 'text-red-700', accent: '#EF4444' },
-      { key: 'sold', label: 'Sold', val: stats.sheds.sold, numCls: isDark ? 'text-gray-300' : 'text-gray-700', accent: '#6B7280' },
+      { key: 'available', label: 'Avail', val: stats.sheds.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', lblCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
+      { key: 'pre-leased', label: 'Pre-Leased', val: stats.sheds.preLeased, numCls: isDark ? 'text-blue-400' : 'text-blue-700', lblCls: isDark ? 'text-blue-400' : 'text-blue-700', accent: '#3B82F6' },
+      { key: 'for-lease', label: 'For Lease', val: stats.sheds.forLease, numCls: isDark ? 'text-orange-400' : 'text-orange-600', lblCls: isDark ? 'text-orange-400' : 'text-orange-600', accent: '#F97316' },
+      { key: 'sold', label: 'Sold', val: stats.sheds.sold, numCls: isDark ? 'text-red-400' : 'text-red-600', lblCls: isDark ? 'text-red-400' : 'text-red-600', accent: '#EF4444' },
     ];
 
     const renderHalf = (cat, heading, headingCls, cells) => (
@@ -271,7 +274,7 @@ export default function Park3InteractiveMap() {
                 <span className={`text-[11px] sm:text-xs font-bold tabular-nums leading-none ${cell.numCls}`}>
                   {cell.val}
                 </span>
-                <span className={`font-mono text-[7px] sm:text-[8px] uppercase tracking-wider mt-0.5 truncate max-w-full ${textMuted}`}>
+                <span className={`font-mono text-[7px] sm:text-[8px] uppercase tracking-wider mt-0.5 truncate max-w-full ${cell.lblCls || textMuted}`}>
                   {cell.label}
                 </span>
               </button>
@@ -371,6 +374,11 @@ export default function Park3InteractiveMap() {
       extraMetadata,
       calculatorPrefill,
       whatsappMessage,
+      sharePayload: {
+        title: isShed ? `Industrial Shed #${selectedPlot} — Metro Industrial Park 3` : `Industrial Plot #${selectedPlot} — Metro Industrial Park 3`,
+        text: `${isShed ? 'Shed' : 'Plot'} #${selectedPlot} (${getPark1StatusLabel(status)}, ${fmtNum(sqYd)} SQ.YD) at Metro Industrial Park 3, Bavla.`,
+        url: buildSiteMapShareUrl({ tab: 'park3', view: 'map', unit: selectedPlot }),
+      },
     };
   }, [selectedPlot, plotData, isDark]);
 
@@ -391,6 +399,11 @@ export default function Park3InteractiveMap() {
         loading={loading}
         onSync={loadData}
         fullscreenTitle="MIP 03 · Industrial Park 3"
+        getSharePayload={() => ({
+          title: 'Metro Industrial Park 3 — Live 2D Plot & Shed Availability',
+          text: 'Inspect live availability across 39 industrial plots & 38 sheds in Metro Industrial Park 3, Bavla.',
+          url: buildSiteMapShareUrl({ tab: 'park3', view: 'map' }),
+        })}
         hoveredPlot={hoveredPlot}
         plotIds={PARK3_PLOT_IDS}
         onSelectPlot={setSelectedPlot}
