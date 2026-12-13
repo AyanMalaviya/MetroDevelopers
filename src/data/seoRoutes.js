@@ -2074,7 +2074,7 @@ export const SEO_ROUTES = [
         title: 'Industrial Shed Site Plan',
       },
       {
-        loc: '/images/metro-industrial-park-2-site-plan.jpg',
+        loc: '/images/P2-06-12-2026-Model.jpg',
         title: 'Metro Industrial Park 2 Site Plan',
       },
       {

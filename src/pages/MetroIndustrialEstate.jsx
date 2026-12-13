@@ -199,7 +199,7 @@ const MetroIndustrialEstate = () => {
     },
     siteMap: {
       key: 'siteMap',
-      src: '/images/metro-industrial-park-2-site-plan.jpg',
+      src: '/images/P2-06-12-2026-Model.jpg',
       alt: 'Industrial Park 2 Master Site Plan Layout Map — Moraiya Changodar Ahmedabad',
       title: 'Master Site Plan — 23 Plots',
     },

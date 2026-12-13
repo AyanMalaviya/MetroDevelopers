@@ -20,6 +20,10 @@ import UnitDetailModal from './UnitDetailModal';
 import { ShareActionButton } from '../UI/GalleryShareButton';
 import { buildSiteMapShareUrl } from '../../utils/shareLink';
 import {
+  SITEMAP_COLORS,
+  pickThemeColor,
+} from '../../utils/siteMapColors';
+import {
   PARK1_ADMIN_SHEET_URL,
   PARK1_PLOT_ENTRIES,
   normalizePark1Status,
@@ -107,7 +111,7 @@ function createGateSignTexture() {
   ctx.fillRect(0, 14, 512, 5);
   ctx.fillRect(0, 301, 512, 5);
 
-  ctx.fillStyle = '#cc2936';
+  ctx.fillStyle = SITEMAP_COLORS.model3d.materials.crimsonCanopy;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '900 66px Inter, system-ui, sans-serif';
@@ -145,14 +149,14 @@ function drawPlotNumberBadge(canvas, label, statusHex, dimmed) {
   ctx.lineTo(pad, pad + r);
   ctx.quadraticCurveTo(pad, pad, pad + r, pad);
   ctx.closePath();
-  ctx.fillStyle = dimmed ? '#1e293b' : statusHex;
+  ctx.fillStyle = dimmed ? SITEMAP_COLORS.model3d.dimmedSpriteBg : statusHex;
   ctx.fill();
 
   ctx.lineWidth = 4;
-  ctx.strokeStyle = dimmed ? 'rgba(148,163,184,0.45)' : '#ffffff';
+  ctx.strokeStyle = dimmed ? SITEMAP_COLORS.model3d.dimmedSpriteStroke : SITEMAP_COLORS.model3d.spriteStroke;
   ctx.stroke();
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = SITEMAP_COLORS.model3d.spriteText;
   ctx.font = '800 46px Inter, system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -422,9 +426,12 @@ export default function Park1Model3D({ initialUnitId = null }) {
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
+    const m3d = SITEMAP_COLORS.model3d;
+    const matColors = m3d.materials;
+
     // Scene & Background
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(isDark ? '#0f172a' : '#e6edf3');
+    scene.background = new THREE.Color(pickThemeColor(m3d.sceneBg, isDark));
     sceneRef.current = scene;
 
     // Camera
@@ -449,13 +456,13 @@ export default function Park1Model3D({ initialUnitId = null }) {
 
     // Lighting (Hemisphere + Sun)
     const hemiLight = new THREE.HemisphereLight(
-      isDark ? '#1e293b' : '#f8fbff',
-      isDark ? '#0f172a' : '#b8b2a6',
+      pickThemeColor(m3d.hemiSky, isDark),
+      pickThemeColor(m3d.hemiGround, isDark),
       isDark ? 0.8 : 0.95
     );
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight('#fffbf2', isDark ? 1.05 : 1.25);
+    const sunLight = new THREE.DirectionalLight(m3d.sunLight, isDark ? 1.05 : 1.25);
     sunLight.position.set(55, 78, 48);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(1024, 1024);
@@ -480,29 +487,29 @@ export default function Park1Model3D({ initialUnitId = null }) {
 
     // Materials
     const MAT = {
-      ground:        new THREE.MeshLambertMaterial({ color: isDark ? '#0f172a' : '#dce2e7' }),
-      siteBase:      new THREE.MeshLambertMaterial({ color: isDark ? '#1e293b' : '#d0d5d9' }),
-      asphalt:       new THREE.MeshLambertMaterial({ color: isDark ? '#334155' : '#47505a' }),
-      curb:          new THREE.MeshLambertMaterial({ color: isDark ? '#475569' : '#cfd5db' }),
-      roadDash:      new THREE.MeshLambertMaterial({ color: '#f8fafc' }),
-      boundaryWall:  new THREE.MeshLambertMaterial({ color: isDark ? '#334155' : '#dcd7ce' }),
-      plotPad:       new THREE.MeshLambertMaterial({ color: '#ffffff' }),
-      shedBody:      new THREE.MeshLambertMaterial({ color: isDark ? '#cbd5e1' : '#e5e1d8' }),
-      shedRoof:      new THREE.MeshLambertMaterial({ color: isDark ? '#94a3b8' : '#d6dbe0' }),
-      skylight:      new THREE.MeshLambertMaterial({ color: '#eef6fb' }),
-      charcoalBand:  new THREE.MeshLambertMaterial({ color: '#334155' }),
-      crimsonCanopy: new THREE.MeshLambertMaterial({ color: '#cc2936' }),
+      ground:        new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.ground, isDark) }),
+      siteBase:      new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.siteBase, isDark) }),
+      asphalt:       new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.asphalt, isDark) }),
+      curb:          new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.curb, isDark) }),
+      roadDash:      new THREE.MeshLambertMaterial({ color: matColors.roadDash }),
+      boundaryWall:  new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.boundaryWall, isDark) }),
+      plotPad:       new THREE.MeshLambertMaterial({ color: matColors.plotPadBase }),
+      shedBody:      new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.shedBody, isDark) }),
+      shedRoof:      new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.shedRoof, isDark) }),
+      skylight:      new THREE.MeshLambertMaterial({ color: matColors.skylight }),
+      charcoalBand:  new THREE.MeshLambertMaterial({ color: matColors.charcoalBand }),
+      crimsonCanopy: new THREE.MeshLambertMaterial({ color: matColors.crimsonCanopy }),
       shutter:       new THREE.MeshLambertMaterial({ map: shutterTex }),
-      unitOffice:    new THREE.MeshLambertMaterial({ color: isDark ? '#e2e8f0' : '#ebe7df' }),
-      officeAccent:  new THREE.MeshLambertMaterial({ color: '#475569' }),
-      darkGlass:     new THREE.MeshLambertMaterial({ color: '#0f172a' }),
-      apronWall:     new THREE.MeshLambertMaterial({ color: isDark ? '#475569' : '#d8d3ca' }),
-      portalGrey:    new THREE.MeshLambertMaterial({ color: '#475569' }),
-      gateGrey:      new THREE.MeshLambertMaterial({ color: '#334155' }),
-      brightRed:     new THREE.MeshLambertMaterial({ color: '#dc2626' }),
-      louverDark:    new THREE.MeshLambertMaterial({ color: '#1e293b' }),
-      officeRear:    new THREE.MeshLambertMaterial({ color: isDark ? '#cbd5e1' : '#dad6ce' }),
-      planterGreen:  new THREE.MeshLambertMaterial({ color: '#15803d' }),
+      unitOffice:    new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.unitOffice, isDark) }),
+      officeAccent:  new THREE.MeshLambertMaterial({ color: matColors.officeAccent }),
+      darkGlass:     new THREE.MeshLambertMaterial({ color: matColors.darkGlass }),
+      apronWall:     new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.apronWall, isDark) }),
+      portalGrey:    new THREE.MeshLambertMaterial({ color: matColors.portalGrey }),
+      gateGrey:      new THREE.MeshLambertMaterial({ color: matColors.gateGrey }),
+      brightRed:     new THREE.MeshLambertMaterial({ color: matColors.brightRed }),
+      louverDark:    new THREE.MeshLambertMaterial({ color: matColors.louverDark }),
+      officeRear:    new THREE.MeshLambertMaterial({ color: pickThemeColor(matColors.officeRear, isDark) }),
+      planterGreen:  new THREE.MeshLambertMaterial({ color: matColors.planterGreen }),
       metroLogo:     new THREE.MeshLambertMaterial({ map: logoTex }),
       gateWallSign:  new THREE.MeshLambertMaterial({ map: wallSignTex }),
     };
@@ -753,7 +760,7 @@ export default function Park1Model3D({ initialUnitId = null }) {
     const borderLines = new THREE.LineSegments(
       borderGeo,
       new THREE.LineBasicMaterial({
-        color: isDark ? '#64748b' : '#94a3b8',
+        color: pickThemeColor(m3d.borderLines, isDark),
         transparent: true,
         opacity: 0.7,
       })
@@ -962,7 +969,7 @@ export default function Park1Model3D({ initialUnitId = null }) {
     const highlightGeo = new THREE.EdgesGeometry(unitBoxGeo);
     const hoverBox = new THREE.LineSegments(
       highlightGeo,
-      new THREE.LineBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.85 })
+      new THREE.LineBasicMaterial({ color: m3d.hoverOutline, transparent: true, opacity: 0.85 })
     );
     hoverBox.visible = false;
     scene.add(hoverBox);
@@ -970,7 +977,7 @@ export default function Park1Model3D({ initialUnitId = null }) {
 
     const selectBox = new THREE.LineSegments(
       highlightGeo,
-      new THREE.LineBasicMaterial({ color: '#cc2936' })
+      new THREE.LineBasicMaterial({ color: m3d.selectOutline })
     );
     selectBox.visible = false;
     scene.add(selectBox);
@@ -1134,7 +1141,7 @@ export default function Park1Model3D({ initialUnitId = null }) {
       const status = normalizePark1Status(item?.status);
       const isVisible = matchesPark1StatusFilter(status, statusFilter);
 
-      const hex = isVisible ? getPark1StatusHex(status) : '#334155';
+      const hex = isVisible ? getPark1StatusHex(status) : SITEMAP_COLORS.model3d.dimmedPlot;
       tmpColor.set(hex);
       plotPadIM.setColorAt(i, tmpColor);
       statusBadgeIM.setColorAt(i, tmpColor);
@@ -1236,7 +1243,7 @@ export default function Park1Model3D({ initialUnitId = null }) {
       kind: hoveredEntity.kind,
       title: hoveredEntity.title,
       subtitle: hoveredEntity.block,
-      statusColor: '#CC2936',
+      statusColor: SITEMAP_COLORS.model3d.landmarkStatusColor,
     };
   }, [hoveredEntity, selectedEntity, plotData]);
 
@@ -1391,10 +1398,16 @@ export default function Park1Model3D({ initialUnitId = null }) {
               }`}
               style={isSelected ? { boxShadow: `inset 0 -2px 0 0 ${item.accentHex}` } : undefined}
             >
-              <span className={`text-xs sm:text-sm font-bold tabular-nums leading-none ${item.numClass}`}>
+              <span
+                className={`text-xs sm:text-sm font-bold tabular-nums leading-none ${item.numClass || ''}`}
+                style={item.numColor ? { color: item.numColor } : undefined}
+              >
                 {item.value}
               </span>
-              <span className={`font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5 truncate max-w-full ${item.lblClass}`}>
+              <span
+                className={`font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5 truncate max-w-full ${item.lblClass || ''}`}
+                style={item.lblColor ? { color: item.lblColor } : undefined}
+              >
                 {item.label}
               </span>
             </button>
@@ -1427,12 +1440,12 @@ export default function Park1Model3D({ initialUnitId = null }) {
                   </span>
                 </div>
                 {hoverSummary.sqYdText ? (
-                  <p className="text-xs font-bold text-brand-red tabular-nums">
+                  <p className="text-xs font-bold tabular-nums" style={{ color: SITEMAP_COLORS.status.brandAccent }}>
                     {hoverSummary.sqYdText} SQ.YD
                     <span className="font-normal text-gray-400 ml-1 text-[10px]">({hoverSummary.sqFtText} ft²)</span>
                   </p>
                 ) : (
-                  <p className="text-xs font-bold text-brand-red">{hoverSummary.rawArea}</p>
+                  <p className="text-xs font-bold" style={{ color: SITEMAP_COLORS.status.brandAccent }}>{hoverSummary.rawArea}</p>
                 )}
                 {hoverSummary.phaseLabel && (
                   <p className="font-mono text-[10px] text-gray-400 mt-0.5">{hoverSummary.phaseLabel}</p>

@@ -1,4 +1,5 @@
 // src/data/phaseCoordinates.js
+import { SITEMAP_COLORS } from '../utils/siteMapColors';
 
 /**
  * Phase definitions and coordinates for Metro Industrial Park Site Map.
@@ -25,17 +26,8 @@ export const phaseCoordinates = {
     description: 'Sheds 19 to 33 (including 25, 26, 32, 33, 20, 19)',
     sheds: ['19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33'],
 
-    // Translucent slate gray theme (high-contrast variant for light-mode white blueprints)
-    theme: {
-      fill: 'rgba(100, 116, 139, 0.28)',
-      stroke: 'rgba(71, 85, 105, 0.75)',
-      watermarkColor: '#64748B',
-      lightFill: 'rgba(51, 65, 85, 0.22)',
-      lightStroke: 'rgba(15, 23, 42, 0.85)',
-      lightWatermarkColor: '#1E293B',
-      tagClass: 'bg-slate-700 text-white',
-      badgeBg: 'rgba(30, 41, 59, 1)',
-    },
+    // Translucent slate gray theme (configured in src/utils/siteMapColors.js)
+    theme: SITEMAP_COLORS.phases.A,
 
     // 4 Corner rectangle coordinates:
     // [Top-Left, Top-Right, Bottom-Right, Bottom-Left]
@@ -83,17 +75,8 @@ export const phaseCoordinates = {
     description: 'Sheds 1 to 11',
     sheds: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'],
 
-    // Translucent vibrant blue theme
-    theme: {
-      fill: 'rgba(59, 130, 246, 0.26)',
-      stroke: 'rgba(37, 99, 235, 0.75)',
-      watermarkColor: '#3B82F6',
-      lightFill: 'rgba(29, 78, 216, 0.20)',
-      lightStroke: 'rgba(30, 64, 175, 0.88)',
-      lightWatermarkColor: '#1D4ED8',
-      tagClass: 'bg-blue-600 text-white',
-      badgeBg: 'rgba(29, 78, 216, 1)',
-    },
+    // Translucent vibrant blue theme (configured in src/utils/siteMapColors.js)
+    theme: SITEMAP_COLORS.phases.B,
 
     // 4 Corner rectangle coordinates:
     // [Top-Left, Top-Right, Bottom-Right, Bottom-Left]
@@ -140,17 +123,8 @@ export const phaseCoordinates = {
     description: 'Sheds 15 to 18 and 34 to 37 (8 sheds total)',
     sheds: ['15', '16', '17', '18', '34', '35', '36', '37'],
 
-    // Translucent rich purple / violet theme
-    theme: {
-      fill: 'rgba(168, 85, 247, 0.26)',
-      stroke: 'rgba(147, 51, 234, 0.75)',
-      watermarkColor: '#A855F7',
-      lightFill: 'rgba(109, 40, 217, 0.20)',
-      lightStroke: 'rgba(91, 33, 182, 0.88)',
-      lightWatermarkColor: '#6D28D9',
-      tagClass: 'bg-purple-600 text-white',
-      badgeBg: 'rgba(109, 40, 217, 1)',
-    },
+    // Translucent rich purple / violet theme (configured in src/utils/siteMapColors.js)
+    theme: SITEMAP_COLORS.phases.C,
 
     // 4 Corner rectangle coordinates:
     // [Top-Left, Top-Right, Bottom-Right, Bottom-Left]
@@ -191,17 +165,8 @@ export const phaseCoordinates = {
     description: 'Sheds 51 to 58 (sheds 45 to 51 and 52 to 58)',
     sheds: ['45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58'],
 
-    // Translucent warm amber / orange theme
-    theme: {
-      fill: 'rgba(245, 158, 11, 0.26)',
-      stroke: 'rgba(217, 119, 6, 0.75)',
-      watermarkColor: '#F59E0B',
-      lightFill: 'rgba(180, 83, 9, 0.22)',
-      lightStroke: 'rgba(146, 64, 14, 0.90)',
-      lightWatermarkColor: '#B45309',
-      tagClass: 'bg-amber-700 text-white',
-      badgeBg: 'rgba(180, 83, 9, 1)',
-    },
+    // Translucent warm amber / orange theme (configured in src/utils/siteMapColors.js)
+    theme: SITEMAP_COLORS.phases.D,
 
     // 4 Corner rectangle coordinates (51 and 58 are opposite corners):
     // [Top-Left, Top-Right, Bottom-Right, Bottom-Left]

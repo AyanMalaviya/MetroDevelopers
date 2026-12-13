@@ -7,6 +7,7 @@ import {
   Plus, Minus, Search, Layers, Ruler,
 } from 'lucide-react';
 import { ShareActionButton } from '../UI/GalleryShareButton';
+import { SITEMAP_COLORS, pickThemeColor } from '../../utils/siteMapColors';
 
 /**
  * Shared mobile-first interactive 2D site map viewport with inline + fullscreen pan/pinch-zoom,
@@ -244,10 +245,16 @@ export default function SiteMap2DViewport({
                   }`}
                   style={isSelected ? { boxShadow: `inset 0 -2px 0 0 ${item.accentHex || '#E11D48'}` } : undefined}
                 >
-                  <span className={`text-xs sm:text-sm font-bold tabular-nums leading-none ${item.numClass}`}>
+                  <span
+                    className={`text-xs sm:text-sm font-bold tabular-nums leading-none ${item.numClass || ''}`}
+                    style={item.numColor ? { color: item.numColor } : undefined}
+                  >
                     {item.value}
                   </span>
-                  <span className={`font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5 truncate max-w-full ${item.lblClass}`}>
+                  <span
+                    className={`font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5 truncate max-w-full ${item.lblClass || ''}`}
+                    style={item.lblColor ? { color: item.lblColor } : undefined}
+                  >
                     {item.label}
                   </span>
                 </button>
@@ -295,7 +302,8 @@ export default function SiteMap2DViewport({
                     {statItems.slice(1).map((item) => (
                       <span
                         key={item.key}
-                        className={`px-2 py-0.5 border ${border} ${bgSub} font-mono text-[10px] font-bold ${item.numClass}`}
+                        className={`px-2 py-0.5 border ${border} ${bgSub} font-mono text-[10px] font-bold ${item.numClass || ''}`}
+                        style={item.numColor ? { color: item.numColor } : undefined}
                       >
                         {item.value} {item.label}
                       </span>
@@ -468,8 +476,8 @@ function PanZoomSurface({
   const zoomAt = useCallback(
     (cx, cy, factor) => {
       applyTfm((t) => {
-        const minS = Math.max(0.25, fitScale * 0.9);
-        const maxS = Math.max(3.5, fitScale * 5);
+        const minS = Math.min(0.25, fitScale * 0.9);
+        const maxS = Math.max(fitScale * 6, 3.5);
         const s = Math.min(Math.max(t.scale * factor, minS), maxS);
         const r = s / t.scale;
         return { scale: s, x: cx - r * (cx - t.x), y: cy - r * (cy - t.y) };
@@ -592,6 +600,7 @@ function PanZoomSurface({
       style={{
         cursor,
         touchAction: isZoomed ? 'none' : 'pan-y',
+        backgroundColor: pickThemeColor(SITEMAP_COLORS.dots2D.canvasBg, isDark),
       }}
       onMouseDown={onMouseDown}
       onMouseMove={onMouseMove}
@@ -609,7 +618,6 @@ function PanZoomSurface({
           height: nativeHeight,
           transform: `translate3d(${tfm.x}px, ${tfm.y}px, 0) scale(${tfm.scale})`,
           transformOrigin: '0 0',
-          willChange: 'transform',
         }}
       >
         <img

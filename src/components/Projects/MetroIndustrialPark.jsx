@@ -89,7 +89,7 @@ const ImageCard = ({ src, alt, title, onOpen, isDark, tall = false }) => {
         } flex flex-col items-center justify-center p-4 sm:p-6`}
       >
         <img
-          src={toFastImage(src)}
+          src={src}
           alt={alt}
           width={1200}
           height={800}

@@ -12,6 +12,13 @@ import {
   buildCalculatorPrefill,
 } from './areaConversions';
 import { buildSiteMapShareUrl } from './shareLink';
+import {
+  SITEMAP_COLORS,
+  getSiteMapStatusColor,
+  getSiteMapStatusHex,
+  getSiteMapStatusTextColor,
+  getSiteMapStatusAccentHex,
+} from './siteMapColors';
 
 export const PARK1_ADMIN_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/100fiyz86pBVkMlU_Em8Veedqdhr-hV9yb1GrwD95n5w/edit';
@@ -27,23 +34,11 @@ export const normalizePark1Status = (status) => {
   return 'available';
 };
 
-export const getPark1StatusColor = (status, isDark = false) => {
-  switch (normalizePark1Status(status)) {
-    case 'sold':       return isDark ? '#EF4444' : '#DC2626';
-    case 'for-lease':  return isDark ? '#F97316' : '#EA580C';
-    case 'pre-leased': return isDark ? '#60A5FA' : '#3B82F6';
-    default:           return isDark ? '#34D399' : '#10B981';
-  }
-};
+export const getPark1StatusColor = (status, isDark = false) =>
+  getSiteMapStatusColor(normalizePark1Status(status), isDark);
 
-export const getPark1StatusHex = (status) => {
-  switch (normalizePark1Status(status)) {
-    case 'sold':       return '#DC2626';
-    case 'for-lease':  return '#EA580C';
-    case 'pre-leased': return '#3B82F6';
-    default:           return '#10B981';
-  }
-};
+export const getPark1StatusHex = (status) =>
+  getSiteMapStatusHex(normalizePark1Status(status));
 
 export const getPark1StatusLabel = (status) => {
   switch (normalizePark1Status(status)) {
@@ -98,13 +93,56 @@ export const computePark1Stats = (plotData = {}) => {
  * Shared ordered availability ledger items for both 2D and 3D Park 1 site-maps:
  * All Units -> Available -> Pre-Leased -> For Lease -> Sold.
  */
-export const getPark1StatItems = (stats, isDark) => [
-  { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'All Units', numClass: isDark ? 'text-white' : 'text-gray-950', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#E11D48' },
-  { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: isDark ? 'text-emerald-400' : 'text-emerald-700', lblClass: isDark ? 'text-emerald-400' : 'text-emerald-700', accentHex: '#10B981' },
-  { key: 'pre-leased', filterKey: 'pre-leased', value: stats.preLeased, label: 'Pre-Leased', numClass: isDark ? 'text-blue-400' : 'text-blue-700', lblClass: isDark ? 'text-blue-400' : 'text-blue-700', accentHex: '#3B82F6' },
-  { key: 'for-lease', filterKey: 'for-lease', value: stats.forLease, label: 'For Lease', numClass: isDark ? 'text-orange-400' : 'text-orange-600', lblClass: isDark ? 'text-orange-400' : 'text-orange-600', accentHex: '#F97316' },
-  { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-red-400' : 'text-red-600', lblClass: isDark ? 'text-red-400' : 'text-red-600', accentHex: '#EF4444' },
-];
+export const getPark1StatItems = (stats, isDark) => {
+  const allPalette = SITEMAP_COLORS.status.all;
+  return [
+    {
+      key: 'ALL',
+      filterKey: 'ALL',
+      value: stats.total,
+      label: 'All Units',
+      numColor: isDark ? allPalette.textDark : allPalette.textLight,
+      lblColor: isDark ? allPalette.labelDark : allPalette.labelLight,
+      accentHex: getSiteMapStatusAccentHex('ALL'),
+    },
+    {
+      key: 'available',
+      filterKey: 'available',
+      value: stats.available,
+      label: 'Available',
+      numColor: getSiteMapStatusTextColor('available', isDark),
+      lblColor: getSiteMapStatusTextColor('available', isDark),
+      accentHex: getSiteMapStatusAccentHex('available'),
+    },
+    {
+      key: 'pre-leased',
+      filterKey: 'pre-leased',
+      value: stats.preLeased,
+      label: 'Pre-Leased',
+      numColor: getSiteMapStatusTextColor('pre-leased', isDark),
+      lblColor: getSiteMapStatusTextColor('pre-leased', isDark),
+      accentHex: getSiteMapStatusAccentHex('pre-leased'),
+    },
+    {
+      key: 'for-lease',
+      filterKey: 'for-lease',
+      value: stats.forLease,
+      label: 'For Lease',
+      numColor: getSiteMapStatusTextColor('for-lease', isDark),
+      lblColor: getSiteMapStatusTextColor('for-lease', isDark),
+      accentHex: getSiteMapStatusAccentHex('for-lease'),
+    },
+    {
+      key: 'sold',
+      filterKey: 'sold',
+      value: stats.sold,
+      label: 'Sold',
+      numColor: getSiteMapStatusTextColor('sold', isDark),
+      lblColor: getSiteMapStatusTextColor('sold', isDark),
+      accentHex: getSiteMapStatusAccentHex('sold'),
+    },
+  ];
+};
 
 export const getPark1HoverSummary = ({ shedId, plotData = {}, isDark = false }) => {
   const id = String(shedId);
@@ -206,7 +244,13 @@ export const buildPark1ModalProps = ({ shedId, plotData = {}, isDark = false, sh
     locationText: 'MIP 01 · Moraiya, Changodar',
     statusLabel: getPark1StatusLabel(status),
     statusColor,
-    badges: phase ? [{ text: `Phase ${phase.label}`, cls: `${phase.theme?.tagClass || 'bg-slate-700'} text-white` }] : [],
+    badges: phase
+      ? [{
+          text: `Phase ${phase.label}`,
+          cls: `${phase.theme?.tagClass || 'bg-slate-700'} text-white`,
+          style: phase.theme?.badgeBg ? { backgroundColor: phase.theme.badgeBg, color: '#FFFFFF' } : undefined,
+        }]
+      : [],
     primaryTotal: {
       heading: 'Super Built-Up & Conversions',
       sqYd: fmtNum(sqYd),

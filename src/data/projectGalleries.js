@@ -332,7 +332,7 @@ export const SITE_MAP_DRAWINGS = [
   {
     key: 'park2-siteMap',
     tab: 'estate',
-    src: '/images/metro-industrial-park-2-site-plan.jpg',
+    src: '/images/P2-06-12-2026-Model.jpg',
     title: 'Park 2 — Master Site Plan (23 Plots)',
     alt: 'Industrial Park 2 Master Site Plan',
   },
@@ -430,10 +430,10 @@ export const PARK2_GALLERY_SLIDES = [
 export const PARK2_MEDIA_SLIDES = [
   ...PARK2_GALLERY_SLIDES,
   {
-    src: '/images/metro-industrial-park-2-site-plan.jpg',
-    alt: 'Metro Industrial Park 2 (MIP 2) master CAD site plan in Moraiya, Changodar, Ahmedabad',
+    src: '/images/P2-06-12-2026-Model.jpg',
+    alt: 'Metro Industrial Park 2 (MIP 2) master CAD site plan with plot dimensions in Moraiya, Changodar, Ahmedabad',
     title: 'MIP 2 — Master CAD Site Plan (23 Plots)',
-    description: 'Official CAD subdivision layout for 312 to 1,931 sq.yd plots opposite Park 1.',
+    description: 'Official CAD subdivision layout with plot dimensions, SBU, Net & Sub Plot areas for 312 to 1,931 sq.yd plots opposite Park 1.',
   },
   {
     src: '/images/metro-industrial-park-2-area-table.png',

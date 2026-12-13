@@ -21,11 +21,11 @@ import ParkDirectionsDropdown from '../components/Layout/ParkDirectionsDropdown'
 import { GalleryShareButton, ShareActionButton } from '../components/UI/GalleryShareButton';
 import { buildDrawingShareUrl, buildSiteMapShareUrl } from '../utils/shareLink';
 import { SITE_MAP_DRAWINGS } from '../data/projectGalleries';
-import { toFastImage } from '../utils/fastImages';
 import SEO from '../components/SEO/SEO';
 import { estatePlotsSchedule, estateTotalStats } from '../data/estatePlotCoordinates';
 import { park3Plots, isPark3Shed } from '../data/park3PlotsData';
 import { siteMapDatasetSchema, propertySchema, createBreadcrumbSchema } from '../utils/schemas';
+import { getSiteMapStatusTextColor, getSiteMapStatusDotColor } from '../utils/siteMapColors';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -101,7 +101,7 @@ const DrawingCard = ({ src, alt, title, onOpen, isDark, sharePayload }) => {
       </div>
       <div className={`p-2 sm:p-3 ${t.bgSubtle}`}>
         <img
-          src={toFastImage(src)}
+          src={src}
           alt={alt}
           className={`w-full h-auto cursor-zoom-in border ${t.border}`}
           onClick={onOpen}
@@ -938,8 +938,15 @@ const SiteMapPage = () => {
                                   <td className="py-2.5 px-3 text-right font-mono font-bold text-brand-red whitespace-nowrap">{plot.area}</td>
                                 )}
                                 <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                  <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase text-emerald-500 font-bold">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                                  <span
+                                    className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase font-bold"
+                                    style={{ color: getSiteMapStatusTextColor('available', isDark) }}
+                                  >
+                                    <span
+                                      className="w-1.5 h-1.5 rounded-full"
+                                      style={{ backgroundColor: getSiteMapStatusDotColor('available', isDark) }}
+                                      aria-hidden="true"
+                                    />
                                     Open
                                   </span>
                                 </td>

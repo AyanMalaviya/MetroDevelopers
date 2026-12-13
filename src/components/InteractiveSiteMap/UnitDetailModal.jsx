@@ -97,6 +97,7 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
                     className={`px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider ${
                       b.cls || 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                     }`}
+                    style={b.style}
                   >
                     {b.text}
                   </span>

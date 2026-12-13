@@ -1,11 +1,6 @@
 // src/components/InteractiveSiteMap/DimensionOverlay.jsx
 import React, { useMemo } from 'react';
-
-const LINE_CLR = '#B91C1C';
-const LINE_ACTIVE = '#DC2626';
-const TEXT_CLR = '#0F172A';
-const TEXT_ACTIVE = '#B91C1C';
-const PILL_FILL = 'rgba(255, 255, 255, 0.94)';
+import { SITEMAP_COLORS } from '../../utils/siteMapColors';
 
 /**
  * Renders architectural Length & Width SVG dimension lines with perpendicular
@@ -86,13 +81,21 @@ const DimensionOverlay = React.memo(function DimensionOverlay({
 
   if (unitMode === 'off' || renderedUnits.length === 0) return null;
 
+  const {
+    line: lineClr,
+    lineActive,
+    text: textClr,
+    textActive,
+    pillFill,
+  } = SITEMAP_COLORS.dimensions;
+
   return (
     <g className="dimension-lines-layer" pointerEvents="none">
       {renderedUnits.map((d) => {
         const isActive = hoveredId === d.id || selectedId === d.id;
         const isDimmed = !isActive && dimmedMap?.[d.id];
-        const stroke = isActive ? LINE_ACTIVE : LINE_CLR;
-        const txtFill = isActive ? TEXT_ACTIVE : TEXT_CLR;
+        const stroke = isActive ? lineActive : lineClr;
+        const txtFill = isActive ? textActive : textClr;
         const sw = isActive ? 1.05 : 0.65;
         const opacity = isDimmed ? 0.16 : isActive ? 1 : 0.88;
 
@@ -111,7 +114,7 @@ const DimensionOverlay = React.memo(function DimensionOverlay({
               width={d.hPillW}
               height={7.8}
               rx={1.5}
-              fill={PILL_FILL}
+              fill={pillFill}
               stroke={stroke}
               strokeWidth={isActive ? 0.6 : 0.35}
             />
@@ -146,7 +149,7 @@ const DimensionOverlay = React.memo(function DimensionOverlay({
                 width={d.vPillW}
                 height={7.8}
                 rx={1.5}
-                fill={PILL_FILL}
+                fill={pillFill}
                 stroke={stroke}
                 strokeWidth={isActive ? 0.6 : 0.35}
               />

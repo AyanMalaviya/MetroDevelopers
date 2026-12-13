@@ -14,12 +14,19 @@ import {
 import SiteMap2DViewport from './SiteMap2DViewport';
 import UnitDetailModal from './UnitDetailModal';
 import { buildSiteMapShareUrl } from '../../utils/shareLink';
+import {
+  SITEMAP_COLORS,
+  pickThemeColor,
+  getSiteMapStatusColor,
+  getSiteMapStatusTextColor,
+  getSiteMapStatusAccentHex,
+} from '../../utils/siteMapColors';
 
 const ADMIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1Xu3J7wNp5Q7BanTlbLNeOrpRNpSP1UQGYFWbfQ1Hs9c/edit';
 const ESTATE_PLOT_ENTRIES = Object.entries(estatePlotCoordinates);
 const ESTATE_PLOT_IDS = ESTATE_PLOT_ENTRIES.map(([id]) => id);
 
-const getStatusColor = (status, isDark) => (status === 'sold' ? (isDark ? '#EF4444' : '#DC2626') : (isDark ? '#34D399' : '#10B981'));
+const getStatusColor = (status, isDark) => getSiteMapStatusColor(status === 'sold' ? 'sold' : 'available', isDark);
 const getStatusLabel = (status) => (status === 'sold' ? 'Sold' : 'Available');
 
 const EstatePlotDot = React.memo(function EstatePlotDot({
@@ -35,8 +42,10 @@ const EstatePlotDot = React.memo(function EstatePlotDot({
   onLeave,
 }) {
   const statusColor = getStatusColor(status, isDark);
-  const radius = isSel ? 14 : isHov ? 13 : 12;
-  const stroke = isSel || isHov ? '#FFFFFF' : isDark ? '#374151' : '#E5E7EB';
+  const radius = isSel ? 12.5 : isHov ? 11.5 : 10.5;
+  const stroke = isSel || isHov
+    ? SITEMAP_COLORS.dots2D.strokeActive
+    : pickThemeColor(SITEMAP_COLORS.dots2D.park2Stroke, isDark);
   const strokeWidth = isSel ? 3 : isHov ? 2.5 : 2;
 
   return (
@@ -62,8 +71,8 @@ const EstatePlotDot = React.memo(function EstatePlotDot({
         textAnchor="middle"
         dominantBaseline="middle"
         style={{
-          fontSize: isSel ? '11px' : isHov ? '10px' : '9px',
-          fill: '#FFFFFF',
+          fontSize: isSel ? '10px' : isHov ? '9.5px' : '8.5px',
+          fill: SITEMAP_COLORS.dots2D.labelText,
           fontWeight: '900',
           pointerEvents: 'none',
           userSelect: 'none',
@@ -126,15 +135,47 @@ export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
     return { total, available, sold };
   }, [plotData]);
 
-  const statItems = useMemo(
-    () => [
-      { key: 'ALL', filterKey: 'ALL', value: stats.total, label: 'Total Plots', numClass: isDark ? 'text-white' : 'text-gray-950', lblClass: isDark ? 'text-gray-400' : 'text-gray-600', accentHex: '#E11D48' },
-      { key: 'available', filterKey: 'available', value: stats.available, label: 'Available', numClass: isDark ? 'text-emerald-400' : 'text-emerald-700', lblClass: isDark ? 'text-emerald-400' : 'text-emerald-700', accentHex: '#10B981' },
-      { key: 'sold', filterKey: 'sold', value: stats.sold, label: 'Sold', numClass: isDark ? 'text-red-400' : 'text-red-600', lblClass: isDark ? 'text-red-400' : 'text-red-600', accentHex: '#EF4444' },
-      { key: 'title', filterKey: null, value: '100% NA', label: 'Clear Title', numClass: isDark ? 'text-blue-400' : 'text-blue-700', lblClass: isDark ? 'text-blue-400' : 'text-blue-700' },
-    ],
-    [stats, isDark]
-  );
+  const statItems = useMemo(() => {
+    const allPalette = SITEMAP_COLORS.status.all;
+    const clearTitle = SITEMAP_COLORS.status.clearTitle;
+    return [
+      {
+        key: 'ALL',
+        filterKey: 'ALL',
+        value: stats.total,
+        label: 'Total Plots',
+        numColor: isDark ? allPalette.textDark : allPalette.textLight,
+        lblColor: isDark ? allPalette.labelDark : allPalette.labelLight,
+        accentHex: getSiteMapStatusAccentHex('ALL'),
+      },
+      {
+        key: 'available',
+        filterKey: 'available',
+        value: stats.available,
+        label: 'Available',
+        numColor: getSiteMapStatusTextColor('available', isDark),
+        lblColor: getSiteMapStatusTextColor('available', isDark),
+        accentHex: getSiteMapStatusAccentHex('available'),
+      },
+      {
+        key: 'sold',
+        filterKey: 'sold',
+        value: stats.sold,
+        label: 'Sold',
+        numColor: getSiteMapStatusTextColor('sold', isDark),
+        lblColor: getSiteMapStatusTextColor('sold', isDark),
+        accentHex: getSiteMapStatusAccentHex('sold'),
+      },
+      {
+        key: 'title',
+        filterKey: null,
+        value: '100% NA',
+        label: 'Clear Title',
+        numColor: isDark ? clearTitle.textDark : clearTitle.textLight,
+        lblColor: isDark ? clearTitle.textDark : clearTitle.textLight,
+      },
+    ];
+  }, [stats, isDark]);
 
   const modalProps = useMemo(() => {
     if (!selectedPlot || !estatePlotCoordinates[selectedPlot]) return { isOpen: false };
@@ -178,6 +219,8 @@ export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
     const extraMetadata = [
       { label: 'Block / Zone', value: `Block ${coord.section || 'A'} · NA Industrial` },
       loadingPct ? { label: 'Road Loading', value: `${loadingPct}%` } : null,
+      coord.dimensions ? { label: 'Front × Depth', value: coord.dimensions } : null,
+      coord.roadAccess ? { label: 'Road Access', value: coord.roadAccess } : null,
       live.monthlyRent ? { label: 'Monthly Rent', value: live.monthlyRent, accent: 'text-emerald-500' } : null,
       live.lessee ? { label: 'Lessee', value: live.lessee } : null,
       live.owner ? { label: 'Owner', value: live.owner } : null,
@@ -228,11 +271,11 @@ export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
     <>
       <SiteMap2DViewport
         isDark={isDark}
-        imageSrc="/images/metro-industrial-park-2-site-plan.jpg"
+        imageSrc="/images/P2-06-12-2026-Model.jpg"
         imageAlt="Industrial Park 2 Master Site Plan"
-        nativeWidth={910}
-        nativeHeight={800}
-        svgViewBox={[0, 0, 910, 800]}
+        nativeWidth={3509}
+        nativeHeight={2480}
+        svgViewBox={[0, 0, 1132, 800]}
         statItems={statItems}
         activeStatusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
@@ -250,7 +293,7 @@ export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
         onSelectPlot={setSelectedPlot}
         getPlotCenter={getEstatePlotCenter}
         renderSvg={({ movedRef }) => (
-          <svg viewBox="0 0 910 800" className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
+          <svg viewBox="0 0 1132 800" className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
             {ESTATE_PLOT_ENTRIES.map(([plotNumber, plot]) => {
               const center = plot.center || getEstatePlotCenter(plotNumber);
               const status = plotData[plotNumber]?.status || 'available';
@@ -283,9 +326,16 @@ export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
           return (
             <div
               className={`absolute pointer-events-none p-2.5 border shadow-xl z-30 ${
-                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-gray-300 bg-white/95 text-gray-950'
+                isDark ? 'text-white' : 'text-gray-950'
               }`}
-              style={{ top: Math.max(8, posY - 70), left: posX + 14, minWidth: '154px', backdropFilter: 'blur(8px)' }}
+              style={{
+                top: Math.max(8, posY - 70),
+                left: posX + 14,
+                minWidth: '154px',
+                backdropFilter: 'blur(8px)',
+                backgroundColor: pickThemeColor(SITEMAP_COLORS.dots2D.tooltipBg, isDark),
+                borderColor: pickThemeColor(SITEMAP_COLORS.dots2D.tooltipBorder, isDark),
+              }}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="font-mono font-bold text-xs">Plot #{plotId}</span>
@@ -294,12 +344,21 @@ export default function MetroEstateInteractiveMap({ initialUnitId = null }) {
                 </span>
               </div>
               {plotInfo && (
-                <p className="text-xs font-bold text-brand-red tabular-nums">
-                  {plotInfo.totalPlotAreaSqYd?.toFixed(2)} SQ.YD
-                  <span className={`text-[10px] font-normal ml-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>({plotInfo.totalPlotAreaSqMt?.toFixed(2)} m²)</span>
-                </p>
+                <>
+                  <p className="text-xs font-bold tabular-nums" style={{ color: SITEMAP_COLORS.status.brandAccent }}>
+                    {plotInfo.totalPlotAreaSqYd?.toFixed(2)} SQ.YD
+                    <span className={`text-[10px] font-normal ml-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>({plotInfo.totalPlotAreaSqMt?.toFixed(2)} m²)</span>
+                  </p>
+                  {plotInfo.dimensions && (
+                    <p className={`font-mono text-[10px] mt-0.5 tabular-nums ${isDark ? 'text-neutral-300' : 'text-slate-600'}`}>
+                      {plotInfo.dimensions}
+                    </p>
+                  )}
+                </>
               )}
-              <p className={`font-mono text-[10px] mt-0.5 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Block {plotInfo?.section || 'A'}</p>
+              <p className={`font-mono text-[10px] mt-0.5 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                Block {plotInfo?.section || 'A'}{plotInfo?.roadAccess ? ` · ${plotInfo.roadAccess}` : ''}
+              </p>
             </div>
           );
         }}

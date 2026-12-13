@@ -1,8 +1,8 @@
 // src/data/estatePlotsData.js
 
 /**
- * Official Plot Area Schedule for Metro Industrial Estate (Park 2)
- * Sourced directly from approved layout engineering schedule.
+ * Official Plot Area Schedule for Metro Industrial Park 2 (MIP 2)
+ * Sourced directly from approved layout engineering schedule & P2-06-12-2026-Model.jpg.
  */
 
 export const estatePlotsSchedule = [
@@ -17,6 +17,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 1117.70,
     totalPlotAreaSqYd: 1472.29,
     section: 'A',
+    dimensions: "93'–116.6' × 101.7'–110.7'",
+    roadAccess: '60 ft & 16m Corner',
   },
   {
     plotNo: 2,
@@ -29,6 +31,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 1465.85,
     totalPlotAreaSqYd: 1930.90,
     section: 'A',
+    dimensions: "102'-2\"–126'-1\" × 113'-10\"",
+    roadAccess: '60 ft & 16m Corner',
   },
   {
     plotNo: 3,
@@ -41,6 +45,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 534.88,
     totalPlotAreaSqYd: 704.57,
     section: 'A',
+    dimensions: "95'-6\"–102'-2\" × 48'-8\"–49'-2\"",
+    roadAccess: '60 ft Heavy RCC',
   },
   {
     plotNo: 4,
@@ -53,6 +59,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 493.94,
     totalPlotAreaSqYd: 650.64,
     section: 'A',
+    dimensions: "89'-8\"–93' × 48'-8\"–48'-10\"",
+    roadAccess: '60 ft Heavy RCC',
   },
   {
     plotNo: 5,
@@ -65,6 +73,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 476.22,
     totalPlotAreaSqYd: 627.31,
     section: 'A',
+    dimensions: "86'-9\"–89'-8\" × 48'-8\"–48'-9\"",
+    roadAccess: '60 ft Heavy RCC',
   },
   {
     plotNo: 6,
@@ -77,6 +87,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 498.42,
     totalPlotAreaSqYd: 656.55,
     section: 'A',
+    dimensions: "88'-10\"–95'-6\" × 48'-8\"–49'-2\"",
+    roadAccess: '60 ft Heavy RCC',
   },
   {
     plotNo: 7,
@@ -89,6 +101,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 462.71,
     totalPlotAreaSqYd: 609.50,
     section: 'A',
+    dimensions: "82'-1\"–88'-10\" × 48'-9\"–49'-2\"",
+    roadAccess: '60 ft Heavy RCC',
   },
   {
     plotNo: 8,
@@ -101,6 +115,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 479.18,
     totalPlotAreaSqYd: 631.20,
     section: 'A',
+    dimensions: "86'-9\"–90'-3\" × 48'-9\"–48'-10\"",
+    roadAccess: '60 ft Heavy RCC',
   },
   {
     plotNo: 9,
@@ -113,6 +129,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 1081.79,
     totalPlotAreaSqYd: 1425.00,
     section: 'B',
+    dimensions: "90'-3\"–99'-03\" × 109'–112.4'",
+    roadAccess: '60 ft & 30 ft Corner',
   },
   {
     plotNo: 10,
@@ -125,6 +143,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 863.79,
     totalPlotAreaSqYd: 1137.83,
     section: 'B',
+    dimensions: "82'-1\" × 85.5'–88.02'",
+    roadAccess: '60 ft & 30 ft Corner',
   },
   {
     plotNo: 11,
@@ -137,6 +157,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 455.76,
     totalPlotAreaSqYd: 600.35,
     section: 'B',
+    dimensions: "47'-3\" × 87.30'–88.02'",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 12,
@@ -149,6 +171,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 378.27,
     totalPlotAreaSqYd: 498.28,
     section: 'B',
+    dimensions: "45'-2\" × 75'-3\"–75'-7\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 13,
@@ -161,6 +185,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 376.39,
     totalPlotAreaSqYd: 495.81,
     section: 'B',
+    dimensions: "45'-2\" × 74'-10\"–75'-3\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 14,
@@ -173,6 +199,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 442.50,
     totalPlotAreaSqYd: 582.88,
     section: 'B',
+    dimensions: "45'-2\"–61'-7\" × 74'-10\"–75'-11\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 15,
@@ -185,6 +213,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 491.15,
     totalPlotAreaSqYd: 646.97,
     section: 'B',
+    dimensions: "56'-2\"–57'-5\" × 77'–78'-9\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 16,
@@ -197,6 +227,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 485.36,
     totalPlotAreaSqYd: 639.34,
     section: 'B',
+    dimensions: "57'-5\" × 75'-2\"–77'",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 17,
@@ -209,6 +241,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 473.93,
     totalPlotAreaSqYd: 624.28,
     section: 'C',
+    dimensions: "57'-5\" × 73'-5\"–75'-2\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 18,
@@ -221,6 +255,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 462.28,
     totalPlotAreaSqYd: 608.94,
     section: 'C',
+    dimensions: "57'-5\" × 71'-6\"–73'-5\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 19,
@@ -233,6 +269,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 471.82,
     totalPlotAreaSqYd: 621.51,
     section: 'C',
+    dimensions: "55.15'–64'-1\" × 67.78'–71'-6\"",
+    roadAccess: '30 ft RCC Corner',
   },
   {
     plotNo: 20,
@@ -245,6 +283,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 236.98,
     totalPlotAreaSqYd: 312.16,
     section: 'C',
+    dimensions: "33'-1\"–36'-8\" × 61'-1\"–61'-3\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 21,
@@ -257,6 +297,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 877.55,
     totalPlotAreaSqYd: 1155.96,
     section: 'C',
+    dimensions: "129' × 45'-7\"–58'-1\"",
+    roadAccess: '30 ft Road Head',
   },
   {
     plotNo: 22,
@@ -269,6 +311,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 350.08,
     totalPlotAreaSqYd: 461.15,
     section: 'C',
+    dimensions: "51'-2\"–62'-9\" × 58'–61'-3\"",
+    roadAccess: '30 ft Heavy RCC',
   },
   {
     plotNo: 23,
@@ -281,6 +325,8 @@ export const estatePlotsSchedule = [
     netPlotAreaSqYd: 343.10,
     totalPlotAreaSqYd: 451.94,
     section: 'C',
+    dimensions: "51'-2\"–60.4' × 55.94'–55'-11\"",
+    roadAccess: '30 ft RCC Corner',
   },
 ];
 

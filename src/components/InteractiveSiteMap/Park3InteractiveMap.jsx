@@ -24,6 +24,12 @@ import {
 import SiteMap2DViewport from './SiteMap2DViewport';
 import UnitDetailModal from './UnitDetailModal';
 import { buildSiteMapShareUrl } from '../../utils/shareLink';
+import {
+  SITEMAP_COLORS,
+  pickThemeColor,
+  getSiteMapStatusTextColor,
+  getSiteMapStatusAccentHex,
+} from '../../utils/siteMapColors';
 
 const ADMIN_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1om2y2hG15CsH39lIIPtdiLrsAncSOSe0tYx6H3ih-1A/edit';
 const PARK3_PLOT_ENTRIES = Object.entries(park3PlotCoordinates);
@@ -44,7 +50,9 @@ const Park3PlotDot = React.memo(function Park3PlotDot({
   const isShed = isPark3Shed(plotNumber);
   const statusColor = getPark1StatusColor(status, isDark);
   const radius = isSel ? 13 : isHov ? 12 : 10;
-  const stroke = isSel || isHov ? '#FFFFFF' : isDark ? '#1F2937' : '#FFFFFF';
+  const stroke = isSel || isHov
+    ? SITEMAP_COLORS.dots2D.strokeActive
+    : pickThemeColor(SITEMAP_COLORS.dots2D.park3Stroke, isDark);
   const strokeWidth = isSel ? 3 : isHov ? 2.5 : 1.5;
 
   return (
@@ -98,7 +106,7 @@ const Park3PlotDot = React.memo(function Park3PlotDot({
         x={center.x}
         y={center.y + 3.5}
         textAnchor="middle"
-        fill="#FFFFFF"
+        fill={SITEMAP_COLORS.dots2D.labelText}
         fontSize={plotNumber.length > 2 ? '8' : '9'}
         fontWeight="bold"
         style={{ pointerEvents: 'none', userSelect: 'none' }}
@@ -220,34 +228,40 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
     const border = isDark ? 'border-white/[0.12]' : 'border-slate-200';
     const divide = isDark ? 'divide-white/[0.12]' : 'divide-slate-200';
     const bgSub = isDark ? 'bg-[#0B0B0D]' : 'bg-[#F8F9FA]';
-    const textMain = isDark ? 'text-white' : 'text-slate-900';
-    const textMuted = isDark ? 'text-neutral-400' : 'text-slate-600';
+    const allPalette = SITEMAP_COLORS.status.all;
+    const allNumColor = isDark ? allPalette.textDark : allPalette.textLight;
+    const allLblColor = isDark ? allPalette.labelDark : allPalette.labelLight;
+    const groupColors = SITEMAP_COLORS.status.park3Groups;
 
     const plotCells = [
-      { key: 'ALL', label: 'Plots', val: stats.plots.total, numCls: textMain, accent: '#E11D48' },
-      { key: 'available', label: 'Avail', val: stats.plots.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', lblCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
-      { key: 'sold', label: 'Sold', val: stats.plots.sold, numCls: isDark ? 'text-red-400' : 'text-red-600', lblCls: isDark ? 'text-red-400' : 'text-red-600', accent: '#EF4444' },
+      { key: 'ALL', label: 'Plots', val: stats.plots.total, numColor: allNumColor, lblColor: allLblColor, accent: getSiteMapStatusAccentHex('ALL') },
+      { key: 'available', label: 'Avail', val: stats.plots.available, numColor: getSiteMapStatusTextColor('available', isDark), lblColor: getSiteMapStatusTextColor('available', isDark), accent: getSiteMapStatusAccentHex('available') },
+      { key: 'sold', label: 'Sold', val: stats.plots.sold, numColor: getSiteMapStatusTextColor('sold', isDark), lblColor: getSiteMapStatusTextColor('sold', isDark), accent: getSiteMapStatusAccentHex('sold') },
     ];
 
     const shedCells = [
-      { key: 'ALL', label: 'Sheds', val: stats.sheds.total, numCls: textMain, accent: '#E11D48' },
-      { key: 'available', label: 'Avail', val: stats.sheds.available, numCls: isDark ? 'text-emerald-400' : 'text-emerald-700', lblCls: isDark ? 'text-emerald-400' : 'text-emerald-700', accent: '#10B981' },
-      { key: 'pre-leased', label: 'Pre-Leased', val: stats.sheds.preLeased, numCls: isDark ? 'text-blue-400' : 'text-blue-700', lblCls: isDark ? 'text-blue-400' : 'text-blue-700', accent: '#3B82F6' },
-      { key: 'for-lease', label: 'For Lease', val: stats.sheds.forLease, numCls: isDark ? 'text-orange-400' : 'text-orange-600', lblCls: isDark ? 'text-orange-400' : 'text-orange-600', accent: '#F97316' },
-      { key: 'sold', label: 'Sold', val: stats.sheds.sold, numCls: isDark ? 'text-red-400' : 'text-red-600', lblCls: isDark ? 'text-red-400' : 'text-red-600', accent: '#EF4444' },
+      { key: 'ALL', label: 'Sheds', val: stats.sheds.total, numColor: allNumColor, lblColor: allLblColor, accent: getSiteMapStatusAccentHex('ALL') },
+      { key: 'available', label: 'Avail', val: stats.sheds.available, numColor: getSiteMapStatusTextColor('available', isDark), lblColor: getSiteMapStatusTextColor('available', isDark), accent: getSiteMapStatusAccentHex('available') },
+      { key: 'pre-leased', label: 'Pre-Leased', val: stats.sheds.preLeased, numColor: getSiteMapStatusTextColor('pre-leased', isDark), lblColor: getSiteMapStatusTextColor('pre-leased', isDark), accent: getSiteMapStatusAccentHex('pre-leased') },
+      { key: 'for-lease', label: 'For Lease', val: stats.sheds.forLease, numColor: getSiteMapStatusTextColor('for-lease', isDark), lblColor: getSiteMapStatusTextColor('for-lease', isDark), accent: getSiteMapStatusAccentHex('for-lease') },
+      { key: 'sold', label: 'Sold', val: stats.sheds.sold, numColor: getSiteMapStatusTextColor('sold', isDark), lblColor: getSiteMapStatusTextColor('sold', isDark), accent: getSiteMapStatusAccentHex('sold') },
     ];
 
-    const renderHalf = (cat, heading, headingCls, cells) => (
+    const renderHalf = (cat, heading, headingColor, cells) => (
       <div className="min-w-0 flex flex-col">
         <div className={`px-2 py-1 border-b ${border} flex items-center justify-between gap-1`}>
-          <span className={`font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.1em] ${headingCls}`}>
+          <span
+            className="font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.1em]"
+            style={{ color: headingColor }}
+          >
             {heading}
           </span>
           {categoryFilter !== 'all' && categoryFilter === cat && (
             <button
               type="button"
               onClick={() => { setCategoryFilter('all'); setStatusFilter('ALL'); }}
-              className={`font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-wider ${isDark ? 'text-red-400' : 'text-red-700'} hover:underline`}
+              className="font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-wider hover:underline"
+              style={{ color: isDark ? groupColors.resetDark : groupColors.resetLight }}
             >
               Show All 77
             </button>
@@ -271,10 +285,16 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
                 }`}
                 style={selected ? { boxShadow: `inset 0 -2px 0 0 ${cell.accent}` } : undefined}
               >
-                <span className={`text-[11px] sm:text-xs font-bold tabular-nums leading-none ${cell.numCls}`}>
+                <span
+                  className="text-[11px] sm:text-xs font-bold tabular-nums leading-none"
+                  style={{ color: cell.numColor }}
+                >
                   {cell.val}
                 </span>
-                <span className={`font-mono text-[7px] sm:text-[8px] uppercase tracking-wider mt-0.5 truncate max-w-full ${cell.lblCls || textMuted}`}>
+                <span
+                  className="font-mono text-[7px] sm:text-[8px] uppercase tracking-wider mt-0.5 truncate max-w-full"
+                  style={{ color: cell.lblColor }}
+                >
                   {cell.label}
                 </span>
               </button>
@@ -286,8 +306,8 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
 
     return (
       <div className={`grid grid-cols-2 border-b ${border} divide-x ${divide} ${bgSub}`}>
-        {renderHalf('plot', `Plots (${stats.plots.total})`, isDark ? 'text-red-400' : 'text-red-700', plotCells)}
-        {renderHalf('shed', `Sheds (${stats.sheds.total})`, isDark ? 'text-emerald-400' : 'text-emerald-700', shedCells)}
+        {renderHalf('plot', `Plots (${stats.plots.total})`, isDark ? groupColors.plotsHeadingDark : groupColors.plotsHeadingLight, plotCells)}
+        {renderHalf('shed', `Sheds (${stats.sheds.total})`, isDark ? groupColors.shedsHeadingDark : groupColors.shedsHeadingLight, shedCells)}
       </div>
     );
   }, [stats, isDark, categoryFilter, statusFilter, toggleSplitFilter]);
@@ -388,8 +408,8 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
         isDark={isDark}
         imageSrc="/images/metro-industrial-park-3-site-plan.jpg"
         imageAlt="Industrial Park 3 Master Site Plan"
-        nativeWidth={1200}
-        nativeHeight={893}
+        nativeWidth={2560}
+        nativeHeight={1905}
         svgViewBox={[0, 0, 1200, 893]}
         statItems={statItems}
         customStatStrip={splitStatStrip}
@@ -445,9 +465,16 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
           return (
             <div
               className={`absolute pointer-events-none p-2.5 border shadow-xl z-30 ${
-                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-slate-200 bg-white/95 text-slate-900'
+                isDark ? 'text-white' : 'text-slate-900'
               }`}
-              style={{ top: Math.max(8, posY - 70), left: posX + 14, minWidth: '154px', backdropFilter: 'blur(8px)' }}
+              style={{
+                top: Math.max(8, posY - 70),
+                left: posX + 14,
+                minWidth: '154px',
+                backdropFilter: 'blur(8px)',
+                backgroundColor: pickThemeColor(SITEMAP_COLORS.dots2D.tooltipBg, isDark),
+                borderColor: pickThemeColor(SITEMAP_COLORS.dots2D.tooltipBorder, isDark),
+              }}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="font-mono font-bold text-xs">
@@ -458,7 +485,7 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
                 </span>
               </div>
               {plotInfo && (
-                <p className="text-xs font-bold text-brand-red tabular-nums">
+                <p className="text-xs font-bold tabular-nums" style={{ color: SITEMAP_COLORS.status.brandAccent }}>
                   {plotInfo.area}
                   {(plotInfo.totalSqmt || plotInfo.total_sqmt) && (
                     <span className={`text-[10px] font-normal ml-1 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>

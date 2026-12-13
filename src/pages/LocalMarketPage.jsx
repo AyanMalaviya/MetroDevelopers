@@ -155,7 +155,7 @@ const SITE_PROFILES = {
         icon: Layers,
         title: 'Leveling / Puran Completed',
         desc: 'Precision soil filling and mechanical ground leveling completed on site.',
-        img: '/images/metro-industrial-park-2-site-plan.jpg',
+        img: '/images/P2-06-12-2026-Model.jpg',
         imgAlt: 'Metro Industrial Park 2 master CAD site plan for 23 industrial plots',
       },
       {

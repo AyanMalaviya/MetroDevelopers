@@ -23,6 +23,7 @@ import SiteMap2DViewport from './SiteMap2DViewport';
 import DimensionOverlay from './DimensionOverlay';
 import UnitDetailModal from './UnitDetailModal';
 import { buildSiteMapShareUrl } from '../../utils/shareLink';
+import { SITEMAP_COLORS, pickThemeColor } from '../../utils/siteMapColors';
 
 const PLOT_ENTRIES = PARK1_PLOT_ENTRIES;
 const PLOT_IDS = PARK1_PLOT_IDS;
@@ -56,7 +57,7 @@ const PhaseOverlays = React.memo(function PhaseOverlays({ showPhases, isDark }) 
                 fill: isDark ? (theme?.watermarkColor || '#94A3B8') : (theme?.lightWatermarkColor || '#1E293B'),
                 opacity: isDark ? 0.38 : 0.58,
                 paintOrder: 'stroke',
-                stroke: isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.92)',
+                stroke: pickThemeColor(SITEMAP_COLORS.phases.watermarkStroke, isDark),
                 strokeWidth: isDark ? '3px' : '4px',
                 strokeLinejoin: 'round',
                 fontFamily: 'system-ui, sans-serif',
@@ -88,7 +89,9 @@ const PlotDot = React.memo(function PlotDot({
   if (!center) return null;
   const statusColor = getPark1StatusColor(status, isDark);
   const radius = isSel ? 14 : isHov ? 12 : 10;
-  const stroke = isSel || isHov ? '#FFFFFF' : isDark ? '#374151' : '#E5E7EB';
+  const stroke = isSel || isHov
+    ? SITEMAP_COLORS.dots2D.strokeActive
+    : pickThemeColor(SITEMAP_COLORS.dots2D.park1Stroke, isDark);
   const strokeWidth = isSel ? 3 : isHov ? 2.5 : 2;
 
   return (
@@ -115,7 +118,7 @@ const PlotDot = React.memo(function PlotDot({
         dominantBaseline="middle"
         style={{
           fontSize: isSel ? '11px' : isHov ? '10px' : '9px',
-          fill: '#FFFFFF',
+          fill: SITEMAP_COLORS.dots2D.labelText,
           fontWeight: 'bold',
           pointerEvents: 'none',
           userSelect: 'none',
@@ -194,8 +197,8 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
         isDark={isDark}
         imageSrc="/images/metro-industrial-park-site-plan-moraiya.jpg"
         imageAlt="Industrial Park 1 Master Site Plan"
-        nativeWidth={910}
-        nativeHeight={991}
+        nativeWidth={2020}
+        nativeHeight={2200}
         svgViewBox={[20, 150, 860, 930]}
         statItems={statItems}
         activeStatusFilter={statusFilter}
@@ -259,9 +262,16 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
           return (
             <div
               className={`absolute pointer-events-none p-2.5 border shadow-xl z-30 ${
-                isDark ? 'border-white/15 bg-[#121215]/95 text-white' : 'border-slate-200 bg-white/95 text-slate-900'
+                isDark ? 'text-white' : 'text-slate-900'
               }`}
-              style={{ top: Math.max(8, posY - 70), left: posX + 14, minWidth: '154px', backdropFilter: 'blur(8px)' }}
+              style={{
+                top: Math.max(8, posY - 70),
+                left: posX + 14,
+                minWidth: '154px',
+                backdropFilter: 'blur(8px)',
+                backgroundColor: pickThemeColor(SITEMAP_COLORS.dots2D.tooltipBg, isDark),
+                borderColor: pickThemeColor(SITEMAP_COLORS.dots2D.tooltipBorder, isDark),
+              }}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="font-mono font-bold text-xs">{hover.title}</span>
@@ -270,12 +280,12 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
                 </span>
               </div>
               {hover.sqYdText ? (
-                <p className="text-xs font-bold text-brand-red tabular-nums">
+                <p className="text-xs font-bold tabular-nums" style={{ color: SITEMAP_COLORS.status.brandAccent }}>
                   {hover.sqYdText} SQ.YD
                   <span className="font-normal text-slate-500 ml-1 text-[10px]">({hover.sqFtText} ft²)</span>
                 </p>
               ) : (
-                <p className="text-xs font-bold text-brand-red">{hover.rawArea}</p>
+                <p className="text-xs font-bold" style={{ color: SITEMAP_COLORS.status.brandAccent }}>{hover.rawArea}</p>
               )}
               {hover.dimsFt && (
                 <p className={`font-mono text-[10px] mt-0.5 tabular-nums ${isDark ? 'text-neutral-300' : 'text-slate-600'}`}>
