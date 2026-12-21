@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { NavbarProvider } from './context/NavbarContext';
@@ -7,21 +7,37 @@ import Footer from './components/Layout/Footer';
 import HomePage from './pages/HomePage';
 import ScrollToTop from './components/ScrollToTop';
 
-const MetroIndustrialPark = lazy(() => import('./components/Projects/MetroIndustrialPark'));
-const MetroIndustrialEstate = lazy(() => import('./pages/MetroIndustrialEstate'));
-const MetroIndustrialPark3 = lazy(() => import('./pages/MetroIndustrialPark3'));
-const MetroArcade = lazy(() => import('./components/Projects/MetroArcade'));
-const MetroValuesPage = lazy(() => import('./pages/MetroValuesPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const Calculator = lazy(() => import('./pages/CalculatorPage'));
-const WhyChooseUsPage = lazy(() => import('./pages/WhyChooseUsPage'));
-const SiteMapPage = lazy(() => import('./pages/SiteMapPage'));
-const LocalMarketPage = lazy(() => import('./pages/LocalMarketPage'));
-const InsightGuidePage = lazy(() => import('./pages/InsightGuidePage'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const LazyMetroIndustrialPark = lazy(() => import('./components/Projects/MetroIndustrialPark'));
+const LazyMetroIndustrialEstate = lazy(() => import('./pages/MetroIndustrialEstate'));
+const LazyMetroIndustrialPark3 = lazy(() => import('./pages/MetroIndustrialPark3'));
+const LazyMetroArcade = lazy(() => import('./components/Projects/MetroArcade'));
+const LazyMetroValuesPage = lazy(() => import('./pages/MetroValuesPage'));
+const LazyContactPage = lazy(() => import('./pages/ContactPage'));
+const LazyCalculator = lazy(() => import('./pages/CalculatorPage'));
+const LazyWhyChooseUsPage = lazy(() => import('./pages/WhyChooseUsPage'));
+const LazySiteMapPage = lazy(() => import('./pages/SiteMapPage'));
+const LazyLocalMarketPage = lazy(() => import('./pages/LocalMarketPage'));
+const LazyInsightGuidePage = lazy(() => import('./pages/InsightGuidePage'));
+const LazyNotFound = lazy(() => import('./pages/NotFound'));
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const ChatBot = lazy(() => import('./components/Chatbot/ChatBot'));
 import MobileTabBar from './components/Layout/MobileTabBar';
+
+const CLIENT_PAGES = {
+  HomePage,
+  MetroIndustrialPark: LazyMetroIndustrialPark,
+  MetroIndustrialEstate: LazyMetroIndustrialEstate,
+  MetroIndustrialPark3: LazyMetroIndustrialPark3,
+  MetroArcade: LazyMetroArcade,
+  MetroValuesPage: LazyMetroValuesPage,
+  ContactPage: LazyContactPage,
+  Calculator: LazyCalculator,
+  WhyChooseUsPage: LazyWhyChooseUsPage,
+  SiteMapPage: LazySiteMapPage,
+  LocalMarketPage: LazyLocalMarketPage,
+  InsightGuidePage: LazyInsightGuidePage,
+  NotFound: LazyNotFound,
+};
 
 const PageLoader = () => (
   <div className="min-h-[70vh] flex items-center justify-center theme-bg-primary">
@@ -29,9 +45,30 @@ const PageLoader = () => (
   </div>
 );
 
-function AppShell() {
+export function AppShell({ pages = CLIENT_PAGES }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const [clientWidgetsReady, setClientWidgetsReady] = useState(false);
+
+  useEffect(() => {
+    setClientWidgetsReady(true);
+  }, []);
+
+  const {
+    HomePage: HomeComp,
+    MetroIndustrialPark,
+    MetroIndustrialEstate,
+    MetroIndustrialPark3,
+    MetroArcade,
+    MetroValuesPage,
+    ContactPage,
+    Calculator,
+    WhyChooseUsPage,
+    SiteMapPage,
+    LocalMarketPage,
+    InsightGuidePage,
+    NotFound,
+  } = pages;
 
   return (
     <div
@@ -45,15 +82,17 @@ function AppShell() {
           isDark ? 'bg-[#0B0B0D]' : 'bg-[#FFFFFF]'
         }`}
       />
-      <Suspense fallback={null}>
-        <PWAInstallPrompt />
-      </Suspense>
+      {clientWidgetsReady && (
+        <Suspense fallback={null}>
+          <PWAInstallPrompt />
+        </Suspense>
+      )}
       <Navbar />
       <main className="flex-grow">
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 {/* ── Core pages ── */}
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<HomeComp />} />
                 <Route path="/metro-industrial-park" element={<MetroIndustrialPark />} />
                 <Route path="/metro-industrial-park/gallery" element={<MetroIndustrialPark />} />
                 <Route path="/metro-industrial-park/gallery/:slideNum" element={<MetroIndustrialPark />} />
@@ -155,9 +194,11 @@ function AppShell() {
       <MobileTabBar />
       <Footer />
 
-      <Suspense fallback={null}>
-        <ChatBot />
-      </Suspense>
+      {clientWidgetsReady && (
+        <Suspense fallback={null}>
+          <ChatBot />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -77,8 +77,6 @@ export default function SEO({
       {resolvedOgUrl && <meta property="og:url"         content={resolvedOgUrl} />}
       <meta property="og:site_name"    content={SITE_NAME} />
       <meta property="og:image"        content={fullOgImage} />
-      <meta property="og:image:width"  content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:image:alt"    content={ogImageAlt} />
       <meta property="og:type"         content={ogType} />
       <meta property="og:locale"       content="en_IN" />

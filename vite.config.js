@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import webfontDownload from 'vite-plugin-webfont-dl';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: '/',
 
   server: {
@@ -18,21 +18,26 @@ export default defineConfig({
   plugins: [
     react(),
 
-    // Self-hosts Google Fonts at build time — must come before VitePWA
-    webfontDownload([
-      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
-      'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap',
-      'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap',
-      'https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap',
-    ]),
+    // Skip webfont download & PWA SW generation during the Node SSR prerender pass
+    ...(!isSsrBuild
+      ? [
+          // Self-hosts Google Fonts at build time — must come before VitePWA
+          webfontDownload([
+            'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+            'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap',
+            'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap',
+            'https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap',
+          ]),
+        ]
+      : []),
 
-    VitePWA({
+    ...(!isSsrBuild
+      ? [VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: [
         'favicon.ico', 'favicon.svg', 'robots.txt', 'apple-touch-icon.png',
         'icons/*.png', 'icons/*.svg',
-        'images/opt/*.webp',
       ],
       manifest: {
         name: 'Metro Enterprise',
@@ -58,8 +63,8 @@ export default defineConfig({
       workbox: {
         navigateFallback: null,
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
-        globIgnores: ['images/*.jpg', 'images/*.jpeg', 'images/*.png'],
+        globPatterns: ['**/*.{js,css,ico,svg,woff2}'],
+        globIgnores: ['images/**/*', 'icons/*.png'],
         runtimeCaching: [
           {
             urlPattern: /^\/.*\.html$/,
@@ -106,23 +111,25 @@ export default defineConfig({
         ],
       },
       devOptions: { enabled: false },
-    }),
+    })] : []),
   ],
 
   build: {
-    sourcemap: 'hidden',
+    sourcemap: isSsrBuild ? false : 'hidden',
     chunkSizeWarningLimit: 400,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor':    ['react', 'react-dom', 'react-router-dom'],
-          'motion-vendor':   ['framer-motion'],
-          'icons-vendor':    ['lucide-react', 'react-icons'],
-          'countup-vendor':  ['react-countup'],
-          'lightbox-vendor': ['yet-another-react-lightbox'],
-          'three-vendor':    ['three'],
+    rollupOptions: isSsrBuild
+      ? {}
+      : {
+          output: {
+            manualChunks: {
+              'react-vendor':    ['react', 'react-dom', 'react-router-dom'],
+              'motion-vendor':   ['framer-motion'],
+              'icons-vendor':    ['lucide-react', 'react-icons'],
+              'countup-vendor':  ['react-countup'],
+              'lightbox-vendor': ['yet-another-react-lightbox'],
+              'three-vendor':    ['three'],
+            },
+          },
         },
-      },
-    },
   },
-});
+}));

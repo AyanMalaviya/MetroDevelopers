@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { createContext, useContext, useState, useEffect, useLayoutEffect, useCallback, useMemo } from 'react';
 
 const ThemeContext = createContext();
 const THEME_STORAGE_KEY = 'metro-theme';
@@ -53,9 +53,19 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(getInitialTheme);
+  // Always start on 'light' for SSR hydration parity; switch synchronously before paint.
+  const [theme, setTheme] = useState('light');
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  useLayoutEffect(() => {
+    const preferred = getInitialTheme();
+    setTheme(preferred);
+    applyThemeToDocument(preferred);
+    setIsHydrated(true);
+  }, []);
 
   useEffect(() => {
+    if (!isHydrated) return;
     applyThemeToDocument(theme);
 
     try {
@@ -63,7 +73,7 @@ export const ThemeProvider = ({ children }) => {
     } catch {
       // Ignore storage access errors (private browsing, strict settings, etc.).
     }
-  }, [theme]);
+  }, [theme, isHydrated]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

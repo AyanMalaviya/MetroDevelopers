@@ -1076,7 +1076,7 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/commercial/changodar/industrial-plots-for-sale',
     breadcrumb: 'Changodar / Industrial Plots For Sale',
-    title: 'Industrial Plots for Sale in Changodar, Ahmedabad | Metro Industrial Park 2',
+    title: 'Commercial NA Industrial Plots for Sale in Changodar | Metro Developers',
     description:
       'Clear-title NA industrial plots (312 to 1,930 sq.yds) for sale in Changodar (Moraiya), Ahmedabad, with wide RCC roads, streetlights, Puran (ground leveling), compound wall, and 24/7 security.',
     keywords:

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   SEO_ROUTES,
   LOCAL_MARKET_PAGES,
@@ -47,15 +48,70 @@ import {
 } from '../src/utils/schemas.js';
 
 const distDir = path.resolve(process.cwd(), 'dist');
+const publicDir = path.resolve(process.cwd(), 'public');
+const ssrDir = path.resolve(process.cwd(), 'dist-ssr');
 const indexPath = path.join(distDir, 'index.html');
+const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
 
 if (!fs.existsSync(indexPath)) {
   console.error('dist/index.html not found, cannot prerender static routes');
   process.exit(1);
 }
 
+if (!fs.existsSync(ssrEntryPath)) {
+  console.error('dist-ssr/entry-server.js not found, run vite build --ssr first');
+  process.exit(1);
+}
+
+const { render: renderApp } = await import(pathToFileURL(ssrEntryPath).href);
+
 const template = fs.readFileSync(indexPath, 'utf8');
-const TODAY_ISO_DATETIME = `${new Date().toISOString().split('T')[0]}T10:00:00+05:30`;
+const TODAY_ISO_DATETIME = '2026-12-21T10:00:00+05:30';
+
+const imageDimCache = new Map();
+const getImageDimensions = (imgPath) => {
+  if (!imgPath || /^https?:\/\//i.test(imgPath)) return null;
+  if (imageDimCache.has(imgPath)) return imageDimCache.get(imgPath);
+  const fullPath = path.join(publicDir, imgPath.replace(/^\//, ''));
+  let dims = null;
+  try {
+    const buf = fs.readFileSync(fullPath);
+    if (buf[0] === 0x89 && buf[1] === 0x50 && buf.length >= 24) {
+      dims = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    } else if (buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) { i++; continue; }
+        const marker = buf[i + 1];
+        if (marker >= 0xc0 && marker <= 0xc3) {
+          dims = { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+          break;
+        }
+        const len = buf.readUInt16BE(i + 2);
+        if (len < 2) break;
+        i += 2 + len;
+      }
+    }
+  } catch {
+    dims = null;
+  }
+  imageDimCache.set(imgPath, dims);
+  return dims;
+};
+
+// React 19 + react-helmet-async v3 hoists metadata tags into the rendered string;
+// strip those hoisted head tags from body HTML so <head> stays the single source of truth.
+const stripHoistedHeadTags = (bodyHtml) =>
+  bodyHtml
+    .replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta[^>]*>/gi, '')
+    .replace(/<link[^>]*rel=["']canonical["'][^>]*\/?>/gi, '')
+    .replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+
+const renderRouteBody = (routePath) => {
+  const { html } = renderApp(routePath);
+  return stripHoistedHeadTags(html);
+};
 
 const CORE_ROUTE_META = {
   '/': {
@@ -413,73 +469,121 @@ const applyRouteMeta = (html, {
 
   let out = html;
 
+  const headEnd = out.indexOf('</head>');
+  const headPart = headEnd !== -1 ? out.slice(0, headEnd) : out;
+  const restPart = headEnd !== -1 ? out.slice(headEnd) : '';
+
+  const replaceHeadRegex = (src, pattern, replacement) => {
+    // Only operate outside HTML comments so comments can never swallow tags.
+    return src.replace(/(<!--[\s\S]*?-->)|([\s\S]*?)(?=<!--|$)/g, (m, comment, code) => {
+      if (comment) return comment;
+      return code ? code.replace(pattern, () => replacement) : '';
+    });
+  };
+
+  let head = headPart;
+
   if (title) {
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<title[^>]*>[\s\S]*?<\/title>/i,
       `<title data-rh="true">${escapeHtmlText(title)}</title>`,
     );
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<meta[^>]*property=["']og:title["'][^>]*>/i,
       `<meta data-rh="true" property="og:title" content="${escapeHtmlAttr(title)}" />`,
     );
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<meta[^>]*name=["']twitter:title["'][^>]*>/i,
       `<meta data-rh="true" name="twitter:title" content="${escapeHtmlAttr(title)}" />`,
     );
   }
 
   if (description) {
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<meta[^>]*name=["']description["'][^>]*>/i,
       `<meta data-rh="true" name="description" content="${escapeHtmlAttr(description)}" />`,
     );
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<meta[^>]*property=["']og:description["'][^>]*>/i,
       `<meta data-rh="true" property="og:description" content="${escapeHtmlAttr(description)}" />`,
     );
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<meta[^>]*name=["']twitter:description["'][^>]*>/i,
       `<meta data-rh="true" name="twitter:description" content="${escapeHtmlAttr(description)}" />`,
     );
   }
 
   if (keywords) {
-    out = out.replace(
+    head = replaceHeadRegex(
+      head,
       /<meta[^>]*name=["']keywords["'][^>]*>/i,
       `<meta data-rh="true" name="keywords" content="${escapeHtmlAttr(keywords)}" />`,
     );
   } else {
-    out = out.replace(/<meta[^>]*name=["']keywords["'][^>]*>\s*/i, '');
+    head = replaceHeadRegex(head, /<meta[^>]*name=["']keywords["'][^>]*>\s*/i, '');
   }
 
-  out = out.replace(
+  head = replaceHeadRegex(
+    head,
     /<meta[^>]*name=["']robots["'][^>]*>/i,
     `<meta data-rh="true" name="robots" content="${robotsValue}" />`,
   );
-  out = out.replace(
+  head = replaceHeadRegex(
+    head,
     /<link[^>]*rel=["']canonical["'][^>]*>/i,
     `<link data-rh="true" rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
   );
-  out = out.replace(
+  head = replaceHeadRegex(
+    head,
     /<meta[^>]*property=["']og:url["'][^>]*>/i,
     `<meta data-rh="true" property="og:url" content="${escapeHtmlAttr(ogUrl)}" />`,
   );
-  out = out.replace(
+  head = replaceHeadRegex(
+    head,
     /<meta[^>]*property=["']og:image["'][^>]*>/i,
     `<meta data-rh="true" property="og:image" content="${escapeHtmlAttr(fullOgImage)}" />`,
   );
-  out = out.replace(
+
+  const dims = getImageDimensions(ogImage);
+  if (dims?.width && dims?.height) {
+    head = replaceHeadRegex(
+      head,
+      /<meta[^>]*property=["']og:image:width["'][^>]*>/i,
+      `<meta data-rh="true" property="og:image:width" content="${dims.width}" />`,
+    );
+    head = replaceHeadRegex(
+      head,
+      /<meta[^>]*property=["']og:image:height["'][^>]*>/i,
+      `<meta data-rh="true" property="og:image:height" content="${dims.height}" />`,
+    );
+  } else {
+    head = replaceHeadRegex(head, /<meta[^>]*property=["']og:image:width["'][^>]*>\s*/i, '');
+    head = replaceHeadRegex(head, /<meta[^>]*property=["']og:image:height["'][^>]*>\s*/i, '');
+  }
+
+  head = replaceHeadRegex(
+    head,
     /<meta[^>]*property=["']og:image:alt["'][^>]*>/i,
     `<meta data-rh="true" property="og:image:alt" content="${escapeHtmlAttr(ogImageAlt)}" />`,
   );
-  out = out.replace(
+  head = replaceHeadRegex(
+    head,
     /<meta[^>]*name=["']twitter:image["'][^>]*>/i,
     `<meta data-rh="true" name="twitter:image" content="${escapeHtmlAttr(fullOgImage)}" />`,
   );
-  out = out.replace(
+  head = replaceHeadRegex(
+    head,
     /<meta[^>]*name=["']twitter:image:alt["'][^>]*>/i,
     `<meta data-rh="true" name="twitter:image:alt" content="${escapeHtmlAttr(ogImageAlt)}" />`,
   );
+
+  out = `${head}${restPart}`;
 
   if (schemas.length > 0) {
     const schemaScripts = schemas
@@ -491,6 +595,9 @@ const applyRouteMeta = (html, {
       .join('\n');
     out = out.replace('</head>', `${schemaScripts}\n</head>`);
   }
+
+  const bodyHtml = renderRouteBody(routePath);
+  out = out.replace('<div id="root"></div>', () => `<div id="root">${bodyHtml}</div>`);
 
   return out;
 };
@@ -561,6 +668,12 @@ const notFoundHtml = applyRouteMeta(template, {
 });
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
+try {
+  fs.rmSync(ssrDir, { recursive: true, force: true });
+} catch {
+  // Ignore temp cleanup errors
+}
+
 console.log(
-  `Successfully prerendered route-specific HTML & JSON-LD for ${generatedCount} canonical routes + ${shareCount} gallery/drawing share pages + 404.html in dist/`
+  `Successfully prerendered full HTML & JSON-LD for ${generatedCount} canonical routes + ${shareCount} gallery/drawing share pages + 404.html in dist/`
 );

@@ -156,8 +156,10 @@ const SiteMapPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const [directionsOpen, setDirectionsOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     window.scrollTo(0, 0);
   }, []);
 
@@ -433,18 +435,27 @@ const SiteMapPage = () => {
                 >
                   {activeTab === 'park' ? (
                     mapDimension === '3d' ? (
-                      <Suspense
-                        fallback={
-                          <div className="flex items-center justify-center h-[56svh] min-h-[380px] gap-2.5">
-                            <div className="w-5 h-5 border-2 border-brand-red border-t-transparent rounded-full animate-spin" />
-                            <span className={`font-mono text-[11px] uppercase tracking-wider ${t.textMuted}`}>
-                              Loading 3D Model...
-                            </span>
-                          </div>
-                        }
-                      >
-                        <Park1Model3D initialUnitId={activeTab === 'park' ? unitParam : null} />
-                      </Suspense>
+                      isClient ? (
+                        <Suspense
+                          fallback={
+                            <div className="flex items-center justify-center h-[56svh] min-h-[380px] gap-2.5">
+                              <div className="w-5 h-5 border-2 border-brand-red border-t-transparent rounded-full animate-spin" />
+                              <span className={`font-mono text-[11px] uppercase tracking-wider ${t.textMuted}`}>
+                                Loading 3D Model...
+                              </span>
+                            </div>
+                          }
+                        >
+                          <Park1Model3D initialUnitId={activeTab === 'park' ? unitParam : null} />
+                        </Suspense>
+                      ) : (
+                        <div className="flex items-center justify-center h-[56svh] min-h-[380px] gap-2.5">
+                          <div className="w-5 h-5 border-2 border-brand-red border-t-transparent rounded-full animate-spin" />
+                          <span className={`font-mono text-[11px] uppercase tracking-wider ${t.textMuted}`}>
+                            Loading 3D Model...
+                          </span>
+                        </div>
+                      )
                     ) : (
                       <InteractiveSiteMap initialUnitId={activeTab === 'park' ? unitParam : null} />
                     )

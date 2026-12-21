@@ -19,6 +19,43 @@ User-agent: Googlebot-Image
 Allow: /images/
 Allow: /
 
+# ── AI Search & Citation Crawlers: allow public pages ─────────────────────────
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /records
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /records
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /records
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /records
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /records
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /records
+
 # ── All other crawlers: full access, polite crawl rate ────────────────────────
 User-agent: *
 Allow: /

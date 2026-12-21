@@ -21,6 +21,8 @@ import {
   directorSchemas,
 } from '../utils/schemas.js';
 
+const SafeCountUp = typeof CountUp === 'function' ? CountUp : CountUp?.default || null;
+
 const EASE = [0.16, 1, 0.3, 1];
 
 const getTokens = (isDark) => ({
@@ -642,14 +644,18 @@ export default function WhyChooseUsPage() {
                     className={`text-3xl sm:text-4xl xl:text-5xl font-bold tracking-tight tabular-nums mb-2 ${t.textMain}`}
                     aria-label={`${stat.countEnd}${stat.suffix} ${stat.label}`}
                   >
-                    <CountUp
-                      key={`${stat.index}-${stat.countEnd}`}
-                      end={stat.countEnd}
-                      suffix={stat.suffix}
-                      duration={2.0}
-                      enableScrollSpy
-                      scrollSpyOnce
-                    />
+                    {SafeCountUp ? (
+                      <SafeCountUp
+                        key={`${stat.index}-${stat.countEnd}`}
+                        end={stat.countEnd}
+                        suffix={stat.suffix}
+                        duration={2.0}
+                        enableScrollSpy
+                        scrollSpyOnce
+                      />
+                    ) : (
+                      `${stat.countEnd}${stat.suffix}`
+                    )}
                   </div>
                   <div className={`text-xs sm:text-sm font-semibold tracking-tight ${t.textMain}`}>
                     {stat.label}

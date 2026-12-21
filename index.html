@@ -36,13 +36,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta http-equiv="content-language" content="en-IN" />
 
-  <!-- ═══════════════════════════════════════════════════════════════════
-    PRIMARY SEO — FALLBACK DEFAULTS ONLY
-    These are the values Googlebot sees on the root / route.
-    Every other route gets its own <title> + <meta> injected by
-    react-helmet-async via SeoHead.jsx — those tags override these.
-    DO NOT put route-specific titles or og:url here.
-  ════════════════════════════════════════════════════════════════════ -->
+  <!-- PRIMARY SEO DEFAULTS (overridden per route by prerender.mjs and SEO.jsx) -->
   <title data-rh="true">Metro Developers | Industrial Parks in Ahmedabad &amp; Gujarat (MIP 1, 2, 3)</title>
   <meta data-rh="true" name="description" content="Official website of Metro Developers — developers of Metro Industrial Park 1, 2, 3, Metro Values Logistics &amp; Industrial Hub, and Metro Arcade across Moraiya, Changodar, Bavla, and Kheda, Gujarat." />
   <meta data-rh="true" name="keywords" content="metro developers, metro industrial park, metro values, metro arcade, MIP 1, MIP 2, MIP 3, industrial sheds moraiya, industrial plots changodar, industrial plots bavla, logistics hub kheda" />
@@ -75,8 +69,8 @@
   <meta data-rh="true" property="og:title"        content="Metro Developers | Industrial Parks in Ahmedabad &amp; Gujarat (MIP 1, 2, 3)" />
   <meta data-rh="true" property="og:description"  content="Official website of Metro Developers — developers of Metro Industrial Park 1, 2, 3, Metro Values Logistics &amp; Industrial Hub, and Metro Arcade across Moraiya, Changodar, Bavla, and Kheda, Gujarat." />
   <meta data-rh="true" property="og:image"        content="https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg" />
-  <meta data-rh="true" property="og:image:width"  content="1200" />
-  <meta data-rh="true" property="og:image:height" content="630" />
+  <meta data-rh="true" property="og:image:width"  content="1920" />
+  <meta data-rh="true" property="og:image:height" content="1080" />
   <meta data-rh="true" property="og:image:alt"    content="Metro Developers — Industrial Parks &amp; Logistics Hubs in Gujarat" />
 
   <meta data-rh="true" name="twitter:card"        content="summary_large_image" />
@@ -86,67 +80,7 @@
   <meta data-rh="true" name="twitter:image"       content="https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg" />
   <meta data-rh="true" name="twitter:image:alt"   content="Metro Developers — Industrial Parks &amp; Logistics Hubs in Gujarat" />
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": ["RealEstateAgent", "LocalBusiness"],
-    "@id": "https://www.metrodevelopers.co.in/#business",
-    "name": "Metro Developers",
-    "legalName": "Metro Enterprise",
-    "foundingDate": "2021",
-    "alternateName": ["Metro Enterprise", "Metro Industrial Park", "MIP", "Metro Industrial Parks", "MIP Ahmedabad", "Metro Developers Ahmedabad", "Metro Industrial Park 1", "Metro Industrial Park 2", "Metro Industrial Park 3", "MIP 1", "MIP 2", "MIP 3", "Metro Values", "Metro Arcade"],
-    "description": "Leading industrial developer in Ahmedabad & Gujarat since 2021. Developers of Metro Industrial Park 1 (Moraiya), Metro Industrial Park 2 (Changodar), Metro Industrial Park 3 (Bavla), Metro Values Logistics & Industrial Hub (NH 64, Kheda), and Metro Arcade.",
-    "url": "https://www.metrodevelopers.co.in/",
-    "logo": "https://www.metrodevelopers.co.in/MDLogo.png",
-    "image": "https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg",
-    "telephone": "+919824235642",
-    "priceRange": "₹₹₹",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Moraiya, Changodar",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382213",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 22.9140377,
-      "longitude": 72.4206651
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "11:00",
-        "closes": "19:00"
-      }
-    ],
-    "areaServed": [
-      { "@type": "City", "name": "Ahmedabad" },
-      { "@type": "Place", "name": "Changodar" },
-      { "@type": "Place", "name": "Moraiya" },
-      { "@type": "Place", "name": "Bavla" },
-      { "@type": "Place", "name": "Kheda" }
-    ],
-    "hasMap": "https://maps.app.goo.gl/6fBawQdYxcmUw3WE6",
-    "sameAs": [
-      "https://www.instagram.com/metro.industrialpark/",
-      "https://www.facebook.com/metroindustrialpark1",
-      "https://maps.app.goo.gl/6fBawQdYxcmUw3WE6",
-      "https://g.page/r/CfbFhZSjMaH1EBI",
-      "https://g.page/r/CfbFhZSjMaH1EBI/review",
-      "https://www.wikidata.org/wiki/Q207908"
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "bestRating": "5",
-      "worstRating": "1",
-      "reviewCount": "5"
-    }
-  }
-  </script>
+  <!-- Route-specific JSON-LD structured data is injected cleanly by prerender.mjs and SEO.jsx -->
 
   <!-- ═══════════════════════════════════════════════════════════════════
     FAVICONS
@@ -196,239 +130,16 @@
   ════════════════════════════════════════════════════════════════════ -->
 
   <style>
-    #splash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      isolation: isolate;
-      padding-top: env(safe-area-inset-top, 0px);
-      background: #0b0c0e;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-    html[data-theme='light'] #splash {
-      background: #f4f5f7;
-    }
-    #splash.hide {
-      opacity: 0;
-      visibility: hidden;
-    }
-    #splash-shell {
-      position: relative;
-      z-index: 2;
-      width: min(380px, 88vw);
-      padding: 28px 24px;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
-    }
-    html[data-theme='light'] #splash-shell {
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      background: rgba(255, 255, 255, 0.82);
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.1);
-    }
-    html[data-theme='light'] #splash img {
-      background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    }
-    #splash-logo-wrap {
-      position: relative;
-      width: 88px;
-      height: 88px;
-      display: grid;
-      place-items: center;
-    }
-    #splash-logo-glow { display: none; }
-    #splash img {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      padding: 6px;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-      animation: splashPop 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
-      position: relative;
-      z-index: 2;
-    }
-    html[data-theme='light'] #splash-logo-dark {
-      display: none;
-    }
-    html:not([data-theme='light']) #splash-logo-light,
-    html[data-theme='dark'] #splash-logo-light {
-      display: none;
-    }
-    #splash-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      border-top-color: rgba(255, 255, 255, 0.45);
-      animation: splashSpin 1.8s linear infinite;
-    }
-    html[data-theme='light'] #splash-ring {
-      border-color: rgba(15, 23, 42, 0.12);
-      border-top-color: rgba(15, 23, 42, 0.45);
-    }
-    #splash-title {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 22px;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-      color: #e2e8f0;
-      text-transform: uppercase;
-      text-align: center;
-    }
-    html[data-theme='light'] #splash-title { color: #1e293b; }
-    #splash-subtitle {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: #64748b;
-      text-align: center;
-      margin-top: -3px;
-    }
-    #splash-bar-track {
-      width: min(220px, 72vw);
-      height: 3px;
-      background: rgba(148, 163, 184, 0.15);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    html[data-theme='light'] #splash-bar-track { background: rgba(71, 85, 105, 0.15); }
-    #splash-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: rgba(148, 163, 184, 0.6);
-      border-radius: 99px;
-      animation: splashLoad 2.2s cubic-bezier(0.4,0,0.2,1) forwards;
-    }
-    html[data-theme='light'] #splash-bar-fill { background: rgba(71, 85, 105, 0.55); }
-    #splash-status {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      color: #475569;
-      text-transform: uppercase;
-    }
-    #splash-status::after {
-      content: '...';
-      display: inline-block;
-      width: 1.4em;
-      overflow: hidden;
-      vertical-align: bottom;
-      animation: splashDots 1.2s steps(4, end) infinite;
-    }
-    html[data-theme='light'] #splash-status { color: #64748b; }
-    @keyframes splashPop {
-      from { opacity: 0; transform: scale(0.78); }
-      to   { opacity: 1; transform: scale(1);    }
-    }
-    @keyframes splashSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes splashLoad {
-      0%   { width: 0%;   }
-      20%  { width: 24%;  }
-      45%  { width: 58%;  }
-      75%  { width: 82%;  }
-      100% { width: 100%; }
-    }
-    @keyframes splashDots {
-      0%   { width: 0;     }
-      100% { width: 1.4em; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #splash-ring, #splash-bar-fill, #splash-status::after {
-        animation: none !important;
-      }
-    }
+    html, body { margin: 0; background: #f8f9fa; }
+    html[data-theme='dark'], html[data-theme='dark'] body { background: #0b0b0d; }
   </style>
 
 </head>
 <body>
 
-  <div id="splash" role="status" aria-label="Loading Metro Industrial Park">
-    <div id="splash-shell">
-      <div id="splash-logo-wrap" aria-hidden="true">
-        <div id="splash-logo-glow"></div>
-        <img id="splash-logo-light" src="/MDLogo.png" alt="Metro Developers" />
-        <img id="splash-logo-dark" src="/MDLogo-dark.png" alt="Metro Developers" />
-        <div id="splash-ring"></div>
-      </div>
-      <div id="splash-title">Metro Developers</div>
-      <div id="splash-subtitle">Industrial Spaces in Moraiya, Ahmedabad</div>
-      <div id="splash-bar-track" aria-hidden="true">
-        <div id="splash-bar-fill"></div>
-      </div>
-      <span id="splash-status">Preparing your workspace</span>
-    </div>
-  </div>
-
   <div id="root"></div>
 
   <script type="module" src="/src/main.jsx"></script>
-
-  <script>
-    (function () {
-      var splash = document.getElementById('splash');
-      var root   = document.getElementById('root');
-      if (!splash || !root) return;
-
-      var startedAt   = Date.now();
-      var minVisibleMs = 900;
-      var maxVisibleMs = 5000;
-      var isRemoved   = false;
-
-      function removeSplash() {
-        if (isRemoved) return;
-        isRemoved = true;
-        splash.classList.add('hide');
-        setTimeout(function () {
-          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 500);
-      }
-
-      function removeWhenMinimumShown() {
-        var elapsed = Date.now() - startedAt;
-        var delay   = Math.max(0, minVisibleMs - elapsed);
-        setTimeout(removeSplash, delay);
-      }
-
-      var observer = new MutationObserver(function () {
-        if (root.children.length > 0) {
-          observer.disconnect();
-          removeWhenMinimumShown();
-        }
-      });
-      observer.observe(root, { childList: true });
-
-      if (root.children.length > 0) {
-        observer.disconnect();
-        removeWhenMinimumShown();
-      }
-
-      setTimeout(function () {
-        observer.disconnect();
-        removeSplash();
-      }, maxVisibleMs);
-    })();
-  </script>
 
 </body>
 </html>

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SEO_ROUTES, SITE_BASE_URL } from '../src/data/seoRoutes.js';
 
-const TODAY = new Date().toISOString().split('T')[0];
+const DEFAULT_LASTMOD = '2026-12-21';
 
 const escapeXml = (value) =>
   String(value)
@@ -28,11 +28,18 @@ xml.push(
 
 let totalImages = 0;
 let totalVideos = 0;
+const seenGlobalVideos = new Set();
+
+const PRIMARY_VIDEO_ROUTES = new Set([
+  '/',
+  '/metro-industrial-park',
+  '/metro-values',
+]);
 
 for (const route of SEO_ROUTES) {
   xml.push('  <url>');
   xml.push(`    <loc>${escapeXml(normalizeUrl(route.path))}</loc>`);
-  xml.push(`    <lastmod>${TODAY}</lastmod>`);
+  xml.push(`    <lastmod>${escapeXml(route.lastmod || DEFAULT_LASTMOD)}</lastmod>`);
   xml.push(`    <changefreq>${route.changefreq}</changefreq>`);
   xml.push(`    <priority>${route.priority.toFixed(1)}</priority>`);
 
@@ -59,13 +66,12 @@ for (const route of SEO_ROUTES) {
     }
   }
 
-  if (Array.isArray(route.videos)) {
-    const seenVids = new Set();
+  if (Array.isArray(route.videos) && PRIMARY_VIDEO_ROUTES.has(route.path)) {
     for (const video of route.videos) {
       const contentLoc = normalizeUrl(video.videoUrl || video.contentUrl);
       const thumbLoc = normalizeUrl(video.poster || video.src);
-      if (!contentLoc || !thumbLoc || seenVids.has(contentLoc)) continue;
-      seenVids.add(contentLoc);
+      if (!contentLoc || !thumbLoc || seenGlobalVideos.has(contentLoc)) continue;
+      seenGlobalVideos.add(contentLoc);
       totalVideos += 1;
 
       xml.push('    <video:video>');

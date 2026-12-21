@@ -35,13 +35,14 @@ const Navbar = () => {
   const [scrolled,     setScrolled]     = useState(false);
   const [contactOpen,  setContactOpen]  = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [fontSize,     setFontSize]     = useState(() => {
+  const [fontSize,     setFontSize]     = useState('normal');
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
-      if (saved && FONT_SIZE_VALUES[saved]) return saved;
+      if (saved && FONT_SIZE_VALUES[saved]) setFontSize(saved);
     } catch { /* ignore */ }
-    return 'normal';
-  });
+  }, []);
 
   const lastScrollYRef = useRef(0);
   const headerRef      = useRef(null);

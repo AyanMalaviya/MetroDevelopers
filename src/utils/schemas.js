@@ -19,7 +19,7 @@ import { park3Plots, isPark3Shed } from '../data/park3PlotsData.js';
 
 const SITE_URL = 'https://www.metrodevelopers.co.in';
 const MAPS_URL = 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6';
-const TODAY_ISO_DATE = new Date().toISOString().split('T')[0];
+const TODAY_ISO_DATE = '2026-12-21';
 const TODAY_ISO_DATETIME = `${TODAY_ISO_DATE}T10:00:00+05:30`;
 
 export const ORGANIZATION_REF = {
@@ -361,27 +361,6 @@ export const propertySchema = {
       },
     ],
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5',
-    bestRating: '5',
-    worstRating: '1',
-    reviewCount: '5',
-  },
-  review: [
-    {
-      '@type': 'Review',
-      author: { '@type': 'Person', name: 'Industrial Client' },
-      datePublished: '2025-11-15',
-      reviewBody: 'Top-tier industrial park on Sarkhej-Bavla Highway. 60ft RCC roads, immediate 90-day possession, and high clear ceiling heights.',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5',
-        worstRating: '1',
-      },
-    },
-  ],
 };
 
 // ─── Industrial Park 1 Schema (Sheds & Warehouses — Moraiya, Changodar) ────────
@@ -1828,13 +1807,6 @@ export const calculatorSchema = {
     price: '0',
     priceCurrency: 'INR',
     availability: 'https://schema.org/InStock',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5',
-    ratingCount: '5',
-    bestRating: '5',
-    worstRating: '1',
   },
 };
 
