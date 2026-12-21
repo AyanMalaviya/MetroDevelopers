@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================
+  METRO DEVELOPERS - VIDEO SITEMAP
+  Website: https://www.metrodevelopers.co.in
+  Last Updated: 2026-12-21
+  Total Unique Videos: 4 (5 page placements)
+  All video URLs are hosted on Cloudinary and
+  publicly accessible without authentication.
+  ============================================
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
+  <!-- ============================================ -->
+  <!-- HOMEPAGE (Featured MIP 1 Walkthrough) -->
+  <!-- ============================================ -->
+  <url>
+    <loc>https://www.metrodevelopers.co.in/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
+      <video:title>Metro Industrial Park</video:title>
+      <video:description>Walkthrough video of Metro Industrial Park in Moraiya, Changodar, Ahmedabad.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4</video:content_loc>
+      <video:duration>79</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <!-- ============================================ -->
+  <!-- PROJECT 1: METRO INDUSTRIAL PARK 1 (MIP 1) -->
+  <!-- Moraiya, Changodar, Ahmedabad (GPS: 22.9140377, 72.4206651) -->
+  <!-- 3 Videos -->
+  <!-- ============================================ -->
+  <url>
+    <loc>https://www.metrodevelopers.co.in/metro-industrial-park</loc>
+
+    <!-- Video 01: Complete Guide & Walkthrough -->
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</video:thumbnail_loc>
+      <video:title>Complete Guide &amp; Walkthrough — Metro Industrial Park 1</video:title>
+      <video:description>Official campus film showcasing 60 ft heavy RCC roads, ready PEB/RCC sheds, and NH 47 access.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560096/METRO_INDUSTRIAL_PARK_04.mp4</video:content_loc>
+      <video:duration>79</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+
+    <!-- Video 02: Phase 1 Construction Progress -->
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post2.png</video:thumbnail_loc>
+      <video:title>Phase 1 Construction Progress — Metro Industrial Park 1</video:title>
+      <video:description>On-ground structural construction progress across Metro Industrial Park 1 industrial sheds and utilities.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560385/Metro_industrial_park_reel_1.mov</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+
+    <!-- Video 03: Warehouses, Sheds & Plots Progress Visualization -->
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post1.png</video:thumbnail_loc>
+      <video:title>Warehouses, Sheds &amp; Plots Progress Visualization</video:title>
+      <video:description>Visual layout breakdown of plot bays, 60 ft internal corridors, and ready industrial shed rows.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/q_auto,f_auto/v1787560339/metro_industrial_park_pixel_art_video.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <!-- ============================================ -->
+  <!-- PROJECT 2: METRO INDUSTRIAL PARK 2 (MIP 2) -->
+  <!-- https://www.metrodevelopers.co.in/metro-industrial-estate -->
+  <!-- No videos currently published on this page -->
+  <!-- ============================================ -->
+
+  <!-- ============================================ -->
+  <!-- PROJECT 3: METRO INDUSTRIAL PARK 3 (MIP 3) -->
+  <!-- https://www.metrodevelopers.co.in/metro-industrial-park-3 -->
+  <!-- No videos currently published on this page -->
+  <!-- ============================================ -->
+
+  <!-- ============================================ -->
+  <!-- PROJECT 4: METRO-VALUES LOGISTICS & INDUSTRIAL HUB -->
+  <!-- NH 64 (Ahmedabad - Kheda Highway), Kheda, Gujarat -->
+  <!-- 1 Video -->
+  <!-- ============================================ -->
+  <url>
+    <loc>https://www.metrodevelopers.co.in/metro-values</loc>
+    <video:video>
+      <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-values-entrance-gate-day.jpg</video:thumbnail_loc>
+      <video:title>Metro-Values Logistics &amp; Industrial Hub — 3D Walkthrough Tour</video:title>
+      <video:description>3D walkthrough tour of Metro-Values Logistics &amp; Industrial Hub on NH 64 (Ahmedabad–Kheda Highway), showcasing Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Admin Office (2,997 sq.ft), Cafeteria (290 sq.ft), Garden (3,157 sq.ft), truck parking bays, and staff quarters.</video:description>
+      <video:content_loc>https://res.cloudinary.com/iz6nhmsy/video/upload/v1796494908/VID-20261202-WA0019.mp4</video:content_loc>
+      <video:duration>48</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+
+  <!-- ============================================ -->
+  <!-- PROJECT 5: METRO ARCADE -->
+  <!-- https://www.metrodevelopers.co.in/metro-arcade -->
+  <!-- No videos currently published on this page -->
+  <!-- ============================================ -->
+
+</urlset>
