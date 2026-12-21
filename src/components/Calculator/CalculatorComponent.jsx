@@ -431,6 +431,7 @@ export default function CalculatorComponent({ prefillUnit = null }) {
   const handlePlotSelectorKeyDown = useCallback((e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      if (e.isComposing || e.nativeEvent?.isComposing || e.keyCode === 229) return;
       handlePlotCalculation();
     }
   }, [handlePlotCalculation]);

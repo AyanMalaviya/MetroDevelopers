@@ -1,7 +1,6 @@
 // src/components/InteractiveSiteMap/UnitDetailModal.jsx
-import React from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { X, MapPin, Calculator, ArrowUpRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -31,22 +30,73 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
   portalContainer,
 }) {
   const navigate = useNavigate();
+  const dialogRef = useRef(null);
+  const titleId = useId();
+  const onCloseRef = useRef(onClose);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+
+    const handleClose = () => {
+      dialog.returnValue = '';
+      onCloseRef.current?.();
+    };
+
+    dialog.addEventListener('close', handleClose);
+
+    // Safari fallback for <dialog closedby="any"> light-dismiss
+    let cleanupFallback = null;
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      const onPointerDown = (e) => { pressedOutside = isOutside(e); };
+      const onPointerUp = (e) => {
+        if (pressedOutside && isOutside(e) && dialog.open) {
+          dialog.close();
+        }
+      };
+      dialog.addEventListener('pointerdown', onPointerDown);
+      dialog.addEventListener('pointerup', onPointerUp);
+      cleanupFallback = () => {
+        dialog.removeEventListener('pointerdown', onPointerDown);
+        dialog.removeEventListener('pointerup', onPointerUp);
+      };
+    }
+
+    return () => {
+      dialog.removeEventListener('close', handleClose);
+      cleanupFallback?.();
+    };
+  }, [isOpen]);
+
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const canCalculate = !!(calculatorPrefill && parseFloat(calculatorPrefill.sqYard) > 0);
   const targetContainer =
     portalContainer ||
-    (typeof document !== 'undefined' && document.fullscreenElement) ||
+    document.fullscreenElement ||
     document.body;
 
   const handleOpenCalculator = async () => {
     if (!canCalculate) return;
-    document.body.style.overflow = '';
-    if (typeof document !== 'undefined' && document.fullscreenElement) {
+    if (document.fullscreenElement) {
       await document.exitFullscreen?.().catch(() => {});
     }
-    onClose();
+    dialogRef.current?.close();
     navigate('/calculator', { state: { prefillUnit: calculatorPrefill } });
   };
 
@@ -57,30 +107,12 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
   const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   return createPortal(
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.16 }}
-        className="fixed inset-0 flex items-end sm:items-center justify-center p-0 sm:p-4"
-        style={{
-          zIndex: 100001,
-          backdropFilter: 'blur(8px)',
-          background: isDark ? 'rgba(0,0,0,0.80)' : 'rgba(0,0,0,0.52)',
-        }}
-        onClick={onClose}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.2 }}
-          onClick={(e) => e.stopPropagation()}
-          role="dialog"
-          aria-modal="true"
-          className={`w-full sm:max-w-[430px] sm:rounded-2xl rounded-t-2xl max-h-[90svh] overflow-y-auto shadow-2xl border ${border} ${bgModal}`}
-        >
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-labelledby={titleId}
+      className={`unit-detail-dialog p-0 m-0 mt-auto sm:m-auto max-w-none max-h-[90svh] w-full sm:max-w-[430px] sm:rounded-2xl rounded-t-2xl overflow-y-auto shadow-2xl border ${border} ${bgModal} ${textMain}`}
+    >
           {/* Header */}
           <div className={`p-3.5 sm:p-4 border-b ${border} ${bgSub}`}>
             <div className="flex items-center justify-between gap-2 mb-2.5">
@@ -105,7 +137,7 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => dialogRef.current?.close()}
                 className={`p-1 ${textMuted} hover:text-brand-red transition-colors`}
                 aria-label="Close details"
               >
@@ -121,7 +153,7 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
                 #{unitNumber}
               </div>
               <div className="min-w-0">
-                <h3 className={`text-base font-bold leading-tight truncate ${textMain}`}>{title}</h3>
+                <h1 id={titleId} className={`text-base font-bold leading-tight truncate ${textMain}`}>{title}</h1>
                 <p className={`font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 mt-0.5 truncate ${textMuted}`}>
                   <MapPin size={10} className="text-brand-red shrink-0" aria-hidden="true" />
                   <span className="truncate">{locationText}</span>
@@ -249,7 +281,7 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
                 />
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={() => dialogRef.current?.close()}
                   className={`py-2 px-3.5 border ${border} ${bgSub} font-mono text-[11px] font-bold uppercase ${
                     isDark ? 'text-gray-300 hover:text-white' : 'text-gray-700 hover:text-gray-900'
                   }`}
@@ -259,9 +291,7 @@ const UnitDetailModal = React.memo(function UnitDetailModal({
               </div>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>,
+    </dialog>,
     targetContainer
   );
 });

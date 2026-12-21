@@ -185,6 +185,7 @@ const MetroArcade = () => {
                   alt={image.alt}
                   className="w-full h-full object-cover"
                   loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : undefined}
                 />
                 <div
                   className={`absolute inset-0 ${

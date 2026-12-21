@@ -255,6 +255,7 @@ const ChatBot = () => {
     e.stopPropagation();
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
+      if (e.isComposing || e.nativeEvent?.isComposing || e.keyCode === 229) return;
       sendMessage();
     }
   };

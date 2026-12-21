@@ -1,7 +1,7 @@
 // src/pages/LocalMarketPage.jsx
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion as Motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Building2, Check, ExternalLink, MapPin, Phone,
   Factory, Truck, Shield, ShieldCheck, Droplets,
@@ -340,16 +340,12 @@ function SectionHeader({ index, kicker, title, description, isDark }) {
 // ─── FAQ Row ─────────────────────────────────────────────────────────────────
 
 function FaqItem({ faq, index, isDark }) {
-  const [open, setOpen] = useState(index === 0);
   const t = getTokens(isDark);
 
   return (
-    <div className={`${t.bgSurface} transition-colors`}>
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className={`w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left transition-colors ${
+    <details open={index === 0} className={`group ${t.bgSurface} transition-colors`}>
+      <summary
+        className={`w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left list-none cursor-pointer [&::-webkit-details-marker]:hidden transition-colors ${
           isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
         }`}
       >
@@ -363,30 +359,17 @@ function FaqItem({ faq, index, isDark }) {
         </div>
         <span
           aria-hidden="true"
-          className={`w-7 h-7 border ${t.border} flex items-center justify-center shrink-0 transition-colors ${
-            open ? 'border-brand-red text-brand-red' : t.textMuted
-          }`}
+          className={`w-7 h-7 border ${t.border} flex items-center justify-center shrink-0 transition-colors ${t.textMuted} group-open:border-brand-red group-open:text-brand-red`}
         >
-          {open ? <Minus size={14} /> : <Plus size={14} />}
+          <Plus size={14} className="group-open:hidden" />
+          <Minus size={14} className="hidden group-open:block" />
         </span>
-      </button>
+      </summary>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <Motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <div className={`px-5 sm:px-6 pb-5 pl-12 sm:pl-14 text-sm leading-relaxed ${t.textBody}`}>
-              {faq.a}
-            </div>
-          </Motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+      <div className={`px-5 sm:px-6 pb-5 pl-12 sm:pl-14 text-sm leading-relaxed ${t.textBody}`}>
+        {faq.a}
+      </div>
+    </details>
   );
 }
 

@@ -245,7 +245,7 @@ export default function HomePage() {
           className={`pb-10 sm:pb-14 ${t.bgPage}`}
         >
           <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-6">
-            {projects.map((project) => {
+            {projects.map((project, index) => {
               const statusToneCls =
                 project.statusBadge?.tone === 'amber'
                   ? isDark ? 'text-amber-400' : 'text-amber-700'
@@ -295,7 +295,8 @@ export default function HomePage() {
                       alt={project.alt}
                       width={project.imgWidth}
                       height={project.imgHeight}
-                      loading="eager"
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : undefined}
                       className={`absolute inset-0 block w-full h-full object-cover ${project.imagePos || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                     />
                     <ShareActionButton
@@ -471,6 +472,7 @@ export default function HomePage() {
         {/* ════════ VIDEO AT BOTTOM AFTER PROJECTS (SHORT TITLE + PLAY BUTTON) ════════ */}
         <section
           aria-label="Metro Industrial Park Video"
+          style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto none auto 560px' }}
           className={`pb-14 sm:pb-20 ${t.bgPage}`}
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6">

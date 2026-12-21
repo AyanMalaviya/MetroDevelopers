@@ -329,3 +329,17 @@
 
 ::selection { background-color: #dc2626; color: #ffffff; }
 ::-moz-selection { background-color: #dc2626; color: #ffffff; }
+
+/* Native <dialog> modal scroll containment & backdrop (UnitDetailModal) */
+dialog.unit-detail-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.unit-detail-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+[data-theme="dark"] dialog.unit-detail-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}

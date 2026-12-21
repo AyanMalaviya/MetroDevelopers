@@ -1,12 +1,8 @@
 // src/components/Footer/Footer.jsx
-import { useState } from 'react';
 import { MapPin, Phone, Mail, Plus, Minus, ArrowUp, ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FaWhatsapp, FaInstagram, FaFacebook } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
-
-const EASE = [0.16, 1, 0.3, 1];
 
 // ── FAQ data — numbers aligned with schemas.js ─────────────────────────────────
 const FAQ_ITEMS = [
@@ -71,10 +67,8 @@ const QUICK_LINKS = [
   },
 ];
 
-// ── Accessible FAQ Row ─────────────────────────────────────────────────────────
+// ── Accessible Searchable FAQ Row (native <details>/<summary>) ────────────────
 const FaqRow = ({ item, index, isDark }) => {
-  const [open, setOpen] = useState(false);
-
   const bgSurface = isDark ? 'bg-[#121215]' : 'bg-[#FFFFFF]';
   const border    = isDark ? 'border-white/[0.12]' : 'border-gray-300';
   const textMain  = isDark ? 'text-[#F5F4F0]' : 'text-[#121214]';
@@ -82,12 +76,9 @@ const FaqRow = ({ item, index, isDark }) => {
   const textMuted = isDark ? 'text-gray-400' : 'text-gray-600';
 
   return (
-    <div className={`border-r border-b ${border} ${bgSurface}`}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className={`w-full flex items-start justify-between gap-4 px-5 py-4 text-left transition-colors ${
+    <details className={`group/row border-r border-b ${border} ${bgSurface}`}>
+      <summary
+        className={`w-full flex items-start justify-between gap-4 px-5 py-4 text-left list-none cursor-pointer [&::-webkit-details-marker]:hidden transition-colors ${
           isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
         }`}
       >
@@ -95,36 +86,23 @@ const FaqRow = ({ item, index, isDark }) => {
           <span className="font-mono text-[10px] font-semibold text-brand-red pt-0.5 tabular-nums">
             {String(index + 1).padStart(2, '0')}
           </span>
-          <span className={`text-xs sm:text-[13px] font-bold leading-snug ${open ? 'text-brand-red' : textMain}`}>
+          <span className={`text-xs sm:text-[13px] font-bold leading-snug ${textMain} group-open/row:text-brand-red`}>
             {item.q}
           </span>
         </div>
         <span
           aria-hidden="true"
-          className={`w-6 h-6 border ${border} flex items-center justify-center shrink-0 transition-colors ${
-            open ? 'border-brand-red text-brand-red' : textMuted
-          }`}
+          className={`w-6 h-6 border ${border} flex items-center justify-center shrink-0 transition-colors ${textMuted} group-open/row:border-brand-red group-open/row:text-brand-red`}
         >
-          {open ? <Minus size={12} /> : <Plus size={12} />}
+          <Plus size={12} className="group-open/row:hidden" />
+          <Minus size={12} className="hidden group-open/row:block" />
         </span>
-      </button>
+      </summary>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <p className={`px-5 pb-4 pl-11 text-xs leading-relaxed ${textBody}`}>
-              {item.a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+      <p className={`px-5 pb-4 pl-11 text-xs leading-relaxed ${textBody}`}>
+        {item.a}
+      </p>
+    </details>
   );
 };
 
@@ -133,7 +111,6 @@ const Footer = () => {
   const { theme } = useTheme();
   const isDark      = theme === 'dark';
   const currentYear = new Date().getFullYear();
-  const [faqOpen, setFaqOpen] = useState(false);
 
   const mapsUrl   = 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6';
   const mapsQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(mapsUrl)}`;
@@ -155,57 +132,39 @@ const Footer = () => {
     <footer
       className={`border-t ${border} ${bgPage} ${textMain}`}
     >
-      {/* ── Collapsible FAQ Index Bar ── */}
+      {/* ── Collapsible Searchable FAQ Index Bar (native <details>/<summary>) ── */}
       <div className={`border-b ${border} ${bgSurface}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <button
-            type="button"
-            onClick={() => setFaqOpen((v) => !v)}
-            aria-expanded={faqOpen}
-            aria-controls="footer-faq-panel"
-            className="w-full flex items-center justify-between py-4 sm:py-5 text-left group"
-          >
-            <div className="flex flex-wrap items-center gap-3">
-              <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${textAccent}`}>
-                FAQ
-              </span>
-              <span className={`w-5 h-px ${isDark ? 'bg-white/25' : 'bg-black/25'}`} aria-hidden="true" />
-              <span className={`text-sm sm:text-base font-bold tracking-tight group-hover:text-brand-red transition-colors ${textMain}`}>
-                Frequently Asked Questions
-              </span>
-              <span className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border ${border} ${bgPage} ${textMuted}`}>
-                {FAQ_ITEMS.length} Topics
-              </span>
-            </div>
+          <details className="group/outer">
+            <summary className="w-full flex items-center justify-between py-4 sm:py-5 text-left list-none cursor-pointer [&::-webkit-details-marker]:hidden group">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${textAccent}`}>
+                  FAQ
+                </span>
+                <span className={`w-5 h-px ${isDark ? 'bg-white/25' : 'bg-black/25'}`} aria-hidden="true" />
+                <span className={`text-sm sm:text-base font-bold tracking-tight group-hover:text-brand-red transition-colors ${textMain}`}>
+                  Frequently Asked Questions
+                </span>
+                <span className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border ${border} ${bgPage} ${textMuted}`}>
+                  {FAQ_ITEMS.length} Topics
+                </span>
+              </div>
 
-            <span
-              aria-hidden="true"
-              className={`w-8 h-8 border ${border} flex items-center justify-center shrink-0 transition-colors ${
-                faqOpen ? 'bg-brand-red border-brand-red text-white' : `${bgPage} ${textMain} group-hover:border-brand-red group-hover:text-brand-red`
-              }`}
-            >
-              {faqOpen ? <Minus size={14} /> : <Plus size={14} />}
-            </span>
-          </button>
-
-          <AnimatePresence initial={false}>
-            {faqOpen && (
-              <motion.div
-                id="footer-faq-panel"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: EASE }}
-                className="overflow-hidden"
+              <span
+                aria-hidden="true"
+                className={`w-8 h-8 border ${border} flex items-center justify-center shrink-0 transition-colors ${bgPage} ${textMain} group-hover:border-brand-red group-hover:text-brand-red group-open/outer:bg-brand-red group-open/outer:border-brand-red group-open/outer:text-white`}
               >
-                <div className={`pb-8 grid grid-cols-1 md:grid-cols-2 border-t border-l ${border}`}>
-                  {FAQ_ITEMS.map((item, i) => (
-                    <FaqRow key={i} item={item} index={i} isDark={isDark} />
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                <Plus size={14} className="group-open/outer:hidden" />
+                <Minus size={14} className="hidden group-open/outer:block" />
+              </span>
+            </summary>
+
+            <div id="footer-faq-panel" className={`pb-8 grid grid-cols-1 md:grid-cols-2 border-t border-l ${border}`}>
+              {FAQ_ITEMS.map((item, i) => (
+                <FaqRow key={i} item={item} index={i} isDark={isDark} />
+              ))}
+            </div>
+          </details>
         </div>
       </div>
 
