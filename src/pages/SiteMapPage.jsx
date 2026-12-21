@@ -578,7 +578,7 @@ const SiteMapPage = () => {
                         />
                       </div>
 
-                      <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none">
+                      <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto max-w-full">
                         <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
                           {['ALL', 'A', 'B', 'C'].map((sec) => (
                             <button
@@ -823,7 +823,7 @@ const SiteMapPage = () => {
                         />
                       </div>
 
-                      <div className="flex items-center gap-1.5 overflow-x-auto max-w-full scrollbar-none">
+                      <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto max-w-full">
                         <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
                           {[
                             { id: 'ALL',   label: 'All'    },

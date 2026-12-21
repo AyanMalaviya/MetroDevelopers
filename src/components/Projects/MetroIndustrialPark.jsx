@@ -325,13 +325,15 @@ const MetroIndustrialPark = () => {
             ))}
 
             {/* Top Coordinate Bar */}
-            <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/85">
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                  <span>MIP — 01 · Ready Possession · Moraiya, Changodar</span>
+            <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15 bg-black/25 backdrop-blur-[2px]">
+              <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-white/85">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                  <span className="truncate">
+                    MIP — 01 · Ready<span className="hidden sm:inline"> Possession · Moraiya, Changodar</span><span className="sm:hidden"> · Moraiya</span>
+                  </span>
                 </span>
-                <span className="tabular-nums text-white/75">
+                <span className="tabular-nums text-white/75 shrink-0 whitespace-nowrap">
                   0{currentSlide + 1} / 0{images.length}
                 </span>
               </div>
@@ -342,46 +344,46 @@ const MetroIndustrialPark = () => {
               type="button"
               onClick={prevSlide}
               aria-label="Previous image"
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={16} className="sm:w-[18px] sm:h-[18px]" />
             </button>
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next image"
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <ChevronRight size={18} />
+              <ChevronRight size={16} className="sm:w-[18px] sm:h-[18px]" />
             </button>
 
             {/* Bottom Controls Bar */}
-            <div className="absolute bottom-4 inset-x-0 z-10">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-                <div className="inline-flex items-center gap-2">
+            <div className="absolute bottom-3 sm:bottom-4 inset-x-0 z-10">
+              <div className="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => openGallery(currentSlide)}
-                    className="py-2 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
+                    className="py-1.5 px-2.5 sm:py-2 sm:px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors"
                     aria-label="View all photos"
                   >
-                    <Maximize2 size={13} aria-hidden="true" />
+                    <Maximize2 size={12} aria-hidden="true" />
                     <span>Gallery</span>
                   </button>
                   <ShareActionButton
                     label="Share Gallery"
                     ariaLabel="Share direct photo gallery link"
-                    iconSize={13}
+                    iconSize={12}
                     getSharePayload={() => ({
                       title: 'Metro Industrial Park 1 — Photo Gallery',
                       text: images[currentSlide]?.title || 'Metro Industrial Park 1 Photo Gallery',
                       url: buildGalleryShareUrl('/metro-industrial-park', currentSlide),
                     })}
-                    className="py-2 px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="py-1.5 px-2.5 sm:py-2 sm:px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors cursor-pointer"
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                   {images.map((_, i) => (
                     <button
                       key={i}
@@ -389,7 +391,7 @@ const MetroIndustrialPark = () => {
                       onClick={() => { setCurrentSlide(i); setIsAutoPlaying(false); }}
                       aria-label={`Go to image ${i + 1}`}
                       className={`h-[3px] transition-all duration-300 ${
-                        i === currentSlide ? 'bg-brand-red w-8' : 'bg-white/45 hover:bg-white/80 w-3.5'
+                        i === currentSlide ? 'bg-brand-red w-5 sm:w-8' : 'bg-white/45 hover:bg-white/80 w-2 sm:w-3.5'
                       }`}
                     />
                   ))}

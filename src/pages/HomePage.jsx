@@ -313,9 +313,9 @@ export default function HomePage() {
                     {project.isAiGenerated && (
                       <span
                         data-ai-badge
-                        className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 px-1.5 sm:px-2 py-0.5 bg-black/75 backdrop-blur-sm border border-white/25 text-white/95 font-mono text-[6.5px] sm:text-[8.5px] uppercase tracking-[0.1em] select-none"
+                        className="pointer-events-none absolute top-1 right-1 sm:top-2 sm:right-2 z-10 px-1 sm:px-1.5 py-[1px] sm:py-0.5 bg-black/70 backdrop-blur-sm border border-white/20 text-white/90 font-mono text-[6px] sm:text-[8px] uppercase tracking-[0.08em] select-none leading-none"
                       >
-                        AI-IMG
+                        AI-Gen
                       </span>
                     )}
                     {/* Subtle bottom edge vignette so glowing calligraphy stays sharp without any badge background */}
@@ -408,7 +408,7 @@ export default function HomePage() {
                           <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 lg:w-4.5 lg:h-4.5 text-brand-red shrink-0" aria-hidden="true" />
                           <span
                             data-card-location
-                            className={`font-sans text-[9.5px] sm:text-[12.5px] md:text-[14.5px] lg:text-[18.5px] font-medium leading-tight truncate ${t.textBody}`}
+                            className={`font-sans text-[9px] sm:text-[12.5px] md:text-[14.5px] lg:text-[18.5px] font-medium leading-[1.15] whitespace-normal sm:truncate ${t.textBody}`}
                           >
                             {project.location}
                           </span>
@@ -420,7 +420,7 @@ export default function HomePage() {
                             <span className={`hidden sm:block font-mono text-[9.5px] md:text-[10.5px] lg:text-[12.5px] uppercase tracking-[0.08em] ${t.textMuted}`}>
                               Units
                             </span>
-                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[20px] font-semibold tabular-nums leading-tight sm:leading-snug truncate sm:whitespace-normal lg:whitespace-nowrap ${t.textMain}`}>
+                            <span className={`block font-mono text-[8px] sm:text-[11px] md:text-[12px] lg:text-[20px] font-semibold tabular-nums leading-[1.15] sm:leading-snug whitespace-normal lg:whitespace-nowrap ${t.textMain}`}>
                               {project.unitInfo}
                             </span>
                           </div>
@@ -428,7 +428,7 @@ export default function HomePage() {
                             <span className={`hidden sm:block font-mono text-[9.5px] md:text-[10.5px] lg:text-[12.5px] uppercase tracking-[0.08em] ${t.textMuted}`}>
                               Area
                             </span>
-                            <span className={`block font-mono text-[8.5px] sm:text-[11px] md:text-[12px] lg:text-[20px] font-semibold tabular-nums leading-tight sm:leading-snug truncate sm:whitespace-normal lg:whitespace-nowrap ${t.textMain}`}>
+                            <span className={`block font-mono text-[8px] sm:text-[11px] md:text-[12px] lg:text-[20px] font-semibold tabular-nums leading-[1.15] sm:leading-snug whitespace-normal lg:whitespace-nowrap ${t.textMain}`}>
                               {project.areaInfo}
                             </span>
                           </div>

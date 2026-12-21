@@ -87,11 +87,11 @@ const InsightGuidePage = () => {
               return (
                 <motion.article
                   key={section.title}
-                  initial={{ opacity: 0, x: isEven ? -45 : 45 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.65, ease: EASE }}
-                  className={`rounded-2xl border p-6 w-[84%] sm:w-[75%] lg:w-[65%] max-w-3xl ${
+                  transition={{ duration: 0.55, ease: EASE }}
+                  className={`rounded-2xl border p-5 sm:p-6 w-full sm:w-[78%] lg:w-[65%] max-w-3xl ${
                     isEven ? 'self-start mr-auto ml-0' : 'self-end ml-auto mr-0'
                   } ${
                     isDark ? 'border-gray-800 bg-black' : 'border-gray-200 bg-white shadow-sm'

@@ -840,11 +840,11 @@ export default function WhyChooseUsPage() {
                 return (
                   <Motion.div
                     key={r.num}
-                    initial={{ opacity: 0, x: isEven ? -45 : 45 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: 0.65, ease: EASE }}
-                    className={`w-[88%] sm:w-[70%] lg:w-[58%] max-w-xl p-5 sm:p-6 border ${t.border} ${t.bgSurface} ${
+                    transition={{ duration: 0.55, ease: EASE }}
+                    className={`w-full sm:w-[70%] lg:w-[58%] max-w-xl p-5 sm:p-6 border ${t.border} ${t.bgSurface} ${
                       isEven ? 'self-start mr-auto ml-0' : 'self-end ml-auto mr-0'
                     } transition-colors ${
                       isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'

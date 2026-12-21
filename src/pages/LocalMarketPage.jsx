@@ -500,14 +500,14 @@ export default function LocalMarketPage() {
           <div className={`border-y ${t.border} ${t.bgPage}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em]">
               <nav aria-label="Breadcrumb">
-                <ol className="flex items-center gap-2">
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
                   <li>
                     <Link to="/" className={`${t.textMuted} hover:text-brand-red transition-colors`}>
                       Home
                     </Link>
                   </li>
                   <li aria-hidden="true" className={t.textMuted}>/</li>
-                  <li className="text-brand-red font-semibold truncate max-w-[210px] sm:max-w-none">
+                  <li className="text-brand-red font-semibold">
                     {page.breadcrumb}
                   </li>
                 </ol>
@@ -614,14 +614,15 @@ export default function LocalMarketPage() {
                     {profile.overviewImageAiGenerated && (
                       <span
                         data-ai-badge
-                        className="pointer-events-none absolute top-2.5 right-2.5 z-10 px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] uppercase tracking-[0.12em] select-none"
+                        className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 px-1.5 py-0.5 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.08em] leading-none select-none"
                       >
-                        AI-Generated Image
+                        <span className="sm:hidden">AI-Gen</span>
+                        <span className="hidden sm:inline">AI-Generated</span>
                       </span>
                     )}
                   </div>
-                  <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-400">
-                    <span className="truncate">{profile.eyebrow}</span>
+                  <div className="pt-3 mt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-400">
+                    <span className="leading-snug">{profile.eyebrow}</span>
                     <span className="text-brand-red font-semibold shrink-0">{profile.ctaHighlight}</span>
                   </div>
                 </div>
@@ -763,11 +764,11 @@ export default function LocalMarketPage() {
                 return (
                   <Motion.article
                     key={feat.title}
-                    initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: 0.65, ease: EASE }}
-                    className={`group border ${t.border} ${t.bgSurface} flex flex-col w-[82%] sm:w-[70%] lg:w-[58%] max-w-xl ${
+                    transition={{ duration: 0.55, ease: EASE }}
+                    className={`group border ${t.border} ${t.bgSurface} flex flex-col w-full sm:w-[70%] lg:w-[58%] max-w-xl ${
                       isEven ? 'self-start mr-auto ml-0' : 'self-end ml-auto mr-0'
                     }`}
                   >
@@ -922,9 +923,10 @@ export default function LocalMarketPage() {
                       {img.isAiGenerated && (
                         <span
                           data-ai-badge
-                          className="pointer-events-none absolute top-2 right-2 z-10 px-2 py-0.5 bg-black/75 border border-white/25 text-white/95 font-mono text-[9px] uppercase tracking-[0.1em] select-none"
+                          className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 px-1.5 py-0.5 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.08em] leading-none select-none"
                         >
-                          AI-Generated Image
+                          <span className="sm:hidden">AI-Gen</span>
+                          <span className="hidden sm:inline">AI-Generated</span>
                         </span>
                       )}
                     </div>
@@ -1123,7 +1125,7 @@ export default function LocalMarketPage() {
                       >
                         <div className="min-w-0">
                           <div className="text-sm font-semibold leading-snug">{item.label}</div>
-                          <div className={`font-mono text-[10px] mt-0.5 truncate ${t.textMuted}`}>{item.meta}</div>
+                          <div className={`font-mono text-[10px] mt-0.5 leading-snug ${t.textMuted}`}>{item.meta}</div>
                         </div>
                         <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Link>

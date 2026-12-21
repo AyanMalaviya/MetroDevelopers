@@ -247,14 +247,22 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
       { key: 'sold', label: 'Sold', val: stats.sheds.sold, numColor: getSiteMapStatusTextColor('sold', isDark), lblColor: getSiteMapStatusTextColor('sold', isDark), accent: getSiteMapStatusAccentHex('sold') },
     ];
 
-    const renderHalf = (cat, heading, headingColor, cells) => (
+    const headingTextColor = isDark ? '#E5E7EB' : '#1F2937';
+
+    const renderHalf = (cat, heading, cells) => (
       <div className="min-w-0 flex flex-col">
         <div className={`px-2 py-1 border-b ${border} flex items-center justify-between gap-1`}>
           <span
-            className="font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.1em]"
-            style={{ color: headingColor }}
+            className="inline-flex items-center gap-1.5 font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.1em] whitespace-nowrap"
+            style={{ color: headingTextColor }}
           >
-            {heading}
+            <span
+              aria-hidden="true"
+              className={`w-2.5 h-2.5 border-[1.5px] border-current shrink-0 ${
+                cat === 'shed' ? 'rounded-[2px]' : 'rounded-full'
+              }`}
+            />
+            <span>{heading}</span>
           </span>
           {categoryFilter !== 'all' && categoryFilter === cat && (
             <button
@@ -278,7 +286,7 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
                 key={`${cat}-${cell.key}`}
                 type="button"
                 onClick={() => toggleSplitFilter(cat, cell.key)}
-                className={`py-1.5 px-0.5 sm:px-1 text-center transition-colors flex flex-col items-center justify-center min-w-0 cursor-pointer ${
+                className={`py-1.5 px-0.5 sm:px-1 text-center transition-colors flex flex-col items-center justify-start min-w-0 cursor-pointer ${
                   selected
                     ? isDark ? 'bg-white/[0.08]' : 'bg-white shadow-inner'
                     : isDark ? 'hover:bg-white/[0.03]' : 'hover:bg-white/70'
@@ -292,7 +300,7 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
                   {cell.val}
                 </span>
                 <span
-                  className="font-mono text-[7px] sm:text-[8px] uppercase tracking-wider mt-0.5 truncate max-w-full"
+                  className="font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.02em] sm:tracking-wider leading-[1.15] mt-0.5 text-center whitespace-normal break-words max-w-full"
                   style={{ color: cell.lblColor }}
                 >
                   {cell.label}
@@ -305,9 +313,9 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
     );
 
     return (
-      <div className={`grid grid-cols-2 border-b ${border} divide-x ${divide} ${bgSub}`}>
-        {renderHalf('plot', `Plots (${stats.plots.total})`, isDark ? groupColors.plotsHeadingDark : groupColors.plotsHeadingLight, plotCells)}
-        {renderHalf('shed', `Sheds (${stats.sheds.total})`, isDark ? groupColors.shedsHeadingDark : groupColors.shedsHeadingLight, shedCells)}
+      <div className={`grid grid-cols-[2fr_3fr] border-b ${border} divide-x ${divide} ${bgSub}`}>
+        {renderHalf('plot', `Plots (${stats.plots.total})`, plotCells)}
+        {renderHalf('shed', `Sheds (${stats.sheds.total})`, shedCells)}
       </div>
     );
   }, [stats, isDark, categoryFilter, statusFilter, toggleSplitFilter]);

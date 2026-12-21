@@ -216,23 +216,23 @@ const MetroArcade = () => {
               type="button"
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute left-2.5 sm:left-4 top-[31%] sm:top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={16} className="sm:w-[18px] sm:h-[18px]" />
             </button>
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next slide"
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute right-2.5 sm:right-4 top-[31%] sm:top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <ChevronRight size={18} />
+              <ChevronRight size={16} className="sm:w-[18px] sm:h-[18px]" />
             </button>
 
             {/* Bottom-Left Editorial Title */}
             <div className="absolute inset-x-0 bottom-0 z-10">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-5 sm:pb-10">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-6">
                   <div className="max-w-2xl">
                     <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/75 mb-2">
                       Main Road · Moraiya, Changodar

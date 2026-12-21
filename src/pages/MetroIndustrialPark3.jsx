@@ -318,18 +318,20 @@ const MetroIndustrialPark3 = () => {
             ))}
 
             {/* Top Coordinate & Status Bar */}
-            <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/90">
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-brand-red" aria-hidden="true" />
-                  <span className="font-semibold text-white">MIP — 03</span>
-                  <span className="text-white/50">/</span>
-                  <span>New Launch · 39 Plots &amp; 38 Industrial Sheds</span>
+            <div className="absolute top-0 inset-x-0 z-10 border-b border-white/15 bg-black/25 backdrop-blur-[2px]">
+              <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-white/90">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 truncate">
+                  <span className="w-1.5 h-1.5 bg-brand-red shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-white shrink-0">MIP — 03</span>
+                  <span className="text-white/50 hidden sm:inline">/</span>
+                  <span className="hidden sm:inline truncate">New Launch · 39 Plots &amp; 38 Sheds</span>
                 </span>
-                <span className="inline-flex items-center gap-3 text-white/85">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                    <span>Bookings Open · Bavla</span>
+                <span className="inline-flex items-center gap-2 sm:gap-3 text-white/85 shrink-0 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+                    <span>
+                      Bookings Open<span className="hidden sm:inline"> · Bavla</span>
+                    </span>
                   </span>
                   <span className="tabular-nums text-white/75">
                     0{currentSlide + 1} / 0{slides.length}
@@ -338,18 +340,20 @@ const MetroIndustrialPark3 = () => {
               </div>
             </div>
 
-            {/* AI-Generated Notice (only on Slide 0 industrial plots aerial concept image) or Shed Render Tag */}
-            <div className="absolute top-12 sm:top-14 right-4 sm:right-6 z-10 pointer-events-none">
+            {/* Small Corner Disclosure Badge (Slide 0 AI image or Shed 3D Render) */}
+            <div className="absolute top-10 sm:top-12 right-2.5 sm:right-5 z-10 pointer-events-none">
               {slides[currentSlide]?.isAiGenerated ? (
                 <span
                   data-ai-badge
-                  className="inline-flex items-center px-2.5 py-1 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em]"
+                  className="inline-flex items-center px-1.5 py-0.5 sm:px-2 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[9px] uppercase tracking-[0.08em]"
                 >
-                  AI-Generated Image · Illustrative Concept
+                  <span className="sm:hidden">AI-Gen</span>
+                  <span className="hidden sm:inline">AI-Generated</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2.5 py-1 bg-black/75 border border-white/25 text-white/95 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em]">
-                  Industrial Sheds (#24–#47, #59–#72) · 3D Render
+                <span className="inline-flex items-center px-1.5 py-0.5 sm:px-2 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[9px] uppercase tracking-[0.08em]">
+                  <span className="sm:hidden">3D Render</span>
+                  <span className="hidden sm:inline">Sheds (#24–#47, #59–#72) · 3D Render</span>
                 </span>
               )}
             </div>
@@ -359,46 +363,46 @@ const MetroIndustrialPark3 = () => {
               type="button"
               onClick={prevSlide}
               aria-label="Previous image"
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={16} className="sm:w-[18px] sm:h-[18px]" />
             </button>
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next image"
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 bg-black/65 hover:bg-brand-red border border-white/20 text-white flex items-center justify-center transition-colors"
             >
-              <ChevronRight size={18} />
+              <ChevronRight size={16} className="sm:w-[18px] sm:h-[18px]" />
             </button>
 
             {/* Bottom Controls Bar */}
-            <div className="absolute bottom-4 inset-x-0 z-10">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-                <div className="inline-flex items-center gap-2">
+            <div className="absolute bottom-3 sm:bottom-4 inset-x-0 z-10">
+              <div className="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => openGallery(currentSlide)}
-                    className="py-2 px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors"
+                    className="py-1.5 px-2.5 sm:py-2 sm:px-4 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors"
                     aria-label="Open photo gallery"
                   >
-                    <Maximize2 size={13} aria-hidden="true" />
+                    <Maximize2 size={12} aria-hidden="true" />
                     <span>Gallery</span>
                   </button>
                   <ShareActionButton
                     label="Share Gallery"
                     ariaLabel="Share direct MIP 3 photo gallery link"
-                    iconSize={13}
+                    iconSize={12}
                     getSharePayload={() => ({
                       title: `${slides[currentSlide]?.title || 'MIP 3'} — Photo Gallery`,
                       text: slides[currentSlide]?.description || 'Metro Industrial Park 3 — Industrial Sheds & Campus Gallery',
                       url: buildGalleryShareUrl('/metro-industrial-park-3', currentSlide),
                     })}
-                    className="py-2 px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[11px] uppercase tracking-[0.14em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="py-1.5 px-2.5 sm:py-2 sm:px-3.5 bg-black/70 hover:bg-brand-red border border-white/25 text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors cursor-pointer"
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                   {slides.map((_, i) => (
                     <button
                       key={i}
@@ -406,7 +410,7 @@ const MetroIndustrialPark3 = () => {
                       onClick={() => { setCurrentSlide(i); setIsAutoPlaying(false); }}
                       aria-label={`Go to image ${i + 1}`}
                       className={`h-[3px] transition-all duration-300 ${
-                        i === currentSlide ? 'bg-brand-red w-8' : 'bg-white/45 hover:bg-white/80 w-3.5'
+                        i === currentSlide ? 'bg-brand-red w-5 sm:w-8' : 'bg-white/45 hover:bg-white/80 w-2 sm:w-3.5'
                       }`}
                     />
                   ))}
@@ -546,11 +550,11 @@ const MetroIndustrialPark3 = () => {
                     <p className={`text-xs sm:text-sm ${t.textBody}`}>
                       38 planned PEB industrial sheds (<span className="font-mono font-semibold">#24–#47</span> &amp; <span className="font-mono font-semibold">#59–#72</span>) arranged in three parallel dock-accessible rows across the campus.
                     </p>
-                    <div className="inline-flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 max-w-full">
                       <button
                         type="button"
                         onClick={() => openGallery(1)}
-                        className={`px-3.5 py-2 border ${t.border} ${t.bgSurface} ${t.textMain} hover:border-brand-red hover:text-brand-red font-mono text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors`}
+                        className={`px-3 sm:px-3.5 py-2 border ${t.border} ${t.bgSurface} ${t.textMain} hover:border-brand-red hover:text-brand-red font-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors`}
                       >
                         <Maximize2 size={13} aria-hidden="true" />
                         <span>View Gallery ({shedSlides.length})</span>
@@ -564,7 +568,7 @@ const MetroIndustrialPark3 = () => {
                           text: '3D views of 38 industrial sheds (#24–#47, #59–#72) at Metro Industrial Park 3, Bavla.',
                           url: buildGalleryShareUrl('/metro-industrial-park-3', 1),
                         })}
-                        className={`px-3.5 py-2 border ${t.border} ${t.bgSurface} ${t.textMain} hover:border-brand-red hover:text-brand-red font-mono text-[11px] font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors cursor-pointer`}
+                        className={`px-3 sm:px-3.5 py-2 border ${t.border} ${t.bgSurface} ${t.textMain} hover:border-brand-red hover:text-brand-red font-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors cursor-pointer`}
                       />
                     </div>
                   </div>

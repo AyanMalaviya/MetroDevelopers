@@ -147,19 +147,19 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
         )}
         <div className="flex flex-col gap-0 sm:gap-0.5 lg:gap-1">
           {groupItems.map((it) => (
-            <div key={it.key} className="flex items-center justify-between gap-1 min-w-0 leading-tight">
+            <div key={it.key} className="flex items-center justify-between gap-0.5 sm:gap-1 min-w-0 leading-tight">
               <div className="inline-flex items-center gap-0.5 sm:gap-1 lg:gap-1.5 whitespace-nowrap">
                 <span
                   className="w-1 h-1 sm:w-1.5 sm:h-1.5 lg:w-2 lg:h-2 rounded-full shrink-0"
                   style={{ backgroundColor: it.dotColor }}
                   aria-hidden="true"
                 />
-                <span className={`font-mono text-[7px] sm:text-[8px] md:text-[9px] lg:text-[11.5px] uppercase tracking-[0.02em] ${labelCls}`}>
+                <span className={`font-mono text-[6.5px] sm:text-[8px] md:text-[9px] lg:text-[11.5px] uppercase tracking-normal sm:tracking-[0.02em] ${labelCls}`}>
                   {it.label}
                 </span>
               </div>
               <div
-                className="font-mono text-[8.5px] sm:text-[10.5px] md:text-[11.5px] lg:text-[16px] font-bold tabular-nums whitespace-nowrap"
+                className="font-mono text-[7.5px] sm:text-[10.5px] md:text-[11.5px] lg:text-[16px] font-bold tabular-nums whitespace-nowrap"
                 style={{ color: it.valColor }}
               >
                 {it.value}
@@ -220,7 +220,7 @@ const ProjectAvailabilityBar = ({ stats, isLoading = false, variant = 'card', co
               />
               <span
                 className={`font-mono ${
-                  compactMobile ? 'text-[7.5px] sm:text-[8px] md:text-[9px] lg:text-[11.5px]' : 'text-[10px]'
+                  compactMobile ? 'text-[8px] sm:text-[8px] md:text-[9px] lg:text-[11.5px]' : 'text-[10px]'
                 } uppercase tracking-[0.02em] ${labelCls}`}
               >
                 {item.label}
