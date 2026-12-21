@@ -1,83 +1,120 @@
-# ─── Metro Industrial Park — robots.txt ───────────────────────────────────────────────
-# https://www.metrodevelopers.co.in
-# Last updated: 2026-06-10
+# ============================================
+# METRO DEVELOPERS - ROBOTS.TXT
+# metrodevelopers.co.in
+# Last Updated: 2025-07-19
+# Purpose: Allow all AI crawlers and search 
+# engines to access full site content
+# ============================================
 
-# ── Primary crawlers: full access ──────────────────────────────────────────────
+# --------------------------------------------
+# ALLOW ALL SEARCH ENGINE CRAWLERS
+# --------------------------------------------
 User-agent: Googlebot
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 1
 
 User-agent: Bingbot
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 1
 
-User-agent: Googlebot-Image
-Allow: /images/
+User-agent: Slurp
 Allow: /
+Crawl-delay: 1
 
-# ── AI Search & Citation Crawlers: allow public pages ─────────────────────────
-User-agent: OAI-SearchBot
+User-agent: DuckDuckBot
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 1
 
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 1
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Sogou web spider
+Allow: /
+Crawl-delay: 1
+
+# --------------------------------------------
+# ALLOW ALL AI / LLM CRAWLERS
+# --------------------------------------------
 User-agent: GPTBot
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 0
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 0
 
-User-agent: PerplexityBot
+User-agent: OAI-SearchBot
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 0
+
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 0
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 0
+
+User-agent: anthropic-ai
+Allow: /
+Crawl-delay: 0
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /admin/
-Disallow: /private/
-Disallow: /records
+Crawl-delay: 0
 
-# ── All other crawlers: full access, polite crawl rate ────────────────────────
+User-agent: Applebot-Extended
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bytespider
+Allow: /
+Crawl-delay: 0
+
+User-agent: CCBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: cohere-ai
+Allow: /
+Crawl-delay: 0
+
+User-agent: YouBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: MistralAI-User
+Allow: /
+Crawl-delay: 0
+
+# --------------------------------------------
+# ALLOW ALL OTHER CRAWLERS (CATCH-ALL)
+# --------------------------------------------
 User-agent: *
 Allow: /
+Crawl-delay: 1
+
+# --------------------------------------------
+# SITEMAPS
+# --------------------------------------------
+Sitemap: https://metrodevelopers.co.in/sitemap.xml
+Sitemap: https://metrodevelopers.co.in/image-sitemap.xml
+Sitemap: https://metrodevelopers.co.in/video-sitemap.xml
+
+# --------------------------------------------
+# DISALLOW ADMIN/PRIVATE PATHS ONLY
+# --------------------------------------------
 Disallow: /admin/
+Disallow: /api/internal/
+Disallow: /_next/
+Disallow: /wp-admin/
 Disallow: /private/
-Disallow: /records
-
-# ── Heavy SEO crawlers: throttle to reduce server load ────────────────────────
-User-agent: AhrefsBot
-Crawl-delay: 10
-
-User-agent: SemrushBot
-Crawl-delay: 10
-
-User-agent: MJ12bot
-Crawl-delay: 20
-
-User-agent: DotBot
-Crawl-delay: 20
-
-# ── Sitemap locations ──────────────────────────────────────────────────────────────
-Sitemap: https://www.metrodevelopers.co.in/sitemap.xml
-
-# LLMs knowledge context for SearchGPT, Perplexity, Claude, Gemini:
-# https://www.metrodevelopers.co.in/llms.txt
