@@ -1,14 +1,12 @@
 // src/pages/SiteMapPage.jsx
-import { useState, useMemo, useCallback, useEffect, lazy, Suspense } from 'react';
+import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { useNavbar } from '../context/useNavbar';
 import {
-  ArrowLeft, Map, Table, Search, Maximize2,
-  ExternalLink, Factory, Box,
+  ArrowLeft, Map, Table, Maximize2, Box,
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
-import { useNavigate, useLocation, useParams, useSearchParams, Link } from 'react-router-dom';
+import { useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
@@ -23,9 +21,8 @@ import { buildDrawingShareUrl, buildSiteMapShareUrl } from '../utils/shareLink';
 import { SITE_MAP_DRAWINGS } from '../data/projectGalleries';
 import SEO from '../components/SEO/SEO';
 import { estatePlotsSchedule, estateTotalStats } from '../data/estatePlotCoordinates';
-import { park3Plots, isPark3Shed } from '../data/park3PlotsData';
+import { park3Plots, isPark3Shed, PARK3_TOTAL_STATS } from '../data/park3PlotsData';
 import { siteMapDatasetSchema, propertySchema, createBreadcrumbSchema } from '../utils/schemas';
-import { getSiteMapStatusTextColor, getSiteMapStatusDotColor } from '../utils/siteMapColors';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -151,11 +148,6 @@ const SiteMapPage = () => {
   const viewerDrawing = urlDrawingMatch;
   const viewerSlides = urlDrawingMatch ? [{ src: urlDrawingMatch.src, title: urlDrawingMatch.title }] : [];
 
-  const [park2Filter, setPark2Filter] = useState('ALL');
-  const [park3Filter, setPark3Filter] = useState('ALL');
-  const [unitMode, setUnitMode]       = useState('both');
-  const [searchQuery, setSearchQuery] = useState('');
-
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
 
@@ -191,7 +183,6 @@ const SiteMapPage = () => {
 
   const handleTabSwitch = (id) => {
     setActiveTabState(id);
-    setSearchQuery('');
     setDirectionsOpen(false);
     if (searchParams.has('tab') || searchParams.has('drawing') || searchParams.has('unit') || searchParams.has('dim')) {
       const next = new URLSearchParams(searchParams);
@@ -218,27 +209,6 @@ const SiteMapPage = () => {
     next.delete('drawing');
     setSearchParams(next, { replace: true });
   }, [activeTab, isDrawingRoute, navigate, searchParams, setSearchParams]);
-
-  const filteredPark2Plots = useMemo(() => {
-    return estatePlotsSchedule.filter((p) => {
-      if (park2Filter !== 'ALL' && p.section !== park2Filter) return false;
-      if (searchQuery && !String(p.plotNo).includes(searchQuery.trim())) return false;
-      return true;
-    });
-  }, [park2Filter, searchQuery]);
-
-  const filteredPark3Plots = useMemo(() => {
-    return park3Plots.filter((p) => {
-      if (searchQuery && !p.id.toLowerCase().includes(searchQuery.trim().toLowerCase())) return false;
-      const ydNum = parseFloat(p.area.replace(/[^0-9.]/g, '')) || 0;
-      if (park3Filter === 'PLOTS') return !isPark3Shed(p.id);
-      if (park3Filter === 'SHEDS') return isPark3Shed(p.id);
-      if (park3Filter === 'SMALL') return ydNum < 500;
-      if (park3Filter === 'MID')   return ydNum >= 500 && ydNum <= 1000;
-      if (park3Filter === 'LARGE') return ydNum > 1000;
-      return true;
-    });
-  }, [park3Filter, searchQuery]);
 
   const activeTabMeta = TABS.find((tab) => tab.id === activeTab);
 
@@ -469,572 +439,188 @@ const SiteMapPage = () => {
               </AnimatePresence>
             </div>
           ) : (
-            /* ════════ DATA-FIRST AREA TABLE VIEW ════════ */
+            /* ════════ IMAGE-ONLY AREA TABLE VIEW ════════ */
             <motion.div
               key={`table-${activeTab}`}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="space-y-4 sm:space-y-6"
             >
-              {/* ── PARK 1: 63 Sheds Summary + Engineering Drawings ── */}
               {activeTab === 'park' && (
-                <div className="space-y-4">
-                  <div className={`border ${t.border} ${t.bgSurface}`}>
-                    <div className={`px-3.5 sm:px-5 py-3 border-b ${t.border} flex items-center justify-between gap-2`}>
-                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider font-bold">
-                        <span className="text-brand-red">MIP 01</span>
-                        <span className={t.textMain}>· 63 Sheds Schedule</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <ShareActionButton
-                          getSharePayload={getCurrentSharePayload}
-                          label="Share"
-                          copiedLabel="Copied"
-                          compactOnMobile
-                          iconSize={11}
-                          ariaLabel="Share MIP 1 63 Sheds Schedule"
-                          className={`h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 transition-colors`}
-                        />
-                        <Link
-                          to="/metro-industrial-park"
-                          className="h-7 px-2.5 bg-brand-red hover:bg-red-700 text-white font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 shrink-0 transition-colors"
-                        >
-                          <Factory size={11} aria-hidden="true" />
-                          <span>Park 1</span>
-                          <ExternalLink size={10} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className={`grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 ${t.divide} ${t.bgPage}`}>
-                      {[
-                        { label: 'Campus Area', value: '54,000 SQ.YD', sub: 'Moraiya'          },
-                        { label: 'Inventory',   value: '63 Sheds',     sub: 'Ready Possession' },
-                        { label: 'Unit Sizing', value: '4K–50K SQ.FT', sub: 'Modular PEB/RCC'  },
-                        { label: 'Road Width',  value: '60 FT RCC',    sub: 'Multi-Axle'       },
-                      ].map((item) => (
-                        <div key={item.label} className="p-3 sm:p-4">
-                          <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{item.label}</span>
-                          <span className={`text-sm sm:text-base font-bold tabular-nums block mt-0.5 ${t.textMain}`}>{item.value}</span>
-                          <span className={`text-[10.5px] block ${t.textMuted}`}>{item.sub}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className={`border-t ${t.border} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${t.divide} ${t.bgSurface}`}>
-                      {[
-                        { phase: 'Phase A', status: 'Finished' },
-                        { phase: 'Phase B', status: 'PEB Ongoing' },
-                        { phase: 'Phase C', status: 'Leveling Completed (Floor Height)' },
-                        { phase: 'Phase D', status: 'Ground Leveling Done · Compound Walls Ongoing' },
-                      ].map((p) => (
-                        <div key={p.phase} className="px-3.5 py-2.5 flex items-baseline gap-2">
-                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand-red shrink-0">{p.phase}:</span>
-                          <span className={`text-[11px] font-medium ${t.textBody}`}>{p.status}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <DrawingCard
-                      src={PARK1_IMAGES.table1.src}
-                      alt="Industrial Park 1 Area Table 1"
-                      title="Table 1 · Units 1–32"
-                      onOpen={() => openViewer(PARK1_IMAGES.table1.src, PARK1_IMAGES.table1.title)}
-                      sharePayload={getDrawingSharePayload(PARK1_IMAGES.table1.src, PARK1_IMAGES.table1.title)}
-                      isDark={isDark}
-                    />
-                    <DrawingCard
-                      src={PARK1_IMAGES.table2.src}
-                      alt="Industrial Park 1 Area Table 2"
-                      title="Table 2 · Units 33–63"
-                      onOpen={() => openViewer(PARK1_IMAGES.table2.src, PARK1_IMAGES.table2.title)}
-                      sharePayload={getDrawingSharePayload(PARK1_IMAGES.table2.src, PARK1_IMAGES.table2.title)}
-                      isDark={isDark}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* ── PARK 2: 23 Plots Engineering Schedule ── */}
-              {activeTab === 'estate' && (
-                <div className="space-y-4">
-                  <div className={`border ${t.border} ${t.bgSurface}`}>
-                    {/* Single-Row Scrollable Controls Header */}
-                    <div className={`px-3 sm:px-4 py-2.5 border-b ${t.border} flex flex-wrap items-center justify-between gap-2`}>
-                      <div className="w-full lg:w-auto flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                          <span className="text-brand-red">MIP 02</span>
-                          <span className={t.textMain}>· 23 Plots Data</span>
-                        </div>
-                        <ShareActionButton
-                          getSharePayload={getCurrentSharePayload}
-                          label="Share"
-                          copiedLabel="Copied"
-                          compactOnMobile
-                          iconSize={11}
-                          ariaLabel="Share MIP 2 23 Plots Schedule"
-                          className={`lg:hidden h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 transition-colors`}
-                        />
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto max-w-full">
-                        <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
-                          {['ALL', 'A', 'B', 'C'].map((sec) => (
-                            <button
-                              key={sec}
-                              type="button"
-                              onClick={() => setPark2Filter(sec)}
-                              className={`h-7 px-2 font-mono text-[10px] font-bold uppercase whitespace-nowrap transition-colors ${
-                                park2Filter === sec ? 'bg-brand-red text-white' : `${t.bgPage} ${t.textBody} hover:text-brand-red`
-                              }`}
-                            >
-                              {sec === 'ALL' ? 'All' : `Blk ${sec}`}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
-                          {[
-                            { id: 'both', label: 'All' },
-                            { id: 'yd',   label: 'YD'  },
-                            { id: 'mt',   label: 'MT'  },
-                          ].map((u) => (
-                            <button
-                              key={u.id}
-                              type="button"
-                              onClick={() => setUnitMode(u.id)}
-                              className={`h-7 px-2 font-mono text-[10px] font-bold uppercase whitespace-nowrap transition-colors ${
-                                unitMode === u.id ? 'bg-brand-red text-white' : `${t.bgPage} ${t.textBody} hover:text-brand-red`
-                              }`}
-                            >
-                              {u.label}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className="relative shrink-0">
-                          <Search size={11} className={`absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none ${t.textMuted}`} aria-hidden="true" />
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            placeholder="#..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            aria-label="Filter Park 2 by plot number"
-                            className={`h-7 pl-6 pr-2 border ${t.border} ${t.bgPage} ${t.textMain} font-mono text-[11px] focus:outline-none focus:border-brand-red w-16 sm:w-24`}
-                          />
-                        </div>
-
-                        <ShareActionButton
-                          getSharePayload={getCurrentSharePayload}
-                          label="Share"
-                          copiedLabel="Copied"
-                          compactOnMobile
-                          iconSize={11}
-                          ariaLabel="Share MIP 2 23 Plots Schedule"
-                          className={`hidden lg:inline-flex h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider items-center gap-1.5 shrink-0 transition-colors`}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Dense Data Table with Sticky First Column */}
-                    <div className="overflow-x-auto max-h-[58vh]">
-                      <table
-                        className="w-full text-left text-[11px] sm:text-xs tabular-nums border-collapse"
-                        aria-label="Official Industrial Park 2 (MIP 2) Plot Area Schedule"
-                      >
-                        <caption className="sr-only">
-                          Official engineering plot schedule for Metro Industrial Park 2 (23 plots in Square Meters and Square Yards).
-                        </caption>
-                        <thead className={`font-mono text-[10px] uppercase tracking-[0.1em] border-b ${t.border} sticky top-0 z-20 ${t.bgPage}`}>
-                          <tr>
-                            <th scope="col" className={`sticky left-0 z-30 py-2.5 px-3 whitespace-nowrap border-r ${t.border} ${t.bgPage} ${t.textMuted}`}>Plot</th>
-                            <th scope="col" className={`py-2.5 px-2.5 whitespace-nowrap ${t.textMuted}`}>Blk</th>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Sub (MT)</th>
-                            )}
-                            <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>CP (MT)</th>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Net (MT)</th>
-                            )}
-                            <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Road (MT)</th>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Total (MT)</th>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Sub (YD)</th>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Net (YD)</th>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <th scope="col" className="py-2.5 px-3 text-right text-brand-red font-bold whitespace-nowrap">Total (YD)</th>
-                            )}
-                            <th scope="col" className={`py-2.5 px-2.5 text-center whitespace-nowrap ${t.textMuted}`}>WA</th>
-                          </tr>
-                        </thead>
-
-                        <tbody className={`divide-y ${t.divide}`}>
-                          {filteredPark2Plots.length === 0 ? (
-                            <tr>
-                              <td colSpan={11} className={`py-8 text-center font-mono text-xs ${t.textMuted}`}>
-                                No match for “{searchQuery}”
-                              </td>
-                            </tr>
-                          ) : (
-                            filteredPark2Plots.map((plot) => (
-                              <tr key={plot.plotNo} className={isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'}>
-                                <td className={`sticky left-0 z-10 py-2.5 px-3 font-mono font-bold text-brand-red whitespace-nowrap border-r ${t.border} ${t.bgSurface}`}>
-                                  #{plot.plotNo}
-                                </td>
-                                <td className={`py-2.5 px-2.5 font-mono font-bold whitespace-nowrap ${t.textMain}`}>{plot.section}</td>
-                                {(unitMode === 'both' || unitMode === 'mt') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.subPlotAreaSqMt.toFixed(2)}</td>
-                                )}
-                                <td className="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">
-                                  {plot.extraLandCpSqMt ? (
-                                    <span className="font-semibold text-amber-500">{plot.extraLandCpSqMt.toFixed(2)}</span>
-                                  ) : (
-                                    <span className={t.textMuted}>—</span>
-                                  )}
-                                </td>
-                                {(unitMode === 'both' || unitMode === 'mt') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.netPlotAreaSqMt.toFixed(2)}</td>
-                                )}
-                                <td className={`py-2.5 px-2.5 text-right font-mono ${t.textBody} whitespace-nowrap`}>{plot.roadAreaSqMt.toFixed(2)}</td>
-                                {(unitMode === 'both' || unitMode === 'mt') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono font-bold ${t.textMain} whitespace-nowrap`}>{plot.totalPlotAreaSqMt.toFixed(2)}</td>
-                                )}
-                                {(unitMode === 'both' || unitMode === 'yd') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.subPlotAreaSqYd.toFixed(2)}</td>
-                                )}
-                                {(unitMode === 'both' || unitMode === 'yd') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.netPlotAreaSqYd.toFixed(2)}</td>
-                                )}
-                                {(unitMode === 'both' || unitMode === 'yd') && (
-                                  <td className="py-2.5 px-3 text-right font-mono font-bold text-brand-red whitespace-nowrap">{plot.totalPlotAreaSqYd.toFixed(2)}</td>
-                                )}
-                                <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                  <div className="inline-flex items-center gap-1">
-                                    <ShareActionButton
-                                      getSharePayload={() => ({
-                                        title: `Plot #${plot.plotNo} — Metro Industrial Park 2`,
-                                        text: `Industrial Plot #${plot.plotNo} (${plot.totalPlotAreaSqYd.toFixed(2)} sq.yds) at Metro Industrial Park 2, Moraiya.`,
-                                        url: buildSiteMapShareUrl({ tab: 'estate', view: 'map', unit: plot.plotNo }),
-                                      })}
-                                      iconOnly
-                                      iconSize={11}
-                                      ariaLabel={`Share Plot ${plot.plotNo} availability link`}
-                                      className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} ${t.textBody} hover:text-brand-red hover:border-brand-red/60 transition-colors`}
-                                    />
-                                    <a
-                                      href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Plot #${plot.plotNo} (${plot.totalPlotAreaSqYd.toFixed(2)} sq.yds / ${plot.totalPlotAreaSqMt.toFixed(2)} sq.mtr) in Industrial Park 2.`)}`}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      aria-label={`WhatsApp inquiry for Plot ${plot.plotNo}`}
-                                      className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
-                                    >
-                                      <FaWhatsapp size={12} aria-hidden="true" />
-                                    </a>
-                                  </div>
-                                </td>
-                              </tr>
-                            ))
-                          )}
-                        </tbody>
-
-                        <tfoot className={`border-t-2 border-brand-red/60 font-mono text-[11px] font-bold ${t.bgPage}`}>
-                          <tr>
-                            <td className={`sticky left-0 z-10 py-2.5 px-3 text-brand-red whitespace-nowrap border-r ${t.border} ${t.bgPage}`} colSpan={2}>
-                              TOTAL (23)
-                            </td>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <td className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMain}`}>{estateTotalStats.subPlotAreaSqMt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            )}
-                            <td className="py-2.5 px-2.5 text-right text-amber-500 whitespace-nowrap">{estateTotalStats.extraLandCpSqMt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <td className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMain}`}>{estateTotalStats.netPlotAreaSqMt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            )}
-                            <td className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textBody}`}>{estateTotalStats.roadAreaSqMt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <td className="py-2.5 px-2.5 text-right text-brand-red whitespace-nowrap">{estateTotalStats.totalPlotAreaSqMt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <td className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMain}`}>{estateTotalStats.subPlotAreaSqYd.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <td className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMain}`}>{estateTotalStats.netPlotAreaSqYd.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <td className="py-2.5 px-3 text-right text-brand-red whitespace-nowrap">{estateTotalStats.totalPlotAreaSqYd.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                            )}
-                            <td className={`py-2.5 px-2.5 text-center text-[10px] whitespace-nowrap ${t.textMuted}`}>23</td>
-                          </tr>
-                        </tfoot>
-                      </table>
-                    </div>
-
-                    <div className={`border-t ${t.border} grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 ${t.divide} ${t.bgPage}`}>
-                      {[
-                        { label: 'Campus Area',  value: '17,545.33 SQ.YD', sub: '14,670.01 SQ.MT',        accent: true  },
-                        { label: 'Net Plotted',  value: '13,319.64 SQ.YD', sub: '11,136.82 SQ.MT',        accent: false },
-                        { label: 'Ground Work',  value: 'Leveling / Puran',sub: 'Completed · Ready Build',accent: false },
-                        { label: 'Extra Land CP',value: '1,281.32 SQ.MT',  sub: 'Plots 1,2,9,10',         accent: false },
-                      ].map((s) => (
-                        <div key={s.label} className="p-3 sm:p-4">
-                          <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{s.label}</span>
-                          <span className={`text-xs sm:text-base font-bold tabular-nums block mt-0.5 ${s.accent ? 'text-brand-red' : t.textMain}`}>{s.value}</span>
-                          <span className={`text-[10.5px] block ${t.textMuted}`}>{s.sub}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
+                <div className="grid md:grid-cols-2 gap-4">
                   <DrawingCard
-                    src={PARK2_IMAGES.table.src}
-                    alt="Industrial Park 2 Area Table"
-                    title="MIP 2 Official Area Table"
-                    onOpen={() => openViewer(PARK2_IMAGES.table.src, PARK2_IMAGES.table.title)}
-                    sharePayload={getDrawingSharePayload(PARK2_IMAGES.table.src, PARK2_IMAGES.table.title)}
+                    src={PARK1_IMAGES.table1.src}
+                    alt="Industrial Park 1 Area Table 1 — Units 1–32"
+                    title="Table 1 · Units 1–32"
+                    onOpen={() => openViewer(PARK1_IMAGES.table1.src)}
+                    sharePayload={getDrawingSharePayload(PARK1_IMAGES.table1.src, PARK1_IMAGES.table1.title)}
+                    isDark={isDark}
+                  />
+                  <DrawingCard
+                    src={PARK1_IMAGES.table2.src}
+                    alt="Industrial Park 1 Area Table 2 — Units 33–63"
+                    title="Table 2 · Units 33–63"
+                    onOpen={() => openViewer(PARK1_IMAGES.table2.src)}
+                    sharePayload={getDrawingSharePayload(PARK1_IMAGES.table2.src, PARK1_IMAGES.table2.title)}
                     isDark={isDark}
                   />
                 </div>
               )}
 
-              {/* ── PARK 3: 77 Plots Engineering Schedule ── */}
+              {activeTab === 'estate' && (
+                <DrawingCard
+                  src={PARK2_IMAGES.table.src}
+                  alt="Industrial Park 2 Official Area Table — 23 Plots"
+                  title="MIP 2 Official Area Table"
+                  onOpen={() => openViewer(PARK2_IMAGES.table.src)}
+                  sharePayload={getDrawingSharePayload(PARK2_IMAGES.table.src, PARK2_IMAGES.table.title)}
+                  isDark={isDark}
+                />
+              )}
+
               {activeTab === 'park3' && (
-                <div className="space-y-4">
-                  <div className={`border ${t.border} ${t.bgSurface}`}>
-                    <div className={`px-3 sm:px-4 py-2.5 border-b ${t.border} flex flex-wrap items-center justify-between gap-2`}>
-                      <div className="w-full lg:w-auto flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                          <span className="text-brand-red">MIP 03</span>
-                          <span className={t.textMain}>· 39 Plots &amp; 38 Sheds</span>
-                        </div>
-                        <ShareActionButton
-                          getSharePayload={getCurrentSharePayload}
-                          label="Share"
-                          copiedLabel="Copied"
-                          compactOnMobile
-                          iconSize={11}
-                          ariaLabel="Share MIP 3 77 Units Schedule"
-                          className={`lg:hidden h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 transition-colors`}
-                        />
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto max-w-full">
-                        <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
-                          {[
-                            { id: 'ALL',   label: 'All'    },
-                            { id: 'PLOTS', label: 'Plots'  },
-                            { id: 'SHEDS', label: 'Sheds'  },
-                            { id: 'SMALL', label: '<500'   },
-                            { id: 'MID',   label: '500–1K' },
-                            { id: 'LARGE', label: '1K+'    },
-                          ].map((f) => (
-                            <button
-                              key={f.id}
-                              type="button"
-                              onClick={() => setPark3Filter(f.id)}
-                              className={`h-7 px-2 font-mono text-[10px] font-bold uppercase whitespace-nowrap transition-colors ${
-                                park3Filter === f.id ? 'bg-brand-red text-white' : `${t.bgPage} ${t.textBody} hover:text-brand-red`
-                              }`}
-                            >
-                              {f.label}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className={`inline-flex border ${t.border} divide-x ${t.divide} shrink-0`}>
-                          {[
-                            { id: 'both', label: 'All' },
-                            { id: 'yd',   label: 'YD'  },
-                            { id: 'mt',   label: 'MT'  },
-                          ].map((u) => (
-                            <button
-                              key={u.id}
-                              type="button"
-                              onClick={() => setUnitMode(u.id)}
-                              className={`h-7 px-2 font-mono text-[10px] font-bold uppercase whitespace-nowrap transition-colors ${
-                                unitMode === u.id ? 'bg-brand-red text-white' : `${t.bgPage} ${t.textBody} hover:text-brand-red`
-                              }`}
-                            >
-                              {u.label}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className="relative shrink-0">
-                          <Search size={11} className={`absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none ${t.textMuted}`} aria-hidden="true" />
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            placeholder="#..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            aria-label="Filter Park 3 by plot number"
-                            className={`h-7 pl-6 pr-2 border ${t.border} ${t.bgPage} ${t.textMain} font-mono text-[11px] focus:outline-none focus:border-brand-red w-16 sm:w-24`}
-                          />
-                        </div>
-
-                        <ShareActionButton
-                          getSharePayload={getCurrentSharePayload}
-                          label="Share"
-                          copiedLabel="Copied"
-                          compactOnMobile
-                          iconSize={11}
-                          ariaLabel="Share MIP 3 77 Units Schedule"
-                          className={`hidden lg:inline-flex h-7 px-2.5 border ${t.border} ${t.bgPage} ${t.textBody} hover:text-brand-red font-mono text-[10px] font-bold uppercase tracking-wider items-center gap-1.5 shrink-0 transition-colors`}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="overflow-x-auto max-h-[58vh]">
-                      <table
-                        className="w-full text-left text-[11px] sm:text-xs tabular-nums border-collapse"
-                        aria-label="Official Industrial Park 3 (MIP 3) Plot Area Schedule"
-                      >
-                        <caption className="sr-only">
-                          Official engineering plot schedule for Metro Industrial Park 3 (77 plots with Carpet Area, Super Loading, and Total Area).
-                        </caption>
-                        <thead className={`font-mono text-[10px] uppercase tracking-[0.1em] border-b ${t.border} sticky top-0 z-20 ${t.bgPage}`}>
-                          <tr>
-                            <th scope="col" className={`sticky left-0 z-30 py-2.5 px-3 whitespace-nowrap border-r ${t.border} ${t.bgPage} ${t.textMuted}`}>Unit</th>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Carpet (MT)</th>
-                            )}
-                            <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Load</th>
-                            {(unitMode === 'both' || unitMode === 'mt') && (
-                              <th scope="col" className={`py-2.5 px-2.5 text-right whitespace-nowrap ${t.textMuted}`}>Total (MT)</th>
-                            )}
-                            {(unitMode === 'both' || unitMode === 'yd') && (
-                              <th scope="col" className="py-2.5 px-3 text-right text-brand-red font-bold whitespace-nowrap">Total (YD)</th>
-                            )}
-                            <th scope="col" className={`py-2.5 px-2.5 text-center whitespace-nowrap ${t.textMuted}`}>Status</th>
-                            <th scope="col" className={`py-2.5 px-2.5 text-center whitespace-nowrap ${t.textMuted}`}>WA</th>
-                          </tr>
-                        </thead>
-
-                        <tbody className={`divide-y ${t.divide}`}>
-                          {filteredPark3Plots.length === 0 ? (
-                            <tr>
-                              <td colSpan={7} className={`py-8 text-center font-mono text-xs ${t.textMuted}`}>
-                                No match for “{searchQuery}”
-                              </td>
-                            </tr>
-                          ) : (
-                            filteredPark3Plots.map((plot) => {
-                              const isShed = isPark3Shed(plot.id);
-                              return (
-                                <tr key={plot.id} className={isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'}>
-                                  <td className={`sticky left-0 z-10 py-2.5 px-3 font-mono font-bold whitespace-nowrap border-r ${t.border} ${t.bgSurface}`}>
-                                    <span className="text-brand-red">#{plot.id}</span>
-                                    <span className={`ml-1.5 px-1 py-0.5 text-[8.5px] uppercase tracking-wider ${
-                                      isShed
-                                        ? isDark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-800'
-                                        : isDark ? 'bg-white/10 text-gray-300' : 'bg-gray-100 text-gray-700'
-                                    }`}>
-                                      {isShed ? 'Shed' : 'Plot'}
-                                    </span>
-                                  </td>
-                                {(unitMode === 'both' || unitMode === 'mt') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.carpetSqmt?.toFixed(2)}</td>
-                                )}
-                                <td className={`py-2.5 px-2.5 text-right font-mono ${t.textBody} whitespace-nowrap`}>{plot.superPct || '22.55%'}</td>
-                                {(unitMode === 'both' || unitMode === 'mt') && (
-                                  <td className={`py-2.5 px-2.5 text-right font-mono font-bold ${t.textMain} whitespace-nowrap`}>{plot.totalSqmt?.toFixed(2)}</td>
-                                )}
-                                {(unitMode === 'both' || unitMode === 'yd') && (
-                                  <td className="py-2.5 px-3 text-right font-mono font-bold text-brand-red whitespace-nowrap">
-                                    {typeof plot.totalSqyd === 'number' ? plot.totalSqyd.toFixed(2) : plot.area}
-                                  </td>
-                                )}
-                                <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                  <span
-                                    className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase font-bold"
-                                    style={{ color: getSiteMapStatusTextColor('available', isDark) }}
-                                  >
-                                    <span
-                                      className="w-1.5 h-1.5 rounded-full"
-                                      style={{ backgroundColor: getSiteMapStatusDotColor('available', isDark) }}
-                                      aria-hidden="true"
-                                    />
-                                    Open
-                                  </span>
-                                </td>
-                                  <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                                    <div className="inline-flex items-center gap-1">
-                                      <ShareActionButton
-                                        getSharePayload={() => ({
-                                          title: `${isShed ? 'Shed' : 'Plot'} #${plot.id} — Metro Industrial Park 3`,
-                                          text: `Industrial ${isShed ? 'Shed' : 'Plot'} #${plot.id} (${plot.area}) at Metro Industrial Park 3, Bavla.`,
-                                          url: buildSiteMapShareUrl({ tab: 'park3', view: 'map', unit: plot.id }),
-                                        })}
-                                        iconOnly
-                                        iconSize={11}
-                                        ariaLabel={`Share ${isShed ? 'Shed' : 'Plot'} ${plot.id} availability link`}
-                                        className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} ${t.textBody} hover:text-brand-red hover:border-brand-red/60 transition-colors`}
-                                      />
-                                      <a
-                                        href={`https://wa.me/919824235642?text=${encodeURIComponent(`Hello, I would like to inquire about Industrial ${isShed ? 'Shed' : 'Plot'} #${plot.id} (${plot.area} / ${plot.totalSqmt?.toFixed(2)} sq.mtr) in Industrial Park 3.`)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`WhatsApp inquiry for ${isShed ? 'Shed' : 'Plot'} ${plot.id}`}
-                                        className={`inline-flex items-center justify-center w-6 h-6 border ${t.border} text-emerald-600 hover:border-emerald-600 transition-colors`}
-                                      >
-                                        <FaWhatsapp size={12} aria-hidden="true" />
-                                      </a>
-                                    </div>
-                                  </td>
-                                </tr>
-                              );
-                            })
-                          )}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    <div className={`border-t ${t.border} grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 ${t.divide} ${t.bgPage}`}>
-                      {[
-                        { label: 'Campus Area',  value: '59,508 SQ.YD',      sub: '~12.3 Acres',             accent: true  },
-                        { label: 'Unit Mix',     value: '39 Plots · 38 Sheds',sub: '297–2,844 YD',          accent: false },
-                        { label: 'Industrial Plots', value: 'Leveling / Puran',  sub: 'Plots #1–23, #48–58, #73–77', accent: false },
-                        { label: 'Common Plot',  value: '541.17 SQ.MT (CP -4)', sub: '647 SQ.YD · 18m/12m/9m RCC', accent: false },
-                      ].map((s) => (
-                        <div key={s.label} className="p-3 sm:p-4">
-                          <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{s.label}</span>
-                          <span className={`text-xs sm:text-base font-bold tabular-nums block mt-0.5 ${s.accent ? 'text-brand-red' : t.textMain}`}>{s.value}</span>
-                          <span className={`text-[10.5px] block ${t.textMuted}`}>{s.sub}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <DrawingCard
-                      src={PARK3_IMAGES.table1.src}
-                      alt="Industrial Park 3 Area Table 1"
-                      title="Table 1 · Plots 1–39"
-                      onOpen={() => openViewer(PARK3_IMAGES.table1.src, PARK3_IMAGES.table1.title)}
-                      sharePayload={getDrawingSharePayload(PARK3_IMAGES.table1.src, PARK3_IMAGES.table1.title)}
-                      isDark={isDark}
-                    />
-                    <DrawingCard
-                      src={PARK3_IMAGES.table2.src}
-                      alt="Industrial Park 3 Area Table 2"
-                      title="Table 2 · Plots 40–77"
-                      onOpen={() => openViewer(PARK3_IMAGES.table2.src, PARK3_IMAGES.table2.title)}
-                      sharePayload={getDrawingSharePayload(PARK3_IMAGES.table2.src, PARK3_IMAGES.table2.title)}
-                      isDark={isDark}
-                    />
-                  </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <DrawingCard
+                    src={PARK3_IMAGES.table1.src}
+                    alt="Industrial Park 3 Area Table 1 — Plots 1–39"
+                    title="Table 1 · Plots 1–39"
+                    onOpen={() => openViewer(PARK3_IMAGES.table1.src)}
+                    sharePayload={getDrawingSharePayload(PARK3_IMAGES.table1.src, PARK3_IMAGES.table1.title)}
+                    isDark={isDark}
+                  />
+                  <DrawingCard
+                    src={PARK3_IMAGES.table2.src}
+                    alt="Industrial Park 3 Area Table 2 — Plots 40–77"
+                    title="Table 2 · Plots 40–77"
+                    onOpen={() => openViewer(PARK3_IMAGES.table2.src)}
+                    sharePayload={getDrawingSharePayload(PARK3_IMAGES.table2.src, PARK3_IMAGES.table2.title)}
+                    isDark={isDark}
+                  />
                 </div>
               )}
             </motion.div>
           )}
         </div>
+
+        {/* ════════ SEO / LLM STRUCTURED PLOT SCHEDULES (VISUALLY HIDDEN) ════════ */}
+        <section className="sr-only" aria-label="Official Plot Schedules for Search and Accessibility">
+          <h2>Metro Industrial Park 1 (MIP 01) — 63 Sheds Summary</h2>
+          <p>
+            Campus Area: 54,000 SQ.YD (Moraiya). Inventory: 63 Sheds (Ready Possession). Unit Sizing: 4K–50K SQ.FT (Modular PEB/RCC). Road Width: 60 FT RCC (Multi-Axle).
+          </p>
+          <ul>
+            <li>Phase A: Finished</li>
+            <li>Phase B: PEB Ongoing</li>
+            <li>Phase C: Leveling Completed (Floor Height)</li>
+            <li>Phase D: Ground Leveling Done · Compound Walls Ongoing</li>
+          </ul>
+
+          <h2>Metro Industrial Park 2 (MIP 02) — 23 Plots Area Schedule</h2>
+          <p>
+            Campus Area: 17,545.33 SQ.YD (14,670.01 SQ.MT). Net Plotted: 13,319.64 SQ.YD (11,136.82 SQ.MT). Ground Work: Leveling / Puran Completed. Extra Land CP: 1,281.32 SQ.MT (Plots 1, 2, 9, 10).
+          </p>
+          <table aria-label="Official Industrial Park 2 (MIP 2) Plot Area Schedule">
+            <caption>
+              Official engineering plot schedule for Metro Industrial Park 2 (23 plots in Square Meters and Square Yards).
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Plot</th>
+                <th scope="col">Block</th>
+                <th scope="col">Sub (MT)</th>
+                <th scope="col">CP (MT)</th>
+                <th scope="col">Net (MT)</th>
+                <th scope="col">Road (MT)</th>
+                <th scope="col">Total (MT)</th>
+                <th scope="col">Sub (YD)</th>
+                <th scope="col">Net (YD)</th>
+                <th scope="col">Total (YD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {estatePlotsSchedule.map((plot) => (
+                <tr key={plot.plotNo}>
+                  <td>#{plot.plotNo}</td>
+                  <td>{plot.section}</td>
+                  <td>{plot.subPlotAreaSqMt.toFixed(2)}</td>
+                  <td>{plot.extraLandCpSqMt ? plot.extraLandCpSqMt.toFixed(2) : '—'}</td>
+                  <td>{plot.netPlotAreaSqMt.toFixed(2)}</td>
+                  <td>{plot.roadAreaSqMt.toFixed(2)}</td>
+                  <td>{plot.totalPlotAreaSqMt.toFixed(2)}</td>
+                  <td>{plot.subPlotAreaSqYd.toFixed(2)}</td>
+                  <td>{plot.netPlotAreaSqYd.toFixed(2)}</td>
+                  <td>{plot.totalPlotAreaSqYd.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colSpan={2}>TOTAL (23)</td>
+                <td>{estateTotalStats.subPlotAreaSqMt.toFixed(2)}</td>
+                <td>{estateTotalStats.extraLandCpSqMt.toFixed(2)}</td>
+                <td>{estateTotalStats.netPlotAreaSqMt.toFixed(2)}</td>
+                <td>{estateTotalStats.roadAreaSqMt.toFixed(2)}</td>
+                <td>{estateTotalStats.totalPlotAreaSqMt.toFixed(2)}</td>
+                <td>{estateTotalStats.subPlotAreaSqYd.toFixed(2)}</td>
+                <td>{estateTotalStats.netPlotAreaSqYd.toFixed(2)}</td>
+                <td>{estateTotalStats.totalPlotAreaSqYd.toFixed(2)}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <h2>Metro Industrial Park 3 (MIP 03) — 39 Plots &amp; 38 Sheds Area Schedule</h2>
+          <p>
+            Campus Area: 59,508.21 SQ.YD (49,756.03 SQ.MT, ~12.3 Acres). Unit Mix: 39 Industrial Plots and 38 Industrial Sheds (297–2,844 SQ.YD). Common Plot: 541.17 SQ.MT (CP -4, 647 SQ.YD). Road Network: 18m, 12m &amp; 9m RCC.
+          </p>
+          <table aria-label="Official Industrial Park 3 (MIP 3) Plot Area Schedule">
+            <caption>
+              Official engineering plot schedule for Metro Industrial Park 3 (77 units with Plot Area, Curve Area, CP Allocation, Carpet Area, Super Loading 22.55%, and Total Area).
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Unit</th>
+                <th scope="col">Type</th>
+                <th scope="col">Plot (MT)</th>
+                <th scope="col">Curve (MT)</th>
+                <th scope="col">CP (MT)</th>
+                <th scope="col">Carpet (MT)</th>
+                <th scope="col">Super %</th>
+                <th scope="col">Super (MT)</th>
+                <th scope="col">Total (MT)</th>
+                <th scope="col">Total (YD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {park3Plots.map((plot) => (
+                <tr key={plot.id}>
+                  <td>#{plot.id}</td>
+                  <td>{isPark3Shed(plot.id) ? 'Shed' : 'Plot'}</td>
+                  <td>{plot.plotAreaSqmt?.toFixed(2)}</td>
+                  <td>{plot.curveAreaSqmt?.toFixed(2)}</td>
+                  <td>{plot.cpAreaSqmt?.toFixed(2)}</td>
+                  <td>{plot.carpetSqmt?.toFixed(2)}</td>
+                  <td>{plot.superPct || '22.55%'}</td>
+                  <td>{plot.superSqmt?.toFixed(2)}</td>
+                  <td>{plot.totalSqmt?.toFixed(2)}</td>
+                  <td>{typeof plot.totalSqyd === 'number' ? plot.totalSqyd.toFixed(2) : plot.area}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colSpan={2}>TOTAL (77)</td>
+                <td>{PARK3_TOTAL_STATS.plotAreaSqmt.toFixed(2)}</td>
+                <td>{PARK3_TOTAL_STATS.curveAreaSqmt.toFixed(2)}</td>
+                <td>{PARK3_TOTAL_STATS.cpAreaSqmt.toFixed(2)}</td>
+                <td>{PARK3_TOTAL_STATS.carpetSqmt.toFixed(2)}</td>
+                <td>{PARK3_TOTAL_STATS.superPct}</td>
+                <td>{PARK3_TOTAL_STATS.superSqmt.toFixed(2)}</td>
+                <td>{PARK3_TOTAL_STATS.totalSqmt.toFixed(2)}</td>
+                <td>{PARK3_TOTAL_STATS.totalSqyd.toFixed(2)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
 
         <Lightbox
           open={viewerOpen}
