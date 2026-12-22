@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+dev-dist
+public/images
+public/sitemap.xml
+public/image-sitemap.xml
+public/video-sitemap.xml
+package-lock.json
+*.min.js
+*.min.css
