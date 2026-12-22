@@ -140,12 +140,13 @@ const SiteMapPage = () => {
   const [viewModeState, setViewModeState] = useState(
     () => (viewParam === 'table' || viewParam === 'map' ? viewParam : location.state?.viewMode || 'map')
   );
-  const [mapDimension, setMapDimension] = useState(
-    () => (dimParam === '2d' || dimParam === '3d' ? dimParam : location.state?.mapDimension || '3d')
+  const [mapDimensionState, setMapDimensionState] = useState(
+    () => (dimParam === '2d' || dimParam === '3d' ? dimParam : location.state?.mapDimension || '2d')
   );
 
   const activeTab = urlDrawingMatch?.tab || (tabParam && TABS.some((tab) => tab.id === tabParam) ? tabParam : activeTabState);
   const viewMode = urlDrawingMatch ? 'table' : (viewParam === 'table' || viewParam === 'map' ? viewParam : viewModeState);
+  const mapDimension = dimParam === '2d' || dimParam === '3d' ? dimParam : mapDimensionState;
   const viewerOpen = Boolean(urlDrawingMatch);
   const viewerDrawing = urlDrawingMatch;
   const viewerSlides = urlDrawingMatch ? [{ src: urlDrawingMatch.src, title: urlDrawingMatch.title }] : [];
@@ -177,7 +178,7 @@ const SiteMapPage = () => {
 
   const handleDimensionChange = useCallback((dim) => {
     setViewModeState('map');
-    setMapDimension(dim);
+    setMapDimensionState(dim);
     if (searchParams.has('dim') || searchParams.has('view') || searchParams.has('tab') || searchParams.has('unit')) {
       const next = new URLSearchParams(searchParams);
       next.delete('drawing');
@@ -275,11 +276,11 @@ const SiteMapPage = () => {
     };
   }, []);
 
-  // Unified compact mode switcher: [3D | 2D | Table] on Park 1, [2D Map | Table] on Park 2 & 3
+  // Unified compact mode switcher: [2D | 3D | Table] on Park 1, [2D Map | Table] on Park 2 & 3
   const modePills = activeTab === 'park'
     ? [
-        { id: '3d',    label: '3D',    icon: Box,   active: viewMode === 'map' && mapDimension === '3d', onClick: () => handleDimensionChange('3d') },
         { id: '2d',    label: '2D',    icon: Map,   active: viewMode === 'map' && mapDimension === '2d', onClick: () => handleDimensionChange('2d') },
+        { id: '3d',    label: '3D',    icon: Box,   active: viewMode === 'map' && mapDimension === '3d', onClick: () => handleDimensionChange('3d') },
         { id: 'table', label: 'Table', icon: Table, active: viewMode === 'table',                        onClick: () => setViewMode('table') },
       ]
     : [
@@ -305,7 +306,7 @@ const SiteMapPage = () => {
 
       <div
         style={{ paddingTop: 'var(--navbar-height, 67px)' }}
-        className={`min-h-screen pb-24 lg:pb-10 ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}
+        className={`min-h-screen pb-10 ${t.bgPage} ${t.textMain} selection:bg-brand-red selection:text-white`}
       >
         {/* ════════ COMPACT SINGLE-LINE WORKSPACE TAB & MODE BAR ════════ */}
         <div
@@ -941,12 +942,14 @@ const SiteMapPage = () => {
                                 {(unitMode === 'both' || unitMode === 'mt') && (
                                   <td className={`py-2.5 px-2.5 text-right font-mono ${t.textMain} whitespace-nowrap`}>{plot.carpetSqmt?.toFixed(2)}</td>
                                 )}
-                                <td className={`py-2.5 px-2.5 text-right font-mono ${t.textBody} whitespace-nowrap`}>{plot.superPct || '23.39%'}</td>
+                                <td className={`py-2.5 px-2.5 text-right font-mono ${t.textBody} whitespace-nowrap`}>{plot.superPct || '22.55%'}</td>
                                 {(unitMode === 'both' || unitMode === 'mt') && (
                                   <td className={`py-2.5 px-2.5 text-right font-mono font-bold ${t.textMain} whitespace-nowrap`}>{plot.totalSqmt?.toFixed(2)}</td>
                                 )}
                                 {(unitMode === 'both' || unitMode === 'yd') && (
-                                  <td className="py-2.5 px-3 text-right font-mono font-bold text-brand-red whitespace-nowrap">{plot.area}</td>
+                                  <td className="py-2.5 px-3 text-right font-mono font-bold text-brand-red whitespace-nowrap">
+                                    {typeof plot.totalSqyd === 'number' ? plot.totalSqyd.toFixed(2) : plot.area}
+                                  </td>
                                 )}
                                 <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
                                   <span
@@ -996,9 +999,9 @@ const SiteMapPage = () => {
                     <div className={`border-t ${t.border} grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 ${t.divide} ${t.bgPage}`}>
                       {[
                         { label: 'Campus Area',  value: '59,508 SQ.YD',      sub: '~12.3 Acres',             accent: true  },
-                        { label: 'Unit Mix',     value: '39 Plots · 38 Sheds',sub: '300–2,876 YD',          accent: false },
+                        { label: 'Unit Mix',     value: '39 Plots · 38 Sheds',sub: '297–2,844 YD',          accent: false },
                         { label: 'Industrial Plots', value: 'Leveling / Puran',  sub: 'Plots #1–23, #48–58, #73–77', accent: false },
-                        { label: 'Common Plot',  value: '851.31 SQ.MT',      sub: '1,018 SQ.YD · 18m/12m RCC',accent: false },
+                        { label: 'Common Plot',  value: '541.17 SQ.MT (CP -4)', sub: '647 SQ.YD · 18m/12m/9m RCC', accent: false },
                       ].map((s) => (
                         <div key={s.label} className="p-3 sm:p-4">
                           <span className={`font-mono text-[9.5px] uppercase tracking-wider block ${t.textMuted}`}>{s.label}</span>

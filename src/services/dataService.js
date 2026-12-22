@@ -197,9 +197,9 @@ export const calculateCampusPlotArea = async (parkId = 'park-1', unitInput = '')
         invalidPlots.push({ id, reason: 'Not in MIP 3 (1–77)' });
         return;
       }
-      if (sqYd === null && staticEntry) {
-        areaText = staticEntry.area;
-        sqYd = parseAreaToSqYd(areaText) ?? (staticEntry.totalSqmt ? sqMtToSqYd(staticEntry.totalSqmt) : null);
+      if (staticEntry) {
+        areaText = staticEntry.totalSqyd ? `${staticEntry.totalSqyd.toFixed(2)} YD` : staticEntry.area;
+        sqYd = staticEntry.totalSqyd ?? parseAreaToSqYd(areaText) ?? (staticEntry.totalSqmt ? sqMtToSqYd(staticEntry.totalSqmt) : null);
       }
     }
 

@@ -141,7 +141,7 @@ export const ParkPlotSchematic = ({ variant = 'park2', isDark = false }) => {
     : [
         { value: '59,508', unit: 'SQ.YD (~12.3 AC)', label: 'Total Campus Land' },
         { value: '39 + 38', unit: 'PLOTS + SHEDS', label: '77 Total Units' },
-        { value: '300 – 2,876', unit: 'SQ.YD RANGE', label: 'Plots & Sheds (#24–47, 59–72)', accent: true },
+        { value: '297 – 2,844', unit: 'SQ.YD RANGE', label: 'Plots & Sheds (#24–47, 59–72)', accent: true },
         { value: '18m & 12m', unit: 'HEAVY RCC', label: 'Trailer Road Spine' },
       ];
 
@@ -201,7 +201,7 @@ export const ParkPlotSchematic = ({ variant = 'park2', isDark = false }) => {
             <div>
               <div className="flex items-center justify-between mb-2 font-mono text-[10px] uppercase tracking-[0.14em]">
                 <span className={t.textMuted}>Plot Size Tiers (77 Plots)</span>
-                <span className="text-brand-red font-bold">300 – 2,876 YD</span>
+                <span className="text-brand-red font-bold">297 – 2,844 YD</span>
               </div>
               <div className="space-y-2.5">
                 {park3Tiers.map((tier) => (
@@ -221,20 +221,20 @@ export const ParkPlotSchematic = ({ variant = 'park2', isDark = false }) => {
             <div>
               <div className="flex items-center justify-between mb-2 font-mono text-[10px] uppercase tracking-[0.14em]">
                 <span className={t.textMuted}>Campus Land Allocation</span>
-                <span className="text-brand-red font-bold">23.39% Super</span>
+                <span className="text-brand-red font-bold">22.55% Super</span>
               </div>
               <div className={`h-4 w-full flex overflow-hidden border ${t.border}`}>
-                <div style={{ width: '76.61%' }} className="bg-emerald-500 h-full" />
-                <div style={{ width: '23.39%' }} className="bg-brand-red h-full" />
+                <div style={{ width: '77.45%' }} className="bg-emerald-500 h-full" />
+                <div style={{ width: '22.55%' }} className="bg-brand-red h-full" />
               </div>
               <div className="mt-3 space-y-1.5 font-mono text-[11px]">
                 <div className="flex justify-between">
                   <span className={t.textBody}>Carpet Plotted Area</span>
-                  <span className={`font-bold ${t.textMain}`}>76.61%</span>
+                  <span className={`font-bold ${t.textMain}`}>77.45%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className={t.textBody}>18m / 12m Roads + 851.31 m² CP</span>
-                  <span className={`font-bold ${t.textMain}`}>23.39%</span>
+                  <span className={t.textBody}>18m / 12m / 9m Roads + 541.17 m² CP -4</span>
+                  <span className={`font-bold ${t.textMain}`}>22.55%</span>
                 </div>
               </div>
             </div>

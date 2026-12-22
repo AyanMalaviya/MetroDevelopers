@@ -248,7 +248,7 @@ const MetroIndustrialPark3 = () => {
     { label: 'Location',      value: 'Bavla – Rajoda Rd, Ahmedabad' },
     { label: 'Industrial Plots', value: '39 Plots (#1–23, #48–58, #73–77)' },
     { label: 'Ready Sheds',   value: '38 Sheds (#24–47 & #59–72)' },
-    { label: 'Common Plot',   value: '851.31 sq.mt (1,018 sq.yd)' },
+    { label: 'Common Plot',   value: '541.17 sq.mt (647 sq.yd · CP -4)' },
     { label: 'Title Status',  value: '100% Clear NA Industrial' },
     { label: 'Plot Ground Work', value: 'Leveling / Puran (Industrial Plots)' },
     { label: 'Status',        value: 'Bookings Open' },
@@ -456,13 +456,12 @@ const MetroIndustrialPark3 = () => {
                 {/* Action Stack */}
                 <div className="lg:col-span-4 flex flex-col gap-2.5">
                   <Link
-                    to="/site-map"
-                    state={{ activeTab: 'park3' }}
-                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
+                    to="/site-map?tab=park3&view=map"
+                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between shadow-lg shadow-brand-red/25 ring-1 ring-brand-red/40 transition-colors"
                   >
                     <span className="inline-flex items-center gap-2">
                       <MapPin size={15} aria-hidden="true" />
-                      <span>Open Interactive Site Map</span>
+                      <span>Check Availability</span>
                     </span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
@@ -749,12 +748,11 @@ const MetroIndustrialPark3 = () => {
                     </div>
 
                     <Link
-                      to="/site-map"
-                      state={{ activeTab: 'park3' }}
-                      className="py-3.5 px-6 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+                      to="/site-map?tab=park3&view=map"
+                      className="py-3.5 px-6 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-brand-red/25 ring-1 ring-brand-red/40 transition-colors"
                     >
                       <MapPin size={14} aria-hidden="true" />
-                      <span>Open Map</span>
+                      <span>Check Availability</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>

@@ -430,13 +430,12 @@ const MetroIndustrialEstate = () => {
                 {/* Action Stack */}
                 <div className="lg:col-span-4 flex flex-col gap-2.5">
                   <Link
-                    to="/site-map"
-                    state={{ activeTab: 'estate' }}
-                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
+                    to="/site-map?tab=estate&view=map"
+                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between shadow-lg shadow-brand-red/25 ring-1 ring-brand-red/40 transition-colors"
                   >
                     <span className="inline-flex items-center gap-2">
                       <MapPin size={15} aria-hidden="true" />
-                      <span>Open Interactive Plot Map</span>
+                      <span>Check Availability</span>
                     </span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
@@ -688,12 +687,11 @@ const MetroIndustrialEstate = () => {
                     </div>
 
                     <Link
-                      to="/site-map"
-                      state={{ activeTab: 'estate' }}
-                      className="py-3.5 px-6 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+                      to="/site-map?tab=estate&view=map"
+                      className="py-3.5 px-6 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-brand-red/25 ring-1 ring-brand-red/40 transition-colors"
                     >
                       <MapPin size={14} aria-hidden="true" />
-                      <span>Open Map</span>
+                      <span>Check Availability</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>

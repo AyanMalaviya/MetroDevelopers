@@ -640,7 +640,7 @@ export const LOCAL_MARKET_PAGES = [
       'industrial plots in bavla, industrial plots bavla ahmedabad, NA plots in bavla, bavla rajoda road industrial plots, plots near bavla gidc, metro industrial park 3 plots',
     image: '/images/metro-industrial-park-3-site-plan.jpg',
     ogImageAlt: 'Industrial plots in Bavla Ahmedabad at Metro Industrial Park 3',
-    heading: 'Industrial Plots in Bavla, Ahmedabad (300–2,876 Sq.Yd NA Land)',
+    heading: 'Industrial Plots in Bavla, Ahmedabad (297–2,844 Sq.Yd NA Land)',
     summary:
       'Metro Industrial Park 3 offers 39 clear-title NA industrial plots (#1–23, #48–58, #73–77) on Bavla–Rajoda Road across ~60,000 sq.yards — complete with Leveling / Puran on plots, 18m & 12m RCC roads, street lights, compound wall, and 24/7 gated security.',
     focusKeyword: 'Industrial plots in Bavla',
@@ -669,7 +669,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'What plot and shed sizes are available in Bavla at Industrial Park 3?',
-        a: 'The estate features 39 industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 285 sq.yards up to 2,876 sq.yards, with flexibility to merge adjacent units for 5,000+ sq.yard footprints.',
+        a: 'The estate features 39 industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 297 sq.yards up to 2,844 sq.yards, with flexibility to merge adjacent units for 5,000+ sq.yard footprints.',
       },
       {
         q: 'What does Leveling and Puran cover at Metro Industrial Park 3?',
@@ -1107,7 +1107,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Bavla / Industrial Plots For Sale',
     title: 'Industrial Plots for Sale in Bavla, Ahmedabad | Metro Industrial Park 3',
     description:
-      '39 clear-title NA industrial plots & 38 industrial sheds (300 to 2,876 sq.yds) on Bavla–Rajoda Road, Bavla, Ahmedabad across ~60,000 SQYD. Bookings open! Leveling & Puran for Industrial Plots, 18m wide container roads, streetlights, 24/7 security.',
+      '39 clear-title NA industrial plots & 38 industrial sheds (297 to 2,844 sq.yds) on Bavla–Rajoda Road, Bavla, Ahmedabad across ~60,000 SQYD. Bookings open! Leveling & Puran for Industrial Plots, 18m wide container roads, streetlights, 24/7 security.',
     keywords:
       'industrial plots for sale bavla, industrial land bavla rajoda road, plots in bavla gidc, industrial plotting bavla ahmedabad',
     heading: 'Industrial Plots for Sale — Bavla–Rajoda Road, Ahmedabad',
@@ -1191,7 +1191,7 @@ export const LOCAL_MARKET_PAGES = [
     breadcrumb: 'Ahmedabad / Industrial Plots For Sale',
     title: 'Industrial Plots for Sale in Ahmedabad (Changodar & Bavla) | Metro Developers',
     description:
-      'Prime clear-title NA industrial plots for sale across Ahmedabad’s western industrial corridor. Choose between Changodar (312–1,930 sq.yds) and Bavla (300–2,876 sq.yds) with full infrastructure.',
+      'Prime clear-title NA industrial plots for sale across Ahmedabad’s western industrial corridor. Choose between Changodar (312–1,930 sq.yds) and Bavla (297–2,844 sq.yds) with full infrastructure.',
     keywords:
       'industrial plots for sale ahmedabad, industrial land ahmedabad, NA industrial plots gujarat, buy industrial plot changodar bavla, factory plots ahmedabad',
     heading: 'Industrial Plots for Sale in Ahmedabad (Changodar & Bavla)',
@@ -1207,7 +1207,7 @@ export const LOCAL_MARKET_PAGES = [
     faqs: [
       {
         q: 'Which location is better for my business: Changodar or Bavla?',
-        a: 'Changodar is ideal for operational supply-chain proximity to Sanand GIDC and immediate highway frontage. Bavla is ideal for larger land requirements (up to 2,876 sq.yds) with lower entry prices and high appreciation potential.',
+        a: 'Changodar is ideal for operational supply-chain proximity to Sanand GIDC and immediate highway frontage. Bavla is ideal for larger land requirements (up to 2,844 sq.yds) with lower entry prices and high appreciation potential.',
       },
       {
         q: 'Are all industrial plots approved for immediate registration?',
@@ -1303,7 +1303,7 @@ export const LOCAL_MARKET_PAGES = [
       },
       {
         q: 'Are both industrial plots and sheds available inside the park?',
-        a: 'Yes. The master layout has 39 clear-title NA Industrial Plots (#1–23, #48–58, #73–77) and 38 Industrial Sheds (#24–47 & #59–72) from 300 to 2,876 sq.yd.',
+        a: 'Yes. The master layout has 39 clear-title NA Industrial Plots (#1–23, #48–58, #73–77) and 38 Industrial Sheds (#24–47 & #59–72) from 297 to 2,844 sq.yd.',
       },
     ],
   },
@@ -1312,7 +1312,7 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/industrial-plots-in-rajoda',
     breadcrumb: 'Industrial Plots in Rajoda',
-    title: 'Industrial Plots in Rajoda, Bavla Road | 300–2,876 Sq.Yd NA Land — MIP 3',
+    title: 'Industrial Plots in Rajoda, Bavla Road | 297–2,844 Sq.Yd NA Land — MIP 3',
     description:
       'Buy clear-title NA industrial plots in Rajoda on Bavla–Rajoda Road, Ahmedabad. 39 plots (#1–23, #48–58, #73–77) with Leveling / Puran done for plots, 18m & 12m RCC roads, compound wall, and 24/7 gated security.',
     keywords:
@@ -1321,7 +1321,7 @@ export const LOCAL_MARKET_PAGES = [
     ogImageAlt: 'Industrial plots in Rajoda Ahmedabad on Bavla Rajoda Road at MIP 3',
     heading: 'Industrial Plots in Rajoda on Bavla–Rajoda Road',
     summary:
-      'Directly located on Bavla–Rajoda Road near NH 47, Metro Industrial Park 3 offers 39 clear-title NA industrial plots ranging from 300 to 2,876 sq.yd with Leveling / Puran on the plots, wide RCC roads, and gated security.',
+      'Directly located on Bavla–Rajoda Road near NH 47, Metro Industrial Park 3 offers 39 clear-title NA industrial plots ranging from 297 to 2,844 sq.yd with Leveling / Puran on the plots, wide RCC roads, and gated security.',
     focusKeyword: 'Industrial plots in Rajoda',
     locationName: 'Rajoda, Bavla Road',
     schemaName: 'Industrial Plots in Rajoda, Ahmedabad',
@@ -1344,7 +1344,7 @@ export const LOCAL_MARKET_PAGES = [
     faqs: [
       {
         q: 'Which project offers clear-title industrial plots in Rajoda?',
-        a: 'Metro Industrial Park 3 sits directly on Bavla–Rajoda Road (Bavla, Ahmedabad) with 39 Non-Agricultural (NA) Industrial Plots from 300 to 2,876 sq.yd.',
+        a: 'Metro Industrial Park 3 sits directly on Bavla–Rajoda Road (Bavla, Ahmedabad) with 39 Non-Agricultural (NA) Industrial Plots from 297 to 2,844 sq.yd.',
       },
       {
         q: 'Are plots in Rajoda leveled above surrounding road grade?',
@@ -1619,9 +1619,9 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/industrial-plots-in-ahmedabad',
     breadcrumb: 'Industrial Plots in Ahmedabad',
-    title: 'Industrial Plots in Ahmedabad | NH 47 Corridor Estates (300–2,876 Sq.Yd)',
+    title: 'Industrial Plots in Ahmedabad | NH 47 Corridor Estates (297–2,844 Sq.Yd)',
     description:
-      'Clear-title NA industrial plots in Ahmedabad across Moraiya–Changodar (312–1,931 sq.yd) and Bavla–Rajoda (300–2,876 sq.yd). Puran completed on plots, heavy RCC roads, street lights, and 24/7 gated security.',
+      'Clear-title NA industrial plots in Ahmedabad across Moraiya–Changodar (312–1,931 sq.yd) and Bavla–Rajoda (297–2,844 sq.yd). Puran completed on plots, heavy RCC roads, street lights, and 24/7 gated security.',
     keywords:
       'industrial plots in ahmedabad, buy industrial plot ahmedabad, NA industrial plots west ahmedabad, industrial land nh 47 ahmedabad, factory plot ahmedabad',
     image: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
@@ -1636,7 +1636,7 @@ export const LOCAL_MARKET_PAGES = [
     targetProjectName: 'Metro Industrial Park 2 (MIP 2)',
     showInPrimaryNavigation: false,
     localPitch:
-      'Demand for clear-title industrial plotted land in Ahmedabad has surged alongside auto, pharma, and logistics expansion along NH 47. Whether your business needs 312 sq.yd in Moraiya–Changodar opposite MIP 1 or up to 2,876+ sq.yd on Bavla–Rajoda Road, organized NA parks eliminate title risk and civil bottlenecks.',
+      'Demand for clear-title industrial plotted land in Ahmedabad has surged alongside auto, pharma, and logistics expansion along NH 47. Whether your business needs 312 sq.yd in Moraiya–Changodar opposite MIP 1 or up to 2,844+ sq.yd on Bavla–Rajoda Road, organized NA parks eliminate title risk and civil bottlenecks.',
     demandDrivers: [
       'Immediate Non-Agricultural (NA) Industrial approvals with clean transferable titles',
       'Choice of established Moraiya–Changodar (MIP 2) or high-growth Bavla–Rajoda (MIP 3)',
@@ -1651,7 +1651,7 @@ export const LOCAL_MARKET_PAGES = [
     faqs: [
       {
         q: 'What sizes of industrial plots are available in Ahmedabad with Metro Developers?',
-        a: 'MIP 2 (Moraiya, Changodar) offers 23 plots from 312 to 1,931 sq.yd, while MIP 3 (Bavla–Rajoda Road) offers 39 plots from 300 to 2,876 sq.yd — with multi-plot merging allowed.',
+        a: 'MIP 2 (Moraiya, Changodar) offers 23 plots from 312 to 1,931 sq.yd, while MIP 3 (Bavla–Rajoda Road) offers 39 plots from 297 to 2,844 sq.yd — with multi-plot merging allowed.',
       },
       {
         q: 'Is soil leveling / Puran handled by the developer?',

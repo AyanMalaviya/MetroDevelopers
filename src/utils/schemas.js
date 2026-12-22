@@ -952,7 +952,7 @@ export const metroPark3ListingSchema = {
     { '@type': 'PropertyValue', name: 'Category', value: 'Industrial Plots & Industrial Sheds (#24–#47, #59–#72)' },
     { '@type': 'PropertyValue', name: 'Total Inventory', value: '39 Industrial Plots + 38 Industrial Sheds' },
     { '@type': 'PropertyValue', name: 'Total Campus Area', value: '59,508 sq.yards (approx 60,000 SQYD)' },
-    { '@type': 'PropertyValue', name: 'Unit Area Range', value: '285 to 2,876 sq.yards' },
+    { '@type': 'PropertyValue', name: 'Unit Area Range', value: '297 to 2,844 sq.yards' },
     { '@type': 'PropertyValue', name: 'Location', value: 'Bavla – Rajoda Road, Bavla, Ahmedabad' },
   ],
 };
@@ -990,7 +990,7 @@ export const metroPark3FaqSchema = {
       name: 'What plot and shed sizes are available at Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The estate features 39 industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 285 sq.yards up to 2,876 sq.yards across an expansive 59,508 sq.yard campus.',
+        text: 'The estate features 39 industrial plots and 38 industrial sheds (#24–#47 and #59–#72) ranging from 297 sq.yards up to 2,844 sq.yards across an expansive 59,508 sq.yard campus.',
       },
     },
     {
@@ -1447,13 +1447,13 @@ export const metroPark3IndividualUnitsSchema = {
       position: 4,
       item: {
         '@type': ['CommercialProperty', 'RealEstateListing'],
-        '@id': `${SITE_URL}/metro-industrial-park-3#plot-2876-sqyd`,
-        name: '2,876 Sq.Yard (~25,884 Sq.Ft) Flagship Industrial Plot — Bavla',
+        '@id': `${SITE_URL}/metro-industrial-park-3#plot-2844-sqyd`,
+        name: '2,844 Sq.Yard (~25,598 Sq.Ft) Flagship Industrial Plot — Bavla',
         description: 'The largest individual plot parcel at Metro Industrial Park 3, suitable for heavy engineering, mega warehousing, or corporate regional headquarters.',
         url: `${SITE_URL}/metro-industrial-park-3`,
         floorSize: {
           '@type': 'QuantitativeValue',
-          value: 2876,
+          value: 2844,
           unitCode: 'YDK',
           unitText: 'sq.yards',
         },
@@ -1786,7 +1786,7 @@ export const siteMapDatasetSchema = {
         '@type': 'ListItem',
         position: idx + 1,
         name: `${isPark3Shed(p.id) ? 'Industrial Shed' : 'Plot'} #${p.id} - Metro Industrial Park 3`,
-        description: `Carpet Area: ${p.carpetSqmt?.toFixed(2) || 'N/A'} SQ.MT, Total Area: ${p.totalSqmt?.toFixed(2) || 'N/A'} SQ.MT (${p.area} SQ.YD), Super Loading: ${p.superPct || '23.39%'}.`,
+        description: `Carpet Area: ${p.carpetSqmt?.toFixed(2) || 'N/A'} SQ.MT, Total Area: ${p.totalSqmt?.toFixed(2) || 'N/A'} SQ.MT (${p.area} SQ.YD), Super Area: ${p.superPct || '22.55%'}.`,
       })),
     },
   ],

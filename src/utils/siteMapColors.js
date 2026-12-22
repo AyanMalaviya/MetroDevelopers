@@ -142,16 +142,7 @@ export const SITEMAP_COLORS = {
     },
   },
 
-  // ── 4. 2D Dimension Lines & Measurement Pills ───────────────────────────────
-  dimensions: {
-    line: '#B91C1C',
-    lineActive: '#DC2626',
-    text: '#0F172A',
-    textActive: '#B91C1C',
-    pillFill: 'rgba(255, 255, 255, 0.94)',
-  },
-
-  // ── 5. Park 1 3D Model Scene, Outlines & Architectural Materials ────────────
+  // ── 4. Park 1 3D Model Scene, Outlines & Architectural Materials ────────────
   model3d: {
     dimmedPlot: '#334155',
     dimmedSpriteBg: '#1e293b',

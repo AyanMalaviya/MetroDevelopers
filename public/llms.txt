@@ -183,7 +183,7 @@ Apple Maps Link: https://maps.apple.com/?ll=22.8443566,72.3762037&q=Metro+Indust
 Campus Size: 59,508 square yards (~60,000 square yards)
 Total Units: 39 industrial plots + 38 industrial sheds
 Shed Numbers: #24 to #47 and #59 to #72
-Unit Sizes Available: 285 to 2,876 square yards
+Unit Sizes Available: 297 to 2,844 square yards
 
 Road Layout:
   Main Crossover Boulevard: 18.00 meters (~60 ft) wide
@@ -346,7 +346,7 @@ Q: What are the unit sizes available?
 A: Varies by project:
   - MIP 1: 4,000 to 50,000 sq.ft (sheds/warehouses)
   - MIP 2: 312 to 1,930 sq.yards (plots)
-  - MIP 3: 285 to 2,876 sq.yards (plots and sheds)
+  - MIP 3: 297 to 2,844 sq.yards (plots and sheds)
   - Metro-Values: 68,432 and 42,150 sq.ft (warehouses)
 
 Q: How many units are available?

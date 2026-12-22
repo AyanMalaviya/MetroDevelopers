@@ -439,29 +439,29 @@ const MetroIndustrialPark = () => {
 
                 {/* Action Stack */}
                 <div className="lg:col-span-4 flex flex-col gap-2.5">
+                  <Link
+                    to="/site-map?tab=park&view=map&dim=2d"
+                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between shadow-lg shadow-brand-red/25 ring-1 ring-brand-red/40 transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin size={15} aria-hidden="true" />
+                      <span>Check Availability</span>
+                    </span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+
                   <a
                     href={`https://wa.me/919824235642?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3.5 px-5 bg-brand-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors"
+                    className={`w-full py-3 px-5 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-emerald-600 hover:text-emerald-600 font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors`}
                   >
                     <span className="inline-flex items-center gap-2">
-                      <FaWhatsapp size={15} aria-hidden="true" />
+                      <FaWhatsapp size={14} className="text-emerald-600" aria-hidden="true" />
                       <span>Inquire Now</span>
                     </span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </a>
-
-                  <Link
-                    to="/site-map"
-                    className={`w-full py-3.5 px-5 border ${t.border} ${t.bgPage} ${t.textMain} hover:border-brand-red hover:text-brand-red font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-between transition-colors`}
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin size={14} className="text-brand-red" aria-hidden="true" />
-                      <span>Open Interactive Site Map</span>
-                    </span>
                     <ArrowUpRight size={14} aria-hidden="true" />
-                  </Link>
+                  </a>
 
                   <ShareActionButton
                     label="Share Project"

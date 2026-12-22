@@ -203,12 +203,12 @@ const SITE_PROFILES = {
     headingAccent: 'Bavla–Rajoda Road',
     paragraphs: [
       'Metro Industrial Park 3 (MIP 3) is spread across 59,508 sq. yards (~60,000 SQYD) directly on Bavla – Rajoda Road, Ahmedabad — close to Bavla GIDC and NH 47.',
-      'The campus comprises 39 clear-title NA industrial plots (#1–23, #48–58, #73–77) and 38 industrial sheds (#24–47 & #59–72) from 300 to 2,876 sq.yd, with wide 18m & 12m heavy RCC roads and leveling & Puran for the Industrial Plots.',
+      'The campus comprises 39 clear-title NA industrial plots (#1–23, #48–58, #73–77) and 38 industrial sheds (#24–47 & #59–72) from 297 to 2,844 sq.yd, with wide 18m & 12m heavy RCC roads and leveling & Puran for the Industrial Plots.',
     ],
     specs: [
       ['Campus Area', '59,508 sq.yd (~60,000 SQYD)'],
       ['Unit Mix', '39 Industrial Plots · 38 Sheds'],
-      ['Unit Size Range', '300 – 2,876 sq.yd'],
+      ['Unit Size Range', '297 – 2,844 sq.yd'],
       ['Road Width', '18m (~60 ft) & 12m heavy RCC'],
       ['Plot Ground Work', 'Leveling / Puran (Industrial Plots)'],
     ],
@@ -217,7 +217,7 @@ const SITE_PROFILES = {
         code: 'INFRA 01',
         icon: Ruler,
         title: '39 Industrial Plots & 38 Sheds',
-        desc: '300 to 2,876 sq.yd industrial plots plus 38 planned sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus.',
+        desc: '297 to 2,844 sq.yd industrial plots plus 38 planned sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus.',
         img: '/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg',
         imgAlt: 'Metro Industrial Park 3 Sheds and Plots 3D aerial view on Bavla Rajoda Road',
       },

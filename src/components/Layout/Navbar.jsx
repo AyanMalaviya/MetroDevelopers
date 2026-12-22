@@ -5,18 +5,44 @@ import {
   Menu, X, Calculator, MapPin, Home,
   Mail, Sun, Moon, Phone, MessageCircle, ChevronDown,
   Settings2, Type, ArrowUpRight, TrendingUp, Star,
+  ExternalLink, LayoutGrid,
 } from 'lucide-react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavbar } from '../../context/useNavbar';
+import { PARK_DIRECTIONS } from '../../data/parkDirections';
 
 const EASE = [0.16, 1, 0.3, 1];
 const FONT_SIZE_STORAGE_KEY = 'metro-font-size';
 const FONT_SIZE_VALUES = { normal: '16px', large: '18px', xlarge: '20px' };
 
+const AVAILABILITY_LINKS = [
+  {
+    id: 'park',
+    code: 'MIP 01',
+    name: 'Park 1 Availability',
+    meta: '63 Sheds · Moraiya',
+    to: '/site-map?tab=park&view=map&dim=2d',
+  },
+  {
+    id: 'estate',
+    code: 'MIP 02',
+    name: 'Park 2 Availability',
+    meta: '23 Plots · Moraiya',
+    to: '/site-map?tab=estate&view=map',
+  },
+  {
+    id: 'park3',
+    code: 'MIP 03',
+    name: 'Park 3 Availability',
+    meta: '39 Plots · 38 Sheds · Bavla',
+    to: '/site-map?tab=park3&view=map',
+  },
+];
+
 const NAV_ITEMS = [
   { path: '/',              label: 'Home',          icon: Home       },
-  { path: '/site-map',      label: 'Availability',  icon: MapPin     },
+  { path: '/site-map',      label: 'Availability',  icon: LayoutGrid },
   { path: '/why-choose-us', label: 'Why Choose Us', icon: TrendingUp },
   { path: '/calculator',    label: 'Calculator',    icon: Calculator },
   { path: '/contact',       label: 'Contact',       icon: Mail       },
@@ -29,13 +55,19 @@ const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
   const { isNavbarVisible: isVisible, setIsNavbarVisible: setIsVisible } = useNavbar();
   const isDark = theme === 'dark';
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const isSiteMapActive = pathname.startsWith('/site-map');
+  const activeSiteTab = isSiteMapActive
+    ? (new URLSearchParams(search).get('tab') || 'park')
+    : null;
 
-  const [isMenuOpen,   setIsMenuOpen]   = useState(false);
-  const [scrolled,     setScrolled]     = useState(false);
-  const [contactOpen,  setContactOpen]  = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [fontSize,     setFontSize]     = useState('normal');
+  const [isMenuOpen,          setIsMenuOpen]          = useState(false);
+  const [scrolled,            setScrolled]            = useState(false);
+  const [availabilityOpen,    setAvailabilityOpen]    = useState(false);
+  const [drawerLocationsOpen, setDrawerLocationsOpen] = useState(false);
+  const [contactOpen,         setContactOpen]         = useState(false);
+  const [settingsOpen,        setSettingsOpen]        = useState(false);
+  const [fontSize,            setFontSize]            = useState('normal');
 
   useEffect(() => {
     try {
@@ -44,10 +76,11 @@ const Navbar = () => {
     } catch { /* ignore */ }
   }, []);
 
-  const lastScrollYRef = useRef(0);
-  const headerRef      = useRef(null);
-  const contactRef     = useRef(null);
-  const settingsRef    = useRef(null);
+  const lastScrollYRef  = useRef(0);
+  const headerRef       = useRef(null);
+  const availabilityRef = useRef(null);
+  const contactRef      = useRef(null);
+  const settingsRef     = useRef(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = scrollYProgress;
@@ -99,9 +132,12 @@ const Navbar = () => {
       lastScrollYRef.current = window.scrollY;
       setIsVisible(true);
       setScrolled(window.scrollY > 40);
+      setAvailabilityOpen(false);
+      setContactOpen(false);
+      setSettingsOpen(false);
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [pathname, setIsVisible]);
+  }, [pathname, search, setIsVisible]);
 
   // Scroll hide/reveal with rAF throttling
   useEffect(() => {
@@ -120,6 +156,8 @@ const Navbar = () => {
           } else if (y > lastY && y > 100) {
             setIsVisible((prev) => (prev ? false : prev));
             setIsMenuOpen(false);
+            setAvailabilityOpen(false);
+            setDrawerLocationsOpen(false);
             setContactOpen(false);
             setSettingsOpen(false);
           } else if (y < lastY) {
@@ -140,11 +178,13 @@ const Navbar = () => {
   // Close dropdowns on outside click or Escape
   useEffect(() => {
     const onMouseDown = (e) => {
-      if (contactRef.current && !contactRef.current.contains(e.target))       setContactOpen(false);
-      if (settingsRef.current && !settingsRef.current.contains(e.target))     setSettingsOpen(false);
+      if (availabilityRef.current && !availabilityRef.current.contains(e.target)) setAvailabilityOpen(false);
+      if (contactRef.current && !contactRef.current.contains(e.target))           setContactOpen(false);
+      if (settingsRef.current && !settingsRef.current.contains(e.target))         setSettingsOpen(false);
     };
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
+        setAvailabilityOpen(false);
         setContactOpen(false);
         setSettingsOpen(false);
         setIsMenuOpen(false);
@@ -224,32 +264,124 @@ const Navbar = () => {
           {/* ── Desktop Navigation ── */}
           <div className="hidden lg:flex items-center h-full">
             <div className="flex items-center h-full">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === '/'}
-                  className={({ isActive }) =>
-                    `relative h-full px-1.5 xl:px-2.5 flex items-center text-[11px] xl:text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
-                      isActive
-                        ? textMain
-                        : `${textBody} hover:${isDark ? 'text-white' : 'text-black'}`
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span
+              {NAV_ITEMS.map((item) => {
+                if (item.path === '/site-map') {
+                  return (
+                    <div key={item.path} className="relative h-full flex items-center" ref={availabilityRef}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAvailabilityOpen((v) => !v);
+                          setContactOpen(false);
+                          setSettingsOpen(false);
+                        }}
+                        aria-expanded={availabilityOpen}
+                        aria-haspopup="menu"
+                        className={`relative h-full px-1.5 xl:px-2.5 flex items-center gap-1 text-[11px] xl:text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                          isSiteMapActive || availabilityOpen
+                            ? textMain
+                            : `${textBody} hover:${isDark ? 'text-white' : 'text-black'}`
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          size={12}
+                          className={`transition-transform duration-200 ${availabilityOpen ? 'rotate-180 text-brand-red' : ''}`}
                           aria-hidden="true"
-                          className="absolute bottom-0 inset-x-1.5 xl:inset-x-2 h-[2px] bg-brand-red"
                         />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              ))}
+                        {isSiteMapActive && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-0 inset-x-1.5 xl:inset-x-2 h-[2px] bg-brand-red"
+                          />
+                        )}
+                      </button>
+
+                      <AnimatePresence>
+                        {availabilityOpen && (
+                          <motion.div
+                            role="menu"
+                            aria-label="Site Availability"
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.16, ease: EASE }}
+                            className={`absolute left-0 top-full mt-0 w-72 border ${border} ${bgSurface} shadow-2xl z-50`}
+                          >
+                            <div className={`px-4 py-2.5 border-b ${border} ${bgPage} font-mono text-[10px] uppercase tracking-[0.16em] ${textMuted}`}>
+                              2D Live Availability by Site
+                            </div>
+                            <div className={`divide-y ${divide}`}>
+                              {AVAILABILITY_LINKS.map((site) => {
+                                const isCurrent = activeSiteTab === site.id;
+                                return (
+                                  <Link
+                                    key={site.id}
+                                    to={site.to}
+                                    role="menuitem"
+                                    onClick={() => setAvailabilityOpen(false)}
+                                    className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors group ${
+                                      isCurrent
+                                        ? 'bg-brand-red text-white'
+                                        : isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
+                                    }`}
+                                  >
+                                    <div className="min-w-0">
+                                      <p className={`text-xs font-bold leading-tight flex items-center gap-1.5 ${
+                                        isCurrent ? 'text-white' : `${textMain} group-hover:text-brand-red transition-colors`
+                                      }`}>
+                                        <span className={`font-mono text-[10px] ${isCurrent ? 'text-white/90' : 'text-brand-red'}`}>
+                                          {site.code}
+                                        </span>
+                                        <span>{site.name}</span>
+                                      </p>
+                                      <p className={`font-mono text-[10px] mt-0.5 truncate ${isCurrent ? 'text-white/85' : textMuted}`}>
+                                        {site.meta}
+                                      </p>
+                                    </div>
+                                    <ArrowUpRight
+                                      size={13}
+                                      className={isCurrent ? 'text-white shrink-0' : `${textMuted} group-hover:text-brand-red shrink-0`}
+                                      aria-hidden="true"
+                                    />
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    end={item.path === '/'}
+                    className={({ isActive }) =>
+                      `relative h-full px-1.5 xl:px-2.5 flex items-center text-[11px] xl:text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                        isActive
+                          ? textMain
+                          : `${textBody} hover:${isDark ? 'text-white' : 'text-black'}`
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span>{item.label}</span>
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-0 inset-x-1.5 xl:inset-x-2 h-[2px] bg-brand-red"
+                          />
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                );
+              })}
             </div>
 
             {/* ── Utility Controls Cluster ── */}
@@ -258,7 +390,7 @@ const Navbar = () => {
               <div className="relative" ref={contactRef}>
                 <button
                   type="button"
-                  onClick={() => { setContactOpen((v) => !v); setSettingsOpen(false); }}
+                  onClick={() => { setContactOpen((v) => !v); setAvailabilityOpen(false); setSettingsOpen(false); }}
                   aria-expanded={contactOpen}
                   className={`h-9 px-2 xl:px-3 border text-[11px] xl:text-xs font-bold uppercase tracking-[0.04em] xl:tracking-[0.08em] inline-flex items-center gap-1 xl:gap-1.5 transition-colors whitespace-nowrap ${
                     contactOpen
@@ -376,7 +508,7 @@ const Navbar = () => {
               <div className="relative" ref={settingsRef}>
                 <button
                   type="button"
-                  onClick={() => { setSettingsOpen((v) => !v); setContactOpen(false); }}
+                  onClick={() => { setSettingsOpen((v) => !v); setAvailabilityOpen(false); setContactOpen(false); }}
                   title="Quick settings"
                   aria-label="Quick settings"
                   aria-expanded={settingsOpen}
@@ -518,6 +650,96 @@ const Navbar = () => {
                 ))}
               </div>
 
+              {/* Availability by Site (moved from bottom bar) */}
+              <div className={`px-5 py-3 border-b ${border} flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] ${textMuted}`}>
+                <span className="inline-flex items-center gap-2">
+                  <LayoutGrid size={12} className="text-brand-red" aria-hidden="true" />
+                  <span>Availability</span>
+                </span>
+                <span>2D Map</span>
+              </div>
+
+              <div className={`divide-y ${divide} border-b ${border}`}>
+                {AVAILABILITY_LINKS.map((site) => {
+                  const isCurrent = activeSiteTab === site.id;
+                  return (
+                    <Link
+                      key={site.id}
+                      to={site.to}
+                      onClick={closeMenu}
+                      className={`flex items-center justify-between gap-3 px-5 py-3 transition-colors ${
+                        isCurrent
+                          ? 'bg-brand-red text-white'
+                          : `${bgSurface} ${textMain} ${isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'}`
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold leading-tight flex items-center gap-1.5">
+                          <span className={`font-mono text-[10px] ${isCurrent ? 'text-white/90' : 'text-brand-red'}`}>
+                            {site.code}
+                          </span>
+                          <span className="truncate">{site.name}</span>
+                        </p>
+                        <p className={`font-mono text-[10px] mt-0.5 truncate ${isCurrent ? 'text-white/85' : textMuted}`}>
+                          {site.meta}
+                        </p>
+                      </div>
+                      <ArrowUpRight size={14} className={isCurrent ? 'text-white shrink-0' : `${textMuted} shrink-0`} aria-hidden="true" />
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Park Locations (moved from bottom bar) */}
+              <div className={`border-b ${border}`}>
+                <button
+                  type="button"
+                  onClick={() => setDrawerLocationsOpen((v) => !v)}
+                  aria-expanded={drawerLocationsOpen}
+                  className={`w-full flex items-center justify-between px-5 py-3 text-left text-xs font-semibold ${bgSurface} ${textMain} transition-colors ${
+                    isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#FAF9F6]'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-3">
+                    <MapPin size={14} className="text-brand-red" aria-hidden="true" />
+                    <span>Park Locations</span>
+                  </span>
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${drawerLocationsOpen ? 'rotate-180 text-brand-red' : textMuted}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {drawerLocationsOpen && (
+                  <div className={`divide-y ${divide} border-t ${border}`}>
+                    {PARK_DIRECTIONS.map((park) => (
+                      <a
+                        key={park.id}
+                        href={park.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeMenu}
+                        className={`flex items-center justify-between gap-3 px-5 py-2.5 transition-colors ${bgPage} ${
+                          isDark ? 'hover:bg-[#17171B]' : 'hover:bg-[#EFECE6]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <p className={`text-xs font-bold leading-tight ${textMain}`}>
+                            <span className="font-mono text-[10px] text-brand-red mr-1.5">{park.code}</span>
+                            {park.fullName || park.name}
+                          </p>
+                          <p className={`font-mono text-[10px] mt-0.5 truncate ${textMuted}`}>
+                            {park.location}
+                          </p>
+                        </div>
+                        <ExternalLink size={12} className={`${textMuted} shrink-0`} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {/* Quick Actions */}
               <div className={`px-5 py-3 border-b ${border} font-mono text-[10px] uppercase tracking-[0.18em] ${textMuted}`}>
                 Quick Actions
@@ -592,7 +814,7 @@ const Navbar = () => {
                 </a>
               </div>
 
-              <div className={`px-5 py-4 border-t ${border} font-mono text-[10px] uppercase tracking-wider text-center ${textMuted}`}>
+              <div className={`px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t ${border} font-mono text-[10px] uppercase tracking-wider text-center ${textMuted}`}>
                 Metro Industrial Park · Moraiya, Ahmedabad
               </div>
             </motion.aside>

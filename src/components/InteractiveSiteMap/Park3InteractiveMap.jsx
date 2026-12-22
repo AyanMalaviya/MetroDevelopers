@@ -330,33 +330,57 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
 
     const totalMt = Number(info.totalSqmt ?? info.total_sqmt ?? 0) || null;
     const carpetMt = Number(info.carpetSqmt ?? info.carpet_sqmt ?? 0) || null;
-    const superPct = info.superPct || info.super_pct || '23.39%';
+    const plotMt = Number(info.plotAreaSqmt ?? info.plot_area_sqmt ?? 0) || null;
+    const curveMt = Number(info.curveAreaSqmt ?? info.curve_area_sqmt ?? 0) || null;
+    const cpMt = Number(info.cpAreaSqmt ?? info.cp_area_sqmt ?? 0) || null;
+    const superMt = Number(info.superSqmt ?? info.super_sqmt ?? 0) || null;
+    const superPct = info.superPct || info.super_pct || '22.55%';
 
-    const sqYd = parseAreaStringToSqYd(live.area || info.area) || (totalMt ? sqMtToSqYd(totalMt) : null);
+    // Prefer official engineering schedule totals over potentially stale sheet area text
+    const sqYd =
+      Number(info.totalSqyd ?? info.total_sqyd ?? 0) ||
+      parseAreaStringToSqYd(info.area || live.area) ||
+      (totalMt ? sqMtToSqYd(totalMt) : null);
     const resolvedMt = totalMt || (sqYd ? sqYdToSqMt(sqYd) : null);
     const totalFt = sqYd ? sqYdToSqFt(sqYd) : null;
     const vigha = sqYd ? sqYdToVigha(sqYd) : null;
 
+    const plotYd = plotMt ? sqMtToSqYd(plotMt) : null;
+    const plotFt = plotMt ? sqMtToSqFt(plotMt) : null;
+    const curveYd = curveMt ? sqMtToSqYd(curveMt) : null;
+    const curveFt = curveMt ? sqMtToSqFt(curveMt) : null;
+    const cpYd = cpMt ? sqMtToSqYd(cpMt) : null;
+    const cpFt = cpMt ? sqMtToSqFt(cpMt) : null;
+
     const carpetYd = carpetMt ? sqMtToSqYd(carpetMt) : null;
     const carpetFt = carpetMt ? sqMtToSqFt(carpetMt) : null;
 
-    const loadingMt = carpetMt && resolvedMt ? resolvedMt - carpetMt : null;
-    const loadingYd = carpetYd && sqYd ? sqYd - carpetYd : null;
-    const loadingFt = loadingYd ? sqYdToSqFt(loadingYd) : null;
+    const loadingMt = superMt || (carpetMt && resolvedMt ? resolvedMt - carpetMt : null);
+    const loadingYd = loadingMt ? sqMtToSqYd(loadingMt) : (carpetYd && sqYd ? sqYd - carpetYd : null);
+    const loadingFt = loadingMt ? sqMtToSqFt(loadingMt) : (loadingYd ? sqYdToSqFt(loadingYd) : null);
 
     const conversionRows = [
+      ...(plotMt
+        ? [{ label: 'Plot Area', sqYd: fmtNum(plotYd), sqMt: fmtNum(plotMt), sqFt: fmtNum(plotFt) }]
+        : []),
+      ...(curveMt > 0
+        ? [{ label: 'Curve Area', sqYd: fmtNum(curveYd), sqMt: fmtNum(curveMt), sqFt: fmtNum(curveFt) }]
+        : []),
+      ...(cpMt > 0
+        ? [{ label: 'C.P Area', sqYd: fmtNum(cpYd), sqMt: fmtNum(cpMt), sqFt: fmtNum(cpFt), accent: 'text-amber-500' }]
+        : []),
       ...(carpetMt
-        ? [{ label: 'Carpet Area', sqYd: fmtNum(carpetYd), sqMt: fmtNum(carpetMt), sqFt: fmtNum(carpetFt), accent: 'text-emerald-500' }]
+        ? [{ label: 'Total Carpet', sqYd: fmtNum(carpetYd), sqMt: fmtNum(carpetMt), sqFt: fmtNum(carpetFt), accent: 'text-emerald-500' }]
         : []),
       ...(loadingMt
-        ? [{ label: `Loading (${superPct})`, sqYd: fmtNum(loadingYd), sqMt: fmtNum(loadingMt), sqFt: fmtNum(loadingFt) }]
+        ? [{ label: `Super (${superPct})`, sqYd: fmtNum(loadingYd), sqMt: fmtNum(loadingMt), sqFt: fmtNum(loadingFt) }]
         : []),
     ];
 
     const extraMetadata = [
       { label: 'Unit Category', value: isShed ? 'Industrial Shed' : 'Industrial Plot' },
-      { label: 'Super Loading', value: superPct },
-      { label: 'Road Access', value: '18m & 12m RCC' },
+      { label: 'Super Area', value: superPct },
+      { label: 'Road Access', value: '18m, 12m & 9m RCC' },
       live.monthlyRent ? { label: 'Monthly Rent', value: live.monthlyRent, accent: 'text-emerald-500' } : null,
       live.lessee ? { label: 'Lessee', value: live.lessee } : null,
       live.owner ? { label: 'Owner', value: live.owner } : null,
@@ -416,9 +440,9 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
         isDark={isDark}
         imageSrc="/images/metro-industrial-park-3-site-plan.jpg"
         imageAlt="Industrial Park 3 Master Site Plan"
-        nativeWidth={2560}
-        nativeHeight={1905}
-        svgViewBox={[0, 0, 1200, 893]}
+        nativeWidth={4000}
+        nativeHeight={2830}
+        svgViewBox={[0, 0, 1200, 849]}
         statItems={statItems}
         customStatStrip={splitStatStrip}
         activeStatusFilter={statusFilter}
@@ -437,7 +461,7 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
         onSelectPlot={setSelectedPlot}
         getPlotCenter={getPark3PlotCenter}
         renderSvg={({ movedRef }) => (
-          <svg viewBox="0 0 1200 893" className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
+          <svg viewBox="0 0 1200 849" className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
             {PARK3_PLOT_ENTRIES.map(([plotNumber, plot]) => {
               const center = plot.center || getPark3PlotCenter(plotNumber);
               const status = normalizePark1Status(plotData[plotNumber]?.status);
@@ -494,7 +518,9 @@ export default function Park3InteractiveMap({ initialUnitId = null }) {
               </div>
               {plotInfo && (
                 <p className="text-xs font-bold tabular-nums" style={{ color: SITEMAP_COLORS.status.brandAccent }}>
-                  {plotInfo.area}
+                  {typeof plotInfo.totalSqyd === 'number'
+                    ? `${plotInfo.totalSqyd.toFixed(2)} SQ.YD`
+                    : plotInfo.area}
                   {(plotInfo.totalSqmt || plotInfo.total_sqmt) && (
                     <span className={`text-[10px] font-normal ml-1 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
                       ({typeof (plotInfo.totalSqmt || plotInfo.total_sqmt) === 'number'

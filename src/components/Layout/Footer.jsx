@@ -352,7 +352,7 @@ const Footer = () => {
 
       {/* ── Bottom Copyright Bar ── */}
       <div className={`border-t ${border} ${bgSurface}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-20 lg:pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]">
           <p className={textMuted}>
             © {currentYear} Metro Developers. All rights reserved.
           </p>

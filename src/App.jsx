@@ -21,7 +21,6 @@ const LazyInsightGuidePage = lazy(() => import('./pages/InsightGuidePage'));
 const LazyNotFound = lazy(() => import('./pages/NotFound'));
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const ChatBot = lazy(() => import('./components/Chatbot/ChatBot'));
-import MobileTabBar from './components/Layout/MobileTabBar';
 
 const CLIENT_PAGES = {
   HomePage,
@@ -191,7 +190,6 @@ export function AppShell({ pages = CLIENT_PAGES }) {
               </Routes>
             </Suspense>
           </main>
-      <MobileTabBar />
       <Footer />
 
       {clientWidgetsReady && (
