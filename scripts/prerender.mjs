@@ -147,7 +147,7 @@ const CORE_ROUTE_META = {
       '39 clear-title industrial plots and 38 industrial sheds (#24–#47, #59–#72) on Bavla–Rajoda Road, Ahmedabad. Wide heavy RCC roads, streetlights, Leveling & Puran for Industrial Plots, compound wall, 24/7 gated security.',
     keywords:
       'industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road',
-    ogImage: '/images/metro-industrial-park-3-aerial-perspective.png',
+    ogImage: '/images/metro-industrial-park-3-aerial-perspective.jpg',
     ogImageAlt: 'Metro Industrial Park 3 aerial perspective visual for 39 plots & 38 sheds on Bavla Rajoda Road',
   },
   '/metro-values': {

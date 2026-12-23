@@ -157,7 +157,7 @@ export const PARK1_DRAWINGS = [
 
 export const PARK3_GALLERY_SLIDES = [
   {
-    src: '/images/metro-industrial-park-3-aerial-perspective.png',
+    src: '/images/metro-industrial-park-3-aerial-perspective.jpg',
     alt: 'Metro Industrial Park 3 aerial perspective view of 39 industrial plots and 38 industrial sheds on Bavla Rajoda Road',
     title: 'MIP 3 Campus Aerial Perspective',
     description: 'Aerial perspective of the 59,508 sq.yd campus (39 industrial plots & 38 industrial sheds) along Bavla–Rajoda Road.',
@@ -171,15 +171,15 @@ export const PARK3_GALLERY_SLIDES = [
     category: 'campus',
   },
   {
-    src: '/images/metro-industrial-park-3-aerial-rear-overview.png',
+    src: '/images/metro-industrial-park-3-aerial-rear-overview.jpg',
     alt: 'Metro Industrial Park 3 rear aerial overview looking across the three PEB industrial shed blocks toward Bavla Rajoda Road',
     title: 'MIP 3 Rear Campus Aerial Overview',
     description: 'Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.',
     category: 'campus',
   },
   {
-    src: '/images/metro-industrial-park-3-sheds-aerial-closeup.png',
-    alt: 'Metro Industrial Park 3 close-up aerial view of the three parallel PEB industrial shed blocks with roof skylights, turbo ventilators, and heavy internal roads',
+    src: '/images/metro-industrial-park-3-sheds-aerial-closeup.jpg',
+    alt: 'Metro Industrial Park 3 close-up aerial view of three parallel PEB industrial shed blocks with skylights and heavy internal roads',
     title: 'Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up',
     description: 'Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.',
     category: 'sheds',
@@ -201,7 +201,7 @@ export const METRO_VALUES_GALLERY_SLIDES = [
   },
   {
     src: '/images/metro-values-site-map.jpg',
-    alt: 'Official CAD site map with area specifications — Warehouse-01 68,432 sq.ft, Warehouse-02 42,150 sq.ft, Office 2,997 sq.ft, Cafeteria 290 sq.ft, Garden 3,157 sq.ft',
+    alt: 'Metro-Values CAD site map: Warehouse-01 68,432 sq.ft, Warehouse-02 42,150 sq.ft, Office 2,997 sq.ft, Cafeteria & Garden',
     title: 'Approved Site Map & Area Schedule',
     description: 'Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) & Garden (3,157 sq.ft).',
   },
@@ -259,14 +259,18 @@ export const ARCADE_GALLERY_SLIDES = [
   {
     url: '/images/arcade-top.jpeg',
     src: '/images/arcade-top.jpeg',
-    alt: 'Metro Arcade Front View',
+    width: 1280,
+    height: 720,
+    alt: 'Metro Arcade G+1 commercial complex exterior aerial view on main road in Moraiya, Changodar, Ahmedabad',
     title: 'Metro Arcade',
     description: 'Modern G+1 commercial complex on main road, Moraiya',
   },
   {
     url: '/images/arcade-shops.jpeg',
     src: '/images/arcade-shops.jpeg',
-    alt: 'Metro Arcade Shop Units',
+    width: 1600,
+    height: 192,
+    alt: 'Metro Arcade commercial retail shops and showroom units elevation with personal parking in Moraiya, Ahmedabad',
     title: 'Metro Arcade Commercial Units',
     description: 'Prime retail and office spaces with personal parking',
   },

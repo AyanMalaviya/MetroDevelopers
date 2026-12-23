@@ -193,7 +193,7 @@ const SITE_PROFILES = {
   '/metro-industrial-park-3': {
     corridorTag: 'Bavla – Rajoda Road · Near NH 47',
     statusLabel: 'Bookings Open · Bavla',
-    overviewImage: '/images/metro-industrial-park-3-aerial-perspective.png',
+    overviewImage: '/images/metro-industrial-park-3-aerial-perspective.jpg',
     overviewAlt: 'Metro Industrial Park 3 aerial perspective concept visual showing 39 industrial plots and 38 sheds on Bavla Rajoda Road',
     eyebrow: 'Metro Industrial Park 3 · Bavla – Rajoda Road',
     headingStart: 'Master-Planned Plots & Sheds on',
@@ -215,7 +215,7 @@ const SITE_PROFILES = {
         icon: Ruler,
         title: '39 Industrial Plots & 38 Sheds',
         desc: '297 to 2,844 sq.yd industrial plots plus 38 planned sheds (#24–#47, #59–#72) across a ~60,000 sq.yd campus.',
-        img: '/images/metro-industrial-park-3-sheds-aerial-closeup.png',
+        img: '/images/metro-industrial-park-3-sheds-aerial-closeup.jpg',
         imgAlt: 'Metro Industrial Park 3 Sheds close-up aerial concept view on Bavla Rajoda Road',
       },
       {
@@ -223,7 +223,7 @@ const SITE_PROFILES = {
         icon: FaRoad,
         title: '18m & 12m Heavy RCC Roads',
         desc: '18.00-meter (~60 ft) main boulevard and 12.00-meter internal roads built for container trailers.',
-        img: '/images/metro-industrial-park-3-aerial-rear-overview.png',
+        img: '/images/metro-industrial-park-3-aerial-rear-overview.jpg',
         imgAlt: 'Metro Industrial Park 3 rear aerial campus overview showing internal RCC road network',
       },
       {

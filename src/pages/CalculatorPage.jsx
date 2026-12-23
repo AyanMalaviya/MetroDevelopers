@@ -142,6 +142,8 @@ const Calculator = () => {
             <img
               src={TABLES[currentTable].src}
               alt={TABLES[currentTable].alt}
+              width={1012}
+              height={1280}
               className="w-full h-auto max-h-[80vh] object-contain select-none"
               draggable={false}
             />
@@ -195,6 +197,8 @@ const Calculator = () => {
             <img
               src="/images/metro-industrial-park-site-plan-moraiya.jpg"
               alt="Metro Industrial Park - Site Layout"
+              width={2020}
+              height={2200}
               className="w-full h-auto max-h-[80vh] object-contain select-none"
               draggable={false}
             />

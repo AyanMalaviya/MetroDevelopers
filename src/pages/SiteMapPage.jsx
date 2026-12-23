@@ -100,6 +100,8 @@ const DrawingCard = ({ src, alt, title, onOpen, isDark, sharePayload }) => {
         <img
           src={src}
           alt={alt}
+          width={1600}
+          height={1200}
           className={`w-full h-auto cursor-zoom-in border ${t.border}`}
           onClick={onOpen}
           loading="lazy"

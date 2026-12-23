@@ -183,6 +183,8 @@ const MetroArcade = () => {
                 <img
                   src={image.url}
                   alt={image.alt}
+                  width={image.width}
+                  height={image.height}
                   className="w-full h-full object-cover"
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchPriority={index === 0 ? 'high' : undefined}
@@ -503,6 +505,8 @@ const MetroArcade = () => {
               <img
                 src={images[activeSlideIndex].url}
                 alt={images[activeSlideIndex].alt}
+                width={images[activeSlideIndex].width}
+                height={images[activeSlideIndex].height}
                 className="w-full h-auto max-h-[78vh] object-contain border border-white/15"
               />
               <div className="mt-4">

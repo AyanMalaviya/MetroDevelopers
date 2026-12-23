@@ -31,7 +31,7 @@
       <image:caption>Aerial campus view of 23 clear-title NA industrial plots opposite MIP 1 in Moraiya.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>Metro Industrial Park 3 — Bavla Industrial Estate</image:title>
       <image:caption>39 industrial plots and 38 sheds on Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -148,7 +148,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -158,12 +158,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -304,6 +304,7 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Developers Contact Office</image:title>
+      <image:caption>Dedicated administrative site office for Metro Developers in Moraiya, Changodar, Ahmedabad.</image:caption>
     </image:image>
   </url>
   <url>
@@ -320,10 +321,12 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
       <image:title>Why Choose Metro Developers &amp; About Us — Industrial Property Ahmedabad</image:title>
+      <image:caption>Aerial overview of Metro Industrial Park in Moraiya, Changodar, Ahmedabad near NH 47.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
       <image:title>Ready Industrial Sheds by Metro Developers in Moraiya Ahmedabad</image:title>
+      <image:caption>Ready PEB and custom RCC industrial sheds for lease and sale in Moraiya, Ahmedabad.</image:caption>
     </image:image>
   </url>
   <url>
@@ -334,14 +337,17 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
       <image:title>Industrial Shed Site Plan</image:title>
+      <image:caption>Master CAD site plan for Metro Industrial Park 1 (63 sheds) in Moraiya, Changodar.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/P2-06-12-2026-Model.jpg</image:loc>
       <image:title>Metro Industrial Park 2 Site Plan</image:title>
+      <image:caption>Master CAD site plan for Metro Industrial Park 2 (23 NA industrial plots) opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
       <image:title>Metro Industrial Park 3 Site Plan</image:title>
+      <image:caption>Master CAD site plan for Metro Industrial Park 3 (39 plots and 38 sheds) on Bavla–Rajoda Road.</image:caption>
     </image:image>
   </url>
   <url>
@@ -415,7 +421,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -425,12 +431,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -659,7 +665,7 @@
       <image:caption>Industrial sheds near NH 47 Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -669,12 +675,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -765,7 +771,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -775,12 +781,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -1150,7 +1156,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -1160,12 +1166,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -1236,7 +1242,7 @@
       <image:caption>Industrial plots in Bavla Ahmedabad at Metro Industrial Park 3</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -1246,12 +1252,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -1277,7 +1283,7 @@
       <image:caption>Clear-title NA industrial land for sale in Bavla Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -1287,12 +1293,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -1378,7 +1384,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -1388,12 +1394,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -1611,7 +1617,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -1621,12 +1627,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -1773,7 +1779,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -1783,12 +1789,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2027,7 +2033,7 @@
       <image:caption>Industrial Plots for Sale in Bavla, Ahmedabad | Metro Industrial Park 3</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2037,12 +2043,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2128,7 +2134,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2138,12 +2144,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2219,7 +2225,7 @@
       <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2229,12 +2235,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2265,7 +2271,7 @@
       <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2275,12 +2281,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2306,12 +2312,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds in Bavla</image:title>
       <image:caption>Industrial sheds in Bavla at Metro Industrial Park 3</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2321,7 +2327,7 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
@@ -2347,7 +2353,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>Industrial Park in Bavla</image:title>
       <image:caption>Metro Industrial Park 3 gated industrial park in Bavla Ahmedabad</image:caption>
     </image:image>
@@ -2357,12 +2363,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2393,7 +2399,7 @@
       <image:caption>Industrial plots in Rajoda Ahmedabad on Bavla Rajoda Road at MIP 3</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2403,12 +2409,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2429,12 +2435,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds in Rajoda</image:title>
       <image:caption>Industrial sheds in Rajoda on Bavla Rajoda Road at MIP 3</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2444,7 +2450,7 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
@@ -2470,12 +2476,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>Industrial Park in Rajoda</image:title>
       <image:caption>Industrial park in Rajoda on Bavla Rajoda Road Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2485,7 +2491,7 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2745,7 +2751,7 @@
       <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2755,12 +2761,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
@@ -2861,7 +2867,7 @@
       <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
       <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
     </image:image>
@@ -2871,12 +2877,12 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
       <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>

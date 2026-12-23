@@ -106,9 +106,9 @@ Crawl-delay: 1
 # --------------------------------------------
 # SITEMAPS
 # --------------------------------------------
-Sitemap: https://metrodevelopers.co.in/sitemap.xml
-Sitemap: https://metrodevelopers.co.in/image-sitemap.xml
-Sitemap: https://metrodevelopers.co.in/video-sitemap.xml
+Sitemap: https://www.metrodevelopers.co.in/sitemap.xml
+Sitemap: https://www.metrodevelopers.co.in/image-sitemap.xml
+Sitemap: https://www.metrodevelopers.co.in/video-sitemap.xml
 
 # --------------------------------------------
 # DISALLOW ADMIN/PRIVATE PATHS ONLY

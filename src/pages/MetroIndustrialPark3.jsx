@@ -264,7 +264,7 @@ const MetroIndustrialPark3 = () => {
   const seoOgUrl = isGalleryRoute ? pathname : '/metro-industrial-park-3';
   const seoOgImage = galleryOpen && activeGallerySlide
     ? activeGallerySlide.src
-    : '/images/metro-industrial-park-3-aerial-perspective.png';
+    : '/images/metro-industrial-park-3-aerial-perspective.jpg';
   const seoOgImageAlt = galleryOpen && activeGallerySlide
     ? activeGallerySlide.alt
     : 'Metro Industrial Park 3 aerial perspective visual for 39 plots & 38 sheds on Bavla Rajoda Road';
