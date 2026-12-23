@@ -127,13 +127,13 @@ export default function HomePage() {
       areaInfo: '297–2,844 sq.yd',
       showAvailBar: true,
       isAiGenerated: true,
-      imgWidth: 1200,
-      imgHeight: 896,
+      imgWidth: 1344,
+      imgHeight: 756,
       imagePos: 'object-[center_45%]',
       neonClass:
         'from-amber-100 via-yellow-200 to-orange-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(251,191,36,0.85))]',
-      image: '/images/metro-industrial-park-3-industrial-plots-aerial.jpg',
-      alt: 'Metro Industrial Park 3 industrial plots and ready sheds aerial concept visual (AI-generated image) on Bavla Rajoda Road',
+      image: '/images/metro-industrial-park-3-aerial-perspective.png',
+      alt: 'Metro Industrial Park 3 industrial plots and ready sheds aerial perspective visual (AI-generated image) on Bavla Rajoda Road',
       to: '/metro-industrial-park-3',
     },
     {

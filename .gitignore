@@ -30,3 +30,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Google Earth, Blender & local scratch scripts/caches
+*.kml
+*.kmz
+MIP_3_Overlay_Exact_Bounds.png
+mip3_blender_reel_shots.py
+__pycache__/
+*.py[cod]

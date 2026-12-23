@@ -214,72 +214,45 @@
 
   <!-- ============================================ -->
   <!-- MIP 3 — METRO INDUSTRIAL PARK 3 (BAVLA) -->
-  <!-- GPS: 22.8443566, 72.3762037 (10 pairs) -->
+  <!-- GPS: 22.8443566, 72.3762037 (7 pairs) -->
   <!-- ============================================ -->
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-park-3</loc>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-industrial-plots-aerial.jpg</image:loc>
-      <image:title>MIP 3 Campus Aerial Concept View — Bavla Industrial Estate</image:title>
-      <image:caption>Illustrative AI-generated concept aerial visual of ~60,000 sq.yd campus (39 industrial plots and 38 sheds) on Bavla–Rajoda Road.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png</image:loc>
+      <image:title>MIP 3 Campus Aerial Perspective — Bavla Industrial Estate</image:title>
+      <image:caption>Illustrative AI-generated aerial perspective of the 59,508 sq.yd campus (39 industrial plots and 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-industrial-plots-aerial.webp</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-aerial-perspective.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-aerial-loading-view.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Loading Bays</image:title>
-      <image:caption>3D architectural view of three parallel industrial shed rows with loading bay canopies and internal freight aprons at MIP 3.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Illustrative AI-generated top-down layout visual showing plots and three parallel industrial shed blocks at MIP 3, Bavla.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-3d-aerial-loading-view.webp</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-aerial-layout-numbered.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-top-layout-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Overhead 3-Block Roof Layout</image:title>
-      <image:caption>Top-down 3D architectural render highlighting natural daylight skylights, turbo ventilators, and wide road spacing at MIP 3.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Illustrative AI-generated elevated rear view showing the three industrial shed blocks, surrounding plots, and road frontage at MIP 3.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-3d-top-layout-view.webp</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-aerial-rear-overview.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-campus-perspective.jpg</image:loc>
-      <image:title>Industrial Sheds — Multi-Row Campus Perspective</image:title>
-      <image:caption>Elevated 3D concept render of the industrial shed blocks, corner turning radii, and contiguous bay layout at MIP 3.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up illustrative AI-generated aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-3d-campus-perspective.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-internal-road-corridor-view.jpg</image:loc>
-      <image:title>Industrial Sheds — Internal Heavy Road Corridor</image:title>
-      <image:caption>Eye-level perspective along the heavy internal road between opposing industrial shed loading bays at MIP 3.</image:caption>
-      <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-internal-road-corridor-view.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-block-overview.jpg</image:loc>
-      <image:title>Industrial Sheds — Corner 3-Block and Plot Overview</image:title>
-      <image:caption>3D overview showing industrial shed rows (#24–#47, #59–#72) positioned alongside adjacent industrial plot clusters at MIP 3.</image:caption>
-      <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-3d-block-overview.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-3d-front-elevation.jpg</image:loc>
-      <image:title>Industrial Sheds — PEB Front Facade Elevation</image:title>
-      <image:caption>Front architectural elevation showing PEB cladding, masonry dado walls, roller shutters, and weather canopies at MIP 3.</image:caption>
-      <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-3d-front-elevation.webp</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-3-sheds-aerial-closeup.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -420,9 +393,6 @@
       <image:title>Metro-Values Logistics Hub — Customer Review</image:title>
       <image:caption>Customer review and feedback image for Metro-Values Logistics and Industrial Hub on NH 64, Kheda.</image:caption>
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/Metro-Values-Logistics-Hub-Review.webp</image:loc>
     </image:image>
   </url>
 

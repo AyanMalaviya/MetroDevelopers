@@ -953,7 +953,13 @@ export const metroPark3ListingSchema = {
     { '@type': 'PropertyValue', name: 'Total Inventory', value: '39 Industrial Plots + 38 Industrial Sheds' },
     { '@type': 'PropertyValue', name: 'Total Campus Area', value: '59,508 sq.yards (approx 60,000 SQYD)' },
     { '@type': 'PropertyValue', name: 'Unit Area Range', value: '297 to 2,844 sq.yards' },
-    { '@type': 'PropertyValue', name: 'Location', value: 'Bavla – Rajoda Road, Bavla, Ahmedabad' },
+    { '@type': 'PropertyValue', name: 'Location', value: 'Bavla – Rajoda Road, Near Bavla Chokdi (NH 47), Bavla, Ahmedabad' },
+    { '@type': 'PropertyValue', name: 'Distance from Bavla Chokdi (Cross Road)', value: '~1.7 km straight-line (NE via Bavla–Rajoda Road)' },
+    { '@type': 'PropertyValue', name: 'Distance from Bavla Railway Station', value: '~1.7 km straight-line' },
+    { '@type': 'PropertyValue', name: 'Distance from Ujala Circle (Ahmedabad)', value: '~19.1 km straight-line via NH 47' },
+    { '@type': 'PropertyValue', name: 'Industrial Plots Range', value: '39 plots · 799 to 2,844 sq.yd' },
+    { '@type': 'PropertyValue', name: 'Industrial Sheds Range', value: '38 sheds (#24–#47, #59–#72) · 297 to 572 sq.yd' },
+    { '@type': 'PropertyValue', name: 'Common Plot & Roads', value: 'CP -4: 541.17 sq.mt (647 sq.yd) · 18m, 12m & 9m RCC Roads' },
   ],
 };
 
@@ -966,7 +972,7 @@ export const metroPark3FaqSchema = {
       name: 'What is Metro Industrial Park 3 on Bavla Rajoda Road?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Metro Industrial Park 3 is a ~60,000 sq.yard industrial development on Bavla – Rajoda Road, Ahmedabad. It offers 39 clear-title NA industrial plots and 38 industrial sheds (#24–#47 and #59–#72) with Puran (ground leveling), LED streetlights, 24/7 security, 18m & 12m wide roads, and water infrastructure.',
+        text: 'Metro Industrial Park 3 is a ~60,000 sq.yard industrial development on Bavla – Rajoda Road, Ahmedabad. It offers 39 clear-title NA industrial plots and 38 industrial sheds (#24–#47 and #59–#72) with Puran (ground leveling), LED streetlights, 24/7 security, 18m, 12m & 9m wide RCC roads, and water infrastructure.',
       },
     },
     {
@@ -982,7 +988,7 @@ export const metroPark3FaqSchema = {
       name: 'What facilities are provided at Metro Industrial Park 3?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Facilities include LED streetlights, 24/7 gated security, 18-meter and 12-meter wide heavy-duty roads, dedicated industrial water supply, and underground drainage.',
+        text: 'Facilities include LED streetlights, 24/7 gated security, 18m, 12m, and 9m wide heavy-duty RCC roads, dedicated industrial water supply, and underground drainage.',
       },
     },
     {
@@ -995,10 +1001,18 @@ export const metroPark3FaqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Where is Metro Industrial Park 3 located?',
+      name: 'Where is Metro Industrial Park 3 located and how far is it from Bavla Chokdi (Bavla Cross Road)?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'It is situated on Bavla – Rajoda Road, Ahmedabad, close to Bavla GIDC and minutes from the Sarkhej–Bavla National Highway (NH 47).',
+        text: 'Metro Industrial Park 3 (22.8443566, 72.3762037) is located directly on Bavla – Rajoda Road, approximately 1.7 km (straight-line) northeast of Bavla Chokdi / Bavla Cross Road (NH 47 junction) and Bavla Railway Station (VLA). It sits ~9.0 km straight-line from Metro Industrial Park 1 & 2 (Moraiya), ~10.5 km from Changodar, ~19.1 km from Ujala Circle (SG Highway, Ahmedabad), ~20.4 km from SP Ring Road (Sarkhej area), and ~30.7 km from Ahmedabad Junction (Kalupur).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What are the separate plot sizes and shed sizes at Metro Industrial Park 3?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Across 59,508.21 sq.yd (49,756.03 sq.mt, 22.55% super area), the 39 Industrial Plots (#1–23, #48–58, #73–77) range from 799 to 2,844 sq.yd (668 to 2,378 sq.mt total) and the 38 Industrial Sheds (#24–47 and #59–72) range from 297 to 572 sq.yd (248 to 479 sq.mt total), served by 18m, 12m & 9m RCC roads and Common Plot CP -4 (541.17 sq.mt).',
       },
     },
   ],
