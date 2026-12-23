@@ -148,7 +148,7 @@ const CORE_ROUTE_META = {
     keywords:
       'industrial plots in bavla, industrial sheds in bavla, industrial plots bavla ahmedabad, industrial land for sale in bavla, metro industrial park 3, MIP 3, industrial sheds bavla rajoda road',
     ogImage: '/images/metro-industrial-park-3-aerial-perspective.png',
-    ogImageAlt: 'Metro Industrial Park 3 aerial concept visual (AI-generated image) for 39 plots & 38 sheds on Bavla Rajoda Road',
+    ogImageAlt: 'Metro Industrial Park 3 aerial perspective visual for 39 plots & 38 sheds on Bavla Rajoda Road',
   },
   '/metro-values': {
     title: 'Metro Values Logistics & Industrial Hub | New Launch on NH 64, Kheda',

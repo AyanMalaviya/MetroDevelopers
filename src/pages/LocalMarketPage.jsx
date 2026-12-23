@@ -39,7 +39,6 @@ const SITE_PROFILES = {
     corridorTag: 'Near NH 47 (Sarkhej–Bavla)',
     statusLabel: 'Available Now · Moraiya',
     overviewImage: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
-    overviewImageAiGenerated: false,
     overviewAlt: 'Metro Industrial Park 1 entrance with 24/7 CCTV security in Moraiya, Changodar',
     eyebrow: 'Metro Industrial Park 1 · Near NH 47',
     headingStart: 'Premier Industrial Space on the',
@@ -118,7 +117,6 @@ const SITE_PROFILES = {
     corridorTag: 'Opp. MIP 1, Moraiya · Near NH 47',
     statusLabel: 'Bookings Open · Moraiya Plots',
     overviewImage: '/images/metro-industrial-park-2-moraiya-aerial.jpg',
-    overviewImageAiGenerated: false,
     overviewAlt: 'Metro Industrial Park 2 clear-title NA industrial plots aerial 3D campus view in Moraiya, Changodar',
     eyebrow: 'Metro Industrial Park 2 · Moraiya, Changodar',
     headingStart: 'Clear-Title NA Industrial Plots in',
@@ -196,7 +194,6 @@ const SITE_PROFILES = {
     corridorTag: 'Bavla – Rajoda Road · Near NH 47',
     statusLabel: 'Bookings Open · Bavla',
     overviewImage: '/images/metro-industrial-park-3-aerial-perspective.png',
-    overviewImageAiGenerated: true,
     overviewAlt: 'Metro Industrial Park 3 aerial perspective concept visual showing 39 industrial plots and 38 sheds on Bavla Rajoda Road',
     eyebrow: 'Metro Industrial Park 3 · Bavla – Rajoda Road',
     headingStart: 'Master-Planned Plots & Sheds on',
@@ -611,15 +608,6 @@ export default function LocalMarketPage() {
                       className="w-full h-auto object-contain block"
                       onError={(e) => { e.currentTarget.style.opacity = '0'; }}
                     />
-                    {profile.overviewImageAiGenerated && (
-                      <span
-                        data-ai-badge
-                        className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 px-1.5 py-0.5 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.08em] leading-none select-none"
-                      >
-                        <span className="sm:hidden">AI-Gen</span>
-                        <span className="hidden sm:inline">AI-Generated</span>
-                      </span>
-                    )}
                   </div>
                   <div className="pt-3 mt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-400">
                     <span className="leading-snug">{profile.eyebrow}</span>
@@ -920,15 +908,6 @@ export default function LocalMarketPage() {
                         decoding="async"
                         className="w-full h-full object-contain"
                       />
-                      {img.isAiGenerated && (
-                        <span
-                          data-ai-badge
-                          className="pointer-events-none absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 px-1.5 py-0.5 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.08em] leading-none select-none"
-                        >
-                          <span className="sm:hidden">AI-Gen</span>
-                          <span className="hidden sm:inline">AI-Generated</span>
-                        </span>
-                      )}
                     </div>
                     <figcaption className="p-3.5">
                       <div className={`text-xs font-bold leading-snug ${t.textMain}`}>

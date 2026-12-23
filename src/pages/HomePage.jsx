@@ -126,14 +126,13 @@ export default function HomePage() {
       unitInfo: '39 Plots · 38 Sheds',
       areaInfo: '297–2,844 sq.yd',
       showAvailBar: true,
-      isAiGenerated: true,
       imgWidth: 1344,
       imgHeight: 756,
       imagePos: 'object-[center_45%]',
       neonClass:
         'from-amber-100 via-yellow-200 to-orange-300 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.95))_drop-shadow(0_0_14px_rgba(251,191,36,0.85))]',
       image: '/images/metro-industrial-park-3-aerial-perspective.png',
-      alt: 'Metro Industrial Park 3 industrial plots and ready sheds aerial perspective visual (AI-generated image) on Bavla Rajoda Road',
+      alt: 'Metro Industrial Park 3 industrial plots and ready sheds aerial perspective visual on Bavla Rajoda Road',
       to: '/metro-industrial-park-3',
     },
     {
@@ -310,14 +309,6 @@ export default function HomePage() {
                       ariaLabel={`Share ${project.title}`}
                       className="sm:hidden absolute top-1.5 left-1.5 z-20 w-6 h-6 bg-black/75 backdrop-blur-sm border border-white/25 text-white hover:bg-brand-red hover:border-brand-red flex items-center justify-center transition-colors cursor-pointer"
                     />
-                    {project.isAiGenerated && (
-                      <span
-                        data-ai-badge
-                        className="pointer-events-none absolute top-1 right-1 sm:top-2 sm:right-2 z-10 px-1 sm:px-1.5 py-[1px] sm:py-0.5 bg-black/70 backdrop-blur-sm border border-white/20 text-white/90 font-mono text-[6px] sm:text-[8px] uppercase tracking-[0.08em] select-none leading-none"
-                      >
-                        AI-Gen
-                      </span>
-                    )}
                     {/* Subtle bottom edge vignette so glowing calligraphy stays sharp without any badge background */}
                     <div
                       aria-hidden="true"

@@ -223,10 +223,10 @@ Key Distances & Connectivity (straight-line GPS distance from MIP 3: 22.8443566,
   Note: Road driving distances are slightly longer than straight-line GPS distances depending on route via NH 47 (Sarkhej–Bavla Highway) and Bavla–Rajoda Road.
 
 Verified Image Assets:
-  - Aerial Campus Perspective (AI-Generated): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png
-  - Numbered Aerial Layout View (AI-Generated): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg
-  - Rear Campus Aerial Overview (AI-Generated): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png
-  - Industrial Sheds Aerial Close-Up (AI-Generated): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png
+  - Aerial Campus Perspective: https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.png
+  - Numbered Aerial Layout View: https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg
+  - Rear Campus Aerial Overview: https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.png
+  - Industrial Sheds Aerial Close-Up: https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.png
   - Master CAD Site Plan (77 Units): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg
   - Area Schedule Table 1 (Plots 1-39): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png
   - Area Schedule Table 2 (Plots 40-77): https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png

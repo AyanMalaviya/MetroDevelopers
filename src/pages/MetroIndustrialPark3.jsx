@@ -267,7 +267,7 @@ const MetroIndustrialPark3 = () => {
     : '/images/metro-industrial-park-3-aerial-perspective.png';
   const seoOgImageAlt = galleryOpen && activeGallerySlide
     ? activeGallerySlide.alt
-    : 'Metro Industrial Park 3 aerial concept visual (AI-generated image) for 39 plots & 38 sheds on Bavla Rajoda Road';
+    : 'Metro Industrial Park 3 aerial perspective visual for 39 plots & 38 sheds on Bavla Rajoda Road';
 
   return (
     <>
@@ -338,24 +338,6 @@ const MetroIndustrialPark3 = () => {
                   </span>
                 </span>
               </div>
-            </div>
-
-            {/* Small Corner Disclosure Badge (Slide 0 AI image or Shed 3D Render) */}
-            <div className="absolute top-10 sm:top-12 right-2.5 sm:right-5 z-10 pointer-events-none">
-              {slides[currentSlide]?.isAiGenerated ? (
-                <span
-                  data-ai-badge
-                  className="inline-flex items-center px-1.5 py-0.5 sm:px-2 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[9px] uppercase tracking-[0.08em]"
-                >
-                  <span className="sm:hidden">AI-Gen</span>
-                  <span className="hidden sm:inline">AI-Generated</span>
-                </span>
-              ) : (
-                <span className="inline-flex items-center px-1.5 py-0.5 sm:px-2 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[9px] uppercase tracking-[0.08em]">
-                  <span className="sm:hidden">3D Render</span>
-                  <span className="hidden sm:inline">Sheds (#24–#47, #59–#72) · 3D Render</span>
-                </span>
-              )}
             </div>
 
             {/* Prev / Next Arrows */}
@@ -593,15 +575,6 @@ const MetroIndustrialPark3 = () => {
                             decoding="async"
                             className="w-full h-full object-cover object-center"
                           />
-                          {slideImg.isAiGenerated && (
-                            <span
-                              data-ai-badge
-                              className="pointer-events-none absolute top-1.5 right-1.5 z-10 px-1.5 py-0.5 bg-black/70 border border-white/20 text-white/90 font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-[0.08em] leading-none"
-                            >
-                              <span className="sm:hidden">AI-Gen</span>
-                              <span className="hidden sm:inline">AI-Generated</span>
-                            </span>
-                          )}
                           <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9.5px] uppercase tracking-[0.12em]">
                             0{idx + 1} / 0{galleryGridSlides.length}
                           </span>
