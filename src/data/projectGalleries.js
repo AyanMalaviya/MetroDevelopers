@@ -366,54 +366,6 @@ export const PARK2_3D_SLIDES = [
     title: 'MIP 2 — Front-Right 3D Campus Aerial',
     description: '3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.',
   },
-  {
-    src: '/images/metro-industrial-park-2-3d-aerial-front-angle.jpg',
-    alt: 'Metro Industrial Park 2 3D orbital view from highway frontage showing main gate and sheds',
-    title: 'MIP 2 — Highway Entrance Aerial 3D View',
-    description: 'Three-quarter aerial perspective along the outer 16m approach road and red entrance arch.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-main-entrance-highway.jpg',
-    alt: 'Metro Industrial Park 2 3D straight entrance gate alignment from main road',
-    title: 'MIP 2 — Main Gate & 60 ft Entry Corridor',
-    description: 'Direct perspective down the central 60 ft heavy RCC road from the highway gate.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg',
-    alt: 'Metro Industrial Park 2 full 3D campus overview showing all blocks and internal roads',
-    title: 'MIP 2 — Complete Campus 3D Overview',
-    description: 'Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-campus-north-west.jpg',
-    alt: 'Metro Industrial Park 2 3D campus angle looking along west flank and highway',
-    title: 'MIP 2 — West Flank & Highway Axis View',
-    description: 'Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-wing-perspective.jpg',
-    alt: 'Metro Industrial Park 2 3D perspective down inner cross road and industrial units',
-    title: 'MIP 2 — Inner Wing & Road Network',
-    description: 'Elevated angle showing the T-junction cross road serving interior industrial plot blocks.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-rear-corridor-view.jpg',
-    alt: 'Metro Industrial Park 2 rear corridor 3D perspective showing perimeter compound wall',
-    title: 'MIP 2 — Rear Block Corridor 3D View',
-    description: 'Rear compound perspective showing continuous RCC internal roads and turning clearances.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-isometric-overview.jpg',
-    alt: 'Metro Industrial Park 2 isometric 3D layout highlighting corner plot access',
-    title: 'MIP 2 — L-Junction Isometric Perspective',
-    description: 'Isometric architectural angle across internal intersections and security gate access.',
-  },
-  {
-    src: '/images/metro-industrial-park-2-3d-block-layout-view.jpg',
-    alt: 'Metro Industrial Park 2 long-axis 3D model view toward entrance road',
-    title: 'MIP 2 — Long-Axis Campus Elevation',
-    description: 'Full-length view looking back from the rear cluster toward the main highway entrance.',
-  },
 ];
 
 export const PARK2_GALLERY_SLIDES = [
@@ -669,7 +621,7 @@ export const getMediaBundleForRoute = (routePath = '') => {
       ...PARK1_GALLERY_SLIDES,
       ...INFRASTRUCTURE_EXTRA_SLIDES,
       ...PARK1_DRAWINGS,
-      ...(includeMip2ParkPreview ? [PARK2_GALLERY_SLIDES[0], PARK2_3D_SLIDES[0], PARK2_3D_SLIDES[3]] : []),
+      ...(includeMip2ParkPreview ? [...PARK2_GALLERY_SLIDES] : []),
       ...(p.includes('ahmedabad') ? PARK3_GALLERY_SLIDES.slice(1, 7) : []),
     ]),
     videos: PARK1_VIDEOS,

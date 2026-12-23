@@ -187,85 +187,10 @@
       <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-front-right-aerial.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-aerial-front-angle.jpg</image:loc>
-      <image:title>MIP 2 — Highway Entrance Aerial 3D View</image:title>
-      <image:caption>Three-quarter aerial perspective along the outer 16m approach road and red entrance arch at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-aerial-front-angle.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-main-entrance-highway.jpg</image:loc>
-      <image:title>MIP 2 — Main Gate and 60 ft Entry Corridor</image:title>
-      <image:caption>Direct perspective down the central 60 ft heavy RCC road from the highway gate at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-main-entrance-highway.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-full-campus-birdseye.jpg</image:loc>
-      <image:title>MIP 2 — Complete Campus 3D Overview</image:title>
-      <image:caption>Full campus perspective showing Blocks A, B, and C connected by wide RCC internal roads at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-full-campus-birdseye.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-campus-north-west.jpg</image:loc>
-      <image:title>MIP 2 — West Flank and Highway Axis View</image:title>
-      <image:caption>Side-quarter elevation capturing outer perimeter wall, approach road, and extended wing at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-campus-north-west.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-wing-perspective.jpg</image:loc>
-      <image:title>MIP 2 — Inner Wing and Road Network</image:title>
-      <image:caption>Elevated angle showing the T-junction cross road serving interior industrial plot blocks at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-wing-perspective.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-rear-corridor-view.jpg</image:loc>
-      <image:title>MIP 2 — Rear Block Corridor 3D View</image:title>
-      <image:caption>Rear compound perspective showing continuous RCC internal roads and turning clearances at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-rear-corridor-view.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-isometric-overview.jpg</image:loc>
-      <image:title>MIP 2 — L-Junction Isometric Perspective</image:title>
-      <image:caption>Isometric architectural angle across internal intersections and security gate access at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-isometric-overview.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-block-layout-view.jpg</image:loc>
-      <image:title>MIP 2 — Long-Axis Campus Elevation</image:title>
-      <image:caption>Full-length view looking back from the rear cluster toward the main highway entrance at MIP 2.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-3d-block-layout-view.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-site-plan.jpg</image:loc>
+      <image:loc>https://www.metrodevelopers.co.in/images/P2-06-12-2026-Model.jpg</image:loc>
       <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
       <image:caption>Official site plan layout for 23 clear-title NA industrial plots at MIP 2, Moraiya, Changodar.</image:caption>
       <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/opt/metro-industrial-park-2-site-plan.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
