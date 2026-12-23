@@ -95,6 +95,9 @@ const MetroValuesPage = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  const siteMapSlideIdx = slides.findIndex((s) => s.src.includes('metro-values-site-map.jpg'));
+  const aerialSiteMapSlideIdx = slides.findIndex((s) => s.src.includes('metro-values-aerial-site-map.jpg'));
+
   const openGallery = useCallback((index = 0) => {
     const safeIdx = Number.isFinite(index) && index >= 0 && index < slides.length ? index : 0;
     setCurrentSlide(safeIdx);
@@ -215,7 +218,7 @@ const MetroValuesPage = () => {
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   decoding={idx === 0 ? 'sync' : 'async'}
                   fetchPriority={idx === 0 ? 'high' : undefined}
-                  className="w-full h-full object-cover object-center"
+                  className={`w-full h-full ${img.isDrawing ? 'object-contain bg-white' : 'object-cover object-center'}`}
                 />
                 <div
                   className={`absolute inset-0 ${
@@ -428,7 +431,7 @@ const MetroValuesPage = () => {
                       <span className={t.textMuted}>Measured Campus Site Map · Full Dimensions</span>
                       <button
                         type="button"
-                        onClick={() => openGallery(2)}
+                        onClick={() => openGallery(siteMapSlideIdx >= 0 ? siteMapSlideIdx : 0)}
                         className="inline-flex items-center gap-1.5 text-brand-red font-semibold hover:underline"
                       >
                         <Maximize2 size={12} aria-hidden="true" />
@@ -443,7 +446,7 @@ const MetroValuesPage = () => {
                         height={2100}
                         loading="lazy"
                         decoding="async"
-                        onClick={() => openGallery(2)}
+                        onClick={() => openGallery(siteMapSlideIdx >= 0 ? siteMapSlideIdx : 0)}
                         className="w-full max-h-[760px] object-contain cursor-zoom-in"
                       />
                     </div>
@@ -558,7 +561,7 @@ const MetroValuesPage = () => {
                     </div>
                   ) : (
                     (() => {
-                      const targetSlide = 3;
+                      const targetSlide = aerialSiteMapSlideIdx >= 0 ? aerialSiteMapSlideIdx : 0;
                       const img = slides[targetSlide];
                       return (
                         <div className={`border ${t.border} ${t.bgSurface}`}>

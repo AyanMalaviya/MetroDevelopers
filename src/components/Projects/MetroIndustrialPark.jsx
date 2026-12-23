@@ -308,7 +308,7 @@ const MetroIndustrialPark = () => {
                   alt={img.alt}
                   width={1920}
                   height={1080}
-                  className="w-full h-full object-cover object-center"
+                  className={`w-full h-full ${img.isDrawing ? 'object-contain bg-white' : 'object-cover object-center'}`}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   decoding={i === 0 ? 'sync' : 'async'}
                   fetchPriority={i === 0 ? 'high' : undefined}

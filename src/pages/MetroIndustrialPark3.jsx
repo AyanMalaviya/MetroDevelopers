@@ -304,7 +304,7 @@ const MetroIndustrialPark3 = () => {
                   loading={i === 0 ? 'eager' : 'lazy'}
                   decoding={i === 0 ? 'sync' : 'async'}
                   fetchPriority={i === 0 ? 'high' : undefined}
-                  className="w-full h-full object-cover object-center"
+                  className={`w-full h-full ${slide.isDrawing ? 'object-contain bg-white' : 'object-cover object-center'}`}
                 />
                 <div
                   className={`absolute inset-0 ${
@@ -515,7 +515,7 @@ const MetroIndustrialPark3 = () => {
                 <div>
                   <SectionHeader
                     index="02"
-                    kicker="Aerial Concept Visuals · 39 Plots & 38 Sheds"
+                    kicker="Entrance, Roads, Sheds, Site Map & Area Schedules"
                     title={
                       <>
                         Campus &amp; Sheds{' '}
@@ -529,7 +529,7 @@ const MetroIndustrialPark3 = () => {
 
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <p className={`text-xs sm:text-sm ${t.textBody}`}>
-                      Aerial concept renders of the 59,508 sq.yd campus — 39 clear-title industrial plots and 38 PEB industrial sheds (<span className="font-mono font-semibold">#24–#47</span> &amp; <span className="font-mono font-semibold">#59–#72</span>).
+                      Complete visual gallery of the 59,508 sq.yd campus — entrance &amp; roads, 38 PEB industrial sheds (<span className="font-mono font-semibold">#24–#47</span> &amp; <span className="font-mono font-semibold">#59–#72</span>), master CAD site plan, and area schedule tables.
                     </p>
                     <div className="flex flex-wrap items-center gap-2 max-w-full">
                       <button
@@ -573,7 +573,7 @@ const MetroIndustrialPark3 = () => {
                             height={756}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover object-center"
+                            className={`w-full h-full ${slideImg.isDrawing ? 'object-contain bg-white' : 'object-cover object-center'}`}
                           />
                           <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/75 border border-white/20 text-white font-mono text-[9.5px] uppercase tracking-[0.12em]">
                             0{idx + 1} / 0{galleryGridSlides.length}

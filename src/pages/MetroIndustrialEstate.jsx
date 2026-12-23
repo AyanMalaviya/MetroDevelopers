@@ -298,7 +298,7 @@ const MetroIndustrialEstate = () => {
                   loading={i === 0 ? 'eager' : 'lazy'}
                   decoding={i === 0 ? 'sync' : 'async'}
                   fetchPriority={i === 0 ? 'high' : undefined}
-                  className="w-full h-full object-cover object-center"
+                  className={`w-full h-full ${slide.isDrawing ? 'object-contain bg-white' : 'object-cover object-center'}`}
                 />
                 <div
                   className={`absolute inset-0 ${

@@ -7,7 +7,6 @@ import {
   PARK1_GALLERY_SLIDES,
   PARK2_MEDIA_SLIDES,
   PARK3_GALLERY_SLIDES,
-  PARK3_PLAN_SLIDES,
   METRO_VALUES_GALLERY_SLIDES,
   ARCADE_GALLERY_SLIDES,
   METRO_VALUES_VIDEO,
@@ -1864,7 +1863,7 @@ export const park3GallerySchema = createImageGallerySchema({
   name: 'Metro Industrial Park 3 (MIP 3) — Bavla Sheds & Plots 3D Gallery',
   description: '3D industrial shed renders, campus perspective, and CAD schedules for Metro Industrial Park 3 on Bavla–Rajoda Road.',
   url: '/metro-industrial-park-3',
-  images: [...PARK3_GALLERY_SLIDES, ...PARK3_PLAN_SLIDES],
+  images: PARK3_GALLERY_SLIDES,
 });
 
 export const metroValuesGallerySchema = createImageGallerySchema({

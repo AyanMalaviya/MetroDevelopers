@@ -1,10 +1,8 @@
 import {
   PARK1_GALLERY_SLIDES,
   PARK1_VIDEOS,
-  PARK1_DRAWINGS,
   PARK2_MEDIA_SLIDES,
   PARK3_GALLERY_SLIDES,
-  PARK3_PLAN_SLIDES,
   METRO_VALUES_GALLERY_SLIDES,
   METRO_VALUES_VIDEO,
   ARCADE_GALLERY_SLIDES,
@@ -1977,11 +1975,6 @@ export const SEO_ROUTES = [
         title: s.title,
         caption: s.description,
       })),
-      ...PARK1_DRAWINGS.map((d) => ({
-        loc: d.src,
-        title: d.title,
-        caption: d.alt,
-      })),
     ],
     videos: PARK1_VIDEOS,
   },
@@ -1989,18 +1982,11 @@ export const SEO_ROUTES = [
     path: '/metro-industrial-park-3',
     changefreq: 'weekly',
     priority: 0.92,
-    images: [
-      ...PARK3_GALLERY_SLIDES.map((s) => ({
-        loc: s.src,
-        title: s.title,
-        caption: s.description,
-      })),
-      ...PARK3_PLAN_SLIDES.map((s) => ({
-        loc: s.src,
-        title: s.title,
-        caption: s.description,
-      })),
-    ],
+    images: PARK3_GALLERY_SLIDES.map((s) => ({
+      loc: s.src,
+      title: s.title,
+      caption: s.description,
+    })),
   },
   {
     path: '/metro-industrial-estate',

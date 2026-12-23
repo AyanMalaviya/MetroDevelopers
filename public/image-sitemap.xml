@@ -4,8 +4,8 @@
   METRO DEVELOPERS - IMAGE SITEMAP
   Website: https://www.metrodevelopers.co.in
   Last Updated: 2026-12-23
+  Order per project: Entrance -> Roads -> Sheds/Warehouses -> Site Map -> Area Tables.
   Canonical high-resolution images only (no /opt/ preview duplicates).
-  All images are publicly accessible, no auth required.
   ============================================
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -32,18 +32,6 @@
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-industrial-park</loc>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB and custom RCC industrial sheds for manufacturing and warehousing at Metro Industrial Park 1.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar, Ahmedabad</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking at Metro Industrial Park 1, Moraiya.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel at Moraiya, Changodar.</image:caption>
@@ -53,6 +41,18 @@
       <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
       <image:title>60ft RCC Road Inside Metro Industrial Park, Ahmedabad</image:title>
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers at Metro Industrial Park 1.</image:caption>
+      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB and custom RCC industrial sheds for manufacturing and warehousing at Metro Industrial Park 1.</image:caption>
+      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar, Ahmedabad</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking at Metro Industrial Park 1, Moraiya.</image:caption>
       <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
@@ -80,6 +80,18 @@
       <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya, Changodar, Ahmedabad.</image:caption>
+      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units, Metro Industrial Park 1</image:title>
+      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya, Changodar, Ahmedabad. 63 industrial units across 54,000+ sq.yards.</image:caption>
+      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
       <image:title>Area Details — Table 1, Metro Industrial Park 1</image:title>
       <image:caption>Metro Industrial Park unit area details table 1 — Moraiya, Ahmedabad. Carpet and super-area schedule.</image:caption>
@@ -89,12 +101,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
       <image:title>Area Details — Table 2, Metro Industrial Park 1</image:title>
       <image:caption>Metro Industrial Park unit area details table 2 — Moraiya, Ahmedabad. Carpet and super-area schedule.</image:caption>
-      <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units, Metro Industrial Park 1</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya, Changodar, Ahmedabad. 63 industrial units across 54,000+ sq.yards.</image:caption>
       <image:geo_location>Moraiya, Changodar, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
@@ -146,25 +152,25 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective — Bavla Industrial Estate</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots and 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-      <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual showing plots and three parallel industrial shed blocks at MIP 3, Bavla.</image:caption>
+      <image:caption>Aerial perspective showing entrance frontage, internal roads, 39 industrial plots and 38 sheds along Bavla–Rajoda Road.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and road frontage at MIP 3.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks at MIP 3.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual showing plots and three parallel industrial shed blocks at MIP 3, Bavla.</image:caption>
       <image:geo_location>Bavla, Ahmedabad, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
@@ -191,12 +197,6 @@
   <url>
     <loc>https://www.metrodevelopers.co.in/metro-values</loc>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
-      <image:title>Metro-Values Logistics and Industrial Hub — Aerial Site Map</image:title>
-      <image:caption>1,10,582 sq.ft warehousing hub on Ahmedabad–Kheda Highway (NH 64) with two warehouse blocks.</image:caption>
-      <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-entrance-gate-day.jpg</image:loc>
       <image:title>Metro-Values Entrance Gate — Day View</image:title>
       <image:caption>Main entrance gate of Metro-Values Logistics and Industrial Hub on NH 64, Kheda, Gujarat.</image:caption>
@@ -209,15 +209,27 @@
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-loading-docks-3d-view.jpg</image:loc>
-      <image:title>Metro-Values Loading Docks — 3D View</image:title>
-      <image:caption>3D architectural view of loading dock bays at Metro-Values Logistics and Industrial Hub, NH 64, Kheda.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-campus-aerial.jpg</image:loc>
+      <image:title>Metro-Values Staff Quarters Campus — Aerial View</image:title>
+      <image:caption>Wide cross road corridor connecting warehouse loading bays to staff quarters at Metro-Values Logistics Hub.</image:caption>
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
       <image:title>Metro-Values Office and Lawn — 3D View</image:title>
       <image:caption>3D view of the administrative office block and landscaped garden at Metro-Values Logistics Hub.</image:caption>
+      <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-loading-docks-3d-view.jpg</image:loc>
+      <image:title>Metro-Values Loading Docks — 3D View</image:title>
+      <image:caption>3D architectural view of loading dock bays at Metro-Values Logistics and Industrial Hub, NH 64, Kheda.</image:caption>
+      <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-warehouse-rear-3d-view.jpg</image:loc>
+      <image:title>Metro-Values Warehouse Rear — 3D View</image:title>
+      <image:caption>Rear perspective 3D view of warehouse blocks at Metro-Values Logistics and Industrial Hub, NH 64, Kheda.</image:caption>
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
@@ -233,27 +245,21 @@
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-campus-aerial.jpg</image:loc>
-      <image:title>Metro-Values Staff Quarters Campus — Aerial View</image:title>
-      <image:caption>Aerial view of staff quarters and campus layout at Metro-Values Logistics Hub, NH 64, Kheda.</image:caption>
-      <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
-      <image:title>Metro-Values Site Map Layout</image:title>
-      <image:caption>Site map layout of Metro-Values Logistics and Industrial Hub on NH 64, Kheda, Gujarat.</image:caption>
-      <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-plan-top-view.jpg</image:loc>
       <image:title>Metro-Values Site Plan — Top View</image:title>
       <image:caption>Top-down site plan of Metro-Values Logistics and Industrial Hub showing warehouse blocks, roads, and facilities.</image:caption>
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-warehouse-rear-3d-view.jpg</image:loc>
-      <image:title>Metro-Values Warehouse Rear — 3D View</image:title>
-      <image:caption>Rear perspective 3D view of warehouse blocks at Metro-Values Logistics and Industrial Hub, NH 64, Kheda.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
+      <image:title>Metro-Values Logistics and Industrial Hub — Aerial Site Map</image:title>
+      <image:caption>1,10,582 sq.ft warehousing hub on Ahmedabad–Kheda Highway (NH 64) with two warehouse blocks.</image:caption>
+      <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
+      <image:title>Metro-Values Site Map Layout</image:title>
+      <image:caption>Site map layout and area schedule of Metro-Values Logistics and Industrial Hub on NH 64, Kheda, Gujarat.</image:caption>
       <image:geo_location>NH 64, Kheda, Gujarat, India</image:geo_location>
     </image:image>
     <image:image>

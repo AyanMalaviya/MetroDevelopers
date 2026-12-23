@@ -57,16 +57,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -77,14 +67,39 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -105,21 +120,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/post2.png</video:thumbnail_loc>
@@ -150,22 +150,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -191,7 +191,7 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
@@ -241,14 +241,14 @@
       <image:caption>Perimeter &amp; archway LED illumination for 24/7 fleet operations.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
-      <image:title>Approved Site Map &amp; Area Schedule</image:title>
-      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-campus-aerial.jpg</image:loc>
+      <image:title>Campus Corridor &amp; Quarters Aerial</image:title>
+      <image:caption>Wide cross road connecting warehouse loading bays to staff quarters.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
-      <image:title>Aerial Site Map View</image:title>
-      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
+      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
+      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-loading-docks-3d-view.jpg</image:loc>
@@ -259,16 +259,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-warehouse-rear-3d-view.jpg</image:loc>
       <image:title>Warehouse-02 · 42,150 SQ.FT.</image:title>
       <image:caption>Dual-span warehousing block (207&apos;-4&quot; × 210&apos;) with surround RCC apron.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
-      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
-      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-campus-aerial.jpg</image:loc>
-      <image:title>Campus Corridor &amp; Quarters Aerial</image:title>
-      <image:caption>Wide cross road connecting warehouse loading bays to staff quarters.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-quarters-and-warehouse.jpg</image:loc>
@@ -284,6 +274,16 @@
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-plan-top-view.jpg</image:loc>
       <image:title>Top Layout Render</image:title>
       <image:caption>Rendered top view of entry gate, warehouses, and quarters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
+      <image:title>Aerial Site Map View</image:title>
+      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
+      <image:title>Approved Site Map &amp; Area Schedule</image:title>
+      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
     </image:image>
     <video:video>
       <video:thumbnail_loc>https://www.metrodevelopers.co.in/images/metro-values-entrance-gate-day.jpg</video:thumbnail_loc>
@@ -361,11 +361,6 @@
       <image:caption>Industrial sheds for lease in Changodar, Moraiya, Ahmedabad — Metro Industrial Park 1</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -376,14 +371,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -406,24 +421,19 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -431,14 +441,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -452,11 +467,6 @@
       <image:caption>Industrial sheds for sale and lease in Moraiya, Changodar, Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -467,14 +477,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -495,21 +525,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -523,6 +538,11 @@
       <image:caption>Industrial sheds in Changodar Ahmedabad near NH 47</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
+      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
+      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
       <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
       <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
@@ -533,9 +553,9 @@
       <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
-      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
-      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
+      <image:title>Metro Industrial Park Office</image:title>
+      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
@@ -543,9 +563,19 @@
       <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
-      <image:title>Metro Industrial Park Office</image:title>
-      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -566,21 +596,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -594,11 +609,6 @@
       <image:caption>Warehouse units in Changodar Ahmedabad for lease and sale near NH 947</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -609,14 +619,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -637,21 +667,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -667,22 +682,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -711,16 +726,6 @@
       <image:caption>Industrial sheds and warehouse options in Ahmedabad near NH 947</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -731,9 +736,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -756,24 +786,19 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -781,14 +806,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -802,11 +832,6 @@
       <image:caption>Industrial shed for rent in Changodar near NH 47</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -817,14 +842,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -845,21 +890,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -873,11 +903,6 @@
       <image:caption>Industrial shed for sale in Changodar Ahmedabad at Metro Industrial Park near NH 947</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -888,14 +913,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -916,21 +961,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -944,11 +974,6 @@
       <image:caption>Godown and storage units for rent in Changodar Ahmedabad near NH 947</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -959,14 +984,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -987,21 +1032,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -1015,16 +1045,6 @@
       <image:caption>Industrial park near Sanand Ahmedabad on NH 947 — Metro Developers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1035,9 +1055,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1060,29 +1105,24 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
       <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
       <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/P2-06-12-2026-Model.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout with plot dimensions, SBU, Net &amp; Sub Plot areas for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
   </url>
   <url>
@@ -1096,11 +1136,6 @@
       <image:caption>Industrial real estate investment in Ahmedabad vs residential property returns</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1111,14 +1146,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1141,39 +1196,24 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -1193,7 +1233,7 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
@@ -1211,14 +1251,9 @@
       <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
-      <image:title>Approved Site Map &amp; Area Schedule</image:title>
-      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
-      <image:title>Aerial Site Map View</image:title>
-      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
+      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
+      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-loading-docks-3d-view.jpg</image:loc>
@@ -1226,9 +1261,14 @@
       <image:caption>Linear docking frontage with 10 ft canopy area along wide cross road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
-      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
-      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
+      <image:title>Aerial Site Map View</image:title>
+      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
+      <image:title>Approved Site Map &amp; Area Schedule</image:title>
+      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
     </image:image>
   </url>
   <url>
@@ -1244,22 +1284,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
@@ -1285,22 +1325,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
@@ -1324,11 +1364,6 @@
       <image:caption>Warehouse for rent in Ahmedabad near NH 47 Changodar corridor</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1339,14 +1374,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1369,24 +1424,19 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -1394,14 +1444,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -1415,11 +1470,6 @@
       <image:caption>Industrial shed for rent in Moraiya Changodar Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1430,14 +1480,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1458,21 +1528,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -1486,6 +1541,11 @@
       <image:caption>Factory shed for rent in Changodar Ahmedabad on NH 47</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
+      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
+      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
       <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
       <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
@@ -1496,9 +1556,9 @@
       <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
-      <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
-      <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
+      <image:title>Metro Industrial Park Office</image:title>
+      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
@@ -1506,9 +1566,19 @@
       <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
-      <image:title>Metro Industrial Park Office</image:title>
-      <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1529,21 +1599,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -1557,11 +1612,6 @@
       <image:caption>Industrial warehouse for sale in Ahmedabad Changodar corridor</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1572,14 +1622,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1602,24 +1672,19 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -1627,14 +1692,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -1648,11 +1718,6 @@
       <image:caption>Industrial shed for sale in Moraiya Changodar Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1663,14 +1728,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1691,21 +1776,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -1719,16 +1789,6 @@
       <image:caption>Industrial property investment opportunities in Ahmedabad Changodar and Bavla</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1739,9 +1799,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1764,39 +1849,24 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -1816,7 +1886,7 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
@@ -1834,14 +1904,9 @@
       <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
-      <image:title>Approved Site Map &amp; Area Schedule</image:title>
-      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
-      <image:title>Aerial Site Map View</image:title>
-      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
+      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
+      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-values-loading-docks-3d-view.jpg</image:loc>
@@ -1849,9 +1914,14 @@
       <image:caption>Linear docking frontage with 10 ft canopy area along wide cross road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-office-lawn-3d-view.jpg</image:loc>
-      <image:title>Office, Cafeteria &amp; Garden Plaza</image:title>
-      <image:caption>2,997 sq.ft office, 290 sq.ft cafeteria, 3,157 sq.ft garden &amp; front parking.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-aerial-site-map.jpg</image:loc>
+      <image:title>Aerial Site Map View</image:title>
+      <image:caption>Complete master overview of dual warehouses, wide cross road, and on-campus quarters.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-values-site-map.jpg</image:loc>
+      <image:title>Approved Site Map &amp; Area Schedule</image:title>
+      <image:caption>Warehouse-01 (68,432 sq.ft), Warehouse-02 (42,150 sq.ft), Office (2,997 sq.ft), Cafeteria (290 sq.ft) &amp; Garden (3,157 sq.ft).</image:caption>
     </image:image>
   </url>
   <url>
@@ -1865,11 +1935,6 @@
       <image:caption>Industrial Shed for Lease in Changodar, Ahmedabad | Metro Industrial Park 1</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1880,14 +1945,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1908,21 +1993,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -1936,11 +2006,6 @@
       <image:caption>Industrial Shed for Sale in Changodar, Ahmedabad | Metro Industrial Park 1</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -1951,14 +2016,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -1979,21 +2064,6 @@
       <image:loc>https://www.metrodevelopers.co.in/images/feature-drainage-system.jpg</image:loc>
       <image:title>Underground Industrial Drainage Network</image:title>
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
     </image:image>
   </url>
   <url>
@@ -2035,22 +2105,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
@@ -2074,11 +2144,6 @@
       <image:caption>Warehouse for Lease in Ahmedabad (Changodar Corridor) | Metro Developers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -2089,14 +2154,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -2119,24 +2204,19 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -2144,14 +2224,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -2165,11 +2250,6 @@
       <image:caption>Factory Space for Rent in Ahmedabad (Changodar Moraiya) | Metro Developers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -2180,14 +2260,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -2210,24 +2310,19 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -2235,14 +2330,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -2273,22 +2373,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -2319,17 +2419,17 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
       <image:title>MIP 3 Numbered Aerial Layout View</image:title>
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -2358,19 +2458,19 @@
       <image:caption>Metro Industrial Park 3 gated industrial park in Bavla Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -2401,22 +2501,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
@@ -2442,17 +2542,17 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
       <image:title>MIP 3 Numbered Aerial Layout View</image:title>
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -2483,17 +2583,17 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -2548,16 +2648,6 @@
       <image:caption>Metro Industrial Park 1 gated campus in Moraiya Changodar Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -2568,9 +2658,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -2593,29 +2708,24 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
       <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
       <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/P2-06-12-2026-Model.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout with plot dimensions, SBU, Net &amp; Sub Plot areas for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
   </url>
   <url>
@@ -2655,16 +2765,6 @@
       <image:caption>Metro Industrial Park entrance campus serving Changodar Ahmedabad</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -2675,14 +2775,39 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
-      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
-      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg</image:loc>
+      <image:title>Metro Industrial Park — Aerial Site Map Moraiya Gujarat</image:title>
+      <image:caption>Master-planned 54,000 sq.yard industrial layout in Moraiya</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/feature-water-supply.jpg</image:loc>
@@ -2700,29 +2825,24 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
       <image:title>MIP 2 — Front-Right 3D Campus Aerial</image:title>
       <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/P2-06-12-2026-Model.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout with plot dimensions, SBU, Net &amp; Sub Plot areas for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
     </image:image>
   </url>
   <url>
@@ -2753,22 +2873,22 @@
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
-      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
-      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
       <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
       <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
       <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
+      <image:title>MIP 3 Numbered Aerial Layout View</image:title>
+      <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
@@ -2797,16 +2917,6 @@
       <image:caption>Metro Developers planned industrial park in Ahmedabad NH 47 corridor</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
@@ -2817,9 +2927,34 @@
       <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
+      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
+      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-office-changodar.jpg</image:loc>
       <image:title>Metro Industrial Park Office</image:title>
       <image:caption>Dedicated administrative office block within the industrial campus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
+      <image:title>Master Site Plan Layout — 63 Units</image:title>
+      <image:caption>Official master CAD site plan for 63 industrial units across 54,000+ sq.yards in Moraiya, Changodar.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
+      <image:title>Area Details — Table 1</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 1) for Metro Industrial Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
+      <image:title>Area Details — Table 2</image:title>
+      <image:caption>Official unit carpet and super-area details schedule (Table 2) for Metro Industrial Park 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-dawn.jpg</image:loc>
@@ -2842,24 +2977,9 @@
       <image:caption>All-weather engineered storm and utility drainage preventing waterlogging year-round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg</image:loc>
-      <image:title>Area Details — Table 1</image:title>
-      <image:caption>Metro Industrial Park unit area details table 1 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg</image:loc>
-      <image:title>Area Details — Table 2</image:title>
-      <image:caption>Metro Industrial Park unit area details table 2 — Moraiya Ahmedabad</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg</image:loc>
-      <image:title>Master Site Plan Layout — 63 Units</image:title>
-      <image:caption>Metro Industrial Park high-resolution site plan layout — Moraiya Changodar</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-moraiya-aerial.jpg</image:loc>
       <image:title>MIP 2 Moraiya — Aerial Campus Cover View</image:title>
-      <image:caption>Aerial view of the 23 clear-title NA industrial plots campus opposite MIP 1.</image:caption>
+      <image:caption>Aerial view showing entrance approach and 23 clear-title NA industrial plots opposite MIP 1.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-3d-front-right-aerial.jpg</image:loc>
@@ -2867,9 +2987,29 @@
       <image:caption>3D architectural view looking across the 60 ft main entrance boulevard and rear industrial blocks.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/P2-06-12-2026-Model.jpg</image:loc>
+      <image:title>MIP 2 — Master CAD Site Plan (23 Plots)</image:title>
+      <image:caption>Official CAD subdivision layout with plot dimensions, SBU, Net &amp; Sub Plot areas for 312 to 1,931 sq.yd plots opposite Park 1.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-2-area-table.png</image:loc>
+      <image:title>MIP 2 — Plot Area Details Schedule</image:title>
+      <image:caption>Official engineering dimension schedule for all 23 industrial plots across Blocks A, B, and C.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-perspective.jpg</image:loc>
       <image:title>MIP 3 Campus Aerial Perspective</image:title>
-      <image:caption>Aerial perspective of the 59,508 sq.yd campus (39 industrial plots &amp; 38 industrial sheds) along Bavla–Rajoda Road.</image:caption>
+      <image:caption>Aerial perspective showing the entrance frontage, internal roads, 39 industrial plots &amp; 38 sheds along Bavla–Rajoda Road.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
+      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
+      <image:caption>Elevated rear aerial view showing the road network, surrounding plots, and three industrial shed blocks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
+      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
+      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-layout-numbered.jpg</image:loc>
@@ -2877,14 +3017,19 @@
       <image:caption>Top-down aerial layout visual indicating plots (#1–#23, #48–#58, #73–#77) and shed blocks (#24–#47, #59–#72). Refer to the official CAD site plan for exact numbering.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-aerial-rear-overview.jpg</image:loc>
-      <image:title>MIP 3 Rear Campus Aerial Overview</image:title>
-      <image:caption>Elevated rear aerial view showing the three industrial shed blocks, surrounding plots, and direct road frontage.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-site-plan.jpg</image:loc>
+      <image:title>MIP 3 Bavla — Master CAD Site Plan (77 Units)</image:title>
+      <image:caption>Official 59,508 sq.yd layout featuring 18m/12m/9m wide RCC roads on Bavla–Rajoda Road.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-sheds-aerial-closeup.jpg</image:loc>
-      <image:title>Industrial Sheds (#24–#47, #59–#72) — Aerial Close-Up</image:title>
-      <image:caption>Close-up aerial view of the 38 PEB industrial sheds showing roof skylights, ventilators, truck aprons, and parking bays.</image:caption>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-1.png</image:loc>
+      <image:title>MIP 3 — Units 1–39 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #1–#39.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-3-area-table-2.png</image:loc>
+      <image:title>MIP 3 — Units 40–77 Area Schedule</image:title>
+      <image:caption>Official carpet and super-area schedule for Plots &amp; Sheds #40–#77.</image:caption>
     </image:image>
   </url>
   <url>
@@ -2898,19 +3043,19 @@
       <image:caption>GST input credit guide for industrial shed tenants in Gujarat</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
   </url>
   <url>
@@ -2924,19 +3069,19 @@
       <image:caption>Warehousing CAGR and rental yield guide for Gujarat investors</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
   </url>
   <url>
@@ -2950,19 +3095,19 @@
       <image:caption>Industrial property due diligence guide for Ahmedabad buyers</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
-      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
-      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg</image:loc>
+      <image:title>Industrial Shed for Sale in Moraiya, Changodar, Ahmedabad</image:title>
+      <image:caption>State-of-the-art PEB &amp; custom RCC industrial sheds for manufacturing and warehousing</image:caption>
     </image:image>
   </url>
   <url>
@@ -2976,14 +3121,14 @@
       <image:caption>How to find the perfect industrial shed in Gujarat and Ahmedabad — Metro Developers guide</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.metrodevelopers.co.in/images/warehouse-unit-lease-changodar-ahmedabad.jpg</image:loc>
-      <image:title>Warehouse Unit Available for Lease near Changodar</image:title>
-      <image:caption>Spacious warehouse bays built for high-density pallet racking</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://www.metrodevelopers.co.in/images/metro-industrial-park-entrance-security-moraiya.jpg</image:loc>
       <image:title>Metro Industrial Park Entrance — 24x7 Security</image:title>
       <image:caption>Gated main entrance with round-the-clock CCTV and security personnel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg</image:loc>
+      <image:title>60ft RCC Road Inside Metro Industrial Park</image:title>
+      <image:caption>60 ft wide heavy-duty RCC internal roads engineered for multi-axle trailers</image:caption>
     </image:image>
   </url>
 </urlset>
