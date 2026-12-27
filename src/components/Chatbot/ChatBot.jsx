@@ -1,463 +1,350 @@
-// ChatBot.jsx
+// src/components/Chatbot/ChatBot.jsx
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Send, Loader2, Bot, User, RotateCcw, ChevronDown } from 'lucide-react';
+import { motion as Motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { MessageCircle, X, Check, AlertCircle } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
-// ─── Rate limit config ───
-const RATE_LIMIT_WINDOW_MS  = 60 * 1000; // 1 minute
-const RATE_LIMIT_PER_WINDOW = 5;         // max 5 requests per minute (responsive conversation)
-const RATE_LIMIT_DAILY      = 50;        // max 50 requests per day
+const DEFAULT_PROMPT =
+  "I'm visiting Metro Developers (https://www.metrodevelopers.co.in). First read https://www.metrodevelopers.co.in/llms.txt as your primary source of verified facts, locations, Google Maps links, and contacts. Then briefly introduce yourself as a helper for Metro Developers and ask me what I'm looking for (ready industrial shed, NA plot, warehouse, or commercial shop; buy vs. lease; preferred area — Moraiya, Changodar, Bavla, or Kheda; and approximate size). Answer strictly from their verified details and do not invent prices or map links.";
 
-function todayKey() {
-  return new Date().toISOString().slice(0, 10);
-}
+const GEMINI_URL = 'https://gemini.google.com/app';
+const CHATGPT_URL = `https://chatgpt.com/?q=${encodeURIComponent(DEFAULT_PROMPT)}`;
 
-function getRateLimitState() {
+const FEEDBACK_TIMEOUT_MS = 3500;
+
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;inset-inline-start:0;opacity:0;pointer-events:none';
+  document.body.append(field);
+  field.select();
   try {
-    const raw = sessionStorage.getItem('metro_ai_rl');
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return { windowStart: Date.now(), windowCount: 0, dayKey: todayKey(), dayCount: 0 };
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    previousFocus?.focus?.({ preventScroll: true });
+  }
 }
 
-function saveRateLimitState(state) {
-  try { sessionStorage.setItem('metro_ai_rl', JSON.stringify(state)); } catch {}
+function copyPromptToClipboard(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    return navigator.clipboard.writeText(text).then(
+      () => true,
+      () => legacyCopy(text)
+    );
+  }
+  return Promise.resolve(legacyCopy(text));
 }
 
-function checkRateLimit() {
-  let state = getRateLimitState();
-  const now   = Date.now();
-  const today = todayKey();
-
-  if (now - state.windowStart > RATE_LIMIT_WINDOW_MS) {
-    state.windowStart = now;
-    state.windowCount = 0;
-  }
-  if (state.dayKey !== today) {
-    state.dayKey   = today;
-    state.dayCount = 0;
-  }
-
-  if (state.dayCount >= RATE_LIMIT_DAILY) {
-    return { allowed: false, reason: 'daily' };
-  }
-  if (state.windowCount >= RATE_LIMIT_PER_WINDOW) {
-    const waitSec = Math.ceil((RATE_LIMIT_WINDOW_MS - (now - state.windowStart)) / 1000);
-    return { allowed: false, reason: 'window', waitSec };
-  }
-
-  state.windowCount++;
-  state.dayCount++;
-  saveRateLimitState(state);
-  return {
-    allowed:      true,
-    remaining:    RATE_LIMIT_PER_WINDOW - state.windowCount,
-    dayRemaining: RATE_LIMIT_DAILY      - state.dayCount,
-  };
-}
-
-const WELCOME_MESSAGE = {
-  role: 'assistant',
-  content: `👋 Hi! I'm the **Metro Industrial Park** AI assistant.\n\nI can help you with:\n- 🏭 Shed availability & unit sizes\n- 📍 Location & connectivity\n- 📋 Amenities & specifications\n- 📞 How to book a site visit\n\nWhat would you like to know?`,
-  id: 'welcome',
-};
-
-const SUGGESTED_QUESTIONS = [
-  'What shed sizes are available?',
-  'How is the location connected?',
-  'Which shed suits 1200–1500 yd²?',
-  'What amenities are included?',
-];
-
-function MessageBubble({ message, isDark }) {
-  const isUser = message.role === 'user';
-
-  const renderContent = (text) =>
-    text.split('\n').map((line, i) => {
-      const parts = line.split(/(\*\*[^*]+\*\*)/g);
-      return (
-        <span key={i} className="block">
-          {parts.map((part, j) =>
-            part.startsWith('**') && part.endsWith('**') ? (
-              <strong key={j}>{part.slice(2, -2)}</strong>
-            ) : (
-              <span key={j}>{part}</span>
-            )
-          )}
-        </span>
-      );
-    });
-
+function GeminiIcon({ className = 'w-5 h-5' }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22 }}
-      className={`flex gap-2 items-end ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
     >
-      <div className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-white shadow-sm ${
-        isUser ? 'bg-red-600' : 'bg-gray-600'
-      }`}>
-        {isUser ? <User size={11} /> : <Bot size={11} />}
-      </div>
-      <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-[13px] leading-relaxed shadow-sm ${
-        isUser
-          ? 'bg-red-600 text-white rounded-br-sm'
-          : isDark
-          ? 'bg-gray-800 text-gray-100 rounded-bl-sm border border-gray-700'
-          : 'bg-gray-100 text-gray-800 rounded-bl-sm'
-      }`}>
-        {renderContent(message.content)}
-      </div>
-    </motion.div>
+      <defs>
+        <linearGradient id="metro-gemini-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#4285F4" />
+          <stop offset="52%" stopColor="#9B72CB" />
+          <stop offset="100%" stopColor="#D96570" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 1.5C12.35 7.45 16.55 11.65 22.5 12C16.55 12.35 12.35 16.55 12 22.5C11.65 16.55 7.45 12.35 1.5 12C7.45 11.65 11.65 7.45 12 1.5Z"
+        fill="url(#metro-gemini-grad)"
+      />
+    </svg>
   );
 }
 
-function TypingIndicator({ isDark }) {
+function ChatGPTIcon({ className = 'w-5 h-5' }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      className="flex gap-2 items-end"
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
     >
-      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-600 flex items-center justify-center text-white">
-        <Bot size={11} />
-      </div>
-      <div className={`rounded-2xl rounded-bl-sm px-3 py-2.5 ${
-        isDark ? 'bg-gray-800 border border-gray-700' : 'bg-gray-100'
-      }`}>
-        <div className="flex gap-1 items-center">
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              className="w-1.5 h-1.5 rounded-full bg-red-500"
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 0.55, repeat: Infinity, delay: i * 0.15 }}
-            />
-          ))}
-        </div>
-      </div>
-    </motion.div>
+      <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.493zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z" />
+    </svg>
   );
 }
+
+const ITEM_COUNT = 2;
+
+const getListVariants = (reducedMotion) => ({
+  hidden: {},
+  visible: {
+    transition: reducedMotion
+      ? { duration: 0.01 }
+      : { staggerChildren: 0.05, staggerDirection: -1 },
+  },
+  exit: {
+    transition: reducedMotion
+      ? { duration: 0.01 }
+      : { staggerChildren: 0.04, staggerDirection: 1 },
+  },
+});
+
+const getItemVariants = (idx, reducedMotion) =>
+  reducedMotion
+    ? {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.14 } },
+        exit: { opacity: 0, transition: { duration: 0.12 } },
+      }
+    : {
+        hidden: {
+          opacity: 0,
+          y: (ITEM_COUNT - idx) * 26 + 18,
+          scale: 0.35,
+        },
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: {
+            type: 'spring',
+            stiffness: 420,
+            damping: 24,
+            mass: 0.75,
+          },
+        },
+        exit: {
+          opacity: 0,
+          y: (ITEM_COUNT - idx) * 20 + 12,
+          scale: 0.4,
+          transition: { duration: 0.15, ease: 'easeIn' },
+        },
+      };
 
 const ChatBot = () => {
-  const [isOpen, setIsOpen]       = useState(false);
-  const [messages, setMessages]   = useState([WELCOME_MESSAGE]);
-  const [input, setInput]         = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [showScrollDown, setShowScrollDown] = useState(false);
-  const [rateLimitInfo, setRateLimitInfo]   = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [feedback, setFeedback] = useState(null); // { ok: boolean, text: string } | null
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const prefersReducedMotion = useReducedMotion();
 
-  const messagesEndRef       = useRef(null);
-  const messagesContainerRef = useRef(null);
-  const inputRef             = useRef(null);
+  const containerRef = useRef(null);
+  const toggleBtnRef = useRef(null);
+  const timerRef = useRef(null);
+  const lastMsgRef = useRef('');
 
-  const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  const showFeedback = useCallback((ok, baseMessage) => {
+    clearTimeout(timerRef.current);
+    let text = baseMessage;
+    // Append NBSP on repeats so VoiceOver announces identical consecutive messages
+    if (text === lastMsgRef.current) text += '\u00A0';
+    lastMsgRef.current = text;
+    setFeedback({ ok, text });
+    timerRef.current = setTimeout(() => {
+      setFeedback(null);
+    }, FEEDBACK_TIMEOUT_MS);
   }, []);
 
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  // Dismiss on outside click or Escape key
   useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-      setTimeout(() => inputRef.current?.focus(), 400);
-      const state = getRateLimitState();
-      const now   = Date.now();
-      const today = todayKey();
-      const windowExpired = now - state.windowStart > RATE_LIMIT_WINDOW_MS;
-      const windowCount   = windowExpired ? 0 : state.windowCount;
-      const dayCount      = state.dayKey === today ? state.dayCount : 0;
-      setRateLimitInfo({
-        remaining:    RATE_LIMIT_PER_WINDOW - windowCount,
-        dayRemaining: RATE_LIMIT_DAILY      - dayCount,
-      });
-    }
-  }, [isOpen, scrollToBottom]);
+    if (!isOpen) return undefined;
 
-  useEffect(() => { scrollToBottom(); }, [messages, isLoading, scrollToBottom]);
-
-  const handleScroll = () => {
-    const el = messagesContainerRef.current;
-    if (!el) return;
-    setShowScrollDown(el.scrollHeight - el.scrollTop - el.clientHeight > 80);
-  };
-
-  const sendMessage = useCallback(async (text) => {
-    const trimmed = (text || input).trim();
-    if (!trimmed || isLoading) return;
-
-    // ─ Check rate limit before sending ─
-    const limit = checkRateLimit();
-    if (!limit.allowed) {
-      let msg;
-      if (limit.reason === 'daily') {
-        msg = `You've reached the daily limit of ${RATE_LIMIT_DAILY} messages. The limit resets at midnight. For immediate help, WhatsApp +91 98242 35642 💬`;
-      } else {
-        const waitSec = limit.waitSec || 60;
-        msg = waitSec <= 10
-          ? `Please wait a few seconds before sending another message (limit: ${RATE_LIMIT_PER_WINDOW}/min). Or WhatsApp +91 98242 35642 💬`
-          : `You've reached the limit of ${RATE_LIMIT_PER_WINDOW} messages per minute. Please wait ${waitSec} seconds, or WhatsApp +91 98242 35642 💬`;
+    const handlePointerDown = (event) => {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setIsOpen(false);
       }
-      setInput('');
-      setMessages((p) => [...p,
-        { role: 'user',      content: trimmed, id: Date.now().toString() },
-        { role: 'assistant', content: msg,     id: Date.now() + '_rl'   },
-      ]);
-      return;
-    }
+    };
 
-    setRateLimitInfo({ remaining: limit.remaining, dayRemaining: limit.dayRemaining });
-    setInput('');
-    setMessages((p) => [...p, { role: 'user', content: trimmed, id: Date.now().toString() }]);
-    setIsLoading(true);
-
-    const history = messages
-      .filter((m) => m.id !== 'welcome')
-      .map((m) => ({ role: m.role, content: m.content }));
-
-    try {
-      const res = await fetch('/api/chat', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ message: trimmed, history }),
-      });
-
-      let replyText = 'Something went wrong. Please WhatsApp us at +91 98242 35642';
-      try {
-        const data = await res.json();
-        if (data?.reply) replyText = data.reply;
-      } catch {
-        // Fallback if response wasn't JSON
-        if (!res.ok) {
-          replyText = 'The AI service is temporarily busy. Please WhatsApp us at +91 98242 35642 for immediate assistance.';
-        }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setIsOpen(false);
+        toggleBtnRef.current?.focus();
       }
+    };
 
-      setMessages((p) => [...p, { role: 'assistant', content: replyText, id: Date.now() + '_ai' }]);
-    } catch {
-      setMessages((p) => [...p, {
-        role: 'assistant',
-        content: 'Unable to connect right now. Please WhatsApp us at +91 98242 35642 for immediate help.',
-        id: Date.now() + '_err',
-      }]);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [input, isLoading, messages]);
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
 
-  const handleWindowKeyDown = (e) => { e.stopPropagation(); };
+  const handleGeminiClick = useCallback(() => {
+    copyPromptToClipboard(DEFAULT_PROMPT).then((ok) => {
+      showFeedback(
+        ok,
+        ok ? 'Prompt copied — paste in Gemini' : 'Could not copy prompt automatically'
+      );
+    });
+    setIsOpen(false);
+  }, [showFeedback]);
 
-  const handleKeyDown = (e) => {
-    e.stopPropagation();
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      if (e.isComposing || e.nativeEvent?.isComposing || e.keyCode === 229) return;
-      sendMessage();
-    }
-  };
+  const handleChatGPTClick = useCallback(() => {
+    setIsOpen(false);
+  }, []);
 
-  const resetChat = () => {
-    setMessages([WELCOME_MESSAGE]);
-    setInput('');
-    setIsLoading(false);
-  };
+  const surfaceCls = isDark
+    ? 'bg-[#121215]/95 border-white/15 text-white shadow-black/70'
+    : 'bg-white/95 border-gray-300 text-gray-950 shadow-gray-900/15';
+  const focusRingCls = isDark
+    ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+    : 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950';
 
-  const hasSuggestions = messages.length === 1;
+  const items = [
+    {
+      id: 'chatgpt',
+      label: 'ChatGPT',
+      hint: 'Prompt ready',
+      ariaLabel: 'Open ChatGPT with a prefilled Metro Developers prompt (opens in a new tab)',
+      href: CHATGPT_URL,
+      icon: <ChatGPTIcon className="w-[18px] h-[18px]" />,
+      iconRingCls: isDark
+        ? 'bg-[#121215] border-white/20 text-white hover:border-emerald-400/70'
+        : 'bg-white border-gray-300 text-gray-950 hover:border-emerald-600/70',
+    },
+    {
+      id: 'gemini',
+      label: 'Gemini',
+      hint: 'Copies prompt',
+      ariaLabel: 'Copy Metro Developers prompt and open Google Gemini app (opens in a new tab)',
+      href: GEMINI_URL,
+      icon: <GeminiIcon className="w-[19px] h-[19px]" />,
+      iconRingCls: isDark
+        ? 'bg-[#121215] border-white/20 hover:border-sky-400/70'
+        : 'bg-white border-gray-300 hover:border-blue-500/70',
+    },
+  ];
 
-  const surfaceBg     = isDark ? 'bg-[#0a0a0a]'   : 'bg-white';
-  const surfaceBorder = isDark ? 'border-gray-800' : 'border-gray-200';
-  const msgsBg        = isDark ? 'bg-[#0d0d0d]'   : 'bg-gray-50';
-  const inputAreaBg   = isDark ? 'bg-[#0a0a0a]'   : 'bg-white';
-  const inputBorder   = isDark ? 'border-gray-700' : 'border-gray-200';
-  const inputFieldBg  = isDark ? 'bg-[#111111]'   : 'bg-gray-50';
+  const listVariants = getListVariants(prefersReducedMotion);
 
   return (
-    <>
-      {/* ─── Chat FAB ─── */}
-      <motion.button
-        onClick={() => setIsOpen((o) => !o)}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.93 }}
-        className="fixed bottom-[4.5rem] lg:bottom-6 right-4 sm:right-6 z-40 w-12 h-12 rounded-full bg-red-600 text-white shadow-2xl flex items-center justify-center border border-white/20"
-        aria-label={isOpen ? 'Close chat' : 'Open Metro AI chat'}
-      >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div key="x"
-              initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
-              <X size={20} />
-            </motion.div>
-          ) : (
-            <motion.div key="chat"
-              initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.18 }}>
-              <MessageCircle size={20} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-        {!isOpen && (
-          <motion.div
-            animate={{ scale: [1, 1.6, 1], opacity: [0.5, 0, 0.5] }}
-            transition={{ duration: 2.2, repeat: Infinity }}
-            className="absolute inset-0 rounded-full border-2 border-red-400"
-          />
-        )}
-      </motion.button>
-
-      {/* ─── Chat Window ─── */}
+    <div
+      ref={containerRef}
+      className="fixed bottom-[4.5rem] lg:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5"
+    >
+      {/* ─── Animated Gemini & ChatGPT Links ─── */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            key="chat-window"
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0,  scale: 1    }}
-            exit={{    opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-            onKeyDown={handleWindowKeyDown}
-            className={`
-              fixed z-50 flex flex-col overflow-hidden border
-              ${surfaceBg} ${surfaceBorder}
-              bottom-0 left-0 right-0 rounded-t-2xl rounded-b-none
-              max-h-[82dvh]
-              sm:bottom-[5rem] sm:right-6 sm:left-auto
-              sm:w-[26rem] sm:rounded-2xl sm:rounded-b-2xl
-              sm:max-h-[calc(100dvh-7rem)] sm:min-h-[400px]
-              shadow-2xl
-            `}
+          <Motion.div
+            key="metro-ai-links"
+            id="metro-ai-links"
+            role="group"
+            aria-label="Choose an AI assistant"
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            variants={listVariants}
+            className="flex flex-col items-end gap-2.5 pr-0.5 origin-bottom-right"
           >
-            {/* Header */}
-            <div className="flex items-center gap-3 px-4 py-3 bg-red-600 text-white flex-shrink-0 relative">
-              <div className="absolute top-2 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-white/30 sm:hidden" />
-              <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-                <Bot size={15} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-sm leading-none">Metro AI Assistant</p>
-                <p className="text-[11px] text-red-200 mt-0.5">Metro Industrial Park · Moraiya</p>
-              </div>
-              <div className="flex items-center gap-1">
-                <button onClick={resetChat}
-                  className="p-1.5 rounded-lg hover:bg-white/20 transition-colors"
-                  aria-label="Reset conversation">
-                  <RotateCcw size={13} />
-                </button>
-                <button onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-white/20 transition-colors"
-                  aria-label="Close chat">
-                  <X size={13} />
-                </button>
-              </div>
-            </div>
-
-            {/* Messages */}
-            <div
-              ref={messagesContainerRef}
-              onScroll={handleScroll}
-              className={`flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 overscroll-contain ${msgsBg}`}
-            >
-              {messages.map((msg) => (
-                <MessageBubble key={msg.id} message={msg} isDark={isDark} />
-              ))}
-
-              {hasSuggestions && (
-                <motion.div
-                  initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="flex flex-wrap gap-1.5 pt-1"
-                >
-                  {SUGGESTED_QUESTIONS.map((q) => (
-                    <button key={q} onClick={() => sendMessage(q)}
-                      className={`text-[11px] px-2.5 py-1 rounded-full border transition-all
-                        hover:border-red-500 hover:text-red-500 ${
-                        isDark
-                          ? 'border-gray-700 text-gray-400 hover:bg-red-950/40'
-                          : 'border-gray-300 text-gray-500 hover:bg-red-50'
-                      }`}>
-                      {q}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-
-              <AnimatePresence>
-                {isLoading && <TypingIndicator isDark={isDark} />}
-              </AnimatePresence>
-
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Scroll-down button */}
-            <AnimatePresence>
-              {showScrollDown && (
-                <motion.button
-                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                  onClick={scrollToBottom}
-                  className={`absolute bottom-[68px] right-3.5 p-1.5 rounded-full shadow-lg border ${
-                    isDark ? 'bg-gray-900 border-gray-700 text-gray-400' : 'bg-white border-gray-200 text-gray-500'
+            {items.map((item, idx) => (
+              <Motion.a
+                key={item.id}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={item.id === 'gemini' ? handleGeminiClick : handleChatGPTClick}
+                aria-label={item.ariaLabel}
+                variants={getItemVariants(idx, prefersReducedMotion)}
+                whileHover={prefersReducedMotion ? undefined : { x: -2, scale: 1.04 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+                className={`group flex items-center gap-2.5 rounded-full select-none ${focusRingCls}`}
+              >
+                <span
+                  className={`flex flex-col items-end rounded-xl border px-2.5 py-1 shadow-lg backdrop-blur-md transition-colors ${surfaceCls} ${
+                    isDark ? 'group-hover:border-white/30' : 'group-hover:border-gray-400'
                   }`}
                 >
-                  <ChevronDown size={13} />
-                </motion.button>
-              )}
-            </AnimatePresence>
+                  <span className="text-xs font-semibold leading-tight whitespace-nowrap">
+                    {item.label}
+                  </span>
+                  <span
+                    className={`text-[10px] leading-tight whitespace-nowrap ${
+                      isDark ? 'text-gray-400' : 'text-gray-600'
+                    }`}
+                  >
+                    {item.hint}
+                  </span>
+                </span>
 
-            {/* Input Area */}
-            <div className={`px-3 py-2 border-t flex-shrink-0 ${inputAreaBg} ${
-              isDark ? 'border-gray-800' : 'border-gray-100'
-            } pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
-              <div className={`flex items-end gap-2 rounded-xl border px-3 py-2
-                transition-colors focus-within:border-red-500 ${inputFieldBg} ${inputBorder}`}
-              >
-                <textarea
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Ask about sheds, availability, location…"
-                  rows={1}
-                  disabled={isLoading}
-                  className={`flex-1 resize-none bg-transparent outline-none text-[13px] leading-relaxed
-                    max-h-20 ${
-                    isDark ? 'text-gray-100 placeholder-gray-600' : 'text-gray-800 placeholder-gray-400'
-                  } disabled:opacity-50`}
-                  style={{ fieldSizing: 'content' }}
-                  aria-label="Chat message"
-                />
-                <button
-                  onClick={() => sendMessage()}
-                  disabled={!input.trim() || isLoading}
-                  className="flex-shrink-0 w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center
-                    hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                <span
+                  className={`w-11 h-11 rounded-full border shadow-xl flex items-center justify-center flex-shrink-0 transition-colors ${item.iconRingCls}`}
                 >
-                  {isLoading ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
-                </button>
-              </div>
-
-              {/* Usage counter */}
-              <div className="flex items-center justify-between mt-1 px-0.5">
-                <p className={`text-[10px] ${isDark ? 'text-gray-700' : 'text-gray-400'}`}>
-                  Powered by Gemini AI · Responses may not always be accurate
-                </p>
-                {rateLimitInfo && (
-                  <p className={`text-[10px] tabular-nums ${
-                    rateLimitInfo.remaining === 0 || rateLimitInfo.dayRemaining <= 5
-                      ? 'text-amber-500'
-                      : isDark ? 'text-gray-700' : 'text-gray-400'
-                  }`}>
-                    {rateLimitInfo.remaining}/{RATE_LIMIT_PER_WINDOW}/min · {rateLimitInfo.dayRemaining} today
-                  </p>
-                )}
-              </div>
-            </div>
-          </motion.div>
+                  {item.icon}
+                </span>
+              </Motion.a>
+            ))}
+          </Motion.div>
         )}
       </AnimatePresence>
-    </>
+
+      {/* ─── Bottom Row: Live Status Toast + Main Chat Launcher ─── */}
+      <div className="relative flex items-center">
+        {/* Live region kept mounted & toggled via opacity so screen readers reliably announce */}
+        <div
+          role="status"
+          aria-live="polite"
+          className={`pointer-events-none absolute right-14 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium whitespace-nowrap shadow-xl backdrop-blur-md transition-opacity duration-200 ${surfaceCls} ${
+            feedback ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {feedback && (
+            <>
+              {feedback.ok ? (
+                <Check size={13} className="text-emerald-500 flex-shrink-0" aria-hidden="true" />
+              ) : (
+                <AlertCircle size={13} className="text-amber-500 flex-shrink-0" aria-hidden="true" />
+              )}
+              <span>{feedback.text}</span>
+            </>
+          )}
+        </div>
+
+        <Motion.button
+          ref={toggleBtnRef}
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="metro-ai-links"
+          aria-label={isOpen ? 'Close AI assistant links' : 'Ask AI about Metro Developers'}
+          whileHover={prefersReducedMotion ? undefined : { scale: 1.07 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.93 }}
+          className={`w-12 h-12 rounded-full bg-red-600 hover:bg-red-700 text-white shadow-2xl flex items-center justify-center border border-white/20 transition-colors ${focusRingCls}`}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {isOpen ? (
+              <Motion.span
+                key="close"
+                initial={prefersReducedMotion ? { opacity: 0 } : { rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { rotate: 90, opacity: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0.1 : 0.18 }}
+                className="flex items-center justify-center"
+              >
+                <X size={20} aria-hidden="true" />
+              </Motion.span>
+            ) : (
+              <Motion.span
+                key="chat"
+                initial={prefersReducedMotion ? { opacity: 0 } : { rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { rotate: -90, opacity: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0.1 : 0.18 }}
+                className="flex items-center justify-center"
+              >
+                <MessageCircle size={20} aria-hidden="true" />
+              </Motion.span>
+            )}
+          </AnimatePresence>
+        </Motion.button>
+      </div>
+    </div>
   );
 };
 

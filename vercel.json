@@ -73,6 +73,11 @@
       "permanent": true
     },
     {
+      "source": "/llm.txt",
+      "destination": "/llms.txt",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "metrodevelopers.co.in" }],
       "destination": "https://www.metrodevelopers.co.in/$1",
