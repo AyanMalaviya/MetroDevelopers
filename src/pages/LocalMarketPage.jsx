@@ -23,9 +23,10 @@ import {
   metroEstateListingSchema,
   metroPark3Schema,
   metroPark3ListingSchema,
-  metroLeaseLandingPageSchema,
+  createLeaseLandingPageSchema,
   investmentComparisonSchema,
 } from '../utils/schemas';
+import LeaseShedsSchedule from '../components/Projects/LeaseShedsSchedule';
 import TenantSpecTable from '../components/Projects/TenantSpecTable';
 import DriveTimeMatrix from '../components/Projects/DriveTimeMatrix';
 import InvestmentComparisonTable from '../components/Projects/InvestmentComparisonTable';
@@ -36,82 +37,82 @@ const EASE = [0.16, 1, 0.3, 1];
 
 const SITE_PROFILES = {
   '/metro-industrial-park': {
-    corridorTag: 'Near NH 47 (Sarkhej–Bavla)',
-    statusLabel: 'Available Now · Moraiya',
+    corridorTag: 'Near National Highway 47 (Sarkhej–Bavla)',
+    statusLabel: 'Shed 1 to Shed 11 for Lease · Possession in 1 Month',
     overviewImage: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
-    overviewAlt: 'Metro Industrial Park 1 entrance with 24/7 CCTV security in Moraiya, Changodar',
-    eyebrow: 'Metro Industrial Park 1 · Near NH 47',
+    overviewAlt: 'Metro Industrial Park 1 entrance with 24 Hours Closed-Circuit Television security in Moraiya, Changodar, Ahmedabad, Gujarat',
+    eyebrow: 'Metro Industrial Park 1 · Near National Highway 47',
     headingStart: 'Premier Industrial Space on the',
     headingAccent: 'Sarkhej–Bavla Corridor',
     paragraphs: [
-      'Metro Industrial Park 1 is a fully-serviced industrial development spread across 54,000 sq. yards in Moraiya, Changodar — minutes from NH 47. It hosts 63 industrial units ranging from 4,000 to 50,000 sq.ft, built for manufacturing, logistics, and warehousing at every scale.',
-      'Investors target 6–8% annual rental yield alongside 10–12% yearly land appreciation in Ahmedabad\'s highest-velocity industrial belt.',
+      'Metro Industrial Park 1 is a fully-serviced industrial development spread across 54,000 Square Yards in Moraiya, Changodar, Ahmedabad, Gujarat — minutes from National Highway 47. It hosts 63 industrial units built for manufacturing, logistics, and warehousing at every scale.',
+      'In Phase B, Shed 1 through Shed 11 are available for lease and rent with possession in 1 month. Individual units span from 6,020 to 8,134 Square Feet and combine up to 73,045 Square Feet (8,116.06 Square Yards).',
     ],
     specs: [
-      ['Unit Sizes', '4,000 – 50,000 sq.ft'],
-      ['Structure', 'High Clear-Span PEB'],
-      ['Road Width', '60 ft heavy RCC internally'],
-      ['Possession', '90 days from agreement'],
+      ['Lease Units', 'Shed 1 to Shed 11 (6,020 – 8,134 Square Feet)'],
+      ['Structure', 'High Clear-Span Pre-Engineered Building'],
+      ['Road Width', '60 Feet Heavy Reinforced Cement Concrete'],
+      ['Possession', 'Possession in 1 Month (Phase B Lease)'],
     ],
     features: [
       {
-        code: 'SPEC 01',
+        code: 'SPECIFICATION 01',
         icon: Ruler,
         title: 'Flexible Unit Sizes',
-        desc: '4,000–50,000 sq.ft units for manufacturing and warehousing.',
+        desc: '6,020 to 8,134 Square Feet individual units, combinable up to 73,045 Square Feet across Shed 1 through Shed 11.',
         img: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
-        imgAlt: 'Industrial shed units of various sizes at Metro Industrial Park 1 Moraiya',
+        imgAlt: 'Industrial shed units of various sizes at Metro Industrial Park 1 Moraiya, Changodar, Ahmedabad, Gujarat',
       },
       {
-        code: 'SPEC 02',
+        code: 'SPECIFICATION 02',
         icon: FaRoad,
-        title: '60 ft RCC Roads',
-        desc: '60 ft heavy RCC roads for multi-axle container trailers.',
+        title: '60 Feet Reinforced Cement Concrete Roads',
+        desc: '60 Feet heavy Reinforced Cement Concrete roads engineered for multi-axle container trailers.',
         img: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
-        imgAlt: '60 ft wide RCC road inside Metro Industrial Park 1 Ahmedabad',
+        imgAlt: '60 Feet wide Reinforced Cement Concrete road inside Metro Industrial Park 1 Ahmedabad, Gujarat',
       },
       {
-        code: 'SPEC 03',
+        code: 'SPECIFICATION 03',
         icon: Shield,
-        title: '24/7 CCTV Security',
-        desc: 'Round-the-clock HD CCTV surveillance and gated security guards.',
+        title: '24 Hours Closed-Circuit Television Security',
+        desc: 'Round-the-clock high-definition Closed-Circuit Television surveillance and gated security guards.',
         img: '/images/metro-industrial-park-entrance-security-moraiya.jpg',
-        imgAlt: 'CCTV security at Metro Industrial Park 1 entrance Moraiya Ahmedabad',
+        imgAlt: 'Closed-Circuit Television security at Metro Industrial Park 1 entrance Moraiya, Ahmedabad, Gujarat',
       },
       {
-        code: 'SPEC 04',
+        code: 'SPECIFICATION 04',
         icon: Truck,
         title: 'Highway Connectivity',
-        desc: 'Direct access to NH 47 and Changodar–Moraiya industrial belt.',
+        desc: 'Direct access to National Highway 47 and the Changodar–Moraiya industrial belt in Ahmedabad, Gujarat.',
         img: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
-        imgAlt: 'Aerial layout showing highway connectivity of Metro Industrial Park 1 Moraiya',
+        imgAlt: 'Aerial layout showing National Highway 47 connectivity of Metro Industrial Park 1 Moraiya, Gujarat',
       },
       {
-        code: 'SPEC 05',
+        code: 'SPECIFICATION 05',
         icon: Droplets,
-        title: '24/7 Water Supply',
-        desc: 'Dedicated pressurized water supply for every unit.',
+        title: '24 Hours Water Supply',
+        desc: 'Dedicated pressurized industrial water supply for every unit.',
         img: null,
         imgAlt: null,
       },
       {
-        code: 'SPEC 06',
+        code: 'SPECIFICATION 06',
         icon: Award,
-        title: 'Quick 90-Day Possession',
-        desc: 'Fast possession timeline from agreement to key handover.',
+        title: 'Possession in 1 Month',
+        desc: 'Fast key handover in 1 month for Shed 1 through Shed 11 lease agreements in Phase B.',
         img: null,
         imgAlt: null,
       },
     ],
-    faqSubtitle: 'Direct answers on titles, lease structures, sizing, and possession timelines.',
-    mapHeading: 'Moraiya, Changodar · Near NH 47 · Ahmedabad',
+    faqSubtitle: 'Direct answers on Shed 1 to Shed 11 lease structures, sizing, utilities, and 1-month possession timelines.',
+    mapHeading: 'Moraiya, Changodar · Near National Highway 47 · Ahmedabad, Gujarat',
     mapEmbedSrc:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.97909554353!2d72.41748307531053!3d22.914141879249897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9729d95d01c7%3A0xf5a131a39485c5f6!2sMetro%20industrial%20park%20moraiya!5e1!3m2!1sen!2sin!4v1767639082192!5m2!1sen!2sin',
-    mapTitle: 'Metro Industrial Park 1 location map — Moraiya Ahmedabad',
+    mapTitle: 'Metro Industrial Park 1 location map — Moraiya, Changodar, Ahmedabad, Gujarat',
     mapDirectionsUrl: 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6',
     siteMapTab: 'park1',
-    featuredSummary: 'Review full MIP 1 unit schedules, site photography, live shed availability, and ROI calculator.',
-    ctaHighlight: 'NH 47 corridor',
+    featuredSummary: 'Review full Metro Industrial Park 1 unit schedules, site photography, live Shed 1 to Shed 11 availability, and Return on Investment calculator.',
+    ctaHighlight: 'National Highway 47 corridor',
   },
   '/metro-industrial-estate': {
     corridorTag: 'Opp. MIP 1, Moraiya · Near NH 47',
@@ -465,7 +466,7 @@ export default function LocalMarketPage() {
     breadcrumbSchema,
     ...mediaSchemas,
   ];
-  if (page.isLeaseFocused && metroLeaseLandingPageSchema) structuredData.push(metroLeaseLandingPageSchema);
+  if (page.isLeaseFocused) structuredData.push(createLeaseLandingPageSchema(page));
   if ((page.showInvestmentComparison || page.path === '/investment-in-real-estate-in-ahmedabad') && investmentComparisonSchema) {
     structuredData.push(investmentComparisonSchema);
   }
@@ -933,6 +934,14 @@ export default function LocalMarketPage() {
           <section className={`py-14 sm:py-20 border-b ${t.border} ${t.bgSurface}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <InvestmentComparisonTable />
+            </div>
+          </section>
+        )}
+
+        {page.isLeaseFocused && (
+          <section className={`py-14 sm:py-20 border-b ${t.border} ${t.bgPage}`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <LeaseShedsSchedule />
             </div>
           </section>
         )}

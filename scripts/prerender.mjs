@@ -38,7 +38,7 @@ import {
   metroArcadePageSchema,
   siteMapDatasetSchema,
   calculatorSchema,
-  metroLeaseLandingPageSchema,
+  createLeaseLandingPageSchema,
   investmentComparisonSchema,
   createBreadcrumbSchema,
   createLocationPageSchema,
@@ -66,7 +66,7 @@ if (!fs.existsSync(ssrEntryPath)) {
 const { render: renderApp } = await import(pathToFileURL(ssrEntryPath).href);
 
 const template = fs.readFileSync(indexPath, 'utf8');
-const TODAY_ISO_DATETIME = '2026-12-21T10:00:00+05:30';
+const TODAY_ISO_DATETIME = '2026-12-28T10:00:00+05:30';
 
 const imageDimCache = new Map();
 const getImageDimensions = (imgPath) => {
@@ -386,7 +386,7 @@ const getSchemasForRoute = (routePath) => {
       ]),
       ...createLocalMarketMediaSchemas(localPage),
     ];
-    if (localPage.isLeaseFocused) schemas.push(metroLeaseLandingPageSchema);
+    if (localPage.isLeaseFocused) schemas.push(createLeaseLandingPageSchema(localPage));
     if (localPage.showInvestmentComparison || localPage.path === '/investment-in-real-estate-in-ahmedabad') {
       schemas.push(investmentComparisonSchema);
     }

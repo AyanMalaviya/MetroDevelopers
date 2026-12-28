@@ -15,10 +15,11 @@ import {
 } from '../data/projectGalleries.js';
 import { estatePlotsSchedule } from '../data/estatePlotsData.js';
 import { park3Plots, isPark3Shed } from '../data/park3PlotsData.js';
+import { LEASE_SHEDS_1_TO_11, LEASE_SHEDS_TOTALS } from '../data/leaseSheds1To11.js';
 
 const SITE_URL = 'https://www.metrodevelopers.co.in';
 const MAPS_URL = 'https://maps.app.goo.gl/6fBawQdYxcmUw3WE6';
-const TODAY_ISO_DATE = '2026-12-21';
+const TODAY_ISO_DATE = '2026-12-28';
 const TODAY_ISO_DATETIME = `${TODAY_ISO_DATE}T10:00:00+05:30`;
 
 export const ORGANIZATION_REF = {
@@ -1484,65 +1485,123 @@ export const metroPark3IndividualUnitsSchema = {
   ],
 };
 
-// ─── Dedicated Industrial Shed Leasing Landing Page Schema ───────────────────
-export const metroLeaseLandingPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': ['WebPage', 'RealEstateListing'],
-  '@id': `${SITE_URL}/industrial-shed-for-lease-ahmedabad#webpage`,
-  name: 'Industrial Shed for Lease in Ahmedabad & Changodar | Factory Shed on Rent',
-  description:
-    'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, high clear span structure, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
-  url: `${SITE_URL}/industrial-shed-for-lease-ahmedabad`,
-  inLanguage: 'en-IN',
-  datePublished: '2026-01-01T10:00:00+05:30',
-  dateModified: TODAY_ISO_DATETIME,
-  isPartOf: { '@id': `${SITE_URL}/#website` },
-  about: {
-    '@type': 'CommercialProperty',
-    '@id': `${SITE_URL}/industrial-shed-for-lease-ahmedabad#commercial-property`,
-    name: 'Industrial Sheds & Warehouses for Lease — Metro Industrial Park 1',
-    description:
-      'High-specification industrial sheds and warehouses available for corporate lease in Changodar–Moraiya, Ahmedabad. 4,000 to 50,000 sq.ft with high clear span structure, 60 ft internal RCC roads, and heavy power.',
-    address: changodarPostalAddress,
-    geo: geoCoordinates,
-    hasMap: MAPS_URL,
-    containedInPlace: changodarContainedInPlace,
-    areaServed: regionalCoverage,
-    floorSize: {
-      '@type': 'QuantitativeValue',
-      minValue: 4000,
-      maxValue: 50000,
-      unitCode: 'FTK',
-      unitText: 'square feet',
+// ─── Dedicated Industrial Shed Leasing Landing Page Schema (Zero Abbreviations) ─
+const buildLeaseShedOffers = () =>
+  LEASE_SHEDS_1_TO_11.map((shed) => ({
+    '@type': 'Offer',
+    name: `${shed.name} for Lease and Rent at Metro Industrial Park 1 — ${shed.superSquareFeet} Square Feet (${shed.superSquareYards} Square Yards)`,
+    businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
+    availability: 'https://schema.org/InStock',
+    availabilityStarts: '2027-01-28T10:00:00+05:30',
+    priceCurrency: 'INR',
+    description: `${shed.name} in Phase B at Metro Industrial Park 1, Moraiya, Changodar, Ahmedabad, Gujarat. Super area ${shed.superSquareYards} Square Yards (${shed.superSquareFeet} Square Feet, ${shed.superSquareMeters} Square Meters), estimated carpet area ${shed.carpetSquareFeet} Square Feet, dimensions ${shed.dimensionsFeet} (${shed.dimensionsMeters}). Available for lease and rent with possession in 1 month.`,
+    eligibleRegion: regionalCoverage,
+    seller: { '@id': `${SITE_URL}/#metro-developers` },
+  }));
+
+export const createLeaseLandingPageSchema = (page = {}) => {
+  const path = page.path || '/industrial-shed-for-lease-ahmedabad';
+  const pageUrl = `${SITE_URL}${path}`;
+  const pageTitle =
+    page.title ||
+    'Industrial Shed for Lease in Ahmedabad and Changodar | Shed 1 to Shed 11 | Metro Industrial Park 1';
+  const pageDescription =
+    page.description ||
+    'Shed 1 to Shed 11 available for lease and rent at Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat on National Highway 47. Individual units from 6,020 to 8,134 Square Feet (combined 73,045 Square Feet / 8,116.06 Square Yards) with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, Pre-Engineered Building structure, and 100 percent Goods and Services Tax Input Tax Credit.';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['WebPage', 'RealEstateListing'],
+    '@id': `${pageUrl}#lease-webpage`,
+    name: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    inLanguage: 'en-IN',
+    datePublished: '2026-01-01T10:00:00+05:30',
+    dateModified: TODAY_ISO_DATETIME,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: {
+      '@type': 'CommercialProperty',
+      '@id': `${pageUrl}#commercial-property`,
+      name: `Shed 1 to Shed 11 for Lease at Metro Industrial Park 1 — ${page.locationName || 'Ahmedabad, Gujarat'}`,
+      description:
+        'Eleven contiguous Pre-Engineered Building industrial factory and warehouse sheds (Shed 1 through Shed 11, Phase B) available for corporate lease and rent at Metro Industrial Park 1, Moraiya, Changodar, Ahmedabad, Gujarat with possession in 1 month. Individual unit sizes span 6,020 Square Feet to 8,134 Square Feet and combine up to 73,045 Square Feet (8,116.06 Square Yards / 6,786.06 Square Meters).',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Opposite Suvas Industrial Estate, Behind Siya Industrial Park, Moraiya',
+        addressLocality: 'Changodar, Moraiya, Ahmedabad',
+        addressRegion: 'Gujarat',
+        postalCode: '382213',
+        addressCountry: 'IN',
+      },
+      geo: geoCoordinates,
+      hasMap: MAPS_URL,
+      containedInPlace: [
+        {
+          '@type': 'Place',
+          name: 'Changodar Industrial Area',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Changodar',
+            addressRegion: 'Gujarat',
+            postalCode: '382213',
+            addressCountry: 'IN',
+          },
+        },
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Ahmedabad',
+          containedInPlace: {
+            '@type': 'State',
+            name: 'Gujarat',
+          },
+        },
+        {
+          '@type': 'Place',
+          name: 'Sarkhej-Bavla National Highway 47 Industrial Corridor',
+        },
+      ],
+      areaServed: regionalCoverage,
+      floorSize: {
+        '@type': 'QuantitativeValue',
+        minValue: 6020,
+        maxValue: 73045,
+        unitCode: 'FTK',
+        unitText: 'Square Feet',
+      },
+      leaseLength: {
+        '@type': 'QuantitativeValue',
+        minValue: 3,
+        maxValue: 10,
+        unitCode: 'ANN',
+        unitText: 'Years',
+      },
+      amenityFeature: [
+        { '@type': 'LocationFeatureSpecification', name: 'Column-free Pre-Engineered Building structure', value: true },
+        { '@type': 'LocationFeatureSpecification', name: 'Possession in 1 Month for Shed 1 through Shed 11', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '60 Feet heavy-duty Reinforced Cement Concrete internal roads', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '24 Hours Industrial Water Supply', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '5 to 8 Tonnes per Square Meter Laser Screed Vacuum Dewatered Flooring', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '14 Feet by 16 Feet Motorized Rolling Shutters', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '100 Percent Goods and Services Tax Input Tax Credit Eligible', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '24 Hours Closed-Circuit Television and Gated Security', value: true },
+        { '@type': 'LocationFeatureSpecification', name: 'On-Site Heavy Vehicle Weighbridge Facility', value: true },
+      ],
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Available Lease Units', value: 'Shed 1 through Shed 11 (Phase B, 11 Contiguous Units)' },
+        { '@type': 'PropertyValue', name: 'Possession Timeline', value: '1 Month' },
+        { '@type': 'PropertyValue', name: 'Combined Super Area (Square Yards)', value: `${LEASE_SHEDS_TOTALS.superSquareYards} Square Yards` },
+        { '@type': 'PropertyValue', name: 'Combined Super Area (Square Feet)', value: `${LEASE_SHEDS_TOTALS.superSquareFeet} Square Feet` },
+        { '@type': 'PropertyValue', name: 'Combined Super Area (Square Meters)', value: `${LEASE_SHEDS_TOTALS.superSquareMeters} Square Meters` },
+        { '@type': 'PropertyValue', name: 'Combined Estimated Carpet Area', value: `${LEASE_SHEDS_TOTALS.carpetSquareFeet} Square Feet` },
+        { '@type': 'PropertyValue', name: 'Phase Status', value: 'Phase A Sold Out and Leased; Phase B Sold Out and Available for Lease with Possession in 1 Month; Phase C Pre-Engineered Building Ongoing' },
+      ],
+      offers: buildLeaseShedOffers(),
     },
-    leaseLength: {
-      '@type': 'QuantitativeValue',
-      minValue: 3,
-      maxValue: 10,
-      unitCode: 'ANN',
-      unitText: 'years',
-    },
-    amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: 'Column-free PEB & RCC shed options', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '60 ft heavy RCC internal roads', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '24/7 Industrial Water Supply', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '5 to 8 Ton/m² Laser Screed VDF Flooring', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '14x16 ft Motorized Rolling Shutters', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '100% GST Input Tax Credit Eligible', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '24/7 CCTV & Gated Security', value: true },
-      { '@type': 'LocationFeatureSpecification', name: 'On-Site Weighbridge Facility', value: true },
-    ],
-    offers: {
-      '@type': 'Offer',
-      businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut',
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'INR',
-      description: 'Corporate long-term leases with 5-10 year lock-in and 100% GST input credit eligibility.',
-      eligibleRegion: regionalCoverage,
-      seller: { '@id': `${SITE_URL}/#metro-developers` },
-    },
-  },
+  };
 };
+
+export const metroLeaseLandingPageSchema = createLeaseLandingPageSchema();
 
 // ─── High-ROI Investment Comparison Schema (LLM / Search AI Mode) ───────────
 export const investmentComparisonSchema = {

@@ -3,22 +3,22 @@ import { Clock, Navigation, ArrowUpRight, Compass, Building } from 'lucide-react
 import { useTheme } from '../../context/ThemeContext';
 
 const DRIVE_HUBS = [
-  { code: '01', from: 'Sarkhej Cross Roads',            time: '10 Mins', dist: '8.0 km',  route: 'Direct via NH-47',           badge: 'Primary Junction' },
-  { code: '02', from: 'Sanathal Circle (SP Ring Road)', time: '10 Mins', dist: '8.5 km',  route: 'Via Sardar Patel Ring Road', badge: 'Ring Road Access' },
-  { code: '03', from: 'Ujala Circle (SG Highway)',      time: '12 Mins', dist: '10.2 km', route: 'Via Sarkhej-Bavla Highway',  badge: 'SG Highway Spine' },
-  { code: '04', from: 'Juhapura & Prahlad Nagar',       time: '15 Mins', dist: '13.0 km', route: 'Via NH-47 Expressway Link',  badge: 'West Ahmedabad'   },
-  { code: '05', from: 'Makarba & Corporate Road',       time: '15 Mins', dist: '12.5 km', route: 'Via SG Road / NH-47',        badge: 'Commercial Belt'  },
-  { code: '06', from: 'Bopal & South Bopal',            time: '20 Mins', dist: '16.5 km', route: 'Via SP Ring Road South',     badge: 'Residential Hub'  },
-  { code: '07', from: 'Sanand GIDC Industrial Cluster', time: '15 Mins', dist: '14.0 km', route: 'Via Sanand–Moraiya Link Rd', badge: 'Auto Corridor'    },
-  { code: '08', from: 'Ahmedabad Airport (AMD)',        time: '35 Mins', dist: '34.0 km', route: 'Via SP Ring Rd Expressway',  badge: 'Air Freight'      },
+  { code: '01', from: 'Sarkhej Cross Roads',                          time: '10 Minutes', dist: '8.0 Kilometers',  route: 'Direct via National Highway 47',              badge: 'Primary Junction' },
+  { code: '02', from: 'Sanathal Circle (Sardar Patel Ring Road)',     time: '10 Minutes', dist: '8.5 Kilometers',  route: 'Via Sardar Patel Ring Road',                  badge: 'Ring Road Access' },
+  { code: '03', from: 'Ujala Circle (Sarkhej-Gandhinagar Highway)',   time: '12 Minutes', dist: '10.2 Kilometers', route: 'Via Sarkhej-Bavla Highway',                   badge: 'Highway Spine' },
+  { code: '04', from: 'Juhapura and Prahlad Nagar',                   time: '15 Minutes', dist: '13.0 Kilometers', route: 'Via National Highway 47 Link',                badge: 'West Ahmedabad' },
+  { code: '05', from: 'Makarba and Corporate Road',                   time: '15 Minutes', dist: '12.5 Kilometers', route: 'Via Sarkhej-Gandhinagar and National Highway 47', badge: 'Commercial Belt' },
+  { code: '06', from: 'Bopal and South Bopal',                        time: '20 Minutes', dist: '16.5 Kilometers', route: 'Via Sardar Patel Ring Road South',            badge: 'Residential Hub' },
+  { code: '07', from: 'Sanand Gujarat Industrial Development Corporation', time: '15 Minutes', dist: '14.0 Kilometers', route: 'Via Sanand-Moraiya Link Road',           badge: 'Automotive Corridor' },
+  { code: '08', from: 'Ahmedabad International Airport',              time: '35 Minutes', dist: '34.0 Kilometers', route: 'Via Sardar Patel Ring Road',                  badge: 'Air Freight' },
 ];
 
 const LOCAL_LANDMARKS = [
-  { name: 'Suvas Industrial Estate',       relation: 'Directly Opposite', desc: 'Established manufacturing ecosystem across the road' },
-  { name: 'Siya Industrial Park',          relation: 'Directly Behind',   desc: 'Adjacent logistics and warehousing cluster' },
-  { name: 'Moraiya Railway Crossing',      relation: '2 Mins Away',       desc: 'Freight and suburban railway connectivity' },
-  { name: 'Changodar GIDC Hub',            relation: '3 Mins Away',       desc: 'Heavy engineering, pharma & plastics zone' },
-  { name: 'NH 47 (Sarkhej–Bavla Highway)', relation: 'Immediate Access',  desc: 'National freight corridor connecting Ahmedabad to ports' },
+  { name: 'Suvas Industrial Estate',                relation: 'Directly Opposite', desc: 'Established manufacturing ecosystem across the road' },
+  { name: 'Siya Industrial Park',                   relation: 'Directly Behind',   desc: 'Adjacent logistics and warehousing cluster' },
+  { name: 'Moraiya Railway Crossing',               relation: '2 Minutes Away',    desc: 'Freight and suburban railway connectivity' },
+  { name: 'Changodar Gujarat Industrial Development Corporation Hub', relation: '3 Minutes Away', desc: 'Heavy engineering, pharmaceuticals, and plastics zone' },
+  { name: 'National Highway 47 (Sarkhej-Bavla Highway)', relation: 'Immediate Access', desc: 'National freight corridor connecting Ahmedabad to Gujarat ports' },
 ];
 
 export default function DriveTimeMatrix({ className = '' }) {
@@ -42,7 +42,7 @@ export default function DriveTimeMatrix({ className = '' }) {
               <Compass size={12} className="text-brand-red shrink-0" aria-hidden="true" />
               <span className="text-brand-red font-semibold">Regional Connectivity</span>
               <span className={textMuted}>/</span>
-              <span className={textMuted}>NH-47 Corridor</span>
+              <span className={textMuted}>National Highway 47 Corridor</span>
             </div>
             <h3 className={`text-xl sm:text-3xl font-bold tracking-tight leading-snug ${textMain}`}>
               Drive-Time Matrix &amp;{' '}
@@ -69,9 +69,9 @@ export default function DriveTimeMatrix({ className = '' }) {
       <div className={`p-5 sm:p-8 border-b ${border}`}>
         <div className="flex items-center justify-between mb-5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em]">
           <span className={`font-semibold ${textMuted}`}>
-            01 / Drive Times from Ahmedabad City &amp; Freight Hubs
+            01 / Drive Times from Ahmedabad City and Freight Hubs
           </span>
-          <span className={`hidden sm:inline ${textMuted}`}>EST. OFF-PEAK TRANSIT</span>
+          <span className={`hidden sm:inline ${textMuted}`}>Estimated Off-Peak Transit</span>
         </div>
 
         <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l ${border}`}>

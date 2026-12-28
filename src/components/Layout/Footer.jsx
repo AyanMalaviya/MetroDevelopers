@@ -350,6 +350,35 @@ const Footer = () => {
         </div>
       </div>
 
+      {/* ── Active Leasing Directory (Internal SEO Links, Zero Abbreviations) ── */}
+      <div className={`border-t ${border} ${bgPage}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] font-mono">
+            <span className={`${textAccent} font-bold uppercase tracking-[0.14em] mr-1`}>
+              Active Leasing · Shed 1 to Shed 11 · Possession in 1 Month
+            </span>
+            <Link to="/industrial-shed-for-lease-ahmedabad" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Industrial Shed for Lease in Ahmedabad
+            </Link>
+            <Link to="/factory-for-lease-in-ahmedabad" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Factory for Lease in Ahmedabad
+            </Link>
+            <Link to="/factory-for-lease-in-gujarat" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Factory for Lease in Gujarat
+            </Link>
+            <Link to="/warehouse-for-lease-in-gujarat" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Warehouse for Lease in Gujarat
+            </Link>
+            <Link to="/industrial-shed-for-lease-in-gujarat" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Industrial Shed for Lease in Gujarat
+            </Link>
+            <Link to="/warehouse-for-rent-ahmedabad" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Warehouse for Rent in Ahmedabad
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* ── Bottom Copyright Bar ── */}
       <div className={`border-t ${border} ${bgSurface}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]">

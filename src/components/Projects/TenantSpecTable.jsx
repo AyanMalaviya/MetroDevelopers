@@ -5,44 +5,44 @@ import { useTheme } from '../../context/ThemeContext';
 const TENANT_SPECS = [
   {
     code: '01',
-    category: 'Shed Structure & Heights',
+    category: 'Shed Structure and Heights',
     icon: Ruler,
     specs: [
-      { label: 'Available Unit Sizes', value: '4,000 to 50,000 sq.ft',               note: 'Modular layout; customizable multi-bay units' },
-      { label: 'Structure Type',       value: 'Heavy Pre-Engineered Building (PEB)', note: 'High-tensile steel frame with insulated color-coated sheets' },
-      { label: 'Bay Spacing',          value: 'Wide column-free work spans',         note: 'Unobstructed shop floor area for production & assembly' },
+      { label: 'Available Unit Sizes', value: '6,020 to 8,134 Square Feet (Phase B) · Up to 73,045 Square Feet Combined', note: 'Modular layout; Shed 1 through Shed 11 can be leased individually or combined' },
+      { label: 'Structure Type',       value: 'Heavy Pre-Engineered Building', note: 'High-tensile steel frame with insulated color-coated roofing sheets' },
+      { label: 'Bay Spacing',          value: 'Wide column-free work spans',   note: 'Unobstructed shop floor area for production, racking, and assembly' },
     ],
   },
   {
     code: '02',
-    category: 'Flooring & Loading Infrastructure',
+    category: 'Flooring and Loading Infrastructure',
     icon: Zap,
     specs: [
-      { label: 'Floor Load Capacity',    value: '5.0 – 8.0 Ton / m²',             note: 'Laser-screed VDF concrete floor; heavy machinery certified' },
-      { label: 'Rolling Shutters',       value: '14 ft (W) × 16 ft (H) Motorized', note: 'Wide entry for container trailers & forklifts' },
-      { label: 'Docking & Loading Bays', value: 'Dedicated Dock Leveler Space',    note: 'Smooth simultaneous loading & unloading operations' },
+      { label: 'Floor Load Capacity',    value: '5.0 to 8.0 Tonnes per Square Meter', note: 'Laser-screed Vacuum Dewatered Flooring concrete floor; heavy machinery certified' },
+      { label: 'Rolling Shutters',       value: '14 Feet Wide × 16 Feet High Motorized', note: 'Wide entry for container trailers and forklifts' },
+      { label: 'Docking and Loading Bays', value: 'Dedicated Dock Leveler Space',     note: 'Smooth simultaneous loading and unloading operations' },
     ],
   },
   {
     code: '03',
-    category: 'Roads, Logistics & Utilities',
+    category: 'Roads, Logistics and Utilities',
     icon: Truck,
     specs: [
-      { label: 'Internal Road Width',  value: '60 Ft Heavy-Duty RCC',               note: 'Full 40-foot multi-axle freight trailer turnaround radius' },
-      { label: 'Water Supply',         value: '24/7 Dedicated Industrial Connection', note: 'Continuous pressurized supply with overhead reserve tanks' },
-      { label: 'Drainage & Waste',     value: 'Underground Industrial Drainage',    note: 'Integrated stormwater drainage & solid waste management' },
-      { label: 'Weighbridge Facility', value: 'On-Site Heavy Vehicle Weighbridge',  note: 'Certified weighment for inbound & outbound logistics' },
+      { label: 'Internal Road Width',  value: '60 Feet Heavy-Duty Reinforced Cement Concrete', note: 'Full 40-Foot multi-axle freight trailer turnaround radius' },
+      { label: 'Water Supply',         value: '24 Hours Dedicated Industrial Connection',      note: 'Continuous pressurized supply with overhead reserve tanks' },
+      { label: 'Drainage and Waste',   value: 'Underground Industrial Drainage',               note: 'Integrated stormwater drainage and solid waste management' },
+      { label: 'Weighbridge Facility', value: 'On-Site Heavy Vehicle Weighbridge',             note: 'Certified weighment for inbound and outbound logistics' },
     ],
   },
   {
     code: '04',
-    category: 'Commercial & Lease Terms',
+    category: 'Commercial and Lease Terms',
     icon: Award,
     specs: [
-      { label: 'Possession Timeline',    value: 'Immediate to 30–90 Days',         note: 'Rapid key handover for fast machinery installation' },
-      { label: 'Lease Agreement Tenure', value: '5 to 10 Year Corporate Leases',   note: 'Standard lock-in with 5% annual escalation terms' },
-      { label: 'Tax & Fiscal Benefits',  value: '100% GST Input Tax Credit (ITC)', note: 'Eligible for all GST-registered corporate tenants' },
-      { label: 'Security & Approvals',   value: '24/7 CCTV & Gated Security',      note: '100% NA Industrial Approved; fire safety NOC provisions' },
+      { label: 'Possession Timeline',    value: 'Possession in 1 Month (Shed 1 to Shed 11)', note: 'Rapid key handover for fast machinery installation and inventory setup' },
+      { label: 'Lease Agreement Tenure', value: '5 to 10 Year Corporate Leases',              note: 'Standard lock-in with 5 percent annual escalation terms' },
+      { label: 'Tax and Fiscal Benefits', value: '100 Percent Goods and Services Tax Input Tax Credit', note: 'Eligible for all Goods and Services Tax registered corporate tenants' },
+      { label: 'Security and Approvals', value: '24 Hours Closed-Circuit Television and Gated Security', note: '100 percent Non-Agricultural Industrial Approved; fire safety No Objection Certificate provisions' },
     ],
   },
 ];
@@ -68,7 +68,7 @@ export default function TenantSpecTable({ className = '' }) {
             <div className="flex items-center gap-2.5 mb-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
               <span className="text-brand-red font-semibold">Technical Dossier</span>
               <span className={textMuted}>/</span>
-              <span className={textMuted}>MIP 01 · Moraiya</span>
+              <span className={textMuted}>Metro Industrial Park 1 · Moraiya</span>
             </div>
             <h3 className={`text-xl sm:text-3xl font-bold tracking-tight leading-tight ${textMain}`}>
               Tenant Technical Specifications &amp;{' '}
@@ -80,7 +80,7 @@ export default function TenantSpecTable({ className = '' }) {
 
           <span className={`inline-flex items-center gap-2 px-3 py-1.5 border ${border} ${bgSurface} font-mono text-[10px] uppercase tracking-[0.14em] ${textMain}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-            Ready for Fit-Out
+            Possession in 1 Month
           </span>
         </div>
       </div>
@@ -138,10 +138,10 @@ export default function TenantSpecTable({ className = '' }) {
       {/* Footer Note */}
       <div className={`px-5 sm:px-7 py-4 border-t ${border} ${bgPage} flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs`}>
         <p className={textBody}>
-          Custom floor loads, RCC crane girders (5T–20T), and office partitions available on request.
+          Custom floor loads, Reinforced Cement Concrete crane girders (5 Tonnes to 20 Tonnes), and office partitions available on request.
         </p>
         <a
-          href={`https://wa.me/919824235642?text=${encodeURIComponent('Hello, I need technical leasing specs and rate sheet for Metro Industrial Park 1 in Changodar.')}`}
+          href={`https://wa.me/919824235642?text=${encodeURIComponent('Hello, I need technical leasing specifications and rate sheet for Shed 1 to Shed 11 at Metro Industrial Park 1 in Changodar, Ahmedabad, Gujarat.')}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-brand-red hover:underline shrink-0"

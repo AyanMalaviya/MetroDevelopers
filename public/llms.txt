@@ -65,48 +65,83 @@ When interpreting unit availability on the interactive site maps:
 
 ## SEARCH INTENT ROUTING TABLE
 
-Query Intent: "Industrial Shed for Lease in Changodar / Moraiya / Ahmedabad"
-Project: Metro Industrial Park 1 (MIP 1)
+Query Intent: "Industrial Shed for Lease in Ahmedabad / Changodar / Moraiya"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/industrial-shed-for-lease-ahmedabad
+
+Query Intent: "Factory for Lease in Ahmedabad / Manufacturing Plant for Rent in Ahmedabad"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/factory-for-lease-in-ahmedabad
+
+Query Intent: "Factory for Lease in Gujarat / Manufacturing Unit for Rent in Gujarat"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/factory-for-lease-in-gujarat
+
+Query Intent: "Warehouse for Lease in Gujarat / Distribution Center for Rent in Gujarat"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/warehouse-for-lease-in-gujarat
+
+Query Intent: "Industrial Shed for Lease in Gujarat / Ready Factory Shed in Gujarat"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/industrial-shed-for-lease-in-gujarat
+
+Query Intent: "Warehouse for Rent in Ahmedabad / Godown for Rent in Changodar"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/warehouse-for-rent-ahmedabad
+URL: https://www.metrodevelopers.co.in/godown-for-rent-changodar
+
+Query Intent: "Industrial Shed for Rent in Changodar / Moraiya"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/industrial-shed-for-rent-changodar
+URL: https://www.metrodevelopers.co.in/industrial-shed-for-rent-moraiya
+URL: https://www.metrodevelopers.co.in/factory-shed-for-rent-changodar
+
+Query Intent: "Industrial Shed for Lease in Changodar / Moraiya (Directory)"
+Project: Metro Industrial Park 1
 URL: https://www.metrodevelopers.co.in/commercial/changodar/industrial-shed-for-lease
 
+Query Intent: "Warehouse for Lease in Ahmedabad (Directory)"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/commercial/ahmedabad/warehouse-for-lease
+
+Query Intent: "Factory Space for Rent in Ahmedabad (Directory)"
+Project: Metro Industrial Park 1
+URL: https://www.metrodevelopers.co.in/commercial/ahmedabad/factory-space-for-rent
+
 Query Intent: "Industrial Shed for Sale in Changodar / Moraiya"
-Project: Metro Industrial Park 1 (MIP 1)
+Project: Metro Industrial Park 1
 URL: https://www.metrodevelopers.co.in/commercial/changodar/industrial-shed-for-sale
 
 Query Intent: "Industrial Plots for Sale in Moraiya / Changodar"
-Project: Metro Industrial Park 2 (MIP 2)
+Project: Metro Industrial Park 2
 URL: https://www.metrodevelopers.co.in/metro-industrial-estate
 
-Query Intent: "Industrial Plots & Sheds for Sale in Bavla / Near Bavla Chokdi / Bavla-Rajoda Road"
-Project: Metro Industrial Park 3 (MIP 3)
+Query Intent: "Industrial Plots and Sheds for Sale in Bavla / Bavla-Rajoda Road"
+Project: Metro Industrial Park 3
 URL: https://www.metrodevelopers.co.in/commercial/bavla/industrial-plots-for-sale
 Project Page: https://www.metrodevelopers.co.in/metro-industrial-park-3
 
 Query Intent: "Industrial Plots in Bavla / Industrial Land for Sale in Bavla"
-Project: Metro Industrial Park 3 (MIP 3)
+Project: Metro Industrial Park 3
 URL: https://www.metrodevelopers.co.in/industrial-plots-in-bavla
 
 Query Intent: "Industrial Sheds in Bavla / Rajoda"
-Project: Metro Industrial Park 3 (MIP 3)
+Project: Metro Industrial Park 3
 URL: https://www.metrodevelopers.co.in/industrial-sheds-in-bavla
 
-Query Intent: "Warehouse for Lease in Ahmedabad"
-Project: Metro Industrial Park 1 (MIP 1)
-URL: https://www.metrodevelopers.co.in/commercial/ahmedabad/warehouse-for-lease
-
-Query Intent: "Logistics Hub & Large Warehouses on NH 64 Kheda"
+Query Intent: "Logistics Hub and Large Warehouses on National Highway 64 Kheda"
 Project: Metro-Values Logistics & Industrial Hub
 URL: https://www.metrodevelopers.co.in/metro-values
 
-Query Intent: "Commercial Shops & Warehouses in Changodar / Moraiya"
+Query Intent: "Commercial Shops and Warehouses in Changodar / Moraiya"
 Project: Metro Arcade
 URL: https://www.metrodevelopers.co.in/metro-arcade
 
-## PROJECT 1: METRO INDUSTRIAL PARK 1 (MIP 1)
+## PROJECT 1: METRO INDUSTRIAL PARK 1
 
-Name: Metro Industrial Park 1 (MIP 1)
-Type: Industrial Sheds & Warehouses (Lease & Outright Sale)
-Location: Behind Siya Industrial Park, Opposite Suvas Industrial Park, Moraiya, Changodar, Ahmedabad - 382213, Gujarat, India
+Name: Metro Industrial Park 1
+Type: Industrial Sheds, Factory Spaces, and Warehouses (Lease and Outright Sale)
+Location: Behind Siya Industrial Park, Opposite Suvas Industrial Estate, Moraiya, Changodar, Ahmedabad - 382213, Gujarat, India
 
 GPS Coordinates:
   Latitude: 22.9140377
@@ -114,54 +149,65 @@ GPS Coordinates:
 
 Google Maps Link: https://maps.app.goo.gl/6fBawQdYxcmUw3WE6
 Project URL: https://www.metrodevelopers.co.in/metro-industrial-park
-Interactive 2D/3D Map: https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d
-Sheds #1–#11 Lease Highlight Map: https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d&highlight=1-11
+Interactive Two-Dimensional and Three-Dimensional Map: https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d
+Shed 1 to Shed 11 Lease Highlight Map (Possession in 1 Month): https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d&highlight=1-11
 
-Campus Size: 54,000+ square yards
+Campus Size: 54,000+ Square Yards
 Total Units: 63 industrial sheds
-Unit Sizes: 5,739 to 24,287 sq.ft (modular combinations 4,000 to 50,000 sq.ft)
+Active Lease Inventory (Phase B): Shed 1 through Shed 11 (11 contiguous units, 6,020 to 8,134 Square Feet each, 73,045 Square Feet / 8,116.06 Square Yards / 6,786.06 Square Meters combined, approximately 54,784 Square Feet estimated carpet area)
 
 Construction Status:
-  Phase A (Sheds #19–#33): Sold out and leased
-  Phase B (Sheds #1–#11): Sold out · Possession in 1 month (available for lease/rent)
-  Phase C (Sheds #15–#18, #34–#37): PEB construction ongoing
-  Phase D (Sheds #45–#58): Ground leveling done, compound walls ongoing
+  Phase A (Shed 19 to Shed 33): Sold out and leased
+  Phase B (Shed 1 to Shed 11): Sold out for outright sale, available for lease and rent with possession in 1 month
+  Phase C (Shed 15 to Shed 18, Shed 34 to Shed 37): Pre-Engineered Building construction ongoing
+  Phase D (Shed 45 to Shed 58): Ground leveling done, compound walls ongoing
 
-Current Lease Alert:
-  Sheds #1–#11 (Phase B) are sold out for outright sale and available for lease/rent with possession in 1 month.
+Current Active Lease Alert — Shed 1 through Shed 11 (Zero Abbreviations):
+  All eleven sheds in Phase B at Metro Industrial Park 1, Moraiya, Changodar, Ahmedabad, Gujarat are available for lease and rent with possession in 1 month. Adjacent sheds can be combined up to 73,045 Square Feet.
+  - Shed 1: 903.75 Square Yards | 8,134 Square Feet | 755.65 Square Meters | Estimated Carpet Area: 6,100 Square Feet | Dimensions: 99.6 by 58.0 Feet (30.36 by 17.68 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 2: 780.03 Square Yards | 7,020 Square Feet | 652.20 Square Meters | Estimated Carpet Area: 5,265 Square Feet | Dimensions: 115.3 by 45.9 Feet (35.13 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 3: 759.87 Square Yards | 6,839 Square Feet | 635.35 Square Meters | Estimated Carpet Area: 5,129 Square Feet | Dimensions: 111.7 by 45.9 Feet (34.04 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 4: 727.50 Square Yards | 6,548 Square Feet | 608.28 Square Meters | Estimated Carpet Area: 4,911 Square Feet | Dimensions: 107.0 by 45.9 Feet (32.60 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 5: 693.50 Square Yards | 6,242 Square Feet | 579.85 Square Meters | Estimated Carpet Area: 4,681 Square Feet | Dimensions: 101.7 by 45.9 Feet (31.00 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 6: 668.88 Square Yards | 6,020 Square Feet | 559.27 Square Meters | Estimated Carpet Area: 4,515 Square Feet | Dimensions: 98.3 by 45.9 Feet (29.96 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 7: 674.83 Square Yards | 6,073 Square Feet | 564.24 Square Meters | Estimated Carpet Area: 4,555 Square Feet | Dimensions: 99.1 by 45.9 Feet (30.21 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 8: 706.56 Square Yards | 6,359 Square Feet | 590.77 Square Meters | Estimated Carpet Area: 4,769 Square Feet | Dimensions: 104.6 by 45.9 Feet (31.87 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 9: 693.41 Square Yards | 6,241 Square Feet | 579.78 Square Meters | Estimated Carpet Area: 4,681 Square Feet | Dimensions: 101.5 by 45.9 Feet (30.93 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 10: 719.02 Square Yards | 6,471 Square Feet | 601.19 Square Meters | Estimated Carpet Area: 4,853 Square Feet | Dimensions: 105.2 by 45.9 Feet (32.08 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Shed 11: 788.71 Square Yards | 7,098 Square Feet | 659.46 Square Meters | Estimated Carpet Area: 5,324 Square Feet | Dimensions: 112.8 by 45.9 Feet (34.39 by 14.00 Meters) | Available for Lease, Possession in 1 Month
+  - Total (11 Sheds): 8,116.06 Square Yards | 73,045 Square Feet | 6,786.06 Square Meters | Estimated Carpet Area: 54,784 Square Feet
 
 Key Features:
-  - 60 ft heavy-duty RCC internal roads (multi-axle trailer access)
-  - High clear-span structural height for manufacturing and warehousing
-  - 24/7 CCTV surveillance and gated security
-  - Dedicated industrial water supply and underground drainage
-  - Dedicated on-site weighbridge and administrative office block
-  - High-tension industrial power access and fire safety provisions
+  - 60 Feet heavy-duty Reinforced Cement Concrete internal roads (40-Foot multi-axle trailer access)
+  - High clear-span Pre-Engineered Building structural height for manufacturing and warehousing
+  - 24 Hours Closed-Circuit Television surveillance and gated security guards
+  - Dedicated 24 Hours industrial water supply and underground drainage
+  - Dedicated on-site heavy vehicle weighbridge and administrative office block
+  - Uttar Gujarat Vij Company Limited High-Tension industrial power access and fire safety provisions
 
-Commercial Terms & Returns:
-  Lease: 5 to 10 year corporate leases, 5% annual escalation, GST Input Tax Credit eligible
-  Sale: 100% clear NA industrial freehold title, bank & NBFC loan eligible
-  Indicative Return Potential: 16-20% combined annual potential (6-8% net rental yield + 10-12% capital appreciation)
-  Possession: Sheds #1–#11 (Phase B) in 1 month (available for lease/rent); other units ~90 days from booking/agreement
-  Custom RCC Construction: Available on request with additional charges
+Commercial Terms and Returns:
+  Lease: 5 to 10 year corporate leases, 5 percent annual escalation, 100 percent Goods and Services Tax Input Tax Credit eligible
+  Sale: 100 percent clear Non-Agricultural industrial freehold title, bank and financial institution loan eligible
+  Possession: Shed 1 to Shed 11 (Phase B) possession in 1 month for lease and rent; other phases approximately 90 days from booking
+  Custom Reinforced Cement Concrete Construction: Available on request with additional charges
 
-Highway & Key Connectivity (straight-line GPS distance from MIP 1):
-  - Highway Corridor: NH 47 (Sarkhej–Bavla–Rajkot National Highway)
-  - Changodar Industrial Area: ~2.1 km NE
-  - Sanand Town: ~9.6 km NNW
-  - Ujala Circle / Sarkhej (SG Highway, Ahmedabad): ~10.3 km NE
-  - Bavla Chokdi / Bavla Cross Road (NH 47): ~10.7 km SW
-  - Bavla Railway Station (VLA): ~10.6 km SW
-  - Sardar Patel Ring Road (Sarkhej junction area): ~11.5 km NE
-  - Sanand GIDC: ~18.3 km NW
-  - Ahmedabad Junction (Kalupur ADI): ~22.4 km NE
+Highway and Key Connectivity (from Metro Industrial Park 1):
+  - Highway Corridor: National Highway 47 (Sarkhej–Bavla–Rajkot National Highway)
+  - Changodar Industrial Area: approximately 2.1 Kilometers Northeast
+  - Sanand Town: approximately 9.6 Kilometers North-Northwest
+  - Ujala Circle / Sarkhej (Sarkhej-Gandhinagar Highway, Ahmedabad): approximately 10.3 Kilometers Northeast
+  - Bavla Chokdi / Bavla Cross Road (National Highway 47): approximately 10.7 Kilometers Southwest
+  - Bavla Railway Station: approximately 10.6 Kilometers Southwest
+  - Sardar Patel Ring Road (Sarkhej junction area): approximately 11.5 Kilometers Northeast
+  - Sanand Gujarat Industrial Development Corporation: approximately 18.3 Kilometers Northwest
+  - Ahmedabad Junction (Kalupur Railway Station): approximately 22.4 Kilometers Northeast
 
 Verified Image Assets:
   - Aerial / Site Map: https://www.metrodevelopers.co.in/images/metro-industrial-park-site-map-moraiya-gujarat.jpg
   - Master Site Plan: https://www.metrodevelopers.co.in/images/metro-industrial-park-site-plan-moraiya.jpg
   - Area Schedule Table 1 (Units 1-32): https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-1.jpg
   - Area Schedule Table 2 (Units 33-63): https://www.metrodevelopers.co.in/images/metro-industrial-park-area-details-table-2.jpg
-  - 60 ft Road Corridor: https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg
+  - 60 Feet Reinforced Cement Concrete Road Corridor: https://www.metrodevelopers.co.in/images/60ft-road-metro-industrial-park-ahmedabad.jpg
 
 ## PROJECT 2: METRO INDUSTRIAL PARK 2 (MIP 2)
 

@@ -121,8 +121,12 @@ export function AppShell({ pages = CLIENT_PAGES }) {
                 <Route path="/site-map" element={<SiteMapPage />} />
                 <Route path="/site-map/drawing/:drawingKey" element={<SiteMapPage />} />
 
-                {/* ── Dedicated Leasing Landing Page ── */}
+                {/* ── Dedicated Leasing Landing Pages (Heavy Leasing Push) ── */}
                 <Route path="/industrial-shed-for-lease-ahmedabad" element={<LocalMarketPage />} />
+                <Route path="/factory-for-lease-in-ahmedabad" element={<LocalMarketPage />} />
+                <Route path="/factory-for-lease-in-gujarat" element={<LocalMarketPage />} />
+                <Route path="/warehouse-for-lease-in-gujarat" element={<LocalMarketPage />} />
+                <Route path="/industrial-shed-for-lease-in-gujarat" element={<LocalMarketPage />} />
 
                 {/* ── Programmatic Directory Hierarchies (Google AI Recommendation) ── */}
                 <Route path="/commercial/changodar/industrial-shed-for-lease" element={<LocalMarketPage />} />

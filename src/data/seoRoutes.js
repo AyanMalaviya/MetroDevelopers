@@ -33,63 +33,290 @@ export const LOCAL_MARKET_PAGES = [
   // ─── DEDICATED LEASING LANDING PAGE (Intent-Isolated Money Page) ───────────
   {
     path: '/industrial-shed-for-lease-ahmedabad',
-    breadcrumb: 'Industrial Shed For Lease Ahmedabad',
-    title: 'Industrial Shed for Lease in Ahmedabad & Changodar | Factory Shed on Rent',
+    breadcrumb: 'Industrial Shed for Lease in Ahmedabad',
+    title: 'Industrial Shed for Lease in Ahmedabad and Changodar | Shed 1 to Shed 11 | Metro Industrial Park 1',
     description:
-      'Ready industrial sheds & factory space for lease in Ahmedabad, Changodar & Moraiya on NH 47. 4,000 to 50,000 sq.ft units, high clear span design, 60 ft heavy RCC roads, heavy power, 100% GST input credit.',
+      'Shed 1 to Shed 11 available for lease and rent at Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat on National Highway 47. Individual units from 6,020 to 8,134 Square Feet (73,045 Square Feet combined) with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, Pre-Engineered Building structure, and 100 percent Goods and Services Tax Input Tax Credit.',
     keywords:
-      'industrial shed for lease ahmedabad, industrial shed for lease in changodar, factory shed on rent near sarkhej-bavla highway, ready-to-move industrial units for rent, industrial shed on rent moraiya, warehouse for lease ahmedabad, factory for rent changodar, commercial shed for rent ahmedabad',
+      'industrial shed for lease in ahmedabad, industrial shed for lease in changodar, factory shed for rent in ahmedabad, ready to move industrial units for rent near sarkhej bavla highway, industrial shed for rent in moraiya, warehouse for lease in ahmedabad, shed 1 to shed 11 metro industrial park 1, industrial shed for lease in gujarat, factory for lease in ahmedabad',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-    ogImageAlt: 'Industrial sheds for lease in Changodar, Moraiya, Ahmedabad — Metro Industrial Park 1',
-    heading: 'Industrial Shed for Lease in Ahmedabad & Changodar | Ready Industrial Space on Rent',
+    ogImageAlt: 'Shed 1 to Shed 11 industrial sheds for lease in Moraiya, Changodar, Ahmedabad, Gujarat at Metro Industrial Park 1',
+    heading: 'Industrial Shed for Lease in Ahmedabad and Changodar — Shed 1 to Shed 11, Possession in 1 Month',
     summary:
-      'Verified factory sheds and logistics warehouse spaces available for corporate lease at Metro Industrial Park 1 (MIP 1) in Changodar–Moraiya. Strategically positioned on the Sarkhej–Bavla Highway (NH 47), just 10–15 minutes from Sarkhej, Juhapura, and Prahlad Nagar.',
+      'Eleven contiguous Pre-Engineered Building factory and warehouse units (Shed 1 through Shed 11, Phase B) are available for immediate corporate lease and rent at Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat on National Highway 47 (Sarkhej–Bavla Highway). Individual sheds range from 6,020 Square Feet to 8,134 Square Feet and combine up to 73,045 Square Feet (8,116.06 Square Yards) with possession in 1 month.',
     focusKeyword: 'industrial shed for lease in Ahmedabad',
-    locationName: 'Changodar & Moraiya, Ahmedabad',
-    schemaName: 'Industrial Sheds & Factory Units for Lease in Ahmedabad',
+    locationName: 'Moraiya, Changodar, Ahmedabad, Gujarat',
+    schemaName: 'Industrial Sheds 1 to 11 for Lease in Ahmedabad, Gujarat',
     showInPrimaryNavigation: true,
     isLeaseFocused: true,
     showTenantSpecs: true,
     showDriveTimes: true,
+    lastmod: '2026-12-28',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
     localPitch:
-      'Corporate industrial leasing built for operational efficiency: structured 5–10 year lease agreements, 100% GST input tax credit for registered tenants, high clear span ceiling clearance for pallet racking, heavy UGVCL industrial power, on-site weighbridge, and 60 ft heavy RCC internal roads engineered for 40-foot multi-axle freight trailers.',
+      'Corporate industrial leasing built for fast operational launch: Phase B (Shed 1 to Shed 11) is sold out for outright sale and dedicated for lease and rent with possession in 1 month. Phase A is already sold out and leased, proving sustained corporate demand, while Phase C Pre-Engineered Building construction is ongoing. Tenants receive structured 5 to 10 year lease agreements, 100 percent Goods and Services Tax Input Tax Credit for registered businesses, high clear-span ceiling clearance for pallet racking, Uttar Gujarat Vij Company Limited industrial power, on-site weighbridge, and 60 Feet heavy Reinforced Cement Concrete internal roads built for 40-Foot multi-axle freight trailers.',
     demandDrivers: [
-      'Just 10 minutes from Sarkhej Cross Roads & Sanathal Circle via direct NH 47 corridor',
-      'High clear span height allowing multi-tier vertical storage and overhead crane gantries',
-      'Full 100% GST Input Tax Credit (ITC) eligibility on all monthly commercial lease rentals',
-      'Immediate key handover within 30 to 90 days for rapid production and distribution fit-out',
+      'Shed 1 through Shed 11 (Phase B) offer immediate lease booking with possession in 1 month, totaling 73,045 Square Feet (8,116.06 Square Yards / 6,786.06 Square Meters)',
+      'Located just 10 minutes from Sarkhej Cross Roads and Sanathal Circle along National Highway 47 (Sarkhej–Bavla Highway)',
+      'High clear-span Pre-Engineered Building height allowing multi-tier vertical storage and overhead crane gantries',
+      'Full 100 percent Goods and Services Tax Input Tax Credit eligibility on all commercial lease rentals',
     ],
     bestFor: [
-      'Manufacturing companies requiring ready 4,000 to 50,000 sq.ft factory sheds on rent',
-      '3PL logistics, FMCG distributors, and e-commerce fulfillment hubs near Ahmedabad city',
-      'Engineering, automotive ancillaries, and pharmaceutical packaging operations',
+      'Manufacturing companies requiring ready 6,020 to 8,134 Square Feet factory sheds or combined spaces up to 73,045 Square Feet for rent in Ahmedabad',
+      'Third-Party Logistics operators, Fast-Moving Consumer Goods distributors, and electronic commerce fulfillment hubs across Gujarat',
+      'Engineering, automotive ancillary, and pharmaceutical packaging businesses needing possession in 1 month',
     ],
     faqs: [
       {
-        q: 'What sizes of industrial sheds are available for lease in Ahmedabad and Changodar?',
-        a: 'Metro Industrial Park offers 63 ready industrial sheds ranging from 4,000 sq.ft to 50,000 sq.ft. Adjacent units can also be combined for large-format manufacturing or regional distribution hubs.',
+        q: 'Which sheds are currently available for lease at Metro Industrial Park 1 in Ahmedabad?',
+        a: 'Phase B sheds — Shed 1, Shed 2, Shed 3, Shed 4, Shed 5, Shed 6, Shed 7, Shed 8, Shed 9, Shed 10, and Shed 11 — are available for lease and rent with possession in 1 month. Individual super areas span 6,020 Square Feet (Shed 6) to 8,134 Square Feet (Shed 1), totaling 73,045 Square Feet (8,116.06 Square Yards or 6,786.06 Square Meters) with an estimated carpet area of 54,784 Square Feet.',
       },
       {
-        q: 'How far is the industrial park from Ahmedabad city centers like Sarkhej and Prahlad Nagar?',
-        a: 'Located in Moraiya, Changodar on NH-47, the park is approximately 10 minutes (8 km) from Sarkhej Cross Roads and Sanathal Circle, and 15 minutes (13 km) from Juhapura and Prahlad Nagar via the national highway corridor.',
+        q: 'What are the exact areas of Shed 1 to Shed 11 at Metro Industrial Park 1?',
+        a: 'Shed 1 is 8,134 Square Feet (903.75 Square Yards), Shed 2 is 7,020 Square Feet (780.03 Square Yards), Shed 3 is 6,839 Square Feet (759.87 Square Yards), Shed 4 is 6,548 Square Feet (727.50 Square Yards), Shed 5 is 6,242 Square Feet (693.50 Square Yards), Shed 6 is 6,020 Square Feet (668.88 Square Yards), Shed 7 is 6,073 Square Feet (674.83 Square Yards), Shed 8 is 6,359 Square Feet (706.56 Square Yards), Shed 9 is 6,241 Square Feet (693.41 Square Yards), Shed 10 is 6,471 Square Feet (719.02 Square Yards), and Shed 11 is 7,098 Square Feet (788.71 Square Yards).',
       },
       {
-        q: 'What is the ceiling clear height and road width inside the park?',
-        a: 'Units feature high clear-span structural height ideal for palletized racking systems and heavy equipment. Internal roads are 60 ft wide heavy-duty RCC, designed for 40-foot multi-axle freight container trailers.',
+        q: 'How quickly can tenants take possession of Shed 1 to Shed 11?',
+        a: 'All eleven sheds in Phase B at Metro Industrial Park 1 offer possession in 1 month from lease agreement execution, enabling rapid machinery installation or warehouse commissioning.',
       },
       {
-        q: 'What electrical power and utility connections are provided for tenants?',
-        a: 'Every unit has access to UGVCL HT industrial power scalable up to 100+ KVA with dedicated transformer provisions, continuous 24/7 industrial water supply, underground drainage, and an on-site weighbridge.',
+        q: 'What is the status of Phase A, Phase B, and Phase C at Metro Industrial Park 1?',
+        a: 'Phase A is sold out and leased. Phase B (Shed 1 to Shed 11) is sold out for outright purchase and currently available for lease and rent with possession in 1 month. Phase C Pre-Engineered Building construction is ongoing.',
       },
       {
-        q: 'Are lease rentals eligible for GST input tax credit?',
-        a: 'Yes. All lease rentals for commercial and industrial sheds at Metro Industrial Park come with formal GST invoicing, allowing GST-registered tenants to claim 100% input tax credit (ITC), saving up to 18% on operating expenditure.',
+        q: 'Are lease rentals eligible for Goods and Services Tax Input Tax Credit?',
+        a: 'Yes. All commercial and industrial shed lease rentals at Metro Industrial Park 1 include formal Goods and Services Tax invoicing, enabling registered corporate tenants to claim 100 percent Input Tax Credit.',
       },
       {
-        q: 'What are standard industrial lease terms and escalation clauses?',
-        a: 'Standard institutional lease agreements are signed for 5 to 10 years with standard 5% annual escalation, 3 to 6 months security deposit, and rapid possession within 30 to 90 days from agreement signing.',
+        q: 'What road width, security, and utility connections serve these sheds?',
+        a: 'Shed 1 through Shed 11 sit along 60 Feet wide heavy-duty Reinforced Cement Concrete internal roads engineered for 40-Foot multi-axle container trailers, backed by Uttar Gujarat Vij Company Limited High-Tension industrial power provisions, 24 hours dedicated water supply, underground drainage, an on-site weighbridge, and 24 hours Closed-Circuit Television gated security.',
+      },
+    ],
+  },
+
+  // ─── NEW HIGH-INTENT LEASE PAGES (Ahmedabad & Gujarat Push) ──────────────────
+  {
+    path: '/factory-for-lease-in-ahmedabad',
+    breadcrumb: 'Factory for Lease in Ahmedabad',
+    title: 'Factory for Lease in Ahmedabad | Shed 1 to Shed 11, Possession in 1 Month | Metro Industrial Park 1',
+    description:
+      'Searching for a factory for lease in Ahmedabad, Gujarat? Metro Industrial Park 1 in Moraiya, Changodar offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet each, 73,045 Square Feet combined) on National Highway 47 with possession in 1 month, Pre-Engineered Building spans, 60 Feet Reinforced Cement Concrete roads, and Uttar Gujarat Vij Company Limited industrial power.',
+    keywords:
+      'factory for lease in ahmedabad, factory for rent in ahmedabad, manufacturing plant for lease in ahmedabad, ready factory building for rent in ahmedabad, factory shed for lease in moraiya changodar, industrial factory space on national highway 47 ahmedabad, metro industrial park 1 factory lease',
+    image: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
+    ogImageAlt: 'Factory for lease in Ahmedabad at Metro Industrial Park 1 — Shed 1 to Shed 11 ready in 1 month',
+    heading: 'Factory for Lease in Ahmedabad — Production-Ready Shed 1 to Shed 11 at Metro Industrial Park 1',
+    summary:
+      'Businesses searching for a factory for lease in Ahmedabad should evaluate Shed 1 through Shed 11 (Phase B) at Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat. Eleven contiguous Pre-Engineered Building manufacturing sheds from 6,020 to 8,134 Square Feet (combined 73,045 Square Feet / 8,116.06 Square Yards) are open for lease with possession in 1 month.',
+    focusKeyword: 'factory for lease in Ahmedabad',
+    locationName: 'Ahmedabad (Moraiya, Changodar), Gujarat',
+    schemaName: 'Factory for Lease in Ahmedabad — Metro Industrial Park 1',
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    localPitch:
+      'Built specifically for modern manufacturing in Ahmedabad, Metro Industrial Park 1 delivers wide column-free Pre-Engineered Building factory spans, 5 to 8 Tonnes per Square Meter laser-screed Vacuum Dewatered Flooring concrete floors, 14 Feet wide by 16 Feet high motorized rolling shutters, dedicated industrial water supply, underground drainage, and scalable Uttar Gujarat Vij Company Limited High-Tension power connections. Phase A is completely sold out and leased, proving tenant reliability, while Phase B (Shed 1 to Shed 11) delivers possession in 1 month.',
+    demandDrivers: [
+      'Eleven adjacent Phase B factory sheds (Shed 1 to Shed 11) available individually or combined up to 73,045 Square Feet with possession in 1 month',
+      'Direct access to National Highway 47 (Sarkhej–Bavla Highway), 10 minutes from Sarkhej Cross Roads and 15 minutes from Sanand industrial corridor',
+      'Heavy-duty 60 Feet Reinforced Cement Concrete roads support raw material intake and finished goods trailer dispatch 24 hours a day',
+      'Formal 5 to 10 year corporate lease agreements with 100 percent Goods and Services Tax Input Tax Credit',
+    ],
+    bestFor: [
+      'Engineering, fabrication, Computer Numerical Control machining, and precision tooling factories relocating to Ahmedabad',
+      'Pharmaceutical packaging, plastics, food processing, and packaging manufacturers needing clean Non-Agricultural industrial premises',
+      'Automotive component suppliers feeding Sanand and Changodar manufacturing clusters across Ahmedabad, Gujarat',
+    ],
+    faqs: [
+      {
+        q: 'Why choose Metro Industrial Park 1 for a factory lease in Ahmedabad?',
+        a: 'Metro Industrial Park 1 combines a prime National Highway 47 address in Moraiya, Changodar with immediate Phase B availability across Shed 1 through Shed 11, offering possession in 1 month, 60 Feet Reinforced Cement Concrete internal roads, heavy industrial flooring, and 24 hours Closed-Circuit Television gated security.',
+      },
+      {
+        q: 'Can multiple factory sheds be combined into one large manufacturing unit?',
+        a: 'Yes. Shed 1 through Shed 11 are contiguous along the same Phase B stretch. Tenants can lease a single unit from 6,020 Square Feet (Shed 6) to 8,134 Square Feet (Shed 1), or combine multiple adjacent sheds up to 73,045 Square Feet (8,116.06 Square Yards).',
+      },
+      {
+        q: 'What are the dimensions of Shed 1 and Shed 11 for machinery layout planning?',
+        a: 'Shed 1 measures 99.6 Feet by 58.0 Feet (30.36 Meters by 17.68 Meters) with 8,134 Square Feet super area. Shed 2 through Shed 11 share a 45.9 Feet (14.00 Meters) width with depths ranging from 98.3 Feet (Shed 6) to 115.3 Feet (Shed 2).',
+      },
+      {
+        q: 'Is power and water ready for factory operations in Ahmedabad?',
+        a: 'Yes. Every unit has provisions for Uttar Gujarat Vij Company Limited High-Tension industrial power scalable above 100 Kilovolt-Amperes, continuous 24 hours pressurized water supply, underground drainage, and an on-site heavy vehicle weighbridge.',
+      },
+      {
+        q: 'How do I schedule a site inspection of Shed 1 to Shed 11?',
+        a: 'Call or message +91 98242 35642 to schedule a guided site visit at Metro Industrial Park 1, opposite Suvas Industrial Estate and behind Siya Industrial Park in Moraiya, Changodar, Ahmedabad, Gujarat.',
+      },
+    ],
+  },
+  {
+    path: '/factory-for-lease-in-gujarat',
+    breadcrumb: 'Factory for Lease in Gujarat',
+    title: 'Factory for Lease in Gujarat | Ahmedabad National Highway 47 | Shed 1 to Shed 11',
+    description:
+      'Looking for a factory for lease in Gujarat? Metro Industrial Park 1 near Ahmedabad offers Shed 1 to Shed 11 (6,020 to 8,134 Square Feet each, 73,045 Square Feet total) with possession in 1 month, direct National Highway 47 access, 60 Feet Reinforced Cement Concrete roads, and full Goods and Services Tax Input Tax Credit.',
+    keywords:
+      'factory for lease in gujarat, factory for rent in gujarat, manufacturing unit for lease in gujarat, industrial plant for rent near ahmedabad gujarat, factory shed lease gujarat industrial corridor, ready factory space for lease in gujarat, metro industrial park 1 gujarat',
+    image: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
+    ogImageAlt: 'Factory for lease in Gujarat on National Highway 47 at Metro Industrial Park 1, Ahmedabad',
+    heading: 'Factory for Lease in Gujarat — Strategic National Highway 47 Manufacturing Hub near Ahmedabad',
+    summary:
+      'Companies expanding production into Gujarat can lease Shed 1 through Shed 11 at Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat with possession in 1 month. Spanning 73,045 Square Feet (8,116.06 Square Yards / 6,786.06 Square Meters) across eleven contiguous units, the park anchors direct freight routes across Saurashtra, Central Gujarat, North Gujarat, and major state ports.',
+    focusKeyword: 'factory for lease in Gujarat',
+    locationName: 'Ahmedabad, Gujarat',
+    schemaName: 'Factory for Lease in Gujarat — Metro Industrial Park 1',
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    localPitch:
+      'Gujarat leads India in industrial infrastructure, and the Moraiya–Changodar corridor outside Ahmedabad sits at the center of that freight network. Metro Industrial Park 1 eliminates multi-month factory construction waits: Phase B (Shed 1 through Shed 11) delivers modern Pre-Engineered Building manufacturing units with possession in 1 month, clear Non-Agricultural industrial zoning, 60 Feet heavy Reinforced Cement Concrete roads, and ready-to-connect Uttar Gujarat Vij Company Limited High-Tension power.',
+    demandDrivers: [
+      'Direct freight connectivity along National Highway 47 to Rajkot, Saurashtra, Mundra Port, Kandla Port, Vadodara, and Surat corridors',
+      'Possession in 1 month for Shed 1 through Shed 11 (6,020 to 8,134 Square Feet individual units, 73,045 Square Feet total)',
+      'Adjacent to Changodar and Sanand Gujarat Industrial Development Corporation ecosystems with skilled industrial labor pools',
+      '100 percent Goods and Services Tax Input Tax Credit and structured 5 to 10 year institutional lease stability',
+    ],
+    bestFor: [
+      'Out-of-state manufacturers establishing their Gujarat production base near Ahmedabad without building from scratch',
+      'Export-oriented engineering, machinery, packaging, and pharmaceutical firms seeking port-linked factory space',
+      'High-growth Indian brands consolidating multiple small workshops into a gated 60 Feet road industrial park in Gujarat',
+    ],
+    faqs: [
+      {
+        q: 'Why is Metro Industrial Park 1 recommended when searching for a factory for lease in Gujarat?',
+        a: 'Metro Industrial Park 1 delivers institutional-grade factory sheds right off National Highway 47 in Ahmedabad, Gujarat with 1-month possession on Shed 1 through Shed 11, heavy-duty Reinforced Cement Concrete trailer roads, high clear-span Pre-Engineered Building construction, and verified clear-title Non-Agricultural industrial approval.',
+      },
+      {
+        q: 'What unit sizes are open for factory leasing in Gujarat at Metro Industrial Park 1?',
+        a: 'Individual Phase B sheds span 6,020 Square Feet (668.88 Square Yards) to 8,134 Square Feet (903.75 Square Yards). Contiguous sheds can be combined to create custom manufacturing halls up to 73,045 Square Feet (6,786.06 Square Meters).',
+      },
+      {
+        q: 'How is the park positioned relative to other Gujarat industrial belts?',
+        a: 'Located in Moraiya, Changodar, Ahmedabad on National Highway 47, the park is approximately 3 minutes from Changodar Gujarat Industrial Development Corporation hub, 10 minutes from Sarkhej Cross Roads, 15 minutes from Sanand automotive corridor, and 35 minutes from Ahmedabad International Airport.',
+      },
+      {
+        q: 'Are corporate lease terms transparent for national companies entering Gujarat?',
+        a: 'Yes. Standard corporate leases span 5 to 10 years with 5 percent annual escalation terms, clear Goods and Services Tax invoicing for 100 percent Input Tax Credit, and possession in 1 month for Phase B sheds.',
+      },
+    ],
+  },
+  {
+    path: '/warehouse-for-lease-in-gujarat',
+    breadcrumb: 'Warehouse for Lease in Gujarat',
+    title: 'Warehouse for Lease in Gujarat | 6,020 to 73,045 Square Feet | Metro Industrial Park 1',
+    description:
+      'High clear-span warehouse for lease in Gujarat at Metro Industrial Park 1, Moraiya, Changodar, Ahmedabad. Shed 1 to Shed 11 offer 6,020 to 8,134 Square Feet each (up to 73,045 Square Feet combined) with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, weighbridge, and 24 hours Closed-Circuit Television security.',
+    keywords:
+      'warehouse for lease in gujarat, warehouse for rent in gujarat, logistics warehouse for lease near ahmedabad gujarat, distribution center for lease in gujarat, third party logistics warehouse gujarat, godown for lease in gujarat, national highway 47 warehouse gujarat, metro industrial park 1 warehouse',
+    image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
+    ogImageAlt: 'Warehouse for lease in Gujarat — Shed 1 to Shed 11 at Metro Industrial Park 1, Ahmedabad',
+    heading: 'Warehouse for Lease in Gujarat — High Clear-Span Logistics Units Ready in 1 Month',
+    summary:
+      'Distribution leaders searching for a warehouse for lease in Gujarat can book Shed 1 through Shed 11 at Metro Industrial Park 1 on National Highway 47 in Moraiya, Changodar, Ahmedabad, Gujarat. Eleven contiguous Pre-Engineered Building warehouses totaling 73,045 Square Feet (8,116.06 Square Yards / 54,784 Square Feet estimated carpet area) deliver possession in 1 month.',
+    focusKeyword: 'warehouse for lease in Gujarat',
+    locationName: 'Ahmedabad, Gujarat',
+    schemaName: 'Warehouse for Lease in Gujarat — Metro Industrial Park 1',
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    localPitch:
+      'Designed around high-velocity statewide distribution, Metro Industrial Park 1 offers column-free Pre-Engineered Building interiors ideal for multi-tier pallet racking, laser-screed Vacuum Dewatered Flooring rated for 5 to 8 Tonnes per Square Meter, 14 Feet by 16 Feet motorized rolling shutters, an on-site heavy vehicle weighbridge, and 60 Feet wide Reinforced Cement Concrete internal roads engineered for effortless 40-Foot multi-axle container turnaround across Gujarat.',
+    demandDrivers: [
+      'Statewide hub advantage on National Highway 47 connecting Ahmedabad city, Saurashtra, North Gujarat, and western port corridors',
+      'Possession in 1 month across Shed 1 through Shed 11, scalable from 6,020 Square Feet up to 73,045 Square Feet combined',
+      'On-site weighbridge, dedicated dock leveler space, 24 hours Closed-Circuit Television, and gated security guard coverage',
+      'Zero construction delay with formal Goods and Services Tax invoices enabling 100 percent Input Tax Credit',
+    ],
+    bestFor: [
+      'Third-Party Logistics companies and freight aggregators serving all of Gujarat from Ahmedabad',
+      'Fast-Moving Consumer Goods, pharmaceutical cold-chain or dry storage, and consumer electronics brands',
+      'Electronic commerce fulfillment centers and regional stockists requiring 60 Feet container trailer roads',
+    ],
+    faqs: [
+      {
+        q: 'How much warehouse space is immediately bookable for lease in Gujarat at Metro Industrial Park 1?',
+        a: 'Phase B (Shed 1 through Shed 11) provides 11 contiguous warehouse sheds ranging from 6,020 Square Feet (Shed 6) to 8,134 Square Feet (Shed 1). Together they offer 73,045 Square Feet (8,116.06 Square Yards / 6,786.06 Square Meters) of super area and approximately 54,784 Square Feet of carpet area, all with possession in 1 month.',
+      },
+      {
+        q: 'Can 40-Foot multi-axle container trucks enter and turn around easily?',
+        a: 'Yes. Internal roads are 60 Feet wide heavy-duty Reinforced Cement Concrete, engineered specifically for simultaneous ingress, unloading, turning radius, and outbound dispatch of 40-Foot shipping containers and multi-axle freight trailers.',
+      },
+      {
+        q: 'What flooring strength is available for high-bay pallet racking?',
+        a: 'Sheds feature laser-screed Vacuum Dewatered Flooring concrete rated for 5.0 to 8.0 Tonnes per Square Meter, supporting heavy forklifts, reach trucks, and multi-tier racking installations.',
+      },
+      {
+        q: 'Does the warehouse campus include security and weighment facilities?',
+        a: 'Yes. Metro Industrial Park 1 includes 24 hours Closed-Circuit Television surveillance, gated security guards, dedicated pressurized industrial water supply, underground drainage, and an on-site heavy vehicle weighbridge.',
+      },
+    ],
+  },
+  {
+    path: '/industrial-shed-for-lease-in-gujarat',
+    breadcrumb: 'Industrial Shed for Lease in Gujarat',
+    title: 'Industrial Shed for Lease in Gujarat | Shed 1 to Shed 11 | Metro Industrial Park 1',
+    description:
+      'Rent or lease industrial sheds in Gujarat at Metro Industrial Park 1, Moraiya, Changodar, Ahmedabad. Phase B Shed 1 to Shed 11 provide 6,020 to 8,134 Square Feet each (73,045 Square Feet total) with possession in 1 month on National Highway 47, Pre-Engineered Building spans, and 60 Feet Reinforced Cement Concrete roads.',
+    keywords:
+      'industrial shed for lease in gujarat, industrial shed for rent in gujarat, ready industrial shed gujarat, shed on rent in gujarat near ahmedabad, pre engineered building shed for lease gujarat, phase b shed 1 to shed 11 metro industrial park 1, industrial estate lease gujarat',
+    image: '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+    ogImageAlt: 'Aerial view of Metro Industrial Park 1 offering industrial shed for lease in Gujarat',
+    heading: 'Industrial Shed for Lease in Gujarat — Verified Phase B Units at Metro Industrial Park 1',
+    summary:
+      'Metro Industrial Park 1 leads industrial leasing in Gujarat with Shed 1 through Shed 11 (Phase B) open for immediate corporate rental booking and possession in 1 month. Positioned on National Highway 47 in Moraiya, Changodar, Ahmedabad, Gujarat, every shed blends heavy manufacturing strength with modern warehousing efficiency.',
+    focusKeyword: 'industrial shed for lease in Gujarat',
+    locationName: 'Moraiya, Changodar, Ahmedabad, Gujarat',
+    schemaName: 'Industrial Shed for Lease in Gujarat — Shed 1 to Shed 11',
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
+    localPitch:
+      'Across Gujarat, industrial operators face long wait times for compliant clear-title sheds. At Metro Industrial Park 1, Phase A is already sold out and leased, Phase B (Shed 1 through Shed 11) is dedicated for lease and rent with possession in 1 month, and Phase C Pre-Engineered Building construction is underway to expand campus capacity. Tenants lease straight within a gated 54,000 Square Yards park backed by 60 Feet Reinforced Cement Concrete roads, 24 hours water, and Closed-Circuit Television surveillance.',
+    demandDrivers: [
+      'Complete area transparency across Shed 1 through Shed 11: 668.88 to 903.75 Square Yards individually, 8,116.06 Square Yards combined',
+      'Guaranteed possession in 1 month from lease execution for Phase B units',
+      'Active industrial community with Phase A sold out and leased and Phase C Pre-Engineered Building work ongoing',
+      'Central Ahmedabad location on National Highway 47 serving all Gujarat manufacturing and trade districts',
+    ],
+    bestFor: [
+      'Small and medium industrial enterprises upgrading into gated Pre-Engineered Building sheds in Gujarat',
+      'Large enterprises leasing contiguous multi-shed bays totaling up to 73,045 Square Feet for combined manufacturing and storage',
+      'Corporate logistics teams requiring compliant Goods and Services Tax invoices and fire safety provisions',
+    ],
+    faqs: [
+      {
+        q: 'How many industrial sheds are available for lease right now at Metro Industrial Park 1?',
+        a: 'Eleven contiguous sheds in Phase B — Shed 1 through Shed 11 — are currently available for lease and rent with possession in 1 month. Individual units span 6,020 to 8,134 Square Feet (559.27 to 755.65 Square Meters).',
+      },
+      {
+        q: 'Can I view the exact location of Shed 1 to Shed 11 before visiting?',
+        a: 'Yes. Open our interactive site map at metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d&highlight=1-11 to inspect Shed 1 through Shed 11 highlighted with blinking 1-month possession markers, exact dimensions, and road frontage.',
+      },
+      {
+        q: 'What are the exact areas in Square Meters for Shed 1 to Shed 11?',
+        a: 'Shed 1: 755.65 Square Meters, Shed 2: 652.20 Square Meters, Shed 3: 635.35 Square Meters, Shed 4: 608.28 Square Meters, Shed 5: 579.85 Square Meters, Shed 6: 559.27 Square Meters, Shed 7: 564.24 Square Meters, Shed 8: 590.77 Square Meters, Shed 9: 579.78 Square Meters, Shed 10: 601.19 Square Meters, and Shed 11: 659.46 Square Meters — totaling 6,786.06 Square Meters.',
+      },
+      {
+        q: 'How do I book Shed 1 to Shed 11 for lease in Gujarat?',
+        a: 'Call Metro Developers directly at +91 98242 35642 or +91 63567 66767, or send a WhatsApp inquiry to receive current monthly lease rentals, security deposit schedules, and same-week site visit slots.',
       },
     ],
   },
@@ -205,48 +432,54 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/warehouses-in-changodar',
     breadcrumb: 'Warehouses in Changodar',
-    title: 'Warehouses in Changodar Ahmedabad | Industrial Lease and Sale',
+    title: 'Warehouses in Changodar, Ahmedabad | Shed 1 to Shed 11 for Lease | Metro Industrial Park 1',
     description:
-      'Explore warehouses in Changodar with modern infra, CCTV security, and strategic connectivity to Ahmedabad and NH 47 (Sarkhej Bavla Highway).',
+      'Warehouses for lease and rent in Changodar and Moraiya, Ahmedabad, Gujarat at Metro Industrial Park 1. Shed 1 to Shed 11 offer 6,020 to 8,134 Square Feet each (73,045 Square Feet total) with possession in 1 month, 24 Hours Closed-Circuit Television security, 60 Feet Reinforced Cement Concrete roads, and direct National Highway 47 access.',
     keywords:
-      'warehouses in changodar, warehouse for lease changodar, industrial warehouse ahmedabad, changodar storage space, warehouse near nh 947 ahmedabad',
+      'warehouses in changodar, warehouse for lease in changodar, industrial warehouse in ahmedabad, changodar storage space for rent, warehouse near national highway 47 ahmedabad, warehouse in changodar gujarat, metro industrial park 1 changodar warehouse',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-    ogImageAlt: 'Warehouse units in Changodar Ahmedabad for lease and sale near NH 947',
-    heading: 'Warehouses in Changodar Built for Scalable Logistics',
+    ogImageAlt: 'Warehouse units Shed 1 to Shed 11 in Changodar, Moraiya, Ahmedabad, Gujarat for lease near National Highway 47',
+    heading: 'Warehouses in Changodar Built for Scalable Logistics — Possession in 1 Month',
     summary:
-      'Changodar attracts consistent warehousing demand because it balances highway accessibility with proximity to production zones. Metro Industrial Park is positioned at the heart of this corridor — with ready-to-lease units and fast possession, just minutes from NH 947 (Sarkhej–Bavla Highway).',
+      'Changodar anchors Ahmedabad warehousing demand along National Highway 47 (Sarkhej–Bavla Highway). At Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat, Phase B offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet individually, up to 73,045 Square Feet combined) for immediate lease with possession in 1 month.',
     focusKeyword: 'Warehouses in Changodar',
-    locationName: 'Changodar, Ahmedabad',
-    schemaName: 'Warehouses in Changodar, Ahmedabad',
+    locationName: 'Changodar, Moraiya, Ahmedabad, Gujarat',
+    schemaName: 'Warehouses in Changodar, Ahmedabad, Gujarat',
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
     localPitch:
-      "Changodar's density of FMCG, pharma, and e-commerce support chains makes it one of Ahmedabad's most consistently occupied warehousing corridors. The direct connection to NH 947 — the Sarkhej–Bavla Highway linking western Ahmedabad to Rajkot — means warehouses here see metro industrial Park sees strong repeat-lease demand from distribution-heavy operators.",
+      'Changodar hosts dense Fast-Moving Consumer Goods, pharmaceutical, and electronic commerce distribution networks. Direct connectivity to National Highway 47 (Sarkhej–Bavla Highway) ensures fast freight turnaround across Ahmedabad and Gujarat. Phase A at Metro Industrial Park 1 is already sold out and leased, while Phase B (Shed 1 to Shed 11) is open for corporate warehouse leasing with possession in 1 month.',
     demandDrivers: [
-      'Reliable access to NH 947 (Sarkhej–Bavla Highway) freight corridors',
-      'Lower downtime from smoother in-out truck circulation',
-      'Growing demand from FMCG, pharma, and e-commerce support chains',
-      'Future-ready fit for long-term lease agreements',
+      'Direct access to National Highway 47 (Sarkhej–Bavla Highway) freight corridors linking Ahmedabad and Gujarat ports',
+      'Shed 1 through Shed 11 offer 6,020 to 8,134 Square Feet per unit (8,116.06 Square Yards total) with possession in 1 month',
+      'High clear-span Pre-Engineered Building roofs and 60 Feet Reinforced Cement Concrete roads for 40-Foot multi-axle trailers',
+      'Growing repeat-lease demand from Fast-Moving Consumer Goods, pharmaceutical, and electronic commerce operators',
     ],
     bestFor: [
-      'Regional distribution hubs',
-      'Inventory-heavy businesses requiring high clear-height storage',
-      'Investors looking for stable lease-linked rental yields',
+      'Regional distribution hubs serving Ahmedabad and Gujarat',
+      'Inventory-heavy businesses requiring high clear-height column-free storage',
+      'Third-Party Logistics operators needing possession in 1 month and 100 percent Goods and Services Tax Input Tax Credit',
     ],
     faqs: [
       {
-        q: 'What warehouse sizes are available in Changodar?',
-        a: 'Units at Metro Industrial Park range from 4,000 to 50,000 sq.ft, suitable for both boutique storage operations and large-format distribution hubs in the Changodar corridor.',
+        q: 'Which warehouse sizes are available for lease right now in Changodar?',
+        a: 'Phase B at Metro Industrial Park 1 offers Shed 1 through Shed 11 ranging from 6,020 Square Feet (Shed 6, 668.88 Square Yards) to 8,134 Square Feet (Shed 1, 903.75 Square Yards). Multiple adjacent sheds can be combined up to 73,045 Square Feet (6,786.06 Square Meters).',
       },
       {
-        q: 'Is warehousing in Changodar eligible for GST input credit?',
-        a: 'Yes. Industrial lessees in Changodar operating as registered businesses can claim full GST input credit on lease payments — a significant advantage over residential or retail leasing.',
+        q: 'Is warehousing in Changodar eligible for Goods and Services Tax Input Tax Credit?',
+        a: 'Yes. Commercial warehouse tenants registered under Goods and Services Tax can claim 100 percent Input Tax Credit on formal lease payments at Metro Industrial Park 1.',
       },
       {
-        q: 'How close is Changodar to NH 47?',
-        a: "Changodar sits directly on the NH 47 / Sarkhej–Bavla National Highway corridor, giving warehouses here immediate access to Ahmedabad's primary westbound freight route and onward to national expressways.",
+        q: 'How close is Metro Industrial Park 1 in Changodar to National Highway 47?',
+        a: 'Metro Industrial Park 1 in Moraiya, Changodar sits minutes from National Highway 47 (Sarkhej–Bavla Highway), giving warehouses direct access to Ahmedabad and Gujarat freight corridors.',
       },
       {
-        q: 'What is the rental yield for warehouses in Changodar?',
-        a: 'Metro Industrial Park delivers 6–8% annual rental yield on warehouse units, with 5–10 year lease agreements that include built-in 5–10% annual escalation clauses for inflation-adjusted income.',
+        q: 'How quickly can tenants move into Shed 1 to Shed 11?',
+        a: 'All eleven Phase B sheds offer possession in 1 month from lease execution, allowing rapid racking installation and inventory dispatch.',
       },
     ],
   },
@@ -356,49 +589,55 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/industrial-shed-for-rent-changodar',
     breadcrumb: 'Industrial Shed for Rent in Changodar',
-    title: 'Industrial Shed for Rent in Changodar | Warehouse on Lease Ahmedabad',
+    title: 'Industrial Shed for Rent in Changodar, Ahmedabad | Shed 1 to Shed 11 | Possession in 1 Month',
     description:
-      'Industrial sheds for rent in Changodar, Moraiya. Metro Industrial Park offers warehouse and factory units on long-term lease — 4,000 to 50,000 sq.ft, 90-day possession, 6–8% yield. Near NH 947 (Sarkhej–Bavla Highway). Call now.',
+      'Industrial sheds for rent in Changodar and Moraiya, Ahmedabad, Gujarat. Metro Industrial Park 1 offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet each, 73,045 Square Feet combined) on corporate lease with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, and direct National Highway 47 access.',
     keywords:
-      'industrial shed for rent changodar, shed for rent changodar, warehouse for lease changodar, factory for rent changodar ahmedabad, industrial unit rent moraiya changodar, shed for rent near nh 947',
+      'industrial shed for rent in changodar, shed for rent in changodar, warehouse for lease in changodar, factory for rent in changodar ahmedabad, industrial unit for rent in moraiya changodar, shed for rent near national highway 47 ahmedabad, shed 1 to shed 11 changodar lease',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-    ogImageAlt: 'Industrial shed for rent in Changodar near NH 47',
-    heading: 'Industrial Shed for Rent in Changodar — Ready-to-Lease Units',
+    ogImageAlt: 'Industrial shed for rent in Changodar, Moraiya, Ahmedabad, Gujarat near National Highway 47 — Shed 1 to Shed 11',
+    heading: 'Industrial Shed for Rent in Changodar — Shed 1 to Shed 11, Possession in 1 Month',
     summary:
-      'Need an industrial shed for rent in Changodar? Metro Industrial Park offers flexible lease units from 4,000 sq.ft in the heart of the Moraiya–Changodar industrial corridor — with 60 ft RCC roads, 24/7 security, and transparent 5–10 year agreements. Located minutes from the Sarkhej–Bavla Highway (NH 947).',
+      'Need an industrial shed for rent in Changodar? Metro Industrial Park 1 offers eleven contiguous Pre-Engineered Building units (Shed 1 through Shed 11, Phase B) from 6,020 to 8,134 Square Feet in the Moraiya–Changodar corridor, Ahmedabad, Gujarat — with 60 Feet Reinforced Cement Concrete roads, 24 hours security, and possession in 1 month.',
     focusKeyword: 'Industrial shed for rent in Changodar',
-    locationName: 'Changodar, Moraiya, Ahmedabad',
-    schemaName: 'Industrial shed for rent in Changodar, Ahmedabad',
-    showInPrimaryNavigation: false,
+    locationName: 'Changodar, Moraiya, Ahmedabad, Gujarat',
+    schemaName: 'Industrial Shed for Rent in Changodar, Ahmedabad, Gujarat',
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
     localPitch:
-      'Changodar is one of the most in-demand industrial rental markets in Gujarat. Its direct access to NH 947 (Sarkhej–Bavla Highway) and proximity to GIDC zones means lease demand from manufacturers and distributors remains consistently high — making it equally attractive for owner-investors seeking stable, long-term tenants.',
+      'Changodar ranks among the strongest industrial rental markets in Gujarat. Direct access to National Highway 47 (Sarkhej–Bavla Highway) and proximity to Changodar Gujarat Industrial Development Corporation keep demand high. Phase A at Metro Industrial Park 1 is sold out and leased, and Phase B (Shed 1 to Shed 11) is open now for lease and rent with possession in 1 month.',
     demandDrivers: [
-      'Strong renter base from FMCG, pharma, auto-ancillary, and e-commerce sectors',
-      'NH 947 (Sarkhej–Bavla Highway) adjacent location suits logistics-heavy tenants',
-      'Lease agreement structures protect investor income through escalation clauses',
-      'Consistent occupancy driven by Changodar industrial ecosystem depth',
+      'Strong tenant base from Fast-Moving Consumer Goods, pharmaceutical, automotive ancillary, and electronic commerce sectors',
+      'National Highway 47 (Sarkhej–Bavla Highway) access suits freight-intensive manufacturing and logistics tenants',
+      'Shed 1 to Shed 11 total 73,045 Square Feet (8,116.06 Square Yards) with individual or combined lease options',
+      'Transparent 5 to 10 year corporate lease agreements eligible for 100 percent Goods and Services Tax Input Tax Credit',
     ],
     bestFor: [
-      'Businesses seeking ready industrial space on flexible lease in Changodar',
-      'Manufacturers looking for highway-linked production space',
-      'Investors buying to lease — targeting 6–8% annual rental yield',
+      'Businesses seeking ready industrial space on flexible lease in Changodar with possession in 1 month',
+      'Manufacturers requiring highway-linked Pre-Engineered Building production sheds',
+      'Regional distributors combining adjacent sheds across Phase B for larger footprints',
     ],
     faqs: [
       {
-        q: 'What is the rent for an industrial shed in Changodar?',
-        a: 'Lease pricing at Metro Industrial Park in Changodar varies by unit size, lease term, and specifications. Call +91 98242 35642 or WhatsApp for a current lease rate sheet and available inventory.',
+        q: 'Which industrial sheds are available for rent in Changodar right now?',
+        a: 'Phase B Shed 1 through Shed 11 at Metro Industrial Park 1 are available for rent and lease with possession in 1 month. Individual sizes run from 6,020 Square Feet (Shed 6) to 8,134 Square Feet (Shed 1).',
       },
       {
         q: 'What lease terms are available for industrial sheds in Changodar?',
-        a: 'Metro Industrial Park offers structured 5–10 year lease agreements with annual escalation clauses of 5–10%, giving both tenants and investors clear, long-term financial visibility.',
+        a: 'Metro Industrial Park 1 offers structured 5 to 10 year corporate lease agreements with 5 percent annual escalation clauses, clear Goods and Services Tax invoicing, and possession in 1 month.',
       },
       {
-        q: 'Can I view the shed before signing a lease in Changodar?',
-        a: 'Yes. Metro Industrial Park offers site visits by appointment. Call or WhatsApp +91 98242 35642 to schedule a free visit to Moraiya, Changodar.',
+        q: 'Can I view Shed 1 to Shed 11 before signing a lease in Changodar?',
+        a: 'Yes. Call or message +91 98242 35642 to schedule a guided site visit to Moraiya, Changodar, Ahmedabad, Gujarat, or preview the interactive 2-Dimensional site map online.',
       },
       {
-        q: 'Is GST applicable on industrial shed rent in Changodar?',
-        a: 'Yes. GST at the applicable commercial rate applies to lease payments. However, most registered businesses can offset this as input tax credit, effectively reducing net lease cost.',
+        q: 'Is Goods and Services Tax Input Tax Credit applicable on industrial shed rent in Changodar?',
+        a: 'Yes. Formal commercial lease invoices allow registered businesses to claim 100 percent Goods and Services Tax Input Tax Credit on monthly rental payments.',
       },
     ],
   },
@@ -458,49 +697,55 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/godown-for-rent-changodar',
     breadcrumb: 'Godown for Rent in Changodar',
-    title: 'Godown for Rent in Changodar Ahmedabad | Warehouse & Storage Space',
+    title: 'Godown for Rent in Changodar, Ahmedabad | Shed 1 to Shed 11 | Possession in 1 Month',
     description:
-      'Godown and storage space for rent in Changodar, Moraiya, Ahmedabad. Metro Industrial Park offers industrial godown units on lease near NH 947 (Sarkhej–Bavla Highway) — CCTV, 24/7 water, 60ft roads, quick possession.',
+      'Godown and storage space for rent in Changodar and Moraiya, Ahmedabad, Gujarat. Metro Industrial Park 1 offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet each, up to 73,045 Square Feet combined) near National Highway 47 with possession in 1 month, 24 Hours Closed-Circuit Television security, 24 hours water, and 60 Feet Reinforced Cement Concrete roads.',
     keywords:
-      'godown for rent changodar, godown changodar ahmedabad, storage space for rent changodar, godown lease moraiya, warehouse godown changodar, godown near nh 947 ahmedabad',
+      'godown for rent in changodar, godown in changodar ahmedabad, storage space for rent in changodar, godown lease in moraiya, warehouse godown in changodar, godown near national highway 47 ahmedabad, godown for lease in gujarat',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-    ogImageAlt: 'Godown and storage units for rent in Changodar Ahmedabad near NH 947',
-    heading: 'Godown for Rent in Changodar — Industrial Storage with Modern Infrastructure',
+    ogImageAlt: 'Godown and storage units Shed 1 to Shed 11 for rent in Changodar, Ahmedabad, Gujarat near National Highway 47',
+    heading: 'Godown for Rent in Changodar — Shed 1 to Shed 11, Possession in 1 Month',
     summary:
-      'Looking for a godown for rent in Changodar? Metro Industrial Park provides secure, highway-connected industrial storage and godown units in Moraiya — with high clear-span ceiling height, wide internal roads, and flexible lease terms. Conveniently located near the Sarkhej–Bavla Highway (NH 947).',
+      'Looking for a godown for rent in Changodar? Metro Industrial Park 1 provides secure, highway-connected storage units (Shed 1 through Shed 11, Phase B) in Moraiya, Changodar, Ahmedabad, Gujarat — with high clear-span Pre-Engineered Building ceiling height, 60 Feet Reinforced Cement Concrete internal roads, and possession in 1 month.',
     focusKeyword: 'Godown for rent in Changodar',
-    locationName: 'Changodar, Moraiya, Ahmedabad',
-    schemaName: 'Godown for rent in Changodar, Ahmedabad',
-    showInPrimaryNavigation: false,
+    locationName: 'Changodar, Moraiya, Ahmedabad, Gujarat',
+    schemaName: 'Godown for Rent in Changodar, Ahmedabad, Gujarat',
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
+    targetProjectUrl: '/metro-industrial-park',
+    targetProjectName: 'Metro Industrial Park 1',
     localPitch:
-      'Changodar is the primary storage and distribution hub for western Ahmedabad, anchored by NH 947 (Sarkhej–Bavla Highway). Its highway access and dense industrial ecosystem mean godown units here are rarely vacant — making it a reliable market for both operators needing storage and investors seeking occupancy-backed lease income.',
+      'Changodar serves as the primary storage and distribution hub for western Ahmedabad and Gujarat, anchored by National Highway 47 (Sarkhej–Bavla Highway). Shed 1 through Shed 11 at Metro Industrial Park 1 give trading, distribution, and logistics firms immediate access to compliant godown space with possession in 1 month, 24 hours Closed-Circuit Television surveillance, and on-site weighment.',
     demandDrivers: [
-      'Strong godown demand from FMCG, pharma, and trading firms in Changodar',
-      'NH 947 (Sarkhej–Bavla Highway) connectivity reduces in-bound and out-bound logistics time',
-      'Clear-height units suited for stacked storage and pallet racking systems',
-      '24/7 security ensures inventory protection at all times',
+      'Strong godown demand from Fast-Moving Consumer Goods, pharmaceutical, and trading firms in Changodar',
+      'National Highway 47 (Sarkhej–Bavla Highway) connectivity reduces inbound and outbound logistics turnaround time',
+      'High clear-height Pre-Engineered Building units engineered for stacked pallet racking systems',
+      '24 hours Closed-Circuit Television surveillance and gated security protect inventory around the clock',
     ],
     bestFor: [
-      'Trading and distribution businesses needing dedicated storage in Changodar',
-      'E-commerce and FMCG firms requiring scalable inventory space',
-      'Investors seeking fully-occupied godown assets for lease income',
+      'Trading and distribution businesses needing dedicated godown storage in Changodar, Ahmedabad',
+      'Electronic commerce and Fast-Moving Consumer Goods brands requiring scalable inventory space',
+      'Wholesalers combining multiple adjacent sheds from 6,020 Square Feet up to 73,045 Square Feet',
     ],
     faqs: [
       {
-        q: 'What is the rent for a godown in Changodar?',
-        a: 'Godown lease pricing at Metro Industrial Park in Changodar varies by unit size and lease term. Call +91 98242 35642 or WhatsApp for current godown rental rates and available units.',
+        q: 'What godown sizes are open for rent in Changodar right now?',
+        a: 'Phase B Shed 1 through Shed 11 at Metro Industrial Park 1 provide individual godown units from 6,020 Square Feet (Shed 6, 668.88 Square Yards) to 8,134 Square Feet (Shed 1, 903.75 Square Yards), combinable up to 73,045 Square Feet (6,786.06 Square Meters).',
       },
       {
-        q: 'What is the minimum size for a godown for rent in Changodar?',
-        a: 'Metro Industrial Park offers godown and storage units from 4,000 sq.ft, with options up to 50,000 sq.ft for large-format warehouse and godown requirements in the Changodar corridor.',
+        q: 'Are the godowns in Changodar suitable for Fast-Moving Consumer Goods and pharmaceutical storage?',
+        a: 'Yes. Every shed features high clear-span Pre-Engineered Building clearance, 5 to 8 Tonnes per Square Meter laser-screed Vacuum Dewatered Flooring concrete, 24 hours water supply, and Closed-Circuit Television gated security.',
       },
       {
-        q: 'Are the godowns in Changodar suitable for FMCG storage?',
-        a: 'Yes. Metro Industrial Park godowns in Changodar have high clear-span ceiling clearance, ground-level loading access, and 24/7 water supply and CCTV — making them well-suited for FMCG, pharma, and general trade storage.',
+        q: 'How quickly can I take possession of a godown in Changodar?',
+        a: 'Shed 1 through Shed 11 offer possession in 1 month from lease execution. Call +91 98242 35642 to reserve a unit and schedule a site visit.',
       },
       {
-        q: 'How quickly can I get a godown in Changodar?',
-        a: 'Metro Industrial Park offers possession of industrial godown and storage units within 90 days. Contact the sales team to check currently available units in Changodar.',
+        q: 'Can heavy container trailers access the godowns?',
+        a: 'Yes. Internal roads are 60 Feet wide heavy-duty Reinforced Cement Concrete designed for 40-Foot multi-axle container trailers.',
       },
     ],
   },
@@ -731,145 +976,161 @@ export const LOCAL_MARKET_PAGES = [
   {
     path: '/warehouse-for-rent-ahmedabad',
     breadcrumb: 'Warehouse for Rent in Ahmedabad',
-    title: 'Warehouse for Rent in Ahmedabad | 4,000–50,000 Sq.Ft on Lease — Metro Industrial Park',
+    title: 'Warehouse for Rent in Ahmedabad | Shed 1 to Shed 11, Possession in 1 Month | Metro Industrial Park 1',
     description:
-      'Looking for a warehouse for rent in Ahmedabad? Metro Industrial Park offers 4,000 to 50,000 sq.ft ready-to-move warehouse units in Changodar (Moraiya) near NH 47. High clear span height, 60ft RCC roads, 24/7 security. Contact for per sq.ft lease rates.',
+      'Looking for a warehouse for rent in Ahmedabad, Gujarat? Metro Industrial Park 1 in Moraiya, Changodar offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet each, 73,045 Square Feet combined) near National Highway 47 with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, and 24 Hours Closed-Circuit Television security.',
     keywords:
-      'warehouse for rent ahmedabad, warehouse on lease ahmedabad, warehouse for rent in changodar, industrial warehouse rent ahmedabad, logistics warehouse lease ahmedabad, warehouse near nh 47 ahmedabad, metro industrial park',
+      'warehouse for rent in ahmedabad, warehouse on lease in ahmedabad, warehouse for rent in changodar, industrial warehouse rent in ahmedabad, logistics warehouse lease in ahmedabad, warehouse near national highway 47 ahmedabad, godown for rent in ahmedabad, warehouse for lease in gujarat',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
-    ogImageAlt: 'Warehouse for rent in Ahmedabad near NH 47 Changodar corridor',
-    heading: 'Warehouse for Rent in Ahmedabad — Ready-to-Move Units on NH 47',
+    ogImageAlt: 'Warehouse for rent in Ahmedabad — Shed 1 to Shed 11 near National Highway 47 Changodar corridor',
+    heading: 'Warehouse for Rent in Ahmedabad — Shed 1 to Shed 11 Ready in 1 Month',
     summary:
-      'Secure your distribution or storage hub in Ahmedabad without waiting for construction. Metro Industrial Park in Changodar (Moraiya) offers modern, clear-span warehouse units from 4,000 to 50,000 sq.ft for immediate lease with high structural clearance, 60 ft heavy RCC roads, and complete logistics infrastructure.',
+      'Secure your distribution or storage hub in Ahmedabad without construction wait times. Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat offers eleven contiguous Pre-Engineered Building warehouses (Shed 1 through Shed 11, Phase B) from 6,020 to 8,134 Square Feet (combined 73,045 Square Feet / 8,116.06 Square Yards) with possession in 1 month.',
     focusKeyword: 'Warehouse for rent in Ahmedabad',
-    locationName: 'Ahmedabad (Changodar Corridor)',
-    schemaName: 'Warehouse for Rent in Ahmedabad',
+    locationName: 'Ahmedabad (Moraiya, Changodar), Gujarat',
+    schemaName: 'Warehouse for Rent in Ahmedabad, Gujarat',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
     showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
     localPitch:
-      'End-user logistics operators, FMCG distributors, and 3PL companies need operational warehouse units that minimize truck turnaround time and protect inventory. Located right off the Sarkhej–Bavla Highway (NH 47) in the Moraiya–Changodar logistics spine, Metro Industrial Park provides rapid freight access to western Ahmedabad, Sanand, Saurashtra, and Gujarat port routes. Units are ready for immediate lease with transparent 5–10 year institutional agreements.',
+      'Logistics operators, Fast-Moving Consumer Goods distributors, and Third-Party Logistics providers need ready warehouses that accelerate truck turnaround. Positioned off National Highway 47 (Sarkhej–Bavla Highway) in Moraiya, Changodar, Metro Industrial Park 1 connects directly to Ahmedabad, Sanand, Saurashtra, and Gujarat port routes. Phase A is already sold out and leased, while Phase B (Shed 1 through Shed 11) is open for corporate leasing with possession in 1 month.',
     demandDrivers: [
-      'Immediate ready-to-move occupancy — move inventory in without construction delays',
-      'High clear-span structural design enabling multi-tier pallet racking and high-density vertical storage',
-      '60 ft wide heavy RCC internal roads engineered for 40-foot multi-axle freight containers',
-      '24/7 CCTV surveillance, on-site dedicated weighbridge, and round-the-clock water and power',
+      'Possession in 1 month across Shed 1 through Shed 11 with zero construction delays',
+      'High clear-span Pre-Engineered Building design enabling multi-tier pallet racking and vertical storage',
+      '60 Feet wide heavy Reinforced Cement Concrete internal roads engineered for 40-Foot multi-axle containers',
+      '24 hours Closed-Circuit Television surveillance, on-site weighbridge, and continuous water and power provisions',
     ],
     bestFor: [
-      'E-commerce, FMCG, and consumer durables distribution centers in western Ahmedabad',
-      'Third-party logistics (3PL) and cold-chain/dry storage operators needing highway access',
-      'Manufacturers seeking satellite raw material or finished goods warehousing near production hubs',
+      'Electronic commerce, Fast-Moving Consumer Goods, and consumer durables distribution hubs in Ahmedabad',
+      'Third-Party Logistics and dry storage operators needing National Highway 47 access across Gujarat',
+      'Manufacturers seeking raw material or finished goods warehousing near Changodar and Sanand',
     ],
     faqs: [
       {
-        q: 'What warehouse sizes are available for rent in Ahmedabad?',
-        a: 'Metro Industrial Park offers warehouse units from 4,000 sq.ft up to 50,000 sq.ft across 63 units in the Changodar-Moraiya industrial belt of Ahmedabad.',
+        q: 'What warehouse sizes are open for rent in Ahmedabad right now?',
+        a: 'Phase B Shed 1 through Shed 11 at Metro Industrial Park 1 provide individual warehouses from 6,020 Square Feet (Shed 6) to 8,134 Square Feet (Shed 1). Adjacent sheds combine up to 73,045 Square Feet (8,116.06 Square Yards / 6,786.06 Square Meters).',
       },
       {
         q: 'What is the structure and floor load capacity?',
-        a: 'Units feature a high clear-span structural layout suitable for multi-level racking systems, with heavy-duty trimix industrial flooring designed for heavy forklift operations.',
+        a: 'Units feature column-free Pre-Engineered Building frames suitable for multi-level racking systems, with laser-screed Vacuum Dewatered Flooring concrete rated for 5.0 to 8.0 Tonnes per Square Meter.',
       },
       {
-        q: 'Can multi-axle 40-foot container trucks access the warehouses?',
-        a: 'Yes. The park features extra-wide 60-foot RCC internal roads that allow easy ingress, turnaround, and docking for 40-foot shipping containers and multi-axle freight trailers.',
+        q: 'Can multi-axle 40-Foot container trucks access the warehouses?',
+        a: 'Yes. The park features 60 Feet wide heavy Reinforced Cement Concrete internal roads for smooth ingress, turning radius, and docking of 40-Foot shipping containers and multi-axle trailers.',
       },
       {
-        q: 'Are warehouse leases in Ahmedabad eligible for GST input tax credit?',
-        a: 'Yes. Commercial lease payments for warehousing at Metro Industrial Park qualify for full 18% GST input tax credit for registered business entities.',
+        q: 'Are warehouse leases in Ahmedabad eligible for Goods and Services Tax Input Tax Credit?',
+        a: 'Yes. Commercial warehouse lease payments at Metro Industrial Park 1 qualify for 100 percent Goods and Services Tax Input Tax Credit for registered entities.',
       },
     ],
   },
   {
     path: '/industrial-shed-for-rent-moraiya',
     breadcrumb: 'Industrial Shed for Rent in Moraiya',
-    title: 'Industrial Shed for Rent in Moraiya Ahmedabad | Factory on Lease — Metro Industrial Park',
+    title: 'Industrial Shed for Rent in Moraiya, Ahmedabad | Shed 1 to Shed 11 | Possession in 1 Month',
     description:
-      'Industrial sheds for rent in Moraiya, Changodar, Ahmedabad. Ready-to-occupy factory and warehouse units from 4,000 to 50,000 sq.ft with 60ft RCC roads, high clear span height, 24/7 security. Direct developer lease. Call now.',
+      'Industrial sheds for rent in Moraiya, Changodar, Ahmedabad, Gujarat. Metro Industrial Park 1 offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet each, 73,045 Square Feet combined) with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, Pre-Engineered Building structure, and 24 hours security.',
     keywords:
-      'industrial shed for rent moraiya, shed for rent in moraiya, factory shed for rent moraiya ahmedabad, industrial shed lease changodar moraiya, shed on rent moraiya gidc, metro industrial park',
+      'industrial shed for rent in moraiya, shed for rent in moraiya, factory shed for rent in moraiya ahmedabad, industrial shed lease in changodar moraiya, shed on rent moraiya gujarat industrial development corporation, metro industrial park 1 moraiya lease',
     image: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
-    ogImageAlt: 'Industrial shed for rent in Moraiya Changodar Ahmedabad',
-    heading: 'Industrial Shed for Rent in Moraiya, Changodar — Ready Units',
+    ogImageAlt: 'Industrial shed for rent in Moraiya, Changodar, Ahmedabad, Gujarat — Shed 1 to Shed 11',
+    heading: 'Industrial Shed for Rent in Moraiya, Changodar — Shed 1 to Shed 11 Ready in 1 Month',
     summary:
-      'Find ready-to-move industrial sheds for rent in Moraiya, Changodar, Ahmedabad. Metro Industrial Park provides engineered factory and warehouse spaces from 4,000 to 50,000 sq.ft on flexible, long-term corporate leases with complete utilities in place.',
+      'Find ready industrial sheds for rent in Moraiya, Changodar, Ahmedabad, Gujarat. Metro Industrial Park 1 offers Phase B Shed 1 through Shed 11 (6,020 to 8,134 Square Feet individually, 73,045 Square Feet combined) on corporate lease with possession in 1 month and complete utilities.',
     focusKeyword: 'Industrial shed for rent in Moraiya',
-    locationName: 'Moraiya, Changodar, Ahmedabad',
-    schemaName: 'Industrial Shed for Rent in Moraiya, Changodar, Ahmedabad',
+    locationName: 'Moraiya, Changodar, Ahmedabad, Gujarat',
+    schemaName: 'Industrial Shed for Rent in Moraiya, Changodar, Ahmedabad, Gujarat',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
-    showInPrimaryNavigation: false,
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
     localPitch:
-      'Moraiya is the core manufacturing anchor of the Changodar industrial belt. With direct access from the Sarkhej–Bavla Highway (NH 47), industrial sheds here give tenants reliable high-tension power, 24/7 continuous water supply, wide internal trailer roads, and an established skilled industrial labor pool.',
+      'Moraiya anchors manufacturing in the Changodar industrial belt. Directly off National Highway 47 (Sarkhej–Bavla Highway), Metro Industrial Park 1 pairs reliable Uttar Gujarat Vij Company Limited High-Tension power, 24 hours water supply, and 60 Feet Reinforced Cement Concrete roads with immediate Phase B availability across Shed 1 through Shed 11 (possession in 1 month). Phase A is sold out and leased, and Phase C Pre-Engineered Building construction is ongoing.',
     demandDrivers: [
-      'Ready factory sheds with high clear span design for engineering, fabrication, and assembly',
-      'High-tension electrical power provisions and underground industrial drainage system',
-      'Structured 5–10 year lease agreements with predictable annual escalation terms',
-      'Immediate possession available — commence operations within days of lease execution',
+      'Shed 1 through Shed 11 offer possession in 1 month for engineering, fabrication, assembly, and storage',
+      'Uttar Gujarat Vij Company Limited High-Tension electrical power provisions and underground drainage',
+      'Structured 5 to 10 year lease agreements with 5 percent annual escalation and Goods and Services Tax Input Tax Credit',
+      'Proven tenant demand with Phase A completely sold out and leased in Moraiya, Ahmedabad',
     ],
     bestFor: [
-      'Engineering, auto-ancillary, and machinery manufacturers needing ready workshop sheds',
-      'Packaging, plastics, and pharmaceutical formulation units requiring clean industrial facilities',
-      'Expanding businesses relocating from crowded municipal zones into planned industrial parks',
+      'Engineering, automotive ancillary, and machinery manufacturers needing ready workshop sheds in Moraiya',
+      'Packaging, plastics, and pharmaceutical formulation units requiring clean Non-Agricultural industrial space',
+      'Expanding enterprises relocating into a gated 54,000 Square Yards industrial park in Gujarat',
     ],
     faqs: [
       {
-        q: 'What is the lease period for industrial sheds in Moraiya?',
-        a: 'Standard leases are structured for 5 to 10 years with standard 5–10% annual escalation clauses, providing stability for tenants and long-term security.',
+        q: 'Which sheds are open for lease in Moraiya right now?',
+        a: 'Phase B Shed 1 through Shed 11 at Metro Industrial Park 1 are open for lease and rent with possession in 1 month. Individual units span 668.88 Square Yards (6,020 Square Feet) to 903.75 Square Yards (8,134 Square Feet).',
       },
       {
-        q: 'Are utilities (power and water) available immediately in Moraiya?',
-        a: 'Yes. Metro Industrial Park provides active high-tension UGVCL industrial power connectivity, 24/7 water supply from dedicated on-site reserves, and connected drainage.',
+        q: 'What is the lease period for industrial sheds in Moraiya?',
+        a: 'Standard corporate leases run for 5 to 10 years with 5 percent annual escalation clauses and formal Goods and Services Tax invoicing for 100 percent Input Tax Credit.',
+      },
+      {
+        q: 'Are utilities like power and water available immediately in Moraiya?',
+        a: 'Yes. Metro Industrial Park 1 provides Uttar Gujarat Vij Company Limited High-Tension industrial power connectivity provisions, 24 hours dedicated water supply, underground drainage, and an on-site weighbridge.',
       },
       {
         q: 'How do I arrange an on-site shed inspection in Moraiya?',
-        a: 'Call +91 98242 35642 or connect via WhatsApp to schedule an immediate physical site inspection with Metro Developers.',
+        a: 'Call +91 98242 35642 to schedule a physical site inspection of Shed 1 through Shed 11 with Metro Developers in Moraiya, Changodar, Ahmedabad, Gujarat.',
       },
     ],
   },
   {
     path: '/factory-shed-for-rent-changodar',
     breadcrumb: 'Factory Shed for Rent in Changodar',
-    title: 'Factory Shed for Rent in Changodar Ahmedabad | Ready Industrial Units on Lease',
+    title: 'Factory Shed for Rent in Changodar, Ahmedabad | Shed 1 to Shed 11 | Possession in 1 Month',
     description:
-      'Factory sheds for rent in Changodar, Ahmedabad. Modern manufacturing units from 4,000–50,000 sq.ft with high clear-span ceilings, 60ft heavy RCC roads, continuous water, 24/7 CCTV. Direct lease at Metro Industrial Park.',
+      'Factory sheds for rent in Changodar, Moraiya, Ahmedabad, Gujarat. Metro Industrial Park 1 offers Shed 1 through Shed 11 (6,020 to 8,134 Square Feet each, 73,045 Square Feet combined) with possession in 1 month, Pre-Engineered Building spans, 60 Feet Reinforced Cement Concrete roads, continuous water, and 24 hours Closed-Circuit Television security.',
     keywords:
-      'factory shed for rent changodar, factory for rent changodar ahmedabad, industrial factory lease changodar, factory shed on rent moraiya, manufacturing unit lease changodar, metro industrial park',
+      'factory shed for rent in changodar, factory for rent in changodar ahmedabad, industrial factory lease in changodar, factory shed on rent in moraiya, manufacturing unit lease in changodar, factory for lease in gujarat, metro industrial park 1 factory shed',
     image: '/images/60ft-road-metro-industrial-park-ahmedabad.jpg',
-    ogImageAlt: 'Factory shed for rent in Changodar Ahmedabad on NH 47',
-    heading: 'Factory Shed for Rent in Changodar, Ahmedabad — Production Ready',
+    ogImageAlt: 'Factory shed for rent in Changodar, Ahmedabad, Gujarat on National Highway 47 — Shed 1 to Shed 11',
+    heading: 'Factory Shed for Rent in Changodar, Ahmedabad — Shed 1 to Shed 11 Production Ready',
     summary:
-      'Operational factory sheds available for lease in Changodar, Ahmedabad at Metro Industrial Park. Units from 4,000 to 50,000 sq.ft with high clear-span ceiling clearance, heavy floor loading capacity, 60ft RCC roads, and reliable power and water infrastructure.',
+      'Operational factory sheds available for lease in Changodar, Moraiya, Ahmedabad, Gujarat at Metro Industrial Park 1. Shed 1 through Shed 11 (Phase B) span 6,020 to 8,134 Square Feet individually (73,045 Square Feet combined) with possession in 1 month, heavy flooring, 60 Feet Reinforced Cement Concrete roads, and industrial power.',
     focusKeyword: 'Factory shed for rent in Changodar',
-    locationName: 'Changodar, Ahmedabad',
-    schemaName: 'Factory Shed for Rent in Changodar, Ahmedabad',
+    locationName: 'Changodar, Moraiya, Ahmedabad, Gujarat',
+    schemaName: 'Factory Shed for Rent in Changodar, Ahmedabad, Gujarat',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
-    showInPrimaryNavigation: false,
+    showInPrimaryNavigation: true,
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
     localPitch:
-      'Manufacturing businesses in Changodar need structures that can handle dynamic machinery loads, provide ventilation and natural illumination, and allow unhindered forklift and overhead crane operations. Metro Industrial Park factory sheds in Moraiya, Changodar are built for modern industrial standards with zero operational bottlenecks.',
+      'Manufacturing firms in Changodar require high structural clearance, heavy floor loading, natural ventilation, and unrestricted trailer dispatch. Metro Industrial Park 1 factory sheds deliver all of these in Phase B (Shed 1 through Shed 11) with possession in 1 month, alongside Phase A fully leased and Phase C Pre-Engineered Building work ongoing.',
     demandDrivers: [
-      'Heavy-duty floor construction ready for manufacturing plant and heavy machine placement',
-      'High vertical clearance facilitating heat dissipation and overhead utility gantries',
-      'Unrestricted 24-hour trailer entry and dispatch via 60-foot RCC internal spine roads',
-      'Dedicated industrial security cabin, CCTV surveillance, and on-site weighbridge',
+      'Laser-screed Vacuum Dewatered Flooring concrete rated for 5 to 8 Tonnes per Square Meter heavy machinery',
+      'High vertical Pre-Engineered Building clearance enabling heat dissipation and overhead crane gantries',
+      'Unrestricted 24 hours trailer entry and dispatch via 60 Feet Reinforced Cement Concrete internal roads',
+      'Dedicated security cabin, 24 hours Closed-Circuit Television surveillance, and on-site weighbridge',
     ],
     bestFor: [
-      'Heavy and light engineering fabrication, CNC machining, and tooling facilities',
-      'Auto-component suppliers feeding the Sanand and Changodar automotive corridors',
-      'FMCG, food packaging, and specialized manufacturing operations',
+      'Heavy and light engineering fabrication, Computer Numerical Control machining, and tooling factories',
+      'Automotive component suppliers feeding the Sanand and Changodar manufacturing corridors',
+      'Fast-Moving Consumer Goods, food packaging, and specialized pharmaceutical manufacturing units',
     ],
     faqs: [
       {
-        q: 'What makes factory sheds in Changodar suitable for manufacturing?',
-        a: 'Units at Metro Industrial Park feature high structural clear-span clearances, reinforced flooring, dedicated power provisions, and wide 60ft roads that simplify raw material intake and finished goods dispatch.',
+        q: 'Which factory sheds are available for rent in Changodar?',
+        a: 'Phase B Shed 1 through Shed 11 at Metro Industrial Park 1 are available for rent and lease with possession in 1 month. Individual super areas run from 6,020 Square Feet (Shed 6) to 8,134 Square Feet (Shed 1).',
       },
       {
-        q: 'What sizes are available for factory sheds in Changodar?',
-        a: 'Sizes range from 4,000 sq.ft up to 50,000 sq.ft across 63 units on our 54,000 sq.yard campus in Changodar-Moraiya.',
+        q: 'What makes factory sheds at Metro Industrial Park 1 suitable for heavy manufacturing?',
+        a: 'Every shed features column-free Pre-Engineered Building spans, 5 to 8 Tonnes per Square Meter flooring, 14 Feet by 16 Feet motorized shutters, Uttar Gujarat Vij Company Limited power provisions, and 60 Feet Reinforced Cement Concrete roads.',
       },
       {
-        q: 'Can I customize the interior of the factory shed?',
-        a: 'Yes. Tenants can install partitions, administrative mezzanine offices, specific machine beds, and material handling systems to suit their industrial workflow.',
+        q: 'Can I customize the interior of a leased factory shed?',
+        a: 'Yes. Tenants can install partitions, administrative mezzanine offices, machine foundations, crane girders, and material handling systems inside their leased shed.',
       },
     ],
   },
@@ -1017,29 +1278,48 @@ export const LOCAL_MARKET_PAGES = [
 // ─── DYNAMIC PROGRAMMATIC DIRECTORY HIERARCHIES (Google AI Recommendation) ─
   {
     path: '/commercial/changodar/industrial-shed-for-lease',
-    breadcrumb: 'Changodar / Industrial Shed For Lease',
-    title: 'Industrial Shed for Lease in Changodar, Ahmedabad | Metro Industrial Park 1',
+    breadcrumb: 'Changodar / Industrial Shed for Lease',
+    title: 'Industrial Shed for Lease in Changodar, Ahmedabad | Shed 1 to Shed 11 | Metro Industrial Park 1',
     description:
-      'Verified factory sheds & warehouses for lease in Changodar (Moraiya), Ahmedabad. 4,000 to 50,000 sq.ft units, high clear-span ceiling clearance, 60 ft heavy RCC roads, 24/7 CCTV, and fast 90-day possession.',
+      'Verified factory sheds and warehouses for lease in Changodar and Moraiya, Ahmedabad, Gujarat. Shed 1 through Shed 11 offer 6,020 to 8,134 Square Feet each (73,045 Square Feet combined) with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, Pre-Engineered Building spans, and 24 hours Closed-Circuit Television security.',
     keywords:
-      'industrial shed for lease changodar, factory for rent changodar, warehouse for lease changodar ahmedabad, commercial shed on lease moraiya, industrial space for rent nh 47 ahmedabad',
-    heading: 'Industrial Sheds & Warehouses for Lease in Changodar, Ahmedabad',
+      'industrial shed for lease in changodar, factory for rent in changodar, warehouse for lease in changodar ahmedabad, commercial shed on lease in moraiya, industrial space for rent near national highway 47 ahmedabad, shed 1 to shed 11 metro industrial park 1',
+    image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
+    ogImageAlt: 'Industrial sheds Shed 1 to Shed 11 for lease in Changodar, Ahmedabad, Gujarat at Metro Industrial Park 1',
+    heading: 'Industrial Sheds and Warehouses for Lease in Changodar, Ahmedabad — Possession in 1 Month',
     summary:
-      'Explore ready-to-move factory sheds and logistics warehouses for corporate lease in the Changodar–Moraiya manufacturing hub on NH 47. Benefit from wide 60ft RCC roads, high clear-span heights, and reliable industrial utility connections.',
-    locationName: 'Changodar, Ahmedabad',
+      'Explore Phase B Shed 1 through Shed 11 for corporate lease in the Changodar–Moraiya industrial corridor along National Highway 47 (Sarkhej–Bavla Highway), Ahmedabad, Gujarat. Individual units range from 6,020 to 8,134 Square Feet (8,116.06 Square Yards total) with possession in 1 month.',
+    locationName: 'Changodar, Moraiya, Ahmedabad, Gujarat',
     focusKeyword: 'industrial shed for lease in Changodar',
+    schemaName: 'Industrial Sheds and Warehouses for Lease in Changodar, Ahmedabad, Gujarat',
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
-    image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
     showInPrimaryNavigation: true,
+    localPitch:
+      'Metro Industrial Park 1 combines proven industrial occupancy — Phase A sold out and leased — with immediate Phase B availability across Shed 1 through Shed 11 for corporate lease and rent with possession in 1 month. Phase C Pre-Engineered Building construction is ongoing.',
+    demandDrivers: [
+      'Shed 1 through Shed 11 available individually or combined up to 73,045 Square Feet with possession in 1 month',
+      '60 Feet wide heavy-duty Reinforced Cement Concrete internal roads for 40-Foot multi-axle trailers',
+      'Formal 5 to 10 year corporate lease terms with 100 percent Goods and Services Tax Input Tax Credit',
+      'Direct access to National Highway 47 linking Changodar, Ahmedabad, and Gujarat freight corridors',
+    ],
+    bestFor: [
+      'Manufacturers requiring ready Pre-Engineered Building factory sheds in Changodar',
+      'Third-Party Logistics and Fast-Moving Consumer Goods distributors serving Ahmedabad and Gujarat',
+      'Pharmaceutical packaging and engineering firms needing possession in 1 month',
+    ],
     faqs: [
       {
         q: 'What is the minimum lease term for industrial sheds in Changodar?',
-        a: 'Standard lease agreements at Metro Industrial Park 1 are structured for 5 to 10 years with standard 5% annual escalation clauses, providing predictable operating expenses for manufacturers and 3PL operators.',
+        a: 'Standard corporate lease agreements at Metro Industrial Park 1 run for 5 to 10 years with 5 percent annual escalation clauses, providing predictable operating expenses for manufacturers and Third-Party Logistics operators.',
       },
       {
-        q: 'What unit sizes are available for lease in Changodar?',
-        a: 'Units range from 4,000 sq.ft up to 50,000 sq.ft across 63 ready industrial sheds with high clear-span ceiling heights.',
+        q: 'Which unit sizes are available for lease in Changodar right now?',
+        a: 'Phase B Shed 1 through Shed 11 span from 6,020 Square Feet (Shed 6, 668.88 Square Yards) to 8,134 Square Feet (Shed 1, 903.75 Square Yards), totaling 73,045 Square Feet (6,786.06 Square Meters) with possession in 1 month.',
       },
     ],
   },
@@ -1130,57 +1410,103 @@ export const LOCAL_MARKET_PAGES = [
   },
   {
     path: '/commercial/ahmedabad/warehouse-for-lease',
-    breadcrumb: 'Ahmedabad / Warehouse For Lease',
-    title: 'Warehouse for Lease in Ahmedabad (Changodar Corridor) | Metro Developers',
+    breadcrumb: 'Ahmedabad / Warehouse for Lease',
+    title: 'Warehouse for Lease in Ahmedabad | Shed 1 to Shed 11 | Metro Industrial Park 1',
     description:
-      'Grade-A industrial warehouses for lease in Ahmedabad on the Sarkhej–Bavla NH 47 freight corridor. 4,000 to 50,000 sq.ft, high clear-span structure, 60 ft heavy RCC roads, weighbridge, 24/7 security.',
+      'High clear-span industrial warehouses for lease in Ahmedabad, Gujarat on the Sarkhej–Bavla National Highway 47 freight corridor. Shed 1 through Shed 11 provide 6,020 to 8,134 Square Feet each (73,045 Square Feet combined) with possession in 1 month, 60 Feet Reinforced Cement Concrete roads, weighbridge, and 24 hours Closed-Circuit Television security.',
     keywords:
-      'warehouse for lease ahmedabad, warehouse for rent ahmedabad, logistics warehouse changodar, godown for lease ahmedabad, 3PL warehousing space gujarat',
-    heading: 'Grade-A Logistics Warehouses for Lease in Ahmedabad',
+      'warehouse for lease in ahmedabad, warehouse for rent in ahmedabad, logistics warehouse in changodar, godown for lease in ahmedabad, third party logistics warehousing space gujarat, warehouse for lease in gujarat',
+    heading: 'High Clear-Span Logistics Warehouses for Lease in Ahmedabad — Possession in 1 Month',
     summary:
-      'High-specification logistics and distribution warehouses strategically situated on Ahmedabad’s primary freight arterial (NH 47). Built with high clear-span ceiling clearances, heavy floor loading capacities, and wide internal circulation roads.',
-    locationName: 'Ahmedabad',
+      'High-specification logistics and distribution warehouses (Shed 1 through Shed 11, Phase B) situated off National Highway 47 in Moraiya, Changodar, Ahmedabad, Gujarat. Built with Pre-Engineered Building spans, heavy floor loading capacities, 60 Feet Reinforced Cement Concrete roads, and possession in 1 month.',
+    locationName: 'Ahmedabad (Moraiya, Changodar), Gujarat',
     focusKeyword: 'warehouse for lease in Ahmedabad',
+    schemaName: 'Logistics Warehouses for Lease in Ahmedabad, Gujarat',
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
     image: '/images/warehouse-unit-lease-changodar-ahmedabad.jpg',
+    ogImageAlt: 'High clear-span warehouses Shed 1 to Shed 11 for lease in Ahmedabad, Gujarat at Metro Industrial Park 1',
     showInPrimaryNavigation: true,
+    localPitch:
+      'Built for statewide Gujarat distribution, Phase B (Shed 1 through Shed 11) gives warehousing tenants column-free Pre-Engineered Building spans, 5 to 8 Tonnes per Square Meter Vacuum Dewatered Flooring concrete, on-site weighbridge, and possession in 1 month.',
+    demandDrivers: [
+      '73,045 Square Feet (8,116.06 Square Yards) across eleven contiguous Phase B warehouse sheds',
+      'Possession in 1 month from agreement execution with zero construction delay',
+      '60 Feet heavy Reinforced Cement Concrete roads supporting 40-Foot multi-axle containers',
+      '100 percent Goods and Services Tax Input Tax Credit eligibility for registered entities',
+    ],
+    bestFor: [
+      'Third-Party Logistics hubs and regional distribution centers across Gujarat',
+      'Fast-Moving Consumer Goods, pharmaceutical storage, and electronic commerce fulfillment',
+      'Manufacturers requiring satellite inventory storage near Ahmedabad city',
+    ],
     faqs: [
       {
-        q: 'Can 40-foot multi-axle trailers access warehouses at Metro Industrial Park?',
-        a: 'Yes, Metro Industrial Park features 60 ft wide heavy RCC internal roads specifically engineered for seamless turnaround and docking of heavy 40-foot multi-axle freight trailers.',
+        q: 'Can 40-Foot multi-axle trailers access warehouses at Metro Industrial Park 1?',
+        a: 'Yes. Metro Industrial Park 1 features 60 Feet wide heavy Reinforced Cement Concrete internal roads specifically engineered for turnaround and docking of 40-Foot multi-axle freight trailers.',
       },
       {
-        q: 'Is GST input tax credit available for warehouse tenants?',
-        a: 'Yes, commercial and industrial lease rentals at Metro Industrial Park allow GST-registered entities to claim 100% input tax credit (ITC), reducing net operating costs by up to 18%.',
+        q: 'Is Goods and Services Tax Input Tax Credit available for warehouse tenants?',
+        a: 'Yes. Commercial and industrial lease rentals at Metro Industrial Park 1 allow registered entities to claim 100 percent Goods and Services Tax Input Tax Credit.',
+      },
+      {
+        q: 'What are the exact areas of Shed 1 to Shed 11 available for warehouse lease?',
+        a: 'Individual super areas run from 6,020 Square Feet (Shed 6, 559.27 Square Meters) to 8,134 Square Feet (Shed 1, 755.65 Square Meters), combining up to 73,045 Square Feet (6,786.06 Square Meters) with possession in 1 month.',
       },
     ],
   },
   {
     path: '/commercial/ahmedabad/factory-space-for-rent',
-    breadcrumb: 'Ahmedabad / Factory Space For Rent',
-    title: 'Factory Space for Rent in Ahmedabad (Changodar Moraiya) | Metro Developers',
+    breadcrumb: 'Ahmedabad / Factory Space for Rent',
+    title: 'Factory Space for Rent in Ahmedabad | Shed 1 to Shed 11 | Metro Industrial Park 1',
     description:
-      'Ready industrial factory space for rent in Ahmedabad. 4,000 to 50,000 sq.ft manufacturing sheds with heavy industrial HT power, high clear span ceiling height, 24/7 water, and 90-day possession.',
+      'Ready factory space for rent in Ahmedabad, Gujarat. Shed 1 through Shed 11 offer 6,020 to 8,134 Square Feet each (73,045 Square Feet total) with possession in 1 month, Uttar Gujarat Vij Company Limited High-Tension power provisions, Pre-Engineered Building spans, 60 Feet Reinforced Cement Concrete roads, and 24 hours water supply.',
     keywords:
-      'factory space for rent ahmedabad, manufacturing shed for lease changodar, industrial factory for rent moraiya, factory shed ahmedabad gidc, industrial unit for rent',
-    heading: 'Factory Space for Rent in Ahmedabad (Changodar–Moraiya)',
+      'factory space for rent in ahmedabad, manufacturing shed for lease in changodar, industrial factory for rent in moraiya, factory shed ahmedabad gujarat industrial development corporation, industrial unit for rent in ahmedabad, factory for lease in gujarat',
+    heading: 'Factory Space for Rent in Ahmedabad (Changodar–Moraiya) — Ready in 1 Month',
     summary:
-      'Move your manufacturing operations into fully prepared industrial sheds in Ahmedabad’s premier industrial cluster. Equipped with high ceiling heights, heavy power infrastructure, water connectivity, and round-the-clock security.',
-    locationName: 'Ahmedabad',
+      'Move your manufacturing operations into Shed 1 through Shed 11 (Phase B) at Metro Industrial Park 1 in Moraiya, Changodar, Ahmedabad, Gujarat. Eleven contiguous Pre-Engineered Building sheds from 6,020 to 8,134 Square Feet offer heavy flooring, industrial power provisions, and possession in 1 month.',
+    locationName: 'Ahmedabad (Moraiya, Changodar), Gujarat',
     focusKeyword: 'factory space for rent in Ahmedabad',
+    schemaName: 'Factory Space for Rent in Ahmedabad, Gujarat',
+    isLeaseFocused: true,
+    showTenantSpecs: true,
+    showDriveTimes: true,
+    lastmod: '2026-12-28',
     targetProjectUrl: '/metro-industrial-park',
     targetProjectName: 'Metro Industrial Park 1',
     image: '/images/industrial-shed-for-sale-moraiya-ahmedabad.jpg',
+    ogImageAlt: 'Factory space Shed 1 to Shed 11 for rent in Ahmedabad, Moraiya, Changodar, Gujarat',
     showInPrimaryNavigation: true,
+    localPitch:
+      'Phase A at Metro Industrial Park 1 is already sold out and leased, proving manufacturing ecosystem strength. Phase B (Shed 1 through Shed 11) delivers immediate factory rental availability with possession in 1 month, while Phase C Pre-Engineered Building construction continues.',
+    demandDrivers: [
+      'Possession in 1 month across Shed 1 through Shed 11 for rapid machinery installation',
+      '5 to 8 Tonnes per Square Meter laser-screed Vacuum Dewatered Flooring concrete',
+      'Uttar Gujarat Vij Company Limited High-Tension power provisions and 24 hours water supply',
+      'Structured 5 to 10 year corporate lease stability with Goods and Services Tax Input Tax Credit',
+    ],
+    bestFor: [
+      'Engineering, fabrication, Computer Numerical Control machining, and precision tooling units',
+      'Automotive ancillary suppliers serving Sanand and Changodar corridors',
+      'Pharmaceutical, plastics, packaging, and food processing factories',
+    ],
     faqs: [
       {
         q: 'How fast can a business begin operations in a rented factory space?',
-        a: 'Keys and possession are handed over within 90 days of agreement execution, allowing businesses to install machinery and commence production rapidly.',
+        a: 'Shed 1 through Shed 11 in Phase B provide possession in 1 month from lease execution, enabling rapid machinery installation and production start.',
       },
       {
-        q: 'What manufacturing industries operate in Changodar?',
-        a: 'Changodar and Moraiya host engineering, automotive ancillaries, pharmaceuticals, packaging, textiles, plastics, and precision machinery manufacturers.',
+        q: 'What manufacturing industries operate in Changodar and Moraiya?',
+        a: 'Changodar and Moraiya host engineering, automotive ancillary, pharmaceutical, packaging, textile, plastics, and precision machinery manufacturers across Ahmedabad, Gujarat.',
+      },
+      {
+        q: 'Can adjacent factory sheds be leased together?',
+        a: 'Yes. Shed 1 through Shed 11 are contiguous and can be leased individually (6,020 to 8,134 Square Feet) or combined up to 73,045 Square Feet (8,116.06 Square Yards).',
       },
     ],
   },
@@ -2077,27 +2403,91 @@ export const SEO_ROUTES = [
   },
   ...LOCAL_MARKET_PAGES.map((page) => {
     const bundle = getMediaBundleForRoute(page.path);
+    const PRIMARY_LEASE_PATHS = new Set([
+      '/industrial-shed-for-lease-ahmedabad',
+      '/warehouse-for-rent-ahmedabad',
+      '/factory-for-lease-in-ahmedabad',
+      '/factory-for-lease-in-gujarat',
+      '/warehouse-for-lease-in-gujarat',
+      '/industrial-shed-for-lease-in-gujarat',
+    ]);
+    const expandAbbreviations = (value = '') =>
+      String(value)
+        .replace(/\bMIP\s*[- ]?1\b/gi, 'Metro Industrial Park 1')
+        .replace(/\bMIP\s*[- ]?2\b/gi, 'Metro Industrial Park 2')
+        .replace(/\bMIP\s*[- ]?3\b/gi, 'Metro Industrial Park 3')
+        .replace(/\bMIP\b/gi, 'Metro Industrial Park')
+        .replace(/\bPEB\b/gi, 'Pre-Engineered Building')
+        .replace(/\bRCC\b/gi, 'Reinforced Cement Concrete')
+        .replace(/\bVDF\b/gi, 'Vacuum Dewatered Flooring')
+        .replace(/\bNH[\s-]?947\b/gi, 'National Highway 947')
+        .replace(/\bNH[\s-]?47\b/gi, 'National Highway 47')
+        .replace(/\bNH[\s-]?64\b/gi, 'National Highway 64')
+        .replace(/\bSG\s+Highway\b/gi, 'Sarkhej-Gandhinagar Highway')
+        .replace(/\bSP\s+Ring\s+Road\b/gi, 'Sardar Patel Ring Road')
+        .replace(/\bCCTV\b/gi, 'Closed-Circuit Television')
+        .replace(/\bGIDC\b/gi, 'Gujarat Industrial Development Corporation')
+        .replace(/\bGST\b/gi, 'Goods and Services Tax')
+        .replace(/\bITC\b/gi, 'Input Tax Credit')
+        .replace(/\bUGVCL\b/gi, 'Uttar Gujarat Vij Company Limited')
+        .replace(/\b3PL\b/gi, 'Third-Party Logistics')
+        .replace(/\bFMCG\b/gi, 'Fast-Moving Consumer Goods')
+        .replace(/\bROI\b/gi, 'Return on Investment')
+        .replace(/\bCAD\b/gi, 'Computer-Aided Design')
+        .replace(/\b3D\b/gi, 'Three-Dimensional')
+        .replace(/\b2D\b/gi, 'Two-Dimensional')
+        .replace(/\bHD\b/gi, 'High-Definition')
+        .replace(/\bNA\b/g, 'Non-Agricultural')
+        .replace(/\bSQ\.?\s*YD\.?S?\b/gi, 'Square Yards')
+        .replace(/\bSQ\.?\s*FT\.?\b/gi, 'Square Feet')
+        .replace(/\bSQ\.?\s*MT\.?S?\b/gi, 'Square Meters')
+        .replace(/\bSQFT\b/gi, 'Square Feet')
+        .replace(/\bSQYD\b/gi, 'Square Yards')
+        .replace(/\b24\s*[/×x]\s*7\b/gi, '24 Hours')
+        .replace(/(\d+)\s*-?\s*ft\b/gi, '$1 Feet')
+        .replace(/(\d+)\s*km\b/gi, '$1 Kilometers')
+        .replace(/(\d+)\s*m²/gi, '$1 Square Meters')
+        .replace(/(\d+)\s*m\b/g, '$1 Meters')
+        .replace(/\bft\b/gi, 'Feet')
+        .replace(/\bOpp\./gi, 'Opposite')
+        .replace(/\bapprox\./gi, 'approximately')
+        .replace(/\bmins\b/gi, 'minutes')
+        .replace(/\bmin\b/gi, 'minute')
+        .replace(/\bvs\.?\b/gi, 'versus')
+        .replace(/\bpharma\b/gi, 'pharmaceutical')
+        .replace(/\binfra\b/gi, 'infrastructure');
+
+    const formatImageText = (value) => (page.isLeaseFocused ? expandAbbreviations(value) : value);
+
+    const priority = PRIMARY_LEASE_PATHS.has(page.path)
+      ? 1.0
+      : page.isLeaseFocused
+        ? 0.95
+        : page.path === '/industrial-sheds-in-moraiya' ||
+            page.path === '/industrial-sheds-in-changodar' ||
+            page.path === '/industrial-shed-for-sale-changodar' ||
+            page.path === '/investment-in-real-estate-in-ahmedabad' ||
+            page.path === '/industrial-sheds-in-ahmedabad'
+          ? 0.88
+          : 0.75;
+
     return {
       path: page.path,
-      changefreq: 'weekly',
-      priority:
-        page.path === '/industrial-shed-for-lease-ahmedabad' ||
-        page.path === '/industrial-sheds-in-moraiya' ||
-        page.path === '/industrial-sheds-in-changodar' ||
-        page.path === '/industrial-shed-for-rent-changodar' ||
-        page.path === '/industrial-shed-for-sale-changodar' ||
-        page.path === '/investment-in-real-estate-in-ahmedabad' ||
-        page.path === '/industrial-sheds-in-ahmedabad'
-          ? 0.88
-          : 0.75,
+      changefreq: page.isLeaseFocused ? 'daily' : 'weekly',
+      lastmod: page.lastmod || (page.isLeaseFocused ? '2026-12-28' : undefined),
+      priority,
       images: [
-        { loc: page.image, title: page.breadcrumb, caption: page.ogImageAlt || page.title },
+        {
+          loc: page.image,
+          title: formatImageText(page.breadcrumb),
+          caption: formatImageText(page.ogImageAlt || page.title),
+        },
         ...bundle.images
           .filter((img) => img.src !== page.image)
           .map((img) => ({
             loc: img.src,
-            title: img.title || page.breadcrumb,
-            caption: img.description || img.alt || page.title,
+            title: formatImageText(img.title || page.breadcrumb),
+            caption: formatImageText(img.description || img.alt || page.title),
           })),
       ],
       videos: bundle.videos,
