@@ -10,7 +10,7 @@ const POLL_MS = 60 * 1000;
 
 const fingerprintFeed = (feed) =>
   JSON.stringify(
-    (feed?.notifications || []).map((n) => [n.id, n.order, n.title, n.message, n.alertLine, n.link, n.ctaLabel, n.badgeLabel])
+    (feed?.notifications || []).map((n) => [n.id, n.order, n.title, n.message, n.alertLine, n.link, n.ctaLabel, n.badgeLabel, n.displayDate])
   );
 
 /**

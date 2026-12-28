@@ -33,7 +33,8 @@ export default function LeaseToastCard({ announcement = DEFAULT_ANNOUNCEMENT, on
                 aria-hidden="true"
                 className="w-1.5 h-1.5 rounded-full bg-brand-red metro-blink-dot"
               />
-              {item.parkCode} · Lease Alert
+              {item.parkCode} · Latest Update
+              {item.displayDate ? ` · ${item.displayDate}` : ''}
             </span>
 
             <button

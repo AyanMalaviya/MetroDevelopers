@@ -93,7 +93,7 @@ export default function NotificationBellButton({
         title="Notifications"
         aria-label={
           hasUnread
-            ? `Notifications (${activeCount} active alert${activeCount === 1 ? '' : 's'})`
+            ? `Notifications (${activeCount} latest update${activeCount === 1 ? '' : 's'})`
             : 'Notifications'
         }
         aria-expanded={isOpen}
@@ -116,7 +116,7 @@ export default function NotificationBellButton({
         {isOpen && (
           <Motion.div
             role="region"
-            aria-label="Live alerts"
+            aria-label="Latest updates"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -125,7 +125,7 @@ export default function NotificationBellButton({
           >
             <div className={`px-4 py-2.5 border-b ${border} ${bgPage} flex items-center justify-between`}>
               <span className={`font-mono text-[10px] font-bold uppercase tracking-[0.16em] ${textMuted}`}>
-                Live Alerts
+                Latest Updates
               </span>
               <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-brand-red">
                 {activeCount} Active
@@ -134,7 +134,7 @@ export default function NotificationBellButton({
 
             {activeCount === 0 ? (
               <div className={`p-4 text-xs ${textMuted}`}>
-                No active announcements right now.
+                No updates right now.
               </div>
             ) : (
               <div className={`divide-y ${divide}`}>
@@ -144,10 +144,17 @@ export default function NotificationBellButton({
                       <div className="w-7 h-7 shrink-0 bg-brand-red/15 border border-brand-red/30 flex items-center justify-center mt-0.5">
                         <BellRing size={13} className="text-brand-red" aria-hidden="true" />
                       </div>
-                      <div className="min-w-0">
-                        <p className={`text-xs font-bold leading-snug ${textMain}`}>
-                          {item.title}
-                        </p>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className={`text-xs font-bold leading-snug ${textMain}`}>
+                            {item.title}
+                          </p>
+                          {item.displayDate && (
+                            <span className="font-mono text-[9.5px] font-bold tabular-nums text-brand-red shrink-0 pt-0.5">
+                              {item.displayDate}
+                            </span>
+                          )}
+                        </div>
                         <p className={`text-[11px] leading-relaxed mt-0.5 ${textMuted}`}>
                           {item.message}
                           {item.badgeLabel ? (
@@ -195,7 +202,7 @@ export default function NotificationBellButton({
                       <Bell size={12} className="text-brand-red" aria-hidden="true" />
                       <span>
                         {permState === 'denied'
-                          ? 'Alerts Blocked · Show In-App'
+                          ? 'Notifications Blocked · Show In-App'
                           : 'Notify Me in Browser'}
                       </span>
                     </>

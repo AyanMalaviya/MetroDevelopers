@@ -84,7 +84,7 @@ export function sendGrantedBrowserNotification(navigate, announcement = DEFAULT_
 export async function triggerBrowserLeaseNotification(navigate, announcement = DEFAULT_ANNOUNCEMENT) {
   const item = announcement || DEFAULT_ANNOUNCEMENT;
   if (!supportsBrowserNotifications()) {
-    toast.info('Browser notifications are unavailable here — showing in-app alert instead.');
+    toast.info('Browser notifications are unavailable here — showing in-app update instead.');
     showLeasePromoToast(navigate, item);
     return 'unsupported';
   }
@@ -99,7 +99,7 @@ export async function triggerBrowserLeaseNotification(navigate, announcement = D
   }
 
   if (permission !== 'granted') {
-    toast.info('Browser alerts are blocked. You can still view the announcement directly.', {
+    toast.info('Browser notifications are blocked. You can still view the latest update directly.', {
       action: {
         label: item.ctaLabelShort || 'Open',
         onClick: () => navigate?.(item.link),
@@ -110,7 +110,7 @@ export async function triggerBrowserLeaseNotification(navigate, announcement = D
 
   const sent = sendGrantedBrowserNotification(navigate, item);
   if (sent) {
-    toast.success(`Browser alert sent — ${item.title}.`);
+    toast.success(`Browser notification sent — ${item.title}.`);
     return 'granted';
   }
   showLeasePromoToast(navigate, item);

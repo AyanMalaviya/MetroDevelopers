@@ -6,6 +6,7 @@
  */
 export const MIP1_LEASE_PROMO = {
   id: 'mip1-sheds-1-11-lease-2026-12',
+  updatedDate: '28/12',
   parkCode: 'MIP 1',
   parkName: 'Metro Industrial Park 1',
   location: 'Moraiya, Changodar',

@@ -22,6 +22,45 @@ const CACHE_TTL_MS = 60 * 1000;
 let cachedFeed = null;
 let cachedAt = 0;
 
+const formatDisplayDate = (rawValue, fallback = MIP1_LEASE_PROMO.updatedDate) => {
+  const s = String(rawValue || '').trim();
+  if (!s) return fallback;
+
+  // Match DD/MM or D/M or DD-MM or DD/MM/YYYY
+  const dmyMatch = s.match(/^(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2,4}))?$/);
+  if (dmyMatch) {
+    const day = Number(dmyMatch[1]);
+    const month = Number(dmyMatch[2]);
+    if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
+      return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
+    }
+  }
+
+  // Match YYYY-MM-DD (ISO date)
+  const isoMatch = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+  if (isoMatch) {
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
+      return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
+    }
+  }
+
+  const parsedMs = Date.parse(s);
+  if (Number.isFinite(parsedMs)) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: '2-digit',
+    }).formatToParts(new Date(parsedMs));
+    const dd = parts.find((p) => p.type === 'day')?.value;
+    const mm = parts.find((p) => p.type === 'month')?.value;
+    if (dd && mm) return `${dd}/${mm}`;
+  }
+
+  return fallback;
+};
+
 export const DEFAULT_ANNOUNCEMENT = {
   id: MIP1_LEASE_PROMO.id,
   order: 1,
@@ -39,6 +78,7 @@ export const DEFAULT_ANNOUNCEMENT = {
   ctaLabelShort: MIP1_LEASE_PROMO.ctaLabelShort,
   link: MIP1_LEASE_PROMO.highlightUrl,
   badgeLabel: MIP1_LEASE_PROMO.badgeLabel,
+  displayDate: MIP1_LEASE_PROMO.updatedDate,
   hasExplicitAlertLine: true,
   source: 'static',
 };
@@ -79,6 +119,7 @@ const normalizeSheetRow = (row, rowIndex) => {
   const effectiveTitle = title || explicitAlertLine || MIP1_LEASE_PROMO.toastTitle;
   const effectiveMessage = message || explicitAlertLine || MIP1_LEASE_PROMO.toastDescription;
   const idSeed = String(row.id || `${effectiveTitle}-${effectiveMessage}-${explicitAlertLine}`).trim();
+  const rawDate = row.date || row.updated_at || row.updatedat || row.update_date || '';
 
   return {
     id: idSeed.slice(0, 100),
@@ -97,6 +138,7 @@ const normalizeSheetRow = (row, rowIndex) => {
     ctaLabelShort: ctaLabel.length > 10 ? ctaLabel.slice(0, 10).trim() : ctaLabel,
     link: link.startsWith('/') || /^https?:\/\//i.test(link) ? link : MIP1_LEASE_PROMO.highlightUrl,
     badgeLabel: String(row.badge || '').trim(),
+    displayDate: formatDisplayDate(rawDate, MIP1_LEASE_PROMO.updatedDate),
     hasExplicitAlertLine: Boolean(explicitAlertLine),
     source: 'sheet',
   };
