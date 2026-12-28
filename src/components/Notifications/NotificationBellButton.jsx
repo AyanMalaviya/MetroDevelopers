@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, BellRing, MapPin, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
-import { useLiveAnnouncement } from '../../hooks/useLiveAnnouncement';
+import { useLiveNotifications } from '../../hooks/useLiveAnnouncement';
 import {
   supportsBrowserNotifications,
   triggerBrowserLeaseNotification,
@@ -13,8 +13,8 @@ import {
 const EASE = [0.16, 1, 0.3, 1];
 
 /**
- * Navbar bell button + popover so users can re-view the active alert anytime
- * or opt into native browser notifications.
+ * Navbar bell button + popover showing ALL active notifications in order.
+ * Anchored full-width inside the fixed header on mobile so it never overflows off the left edge.
  */
 export default function NotificationBellButton({
   border,
@@ -28,13 +28,15 @@ export default function NotificationBellButton({
 }) {
   const navigate = useNavigate();
   const wrapperRef = useRef(null);
-  const announcement = useLiveAnnouncement();
-  const [readId, setReadId] = useState(null);
+  const { notifications, primary } = useLiveNotifications();
+  const [readFingerprint, setReadFingerprint] = useState(null);
   const [permState, setPermState] = useState(() =>
     supportsBrowserNotifications() ? window.Notification.permission : 'unsupported'
   );
 
-  const hasUnread = readId !== announcement.id;
+  const currentFingerprint = notifications.map((n) => n.id).join('|');
+  const activeCount = notifications.length;
+  const hasUnread = activeCount > 0 && readFingerprint !== currentFingerprint;
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -61,32 +63,39 @@ export default function NotificationBellButton({
   const handleToggle = useCallback(() => {
     const next = !isOpen;
     onOpenChange(next);
-    if (next) setReadId(announcement.id);
-  }, [announcement.id, isOpen, onOpenChange]);
+    if (next) setReadFingerprint(currentFingerprint);
+  }, [currentFingerprint, isOpen, onOpenChange]);
 
   const handleEnableBrowserAlerts = useCallback(async () => {
-    const result = await triggerBrowserLeaseNotification(navigate, announcement);
+    const result = await triggerBrowserLeaseNotification(navigate, primary);
     setPermState(result);
     onOpenChange(false);
-  }, [announcement, navigate, onOpenChange]);
+  }, [primary, navigate, onOpenChange]);
 
-  const handleViewMap = useCallback(() => {
-    onOpenChange(false);
-    dismissLeasePromoToast();
-    if (/^https?:\/\//i.test(announcement.link)) {
-      window.open(announcement.link, '_blank', 'noopener,noreferrer');
-    } else {
-      navigate(announcement.link);
-    }
-  }, [announcement.link, navigate, onOpenChange]);
+  const handleOpenLink = useCallback(
+    (link) => {
+      onOpenChange(false);
+      dismissLeasePromoToast();
+      if (/^https?:\/\//i.test(link)) {
+        window.open(link, '_blank', 'noopener,noreferrer');
+      } else {
+        navigate(link);
+      }
+    },
+    [navigate, onOpenChange]
+  );
 
   return (
-    <div className="relative" ref={wrapperRef}>
+    <div className="sm:relative" ref={wrapperRef}>
       <button
         type="button"
         onClick={handleToggle}
-        title="Lease notifications"
-        aria-label={hasUnread ? 'Notifications (1 unread alert)' : 'Notifications'}
+        title="Notifications"
+        aria-label={
+          hasUnread
+            ? `Notifications (${activeCount} active alert${activeCount === 1 ? '' : 's'})`
+            : 'Notifications'
+        }
         aria-expanded={isOpen}
         className={`relative w-8 h-8 sm:w-9 sm:h-9 border flex items-center justify-center transition-colors ${
           isOpen
@@ -112,48 +121,65 @@ export default function NotificationBellButton({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: EASE }}
-            className={`absolute right-0 top-full mt-2 w-[min(19rem,calc(100vw-1.5rem))] border ${border} ${bgSurface} shadow-2xl z-50`}
+            className={`fixed left-3 right-3 top-[4.25rem] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 border ${border} ${bgSurface} shadow-2xl z-50 max-h-[70vh] overflow-y-auto`}
           >
             <div className={`px-4 py-2.5 border-b ${border} ${bgPage} flex items-center justify-between`}>
               <span className={`font-mono text-[10px] font-bold uppercase tracking-[0.16em] ${textMuted}`}>
                 Live Alerts
               </span>
               <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-brand-red">
-                1 Active
+                {activeCount} Active
               </span>
             </div>
 
-            <div className={`divide-y ${divide}`}>
-              <div className="p-4 space-y-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 shrink-0 bg-brand-red/15 border border-brand-red/30 flex items-center justify-center mt-0.5">
-                    <BellRing size={13} className="text-brand-red" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className={`text-xs font-bold leading-snug ${textMain}`}>
-                      {announcement.title}
-                    </p>
-                    <p className={`text-[11px] leading-relaxed mt-0.5 ${textMuted}`}>
-                      {announcement.parkName}, {announcement.location}.{' '}
-                      <span className="font-semibold text-brand-red">
-                        {announcement.badgeLabel}.
-                      </span>
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleViewMap}
-                  className="w-full h-8 px-3 bg-brand-red hover:bg-red-700 text-white font-mono text-[10px] font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <MapPin size={12} aria-hidden="true" />
-                  <span>{announcement.ctaLabel}</span>
-                  <ArrowRight size={11} aria-hidden="true" />
-                </button>
+            {activeCount === 0 ? (
+              <div className={`p-4 text-xs ${textMuted}`}>
+                No active announcements right now.
               </div>
+            ) : (
+              <div className={`divide-y ${divide}`}>
+                {notifications.map((item) => (
+                  <div key={item.id} className="p-3.5 sm:p-4 space-y-2.5">
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-7 h-7 shrink-0 bg-brand-red/15 border border-brand-red/30 flex items-center justify-center mt-0.5">
+                        <BellRing size={13} className="text-brand-red" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className={`text-xs font-bold leading-snug ${textMain}`}>
+                          {item.title}
+                        </p>
+                        <p className={`text-[11px] leading-relaxed mt-0.5 ${textMuted}`}>
+                          {item.message}
+                          {item.badgeLabel ? (
+                            <>
+                              {' '}
+                              <span className="font-semibold text-brand-red">
+                                {item.badgeLabel}.
+                              </span>
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                    </div>
 
-              <div className="p-3">
+                    {item.link && (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenLink(item.link)}
+                        className="w-full h-8 px-3 bg-brand-red hover:bg-red-700 text-white font-mono text-[10px] font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <MapPin size={12} aria-hidden="true" />
+                        <span>{item.ctaLabel || 'View Details'}</span>
+                        <ArrowRight size={11} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {primary && (
+              <div className={`p-3 border-t ${border}`}>
                 <button
                   type="button"
                   onClick={handleEnableBrowserAlerts}
@@ -176,7 +202,7 @@ export default function NotificationBellButton({
                   )}
                 </button>
               </div>
-            </div>
+            )}
           </Motion.div>
         )}
       </AnimatePresence>

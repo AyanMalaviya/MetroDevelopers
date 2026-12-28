@@ -227,7 +227,7 @@ const ChatBot = () => {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-[4.5rem] lg:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] lg:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end gap-2.5"
     >
       {/* ─── Animated Gemini & ChatGPT Links ─── */}
       <AnimatePresence>

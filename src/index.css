@@ -430,7 +430,24 @@ dialog.unit-detail-dialog::backdrop {
   }
 }
 
-/* Keep Sonner toast sharp & matched to architectural theme */
+/* Keep Sonner toast sharp, bottom-aligned on mobile, and matched to architectural theme */
 [data-sonner-toaster] [data-sonner-toast] {
   font-family: var(--font-body);
+}
+
+@media (max-width: 600px) {
+  [data-sonner-toaster] {
+    left: 12px !important;
+    right: 72px !important;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    width: auto !important;
+    transform: none !important;
+  }
+
+  [data-sonner-toaster] [data-sonner-toast] {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
 }

@@ -3,23 +3,28 @@ import Papa from 'papaparse';
 import { MIP1_LEASE_PROMO } from '../data/leasePromo';
 
 /**
- * Optional Google Sheets CSV URL allowing directors to publish live in-website
- * announcements & alerts directly from a spreadsheet (same pattern as live plot maps).
+ * Optional Google Sheets CSV URL allowing directors to publish, order, update,
+ * and delete live website notifications directly from Google Sheets (with Google
+ * Account edit access as built-in admin auth — identical to live availability maps).
  *
- * Expected CSV columns:
- *   id | title | message | headline | subtext | link | cta | active | expires_at
+ * Supported CSV columns (case-insensitive, spaces or underscores):
+ *   id | order | title | message | alert_line | subtext | link | cta | badge | park | active | expires_at
  *
- * When unset or unavailable, falls back cleanly to MIP1_LEASE_PROMO.
+ * - Add a row with active=TRUE  -> pushes a new notification & updates the bell list.
+ * - Edit title/message/alert_line -> updates live for visitors within 60s (or refocus).
+ * - Set active=FALSE or delete row -> removes the notification automatically.
+ * - `alert_line` column -> controls the running top ticker line.
  */
 const NOTIFICATIONS_SHEET_CSV_URL =
   import.meta.env.VITE_NOTIFICATIONS_SHEET_CSV_URL || '';
 
 const CACHE_TTL_MS = 60 * 1000;
-let cachedAnnouncement = null;
+let cachedFeed = null;
 let cachedAt = 0;
 
 export const DEFAULT_ANNOUNCEMENT = {
   id: MIP1_LEASE_PROMO.id,
+  order: 1,
   parkCode: MIP1_LEASE_PROMO.parkCode,
   parkName: MIP1_LEASE_PROMO.parkName,
   location: MIP1_LEASE_PROMO.location,
@@ -27,18 +32,27 @@ export const DEFAULT_ANNOUNCEMENT = {
   message: MIP1_LEASE_PROMO.toastDescription,
   browserTitle: MIP1_LEASE_PROMO.browserTitle,
   browserBody: MIP1_LEASE_PROMO.browserBody,
+  alertLine: MIP1_LEASE_PROMO.tickerHeadline,
   tickerHeadline: MIP1_LEASE_PROMO.tickerHeadline,
   tickerSub: MIP1_LEASE_PROMO.tickerSub,
   ctaLabel: MIP1_LEASE_PROMO.ctaLabel,
   ctaLabelShort: MIP1_LEASE_PROMO.ctaLabelShort,
   link: MIP1_LEASE_PROMO.highlightUrl,
   badgeLabel: MIP1_LEASE_PROMO.badgeLabel,
+  hasExplicitAlertLine: true,
+  source: 'static',
+};
+
+export const DEFAULT_FEED = {
+  notifications: [DEFAULT_ANNOUNCEMENT],
+  primary: DEFAULT_ANNOUNCEMENT,
+  alertLineItem: DEFAULT_ANNOUNCEMENT,
   source: 'static',
 };
 
 const isRowActive = (row) => {
   const activeVal = String(row.active ?? 'true').trim().toLowerCase();
-  if (['false', '0', 'no', 'off', 'inactive'].includes(activeVal)) {
+  if (['false', '0', 'no', 'off', 'inactive', 'deleted'].includes(activeVal)) {
     return false;
   }
   const expiresAt = String(row.expires_at || row.expiresat || '').trim();
@@ -51,42 +65,51 @@ const isRowActive = (row) => {
   return true;
 };
 
-const normalizeSheetRow = (row) => {
+const normalizeSheetRow = (row, rowIndex) => {
   const title = String(row.title || '').trim();
   const message = String(row.message || '').trim();
-  if (!title && !message) return null;
+  const explicitAlertLine = String(row.alert_line || row.alertline || row.headline || '').trim();
 
-  const id = String(row.id || `${title}-${message}`).trim().slice(0, 80);
+  if (!title && !message && !explicitAlertLine) return null;
+
+  const rawOrder = Number(row.order ?? row.priority ?? rowIndex + 1);
+  const order = Number.isFinite(rawOrder) ? rawOrder : rowIndex + 1;
   const link = String(row.link || MIP1_LEASE_PROMO.highlightUrl).trim();
   const ctaLabel = String(row.cta || MIP1_LEASE_PROMO.ctaLabel).trim();
+  const effectiveTitle = title || explicitAlertLine || MIP1_LEASE_PROMO.toastTitle;
+  const effectiveMessage = message || explicitAlertLine || MIP1_LEASE_PROMO.toastDescription;
+  const idSeed = String(row.id || `${effectiveTitle}-${effectiveMessage}-${explicitAlertLine}`).trim();
 
   return {
-    id,
+    id: idSeed.slice(0, 100),
+    order,
     parkCode: String(row.park || row.code || MIP1_LEASE_PROMO.parkCode).trim(),
     parkName: String(row.park_name || MIP1_LEASE_PROMO.parkName).trim(),
     location: String(row.location || MIP1_LEASE_PROMO.location).trim(),
-    title: title || MIP1_LEASE_PROMO.toastTitle,
-    message: message || MIP1_LEASE_PROMO.toastDescription,
-    browserTitle: title || MIP1_LEASE_PROMO.browserTitle,
-    browserBody: message || MIP1_LEASE_PROMO.browserBody,
-    tickerHeadline: String(row.headline || title || MIP1_LEASE_PROMO.tickerHeadline).trim(),
-    tickerSub: String(row.subtext || message || MIP1_LEASE_PROMO.tickerSub).trim(),
+    title: effectiveTitle,
+    message: effectiveMessage,
+    browserTitle: effectiveTitle,
+    browserBody: effectiveMessage,
+    alertLine: explicitAlertLine || effectiveTitle,
+    tickerHeadline: explicitAlertLine || effectiveTitle,
+    tickerSub: String(row.subtext || effectiveMessage || '').trim(),
     ctaLabel,
     ctaLabelShort: ctaLabel.length > 10 ? ctaLabel.slice(0, 10).trim() : ctaLabel,
     link: link.startsWith('/') || /^https?:\/\//i.test(link) ? link : MIP1_LEASE_PROMO.highlightUrl,
-    badgeLabel: String(row.badge || MIP1_LEASE_PROMO.badgeLabel).trim(),
+    badgeLabel: String(row.badge || '').trim(),
+    hasExplicitAlertLine: Boolean(explicitAlertLine),
     source: 'sheet',
   };
 };
 
-export async function fetchActiveAnnouncement(forceRefresh = false) {
+export async function fetchNotificationsFeed(forceRefresh = false) {
   if (!NOTIFICATIONS_SHEET_CSV_URL) {
-    return DEFAULT_ANNOUNCEMENT;
+    return DEFAULT_FEED;
   }
 
   const now = Date.now();
-  if (!forceRefresh && cachedAnnouncement && now - cachedAt < CACHE_TTL_MS) {
-    return cachedAnnouncement;
+  if (!forceRefresh && cachedFeed && now - cachedAt < CACHE_TTL_MS) {
+    return cachedFeed;
   }
 
   try {
@@ -94,7 +117,7 @@ export async function fetchActiveAnnouncement(forceRefresh = false) {
     const res = await fetch(`${NOTIFICATIONS_SHEET_CSV_URL}${sep}t=${now}`, {
       cache: 'no-store',
     });
-    if (!res.ok) return cachedAnnouncement || DEFAULT_ANNOUNCEMENT;
+    if (!res.ok) return cachedFeed || DEFAULT_FEED;
 
     const csvText = await res.text();
     const parsed = Papa.parse(csvText, {
@@ -103,14 +126,26 @@ export async function fetchActiveAnnouncement(forceRefresh = false) {
       transformHeader: (h) => h.trim().toLowerCase().replace(/\s+/g, '_'),
     });
 
-    const activeRow = (parsed.data || []).find(isRowActive);
-    const normalized = activeRow ? normalizeSheetRow(activeRow) : null;
+    const notifications = (parsed.data || [])
+      .filter(isRowActive)
+      .map((row, idx) => normalizeSheetRow(row, idx))
+      .filter(Boolean)
+      .sort((a, b) => a.order - b.order);
 
-    cachedAnnouncement = normalized || DEFAULT_ANNOUNCEMENT;
+    const primary = notifications[0] || null;
+    const alertLineItem =
+      notifications.find((item) => item.hasExplicitAlertLine) || primary || null;
+
+    cachedFeed = {
+      notifications,
+      primary,
+      alertLineItem,
+      source: 'sheet',
+    };
     cachedAt = now;
-    return cachedAnnouncement;
+    return cachedFeed;
   } catch {
-    return cachedAnnouncement || DEFAULT_ANNOUNCEMENT;
+    return cachedFeed || DEFAULT_FEED;
   }
 }
 

@@ -1,20 +1,26 @@
 // src/hooks/useLiveAnnouncement.js
 import { useEffect, useState } from 'react';
 import {
-  DEFAULT_ANNOUNCEMENT,
-  fetchActiveAnnouncement,
+  DEFAULT_FEED,
+  fetchNotificationsFeed,
   isRemoteNotificationsConfigured,
 } from '../services/notificationService';
 
 const POLL_MS = 60 * 1000;
 
+const fingerprintFeed = (feed) =>
+  JSON.stringify(
+    (feed?.notifications || []).map((n) => [n.id, n.order, n.title, n.message, n.alertLine, n.link, n.ctaLabel, n.badgeLabel])
+  );
+
 /**
- * Returns the active announcement (defaults to MIP1_LEASE_PROMO).
- * When VITE_NOTIFICATIONS_SHEET_CSV_URL is configured, polls automatically so
- * directors can publish updated alerts from Google Sheets without redeploying.
+ * Returns the live ordered notifications feed ({ notifications, primary, alertLineItem, source }).
+ * Defaults to DEFAULT_FEED (MIP 1 Sheds 1–11). When VITE_NOTIFICATIONS_SHEET_CSV_URL is configured,
+ * polls every 60s and on window focus so directors can add, reorder, edit, or delete notifications
+ * directly from Google Sheets without redeploying.
  */
-export function useLiveAnnouncement() {
-  const [announcement, setAnnouncement] = useState(DEFAULT_ANNOUNCEMENT);
+export function useLiveNotifications() {
+  const [feed, setFeed] = useState(DEFAULT_FEED);
 
   useEffect(() => {
     if (!isRemoteNotificationsConfigured()) return undefined;
@@ -22,10 +28,10 @@ export function useLiveAnnouncement() {
     let active = true;
 
     const load = (force = false) => {
-      fetchActiveAnnouncement(force)
+      fetchNotificationsFeed(force)
         .then((next) => {
           if (!active || !next) return;
-          setAnnouncement((prev) => (prev.id === next.id && prev.title === next.title && prev.message === next.message ? prev : next));
+          setFeed((prev) => (fingerprintFeed(prev) === fingerprintFeed(next) ? prev : next));
         })
         .catch(() => {});
     };
@@ -42,5 +48,5 @@ export function useLiveAnnouncement() {
     };
   }, []);
 
-  return announcement;
+  return feed;
 }

@@ -583,7 +583,7 @@ const ContactPage = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 16 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="fixed bottom-[4.5rem] lg:bottom-5 right-4 sm:right-6 z-40 w-[calc(100vw-2rem)] max-w-80"
+              className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] lg:bottom-5 right-3 sm:right-6 z-40 w-[calc(100vw-2rem)] max-w-80"
               role="dialog"
               aria-label="Leave a review"
             >

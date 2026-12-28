@@ -2,35 +2,31 @@
 import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play, X } from 'lucide-react';
-import { useLiveAnnouncement } from '../../hooks/useLiveAnnouncement';
+import { useLiveNotifications } from '../../hooks/useLiveAnnouncement';
 
 /**
  * Compact single-row running advertisement bar inside the fixed header.
- * Defaults to MIP 1 Sheds 1–11 and dynamically reflects Google Sheet updates
- * when VITE_NOTIFICATIONS_SHEET_CSV_URL is configured.
- * Includes keyboard-accessible Pause/Play (WCAG 2.2.2) and session dismiss.
+ * Reads its scrolling text from the `alert_line` column of the live notifications
+ * Google Sheet (when VITE_NOTIFICATIONS_SHEET_CSV_URL is set), otherwise defaults
+ * to the MIP 1 Sheds 1–11 lease promotion.
  */
 export default function LeaseAnnouncementBar({ isDark }) {
-  const announcement = useLiveAnnouncement();
-  const dismissKey = `metro-ad-dismissed:${announcement.id}`;
+  const { alertLineItem: announcement } = useLiveNotifications();
+  const dismissKey = announcement ? `metro-ad-dismissed:${announcement.id}` : '';
   const [isPaused, setIsPaused] = useState(false);
-  const [dismissedId, setDismissedId] = useState(() => {
-    if (typeof window === 'undefined') return null;
-    try {
-      return window.sessionStorage.getItem(dismissKey) === '1' ? announcement.id : null;
-    } catch {
-      return null;
-    }
-  });
+  const [dismissedId, setDismissedId] = useState(null);
 
   const handleDismiss = useCallback(() => {
+    if (!announcement) return;
     setDismissedId(announcement.id);
     try {
       window.sessionStorage.setItem(dismissKey, '1');
     } catch {
       // ignore storage errors
     }
-  }, [announcement.id, dismissKey]);
+  }, [announcement, dismissKey]);
+
+  if (!announcement) return null;
 
   let isDismissed = dismissedId === announcement.id;
   if (!isDismissed && typeof window !== 'undefined') {
@@ -61,19 +57,23 @@ export default function LeaseAnnouncementBar({ isDark }) {
   const renderPhrase = (keyPrefix) => (
     <span key={keyPrefix} className="inline-flex items-center whitespace-nowrap pr-8">
       <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-brand-red mr-2">
-        LIVE LEASE
+        LIVE ALERT
       </span>
       <span className="text-[11px] sm:text-xs font-semibold tracking-wide">
-        {announcement.tickerHeadline}
+        {announcement.alertLine || announcement.tickerHeadline}
       </span>
-      {separatorDot}
-      <span
-        className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] ${
-          isDark ? 'text-amber-300' : 'text-amber-800'
-        }`}
-      >
-        {announcement.tickerSub}
-      </span>
+      {announcement.tickerSub && (
+        <>
+          {separatorDot}
+          <span
+            className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] ${
+              isDark ? 'text-amber-300' : 'text-amber-800'
+            }`}
+          >
+            {announcement.tickerSub}
+          </span>
+        </>
+      )}
       {separatorDot}
     </span>
   );
@@ -84,8 +84,8 @@ export default function LeaseAnnouncementBar({ isDark }) {
   return (
     <div
       role="region"
-      aria-label={`${announcement.parkCode} lease announcement`}
-      className={`h-9 w-full ${stripCls}`}
+      aria-label={`${announcement.parkCode} announcement`}
+      className={`h-9 w-full overflow-x-clip ${stripCls}`}
     >
       <div className="max-w-7xl mx-auto h-full px-2 sm:px-4 xl:px-6 flex items-center gap-1.5 sm:gap-2.5 min-w-0">
         {/* Blinking live dot */}
