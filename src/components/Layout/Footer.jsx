@@ -375,6 +375,9 @@ const Footer = () => {
             <Link to="/warehouse-for-rent-ahmedabad" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
               Warehouse for Rent in Ahmedabad
             </Link>
+            <Link to="/guides/best-industrial-park-manufacturing-ahmedabad" className={`${textBody} hover:text-brand-red underline underline-offset-4 decoration-dotted`}>
+              Best Industrial Park for Manufacturing Units in Ahmedabad
+            </Link>
           </div>
         </div>
       </div>

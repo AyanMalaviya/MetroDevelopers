@@ -63,6 +63,11 @@
       "permanent": true
     },
     {
+      "source": "/best-industrial-park-manufacturing-ahmedabad",
+      "destination": "/guides/best-industrial-park-manufacturing-ahmedabad",
+      "permanent": true
+    },
+    {
       "source": "/project",
       "destination": "/",
       "permanent": true

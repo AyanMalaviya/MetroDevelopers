@@ -186,6 +186,8 @@ export function AppShell({ pages = CLIENT_PAGES }) {
                 <Route path="/guides/warehousing-yield-cagr-gujarat" element={<InsightGuidePage />} />
                 <Route path="/guides/industrial-property-due-diligence-ahmedabad" element={<InsightGuidePage />} />
                 <Route path="/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad" element={<InsightGuidePage />} />
+                <Route path="/guides/best-industrial-park-manufacturing-ahmedabad" element={<InsightGuidePage />} />
+                <Route path="/best-industrial-park-manufacturing-ahmedabad" element={<Navigate to="/guides/best-industrial-park-manufacturing-ahmedabad" replace />} />
 
                 {/* ── Redirects for legacy / deprecated guide slugs ── */}
                 <Route path="/guides/how-to-choose-industrial-shed-gujarat" element={<Navigate to="/guides/how-to-find-perfect-industrial-shed-gujarat-ahmedabad" replace />} />

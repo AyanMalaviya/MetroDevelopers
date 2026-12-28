@@ -406,7 +406,7 @@ const getSchemasForRoute = (routePath) => {
 
   const guidePage = GUIDE_BY_PATH.get(routePath);
   if (guidePage) {
-    return [
+    const schemas = [
       propertySchema,
       createArticleSchema({
         headline: guidePage.title,
@@ -414,12 +414,27 @@ const getSchemasForRoute = (routePath) => {
         path: guidePage.path,
         keywords: guidePage.keywords.split(',').map((item) => item.trim()),
         image: guidePage.image,
+        datePublished: guidePage.datePublished,
+        dateModified: guidePage.dateModified,
+        citations: guidePage.sources || [],
       }),
       createBreadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: guidePage.breadcrumb, path: guidePage.path },
       ]),
     ];
+    if (guidePage.faqs?.length) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guidePage.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      });
+    }
+    return schemas;
   }
 
   return [];

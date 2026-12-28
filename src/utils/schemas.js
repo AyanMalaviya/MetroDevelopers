@@ -699,6 +699,9 @@ export const createArticleSchema = ({
   path,
   keywords = [],
   image = '/images/metro-industrial-park-site-map-moraiya-gujarat.jpg',
+  datePublished = '2026-01-01T10:00:00+05:30',
+  dateModified = TODAY_ISO_DATETIME,
+  citations = [],
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -707,12 +710,25 @@ export const createArticleSchema = ({
   description,
   url: `${SITE_URL}${path}`,
   inLanguage: 'en-IN',
-  datePublished: '2026-01-01T10:00:00+05:30',
-  dateModified: TODAY_ISO_DATETIME,
+  datePublished,
+  dateModified,
   keywords: Array.isArray(keywords) ? keywords.join(', ') : keywords,
   isPartOf: { '@id': `${SITE_URL}/#website` },
   publisher: ORGANIZATION_REF,
   author: ORGANIZATION_REF,
+  ...(Array.isArray(citations) && citations.length > 0
+    ? {
+        citation: citations.map((c) =>
+          typeof c === 'string'
+            ? c
+            : {
+                '@type': 'CreativeWork',
+                name: c.label,
+                url: c.url,
+              },
+        ),
+      }
+    : {}),
   image: {
     '@type': 'ImageObject',
     url: toFullMediaUrl(image),
