@@ -155,17 +155,19 @@ export default function NotificationBellButton({
                             </span>
                           )}
                         </div>
-                        <p className={`text-[11px] leading-relaxed mt-0.5 ${textMuted}`}>
-                          {item.message}
-                          {item.badgeLabel ? (
-                            <>
-                              {' '}
-                              <span className="font-semibold text-brand-red">
-                                {item.badgeLabel}.
-                              </span>
-                            </>
-                          ) : null}
-                        </p>
+                        {((item.message && item.message !== item.title) || item.badgeLabel) && (
+                          <p className={`text-[11px] leading-relaxed mt-0.5 ${textMuted}`}>
+                            {item.message && item.message !== item.title ? item.message : null}
+                            {item.badgeLabel ? (
+                              <>
+                                {item.message && item.message !== item.title ? ' ' : ''}
+                                <span className="font-semibold text-brand-red">
+                                  {item.badgeLabel}.
+                                </span>
+                              </>
+                            ) : null}
+                          </p>
+                        )}
                       </div>
                     </div>
 

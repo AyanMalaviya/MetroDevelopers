@@ -1,53 +1,17 @@
 // src/utils/leaseNotifications.js
-import { createElement } from 'react';
 import { toast } from 'sonner';
-import LeaseToastCard from '../components/Notifications/LeaseToastCard';
 import { DEFAULT_ANNOUNCEMENT } from '../services/notificationService';
-
-const LEASE_TOAST_ID = 'mip1-lease-alert-toast';
-
-export function getToastSessionKey(id = DEFAULT_ANNOUNCEMENT.id) {
-  return `metro-toast-shown:${id}`;
-}
 
 export function supportsBrowserNotifications() {
   return typeof window !== 'undefined' && 'Notification' in window;
 }
 
 export function dismissLeasePromoToast() {
-  toast.dismiss(LEASE_TOAST_ID);
+  toast.dismiss();
 }
 
 /**
- * Shows the persistent, dismissible Sonner toast notification for the active announcement.
- */
-export function showLeasePromoToast(navigate, announcement = DEFAULT_ANNOUNCEMENT) {
-  const item = announcement || DEFAULT_ANNOUNCEMENT;
-  toast.custom(
-    (id) =>
-      createElement(LeaseToastCard, {
-        announcement: item,
-        onDismiss: () => toast.dismiss(id),
-        onViewMap: () => {
-          toast.dismiss(id);
-          if (/^https?:\/\//i.test(item.link)) {
-            window.open(item.link, '_blank', 'noopener,noreferrer');
-          } else {
-            navigate?.(item.link);
-          }
-        },
-      }),
-    {
-      id: LEASE_TOAST_ID,
-      duration: Infinity,
-      dismissible: true,
-    }
-  );
-}
-
-/**
- * Fires a native browser notification immediately if permission is already granted
- * (e.g. when a new row appears in the optional Google Sheet feed while the app is open).
+ * Fires a native browser notification immediately if permission is already granted.
  */
 export function sendGrantedBrowserNotification(navigate, announcement = DEFAULT_ANNOUNCEMENT) {
   if (!supportsBrowserNotifications() || window.Notification.permission !== 'granted') {
@@ -79,13 +43,11 @@ export function sendGrantedBrowserNotification(navigate, announcement = DEFAULT_
 
 /**
  * Triggers a native OS/browser notification only from an explicit user click.
- * Falls back gracefully to an in-app Sonner toast if unsupported or permission is denied.
  */
 export async function triggerBrowserLeaseNotification(navigate, announcement = DEFAULT_ANNOUNCEMENT) {
   const item = announcement || DEFAULT_ANNOUNCEMENT;
   if (!supportsBrowserNotifications()) {
-    toast.info('Browser notifications are unavailable here — showing in-app update instead.');
-    showLeasePromoToast(navigate, item);
+    toast.info('Browser notifications are not supported on this device.');
     return 'unsupported';
   }
 
@@ -99,7 +61,7 @@ export async function triggerBrowserLeaseNotification(navigate, announcement = D
   }
 
   if (permission !== 'granted') {
-    toast.info('Browser notifications are blocked. You can still view the latest update directly.', {
+    toast.info('Browser notifications are blocked. You can still view the latest update from the bell icon.', {
       action: {
         label: item.ctaLabelShort || 'Open',
         onClick: () => navigate?.(item.link),
@@ -113,6 +75,6 @@ export async function triggerBrowserLeaseNotification(navigate, announcement = D
     toast.success(`Browser notification sent — ${item.title}.`);
     return 'granted';
   }
-  showLeasePromoToast(navigate, item);
+  toast.info('Could not send browser notification right now.');
   return 'error';
 }

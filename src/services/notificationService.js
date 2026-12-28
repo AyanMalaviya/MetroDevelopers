@@ -3,17 +3,16 @@ import Papa from 'papaparse';
 import { MIP1_LEASE_PROMO } from '../data/leasePromo';
 
 /**
- * Optional Google Sheets CSV URL allowing directors to publish, order, update,
- * and delete live website notifications directly from Google Sheets (with Google
- * Account edit access as built-in admin auth — identical to live availability maps).
+ * Simple Google Sheets CSV feed allowing directors to publish, reorder, update,
+ * and hide live website updates directly from Google Sheets.
  *
- * Supported CSV columns (case-insensitive, spaces or underscores):
- *   id | order | title | message | alert_line | subtext | link | cta | badge | park | active | expires_at
+ * Simple 2-column format (recommended):
+ *   update | active
  *
- * - Add a row with active=TRUE  -> pushes a new notification & updates the bell list.
- * - Edit title/message/alert_line -> updates live for visitors within 60s (or refocus).
- * - Set active=FALSE or delete row -> removes the notification automatically.
- * - `alert_line` column -> controls the running top ticker line.
+ * - Row order controls display order (top active row appears first and in the running bar).
+ * - Everything else (link, button label, badge, park code, DD/MM fallback) is predefined.
+ * - Optional extra columns (id, order, date, link, cta, badge, park, subtext, expires_at)
+ *   are still supported automatically if ever added later.
  */
 const NOTIFICATIONS_SHEET_CSV_URL =
   import.meta.env.VITE_NOTIFICATIONS_SHEET_CSV_URL || '';
@@ -106,19 +105,21 @@ const isRowActive = (row) => {
 };
 
 const normalizeSheetRow = (row, rowIndex) => {
+  const simpleUpdate = String(row.update || row.text || row.note || '').trim();
   const title = String(row.title || '').trim();
   const message = String(row.message || '').trim();
   const explicitAlertLine = String(row.alert_line || row.alertline || row.headline || '').trim();
 
-  if (!title && !message && !explicitAlertLine) return null;
+  if (!simpleUpdate && !title && !message && !explicitAlertLine) return null;
 
   const rawOrder = Number(row.order ?? row.priority ?? rowIndex + 1);
   const order = Number.isFinite(rawOrder) ? rawOrder : rowIndex + 1;
   const link = String(row.link || MIP1_LEASE_PROMO.highlightUrl).trim();
   const ctaLabel = String(row.cta || MIP1_LEASE_PROMO.ctaLabel).trim();
-  const effectiveTitle = title || explicitAlertLine || MIP1_LEASE_PROMO.toastTitle;
-  const effectiveMessage = message || explicitAlertLine || MIP1_LEASE_PROMO.toastDescription;
-  const idSeed = String(row.id || `${effectiveTitle}-${effectiveMessage}-${explicitAlertLine}`).trim();
+  const effectiveTitle = title || simpleUpdate || explicitAlertLine || MIP1_LEASE_PROMO.toastTitle;
+  const effectiveMessage = message || simpleUpdate || explicitAlertLine || MIP1_LEASE_PROMO.toastDescription;
+  const effectiveLine = explicitAlertLine || simpleUpdate || effectiveTitle;
+  const idSeed = String(row.id || `row-${rowIndex + 1}-${effectiveLine}`).trim();
   const rawDate = row.date || row.updated_at || row.updatedat || row.update_date || '';
 
   return {
@@ -131,15 +132,15 @@ const normalizeSheetRow = (row, rowIndex) => {
     message: effectiveMessage,
     browserTitle: effectiveTitle,
     browserBody: effectiveMessage,
-    alertLine: explicitAlertLine || effectiveTitle,
-    tickerHeadline: explicitAlertLine || effectiveTitle,
-    tickerSub: String(row.subtext || effectiveMessage || '').trim(),
+    alertLine: effectiveLine,
+    tickerHeadline: effectiveLine,
+    tickerSub: String(row.subtext || '').trim(),
     ctaLabel,
     ctaLabelShort: ctaLabel.length > 10 ? ctaLabel.slice(0, 10).trim() : ctaLabel,
     link: link.startsWith('/') || /^https?:\/\//i.test(link) ? link : MIP1_LEASE_PROMO.highlightUrl,
     badgeLabel: String(row.badge || '').trim(),
     displayDate: formatDisplayDate(rawDate, MIP1_LEASE_PROMO.updatedDate),
-    hasExplicitAlertLine: Boolean(explicitAlertLine),
+    hasExplicitAlertLine: Boolean(explicitAlertLine || simpleUpdate),
     source: 'sheet',
   };
 };
