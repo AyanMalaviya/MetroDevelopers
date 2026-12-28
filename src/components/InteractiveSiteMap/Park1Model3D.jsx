@@ -17,8 +17,10 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import { getPlotData } from '../../services/dataService';
 import UnitDetailModal from './UnitDetailModal';
+import HighlightBanner from './HighlightBanner';
 import { ShareActionButton } from '../UI/GalleryShareButton';
 import { buildSiteMapShareUrl } from '../../utils/shareLink';
+import { parseHighlightParam } from '../../data/leasePromo';
 import {
   SITEMAP_COLORS,
   pickThemeColor,
@@ -340,7 +342,11 @@ function buildBoxBatch(items, material, parent, castShadow = false, receiveShado
   return im;
 }
 
-export default function Park1Model3D({ initialUnitId = null }) {
+export default function Park1Model3D({
+  initialUnitId = null,
+  highlightParam = null,
+  onClearHighlight,
+}) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
@@ -355,6 +361,13 @@ export default function Park1Model3D({ initialUnitId = null }) {
   );
   const [hoveredEntity, setHoveredEntity] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [isBlinkPaused, setIsBlinkPaused] = useState(false);
+
+  const highlightedIds = useMemo(
+    () => parseHighlightParam(highlightParam, MASTER_PLOTS.map((p) => p.id)),
+    [highlightParam]
+  );
+  const hasHighlight = highlightedIds.size > 0;
 
   // Shared 3D Scene Refs
   const sceneRef = useRef(null);
@@ -366,6 +379,7 @@ export default function Park1Model3D({ initialUnitId = null }) {
   const plotSpritesRef = useRef([]);
   const selectBoxRef = useRef(null);
   const hoverBoxRef = useRef(null);
+  const highlightGroupRef = useRef(null);
   const requestRenderRef = useRef(null);
 
   /* ── Fetch Real-time Plot Availability (Exact Sync Logic as 2D) ── */
@@ -983,6 +997,10 @@ export default function Park1Model3D({ initialUnitId = null }) {
     scene.add(selectBox);
     selectBoxRef.current = selectBox;
 
+    const highlightGroup = new THREE.Group();
+    scene.add(highlightGroup);
+    highlightGroupRef.current = highlightGroup;
+
     // ── Render on demand Loop ──
     let isRafRunning = false;
     let needsRender = true;
@@ -1139,7 +1157,9 @@ export default function Park1Model3D({ initialUnitId = null }) {
     MASTER_PLOTS.forEach((plot, i) => {
       const item = plotData[plot.id];
       const status = normalizePark1Status(item?.status);
-      const isVisible = matchesPark1StatusFilter(status, statusFilter);
+      const isHighlighted = highlightedIds.has(plot.id);
+      const matchesFilter = matchesPark1StatusFilter(status, statusFilter);
+      const isVisible = statusFilter !== 'ALL' ? matchesFilter : (!hasHighlight || isHighlighted);
 
       const hex = isVisible ? getPark1StatusHex(status) : SITEMAP_COLORS.model3d.dimmedPlot;
       tmpColor.set(hex);
@@ -1161,7 +1181,67 @@ export default function Park1Model3D({ initialUnitId = null }) {
     if (plotPadIM.instanceColor) plotPadIM.instanceColor.needsUpdate = true;
     if (statusBadgeIM.instanceColor) statusBadgeIM.instanceColor.needsUpdate = true;
     if (requestRender) requestRender();
-  }, [plotData, statusFilter, isDark]);
+  }, [plotData, statusFilter, isDark, highlightedIds, hasHighlight]);
+
+  /* ── Pulsing 3D Highlight Frames for ?highlight=1-11 ── */
+  useEffect(() => {
+    const group = highlightGroupRef.current;
+    const requestRender = requestRenderRef.current;
+    if (!group) return undefined;
+
+    while (group.children.length > 0) {
+      const child = group.children.pop();
+      child.geometry?.dispose?.();
+      child.material?.dispose?.();
+    }
+
+    if (!hasHighlight) {
+      if (requestRender) requestRender();
+      return undefined;
+    }
+
+    const boxGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
+    const mat = new THREE.LineBasicMaterial({
+      color: '#FBBF24',
+      transparent: true,
+      opacity: 0.95,
+    });
+
+    MASTER_PLOTS.forEach((plot) => {
+      if (!highlightedIds.has(plot.id)) return;
+      const halo = new THREE.LineSegments(boxGeo, mat);
+      halo.position.set(plot.x, 2.05, plot.z);
+      halo.scale.set(plot.w + 0.55, 4.15, plot.d + 0.55);
+      group.add(halo);
+    });
+
+    if (requestRender) requestRender();
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    let intervalId = null;
+    if (!isBlinkPaused && !prefersReduced) {
+      let bright = true;
+      intervalId = window.setInterval(() => {
+        bright = !bright;
+        mat.color.set(bright ? '#FBBF24' : '#DC2626');
+        mat.opacity = bright ? 0.98 : 0.48;
+        if (requestRenderRef.current) requestRenderRef.current();
+      }, 750);
+    }
+
+    return () => {
+      if (intervalId) window.clearInterval(intervalId);
+      while (group.children.length > 0) {
+        group.children.pop();
+      }
+      boxGeo.dispose();
+      mat.dispose();
+      if (requestRenderRef.current) requestRenderRef.current();
+    };
+  }, [highlightedIds, hasHighlight, isBlinkPaused, isDark]);
 
   /* ── Camera Reset Helper ── */
   const resetCamera = useCallback(() => {
@@ -1414,6 +1494,16 @@ export default function Park1Model3D({ initialUnitId = null }) {
           );
         })}
       </div>
+
+      {hasHighlight && (
+        <HighlightBanner
+          highlightedIds={highlightedIds}
+          isDark={isDark}
+          isBlinkPaused={isBlinkPaused}
+          onTogglePause={() => setIsBlinkPaused((v) => !v)}
+          onClear={onClearHighlight}
+        />
+      )}
 
       {/* ── 3D Viewport Host (Canvas Only) ── */}
       <div className="relative flex-1 w-full h-full min-h-[300px]">

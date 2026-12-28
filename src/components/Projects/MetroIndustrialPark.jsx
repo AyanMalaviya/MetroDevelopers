@@ -164,7 +164,7 @@ const MetroIndustrialPark = () => {
     { label: 'Tax Credit',     value: '18% GST ITC Eligible' },
     { label: 'Title Status',   value: '100% Clear NA Industrial' },
     { label: 'Custom RCC',     value: 'Available on Request' },
-    { label: 'Phase Status',   value: 'A Finished · B PEB · C/D Leveled' },
+    { label: 'Phase Status',   value: 'A Sold & Leased · B 1-Mo Poss. · C PEB' },
     { label: 'Status',         value: 'Available Now' },
   ];
 
@@ -513,9 +513,9 @@ const MetroIndustrialPark = () => {
                     </div>
                     <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${t.divide}`}>
                       {[
-                        { phase: 'Phase A', units: 'Sheds #19–#33', status: 'Finished', dot: isDark ? 'bg-emerald-400' : 'bg-emerald-600' },
-                        { phase: 'Phase B', units: 'Sheds #1–#11', status: 'PEB Ongoing', dot: isDark ? 'bg-amber-400' : 'bg-amber-600' },
-                        { phase: 'Phase C', units: 'Sheds #15–18, #34–37', status: 'Leveling Completed for Floor Height', dot: isDark ? 'bg-sky-400' : 'bg-sky-600' },
+                        { phase: 'Phase A', units: 'Sheds #19–#33', status: 'Sold Out & Leased', dot: isDark ? 'bg-red-400' : 'bg-red-600' },
+                        { phase: 'Phase B', units: 'Sheds #1–#11', status: 'Sold Out · Possession in 1 Month', dot: isDark ? 'bg-amber-400' : 'bg-amber-600' },
+                        { phase: 'Phase C', units: 'Sheds #15–18, #34–37', status: 'PEB Ongoing', dot: isDark ? 'bg-sky-400' : 'bg-sky-600' },
                         { phase: 'Phase D', units: 'Sheds #45–#58', status: 'Ground Leveling Done · Compound Walls Ongoing', dot: isDark ? 'bg-orange-400' : 'bg-orange-600' },
                       ].map((p) => (
                         <div key={p.phase} className="p-3.5 sm:p-4">

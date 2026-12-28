@@ -245,11 +245,19 @@ export const buildPark1ModalProps = ({ shedId, plotData = {}, isDark = false, sh
     statusLabel: getPark1StatusLabel(status),
     statusColor,
     badges: phase
-      ? [{
-          text: `Phase ${phase.label}`,
-          cls: `${phase.theme?.tagClass || 'bg-slate-700'} text-white`,
-          style: phase.theme?.badgeBg ? { backgroundColor: phase.theme.badgeBg, color: '#FFFFFF' } : undefined,
-        }]
+      ? [
+          {
+            text: `Phase ${phase.label}`,
+            cls: `${phase.theme?.tagClass || 'bg-slate-700'} text-white`,
+            style: phase.theme?.badgeBg ? { backgroundColor: phase.theme.badgeBg, color: '#FFFFFF' } : undefined,
+          },
+          ...(phase.id === 'B'
+            ? [{
+                text: 'Possession in 1 Month',
+                cls: 'bg-amber-500 text-slate-950',
+              }]
+            : []),
+        ]
       : [],
     primaryTotal: {
       heading: 'Super Built-Up & Conversions',

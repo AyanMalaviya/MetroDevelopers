@@ -22,7 +22,7 @@ export const phaseCoordinates = {
     id: 'A',
     name: 'Phase A',
     label: 'A',
-    status: 'Finished',
+    status: 'Sold Out & Leased',
     description: 'Sheds 19 to 33 (including 25, 26, 32, 33, 20, 19)',
     sheds: ['19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33'],
 
@@ -71,8 +71,8 @@ export const phaseCoordinates = {
     id: 'B',
     name: 'Phase B',
     label: 'B',
-    status: 'PEB Ongoing',
-    description: 'Sheds 1 to 11',
+    status: 'Sold Out · Possession in 1 Month',
+    description: 'Sheds 1 to 11 (Available for lease · Possession in 1 month)',
     sheds: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'],
 
     // Translucent vibrant blue theme (configured in src/utils/siteMapColors.js)
@@ -119,7 +119,7 @@ export const phaseCoordinates = {
     id: 'C',
     name: 'Phase C',
     label: 'C',
-    status: 'Leveling Completed (Floor Height)',
+    status: 'PEB Ongoing',
     description: 'Sheds 15 to 18 and 34 to 37 (8 sheds total)',
     sheds: ['15', '16', '17', '18', '34', '35', '36', '37'],
 

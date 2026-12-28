@@ -5,12 +5,15 @@ import {
   Menu, X, Calculator, MapPin, Home,
   Mail, Sun, Moon, Phone, MessageCircle, ChevronDown,
   Settings2, Type, ArrowUpRight, TrendingUp, Star,
-  ExternalLink, LayoutGrid,
+  ExternalLink, LayoutGrid, RefreshCw,
 } from 'lucide-react';
 import { motion, useScroll, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavbar } from '../../context/useNavbar';
 import { PARK_DIRECTIONS } from '../../data/parkDirections';
+import LeaseAnnouncementBar from './LeaseAnnouncementBar';
+import NotificationBellButton from '../Notifications/NotificationBellButton';
+import { clearAppCachesAndReload } from '../../utils/pwaUpdater';
 
 const EASE = [0.16, 1, 0.3, 1];
 const FONT_SIZE_STORAGE_KEY = 'metro-font-size';
@@ -67,6 +70,7 @@ const Navbar = () => {
   const [drawerLocationsOpen, setDrawerLocationsOpen] = useState(false);
   const [contactOpen,         setContactOpen]         = useState(false);
   const [settingsOpen,        setSettingsOpen]        = useState(false);
+  const [alertsOpen,          setAlertsOpen]          = useState(false);
   const [fontSize,            setFontSize]            = useState('normal');
 
   useEffect(() => {
@@ -135,6 +139,7 @@ const Navbar = () => {
       setAvailabilityOpen(false);
       setContactOpen(false);
       setSettingsOpen(false);
+      setAlertsOpen(false);
     });
     return () => window.cancelAnimationFrame(raf);
   }, [pathname, search, setIsVisible]);
@@ -160,6 +165,7 @@ const Navbar = () => {
             setDrawerLocationsOpen(false);
             setContactOpen(false);
             setSettingsOpen(false);
+            setAlertsOpen(false);
           } else if (y < lastY) {
             setIsVisible((prev) => (!prev ? true : prev));
           }
@@ -222,6 +228,15 @@ const Navbar = () => {
       meta: fontSize === 'normal' ? '16px' : fontSize === 'large' ? '18px' : '20px',
       action: () => { toggleFontSize(); },
     },
+    {
+      icon: RefreshCw,
+      label: 'Clear Cache',
+      meta: 'Update',
+      action: () => {
+        setSettingsOpen(false);
+        clearAppCachesAndReload({ unregisterSW: true, showFeedback: true });
+      },
+    },
   ];
 
   return (
@@ -274,6 +289,7 @@ const Navbar = () => {
                           setAvailabilityOpen((v) => !v);
                           setContactOpen(false);
                           setSettingsOpen(false);
+                          setAlertsOpen(false);
                         }}
                         aria-expanded={availabilityOpen}
                         aria-haspopup="menu"
@@ -390,7 +406,7 @@ const Navbar = () => {
               <div className="relative" ref={contactRef}>
                 <button
                   type="button"
-                  onClick={() => { setContactOpen((v) => !v); setAvailabilityOpen(false); setSettingsOpen(false); }}
+                  onClick={() => { setContactOpen((v) => !v); setAvailabilityOpen(false); setSettingsOpen(false); setAlertsOpen(false); }}
                   aria-expanded={contactOpen}
                   className={`h-9 px-2 xl:px-3 border text-[11px] xl:text-xs font-bold uppercase tracking-[0.04em] xl:tracking-[0.08em] inline-flex items-center gap-1 xl:gap-1.5 transition-colors whitespace-nowrap ${
                     contactOpen
@@ -491,6 +507,25 @@ const Navbar = () => {
                 </AnimatePresence>
               </div>
 
+              {/* Notifications Bell */}
+              <NotificationBellButton
+                border={border}
+                bgSurface={bgSurface}
+                bgPage={bgPage}
+                divide={divide}
+                textMain={textMain}
+                textMuted={textMuted}
+                isOpen={alertsOpen}
+                onOpenChange={(next) => {
+                  setAlertsOpen(next);
+                  if (next) {
+                    setAvailabilityOpen(false);
+                    setContactOpen(false);
+                    setSettingsOpen(false);
+                  }
+                }}
+              />
+
               {/* Theme Toggle */}
               {toggleTheme && (
                 <button
@@ -508,7 +543,7 @@ const Navbar = () => {
               <div className="relative" ref={settingsRef}>
                 <button
                   type="button"
-                  onClick={() => { setSettingsOpen((v) => !v); setAvailabilityOpen(false); setContactOpen(false); }}
+                  onClick={() => { setSettingsOpen((v) => !v); setAvailabilityOpen(false); setContactOpen(false); setAlertsOpen(false); }}
                   title="Quick settings"
                   aria-label="Quick settings"
                   aria-expanded={settingsOpen}
@@ -566,6 +601,20 @@ const Navbar = () => {
 
           {/* ── Mobile / Tablet Right Controls ── */}
           <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
+            <NotificationBellButton
+              border={border}
+              bgSurface={bgSurface}
+              bgPage={bgPage}
+              divide={divide}
+              textMain={textMain}
+              textMuted={textMuted}
+              isOpen={alertsOpen}
+              onOpenChange={(next) => {
+                setAlertsOpen(next);
+                if (next) setIsMenuOpen(false);
+              }}
+            />
+
             {toggleTheme && (
               <button
                 type="button"
@@ -599,6 +648,9 @@ const Navbar = () => {
           className="h-[2px] bg-brand-red"
           style={{ scaleX, transformOrigin: '0%' }}
         />
+
+        {/* ── Running Lease Ad Line (MIP 1 Sheds 1–11) ── */}
+        <LeaseAnnouncementBar isDark={isDark} />
       </header>
 
       {/* ══════════════════════════════════

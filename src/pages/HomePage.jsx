@@ -62,9 +62,25 @@ export default function HomePage() {
       indexNo: '01',
       category: 'Ready Sheds',
       code: 'MIP 1',
-      title: 'Industrial Park 1',
-      titleLead: 'Industrial',
+      title: 'Park 1',
+      titleLead: '',
       titleAccent: 'Park 1',
+      titleSizeClass: '!text-[23px] sm:!text-[29px] md:!text-[36px] lg:!text-[48px]',
+      titleAccentStyle: isDark
+        ? {
+            color: '#6EE7B7',
+            WebkitTextFillColor: '#6EE7B7',
+            WebkitTextStroke: '1.1px #064E3B',
+            paintOrder: 'stroke fill',
+            textShadow: '0 2px 14px rgba(16, 185, 129, 0.45)',
+          }
+        : {
+            color: '#059669',
+            WebkitTextFillColor: '#059669',
+            WebkitTextStroke: '1.15px #022C22',
+            paintOrder: 'stroke fill',
+            textShadow: '0 1px 0 rgba(2, 44, 34, 0.18)',
+          },
       accentClass: isDark
         ? 'from-emerald-300 via-teal-200 to-cyan-300'
         : 'from-emerald-700 via-teal-700 to-cyan-700',
@@ -88,9 +104,25 @@ export default function HomePage() {
       indexNo: '02',
       category: 'NA Plots',
       code: 'MIP 2',
-      title: 'Industrial Park 2',
-      titleLead: 'Industrial',
+      title: 'Park 2',
+      titleLead: '',
       titleAccent: 'Park 2',
+      titleSizeClass: '!text-[23px] sm:!text-[29px] md:!text-[36px] lg:!text-[48px]',
+      titleAccentStyle: isDark
+        ? {
+            color: '#FDA4AF',
+            WebkitTextFillColor: '#FDA4AF',
+            WebkitTextStroke: '1.1px #881337',
+            paintOrder: 'stroke fill',
+            textShadow: '0 2px 14px rgba(244, 63, 94, 0.48)',
+          }
+        : {
+            color: '#E11D48',
+            WebkitTextFillColor: '#E11D48',
+            WebkitTextStroke: '1.15px #4C0519',
+            paintOrder: 'stroke fill',
+            textShadow: '0 1px 0 rgba(76, 5, 25, 0.18)',
+          },
       accentClass: isDark
         ? 'from-rose-300 via-brand-red to-amber-300'
         : 'from-red-700 via-rose-600 to-amber-600',
@@ -114,9 +146,25 @@ export default function HomePage() {
       indexNo: '03',
       category: 'Plots & Sheds',
       code: 'MIP 3',
-      title: 'Industrial Park 3',
-      titleLead: 'Industrial',
+      title: 'Park 3',
+      titleLead: '',
       titleAccent: 'Park 3',
+      titleSizeClass: '!text-[23px] sm:!text-[29px] md:!text-[36px] lg:!text-[48px]',
+      titleAccentStyle: isDark
+        ? {
+            color: '#FDE047',
+            WebkitTextFillColor: '#FDE047',
+            WebkitTextStroke: '1.1px #78350F',
+            paintOrder: 'stroke fill',
+            textShadow: '0 2px 14px rgba(245, 158, 11, 0.48)',
+          }
+        : {
+            color: '#D97706',
+            WebkitTextFillColor: '#D97706',
+            WebkitTextStroke: '1.15px #451A03',
+            paintOrder: 'stroke fill',
+            textShadow: '0 1px 0 rgba(69, 26, 3, 0.18)',
+          },
       accentClass: isDark
         ? 'from-amber-300 via-orange-400 to-brand-red'
         : 'from-amber-700 via-orange-600 to-red-700',
@@ -143,6 +191,21 @@ export default function HomePage() {
       title: 'Metro Values',
       titleLead: 'Metro',
       titleAccent: 'Values',
+      titleSizeClass: '!text-[17px] sm:!text-[23px] md:!text-[28px] lg:!text-[38px]',
+      titleAccentStyle: isDark
+        ? {
+            color: '#7DD3FC',
+            WebkitTextFillColor: '#7DD3FC',
+            WebkitTextStroke: '0.9px #0C4A6E',
+            paintOrder: 'stroke fill',
+            textShadow: '0 2px 12px rgba(56, 189, 248, 0.4)',
+          }
+        : {
+            color: '#0284C7',
+            WebkitTextFillColor: '#0284C7',
+            WebkitTextStroke: '0.95px #082F49',
+            paintOrder: 'stroke fill',
+          },
       accentClass: isDark
         ? 'from-sky-300 via-cyan-200 to-indigo-300'
         : 'from-sky-700 via-blue-700 to-indigo-700',
@@ -174,6 +237,21 @@ export default function HomePage() {
       title: 'Metro Arcade',
       titleLead: 'Metro',
       titleAccent: 'Arcade',
+      titleSizeClass: '!text-[17px] sm:!text-[23px] md:!text-[28px] lg:!text-[38px]',
+      titleAccentStyle: isDark
+        ? {
+            color: '#F0ABFC',
+            WebkitTextFillColor: '#F0ABFC',
+            WebkitTextStroke: '0.9px #701A75',
+            paintOrder: 'stroke fill',
+            textShadow: '0 2px 12px rgba(217, 70, 239, 0.4)',
+          }
+        : {
+            color: '#C026D3',
+            WebkitTextFillColor: '#C026D3',
+            WebkitTextStroke: '0.95px #4A044E',
+            paintOrder: 'stroke fill',
+          },
       accentClass: isDark
         ? 'from-fuchsia-300 via-rose-300 to-amber-300'
         : 'from-rose-700 via-fuchsia-700 to-amber-700',
@@ -379,10 +457,15 @@ export default function HomePage() {
                     <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between p-1.5 sm:p-2.5 md:p-3.5 lg:p-5 gap-0.5 sm:gap-1 md:gap-1.5 lg:gap-2">
                       <div className="min-w-0">
                         <div className="flex items-start justify-between gap-1">
-                          <h2 className={`font-bold tracking-tight leading-[1.04] lg:leading-[1.06] min-w-0 !text-[14px] sm:!text-[18.5px] md:!text-[22px] lg:!text-[33px] ${t.textMain} group-hover:text-brand-red transition-colors`}>
-                            {project.titleLead}{' '}
+                          <h2 className={`font-bold tracking-tight leading-[1.04] lg:leading-[1.06] min-w-0 ${project.titleSizeClass || '!text-[18px] sm:!text-[24px] md:!text-[28px] lg:!text-[40px]'} ${t.textMain} group-hover:text-brand-red transition-colors`}>
+                            {project.titleLead ? <>{project.titleLead}{' '}</> : null}
                             <span
-                              className={`font-serif-editorial italic font-normal text-[1.12em] text-transparent bg-clip-text bg-gradient-to-r ${project.accentClass} inline-block pr-1`}
+                              style={project.titleAccentStyle}
+                              className={`font-serif-editorial italic font-normal text-[1.12em] inline-block pr-1.5 ${
+                                project.titleAccentStyle
+                                  ? ''
+                                  : `text-transparent bg-clip-text bg-gradient-to-r ${project.accentClass}`
+                              }`}
                             >
                               {project.titleAccent}
                             </span>

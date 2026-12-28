@@ -18,11 +18,114 @@ import {
 } from '../../utils/park1UnitData';
 import SiteMap2DViewport from './SiteMap2DViewport';
 import UnitDetailModal from './UnitDetailModal';
+import HighlightBanner from './HighlightBanner';
 import { buildSiteMapShareUrl } from '../../utils/shareLink';
 import { SITEMAP_COLORS, pickThemeColor } from '../../utils/siteMapColors';
+import { MIP1_LEASE_PROMO, parseHighlightParam } from '../../data/leasePromo';
 
 const PLOT_ENTRIES = PARK1_PLOT_ENTRIES;
 const PLOT_IDS = PARK1_PLOT_IDS;
+
+const LeaseHighlightOverlay = React.memo(function LeaseHighlightOverlay({
+  highlightedIds,
+  isBlinkPaused,
+}) {
+  if (!highlightedIds || highlightedIds.size === 0) return null;
+
+  const isLeasePromoGroup = MIP1_LEASE_PROMO.shedIds.every((id) => highlightedIds.has(id));
+  if (!isLeasePromoGroup) return null;
+
+  const phaseB = phaseCoordinates.B;
+  const pts = phaseB?.points || phaseB?.polygonCoordinates || phaseB?.rectCoordinates;
+  if (!pts) return null;
+  const pointsStr = pts.map((p) => `${p.x},${p.y}`).join(' ');
+  const pausedCls = isBlinkPaused ? 'is-paused' : '';
+
+  return (
+    <g className="lease-highlight-overlay" pointerEvents="none">
+      {/* Blinking outline halo framing Sheds 1–11 (Phase B) */}
+      <polygon
+        points={pointsStr}
+        fill="rgba(245, 158, 11, 0.14)"
+        stroke="#DC2626"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        className={`metro-blink-border ${pausedCls}`}
+      />
+      <polygon
+        points={pointsStr}
+        fill="none"
+        stroke="#F59E0B"
+        strokeWidth="2"
+        strokeDasharray="8 5"
+        strokeLinejoin="round"
+      />
+
+      {/* Leader line + blinking "Possession in 1 Month" callout in empty east margin */}
+      <line
+        x1="742"
+        y1="645"
+        x2="754"
+        y2="645"
+        stroke="#DC2626"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <g className={`metro-blink-border ${pausedCls}`}>
+        <rect
+          x="754"
+          y="609"
+          width="118"
+          height="72"
+          rx="8"
+          fill="#DC2626"
+          stroke="#FBBF24"
+          strokeWidth="2.5"
+        />
+        <text
+          x="813"
+          y="628"
+          textAnchor="middle"
+          style={{
+            fontSize: '10.5px',
+            fontWeight: '800',
+            fill: '#FEF08A',
+            fontFamily: 'IBM Plex Mono, monospace',
+            letterSpacing: '0.06em',
+          }}
+        >
+          SHEDS 1–11
+        </text>
+        <text
+          x="813"
+          y="646"
+          textAnchor="middle"
+          style={{
+            fontSize: '12px',
+            fontWeight: '800',
+            fill: '#FFFFFF',
+            fontFamily: 'Inter, system-ui, sans-serif',
+          }}
+        >
+          POSSESSION
+        </text>
+        <text
+          x="813"
+          y="663"
+          textAnchor="middle"
+          style={{
+            fontSize: '12px',
+            fontWeight: '800',
+            fill: '#FFFFFF',
+            fontFamily: 'Inter, system-ui, sans-serif',
+          }}
+        >
+          IN 1 MONTH
+        </text>
+      </g>
+    </g>
+  );
+});
 
 const PhaseOverlays = React.memo(function PhaseOverlays({ showPhases, isDark }) {
   if (!showPhases) return null;
@@ -75,6 +178,8 @@ const PlotDot = React.memo(function PlotDot({
   center,
   status,
   dimmed,
+  isHighlighted,
+  isBlinkPaused,
   isHov,
   isSel,
   isDark,
@@ -84,14 +189,39 @@ const PlotDot = React.memo(function PlotDot({
 }) {
   if (!center) return null;
   const statusColor = getPark1StatusColor(status, isDark);
-  const radius = isSel ? 14 : isHov ? 12 : 10;
+  const radius = isSel ? 14 : isHov || isHighlighted ? 12 : 10;
   const stroke = isSel || isHov
     ? SITEMAP_COLORS.dots2D.strokeActive
-    : pickThemeColor(SITEMAP_COLORS.dots2D.park1Stroke, isDark);
-  const strokeWidth = isSel ? 3 : isHov ? 2.5 : 2;
+    : isHighlighted
+      ? '#FBBF24'
+      : pickThemeColor(SITEMAP_COLORS.dots2D.park1Stroke, isDark);
+  const strokeWidth = isSel ? 3 : isHov || isHighlighted ? 2.75 : 2;
+  const pausedCls = isBlinkPaused ? 'is-paused' : '';
 
   return (
     <g style={{ opacity: dimmed ? 0.2 : 1, transition: 'opacity 150ms ease' }}>
+      {isHighlighted && (
+        <>
+          <circle
+            cx={center.x}
+            cy={center.y}
+            r={radius + 4}
+            fill="none"
+            stroke="#DC2626"
+            strokeWidth="2.5"
+            className={`metro-svg-pulse-ring ${pausedCls}`}
+          />
+          <circle
+            cx={center.x}
+            cy={center.y}
+            r={radius + 4.5}
+            fill="rgba(251, 191, 36, 0.24)"
+            stroke="#F59E0B"
+            strokeWidth="1.5"
+            className={`metro-blink-border ${pausedCls}`}
+          />
+        </>
+      )}
       {(isHov || isSel) && (
         <circle cx={center.x} cy={center.y} r={radius + 6} fill={statusColor} opacity="0.35" className="animate-pulse" />
       )}
@@ -113,7 +243,7 @@ const PlotDot = React.memo(function PlotDot({
         textAnchor="middle"
         dominantBaseline="middle"
         style={{
-          fontSize: isSel ? '11px' : isHov ? '10px' : '9px',
+          fontSize: isSel ? '11px' : isHov || isHighlighted ? '10px' : '9px',
           fill: SITEMAP_COLORS.dots2D.labelText,
           fontWeight: 'bold',
           pointerEvents: 'none',
@@ -126,7 +256,11 @@ const PlotDot = React.memo(function PlotDot({
   );
 });
 
-export default function InteractiveSiteMap({ initialUnitId = null }) {
+export default function InteractiveSiteMap({
+  initialUnitId = null,
+  highlightParam = null,
+  onClearHighlight,
+}) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
@@ -138,6 +272,13 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [loading, setLoading] = useState(true);
   const [showPhases, setShowPhases] = useState(true);
+  const [isBlinkPaused, setIsBlinkPaused] = useState(false);
+
+  const highlightedIds = useMemo(
+    () => parseHighlightParam(highlightParam, PLOT_IDS),
+    [highlightParam]
+  );
+  const hasHighlight = highlightedIds.size > 0;
 
   const loadData = useCallback(async (silent = false, forceRefresh = false) => {
     if (!silent) setLoading(true);
@@ -175,6 +316,16 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
     [selectedPlot, plotData, isDark]
   );
 
+  const highlightBanner = hasHighlight ? (
+    <HighlightBanner
+      highlightedIds={highlightedIds}
+      isDark={isDark}
+      isBlinkPaused={isBlinkPaused}
+      onTogglePause={() => setIsBlinkPaused((v) => !v)}
+      onClear={onClearHighlight}
+    />
+  ) : null;
+
   return (
     <>
       <SiteMap2DViewport
@@ -185,6 +336,7 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
         nativeHeight={2200}
         svgViewBox={[20, 150, 860, 930]}
         statItems={statItems}
+        highlightBanner={highlightBanner}
         activeStatusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
         showPhases={showPhases}
@@ -195,8 +347,10 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
         fullscreenTitle="MIP 01 · Industrial Park 1"
         getSharePayload={() => ({
           title: 'Metro Industrial Park 1 — Live 2D Site Map Availability',
-          text: 'Inspect live shed availability across all 63 sheds in Metro Industrial Park 1, Moraiya.',
-          url: buildSiteMapShareUrl({ tab: 'park', view: 'map', dim: '2d' }),
+          text: hasHighlight
+            ? 'Sheds #1–#11 available for lease with possession in 1 month at Metro Industrial Park 1, Moraiya.'
+            : 'Inspect live shed availability across all 63 sheds in Metro Industrial Park 1, Moraiya.',
+          url: buildSiteMapShareUrl({ tab: 'park', view: 'map', dim: '2d' }) + (highlightParam ? `&highlight=${encodeURIComponent(highlightParam)}` : ''),
         })}
         hoveredPlot={hoveredPlot}
         plotIds={PLOT_IDS}
@@ -205,11 +359,14 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
         renderSvg={({ movedRef }) => (
           <svg viewBox="20 150 860 930" className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
             <PhaseOverlays showPhases={showPhases} isDark={isDark} />
+            <LeaseHighlightOverlay highlightedIds={highlightedIds} isBlinkPaused={isBlinkPaused} />
             <g className="plots-layer">
               {PLOT_ENTRIES.map(([plotNumber, plot]) => {
                 const center = plot.center || getPlotCenter(plotNumber);
                 const status = normalizePark1Status(plotData[plotNumber]?.status);
-                const dimmed = !matchesPark1StatusFilter(status, statusFilter);
+                const isHighlighted = highlightedIds.has(plotNumber);
+                const matchesFilter = matchesPark1StatusFilter(status, statusFilter);
+                const dimmed = statusFilter !== 'ALL' ? !matchesFilter : (hasHighlight && !isHighlighted);
                 return (
                   <PlotDot
                     key={plotNumber}
@@ -217,6 +374,8 @@ export default function InteractiveSiteMap({ initialUnitId = null }) {
                     center={center}
                     status={status}
                     dimmed={dimmed}
+                    isHighlighted={isHighlighted}
+                    isBlinkPaused={isBlinkPaused}
                     isHov={hoveredPlot === plotNumber}
                     isSel={selectedPlot === plotNumber}
                     isDark={isDark}

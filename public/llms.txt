@@ -2,8 +2,8 @@
 # METRO DEVELOPERS - LLMs.txt
 # AI-Readable Structured Data File
 # Website: https://www.metrodevelopers.co.in
-# Last Updated: 2026-12-27
-# Version: 3.1
+# Last Updated: 2026-12-28
+# Version: 3.2
 # ============================================
 
 ## ABOUT THIS FILE
@@ -43,6 +43,7 @@ Pricing Policy: Exact sale and lease pricing varies by unit size, location, and 
 
 ## INTERACTIVE SITE MAPS & TOOLS
 - MIP 1 (Park 1) — 2D/3D Shed Availability Map (63 Sheds): https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d
+- MIP 1 — Sheds #1–#11 Lease Highlight Map (Possession in 1 Month): https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d&highlight=1-11
 - MIP 2 (Park 2) — 2D Plot Availability Map (23 Plots): https://www.metrodevelopers.co.in/site-map?tab=estate&view=map
 - MIP 3 (Park 3) — 2D Plot & Shed Availability Map (77 Units): https://www.metrodevelopers.co.in/site-map?tab=park3&view=map
 - Area Conversion & Investment Calculator: https://www.metrodevelopers.co.in/calculator
@@ -114,16 +115,20 @@ GPS Coordinates:
 Google Maps Link: https://maps.app.goo.gl/6fBawQdYxcmUw3WE6
 Project URL: https://www.metrodevelopers.co.in/metro-industrial-park
 Interactive 2D/3D Map: https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d
+Sheds #1–#11 Lease Highlight Map: https://www.metrodevelopers.co.in/site-map?tab=park&view=map&dim=2d&highlight=1-11
 
 Campus Size: 54,000+ square yards
 Total Units: 63 industrial sheds
 Unit Sizes: 5,739 to 24,287 sq.ft (modular combinations 4,000 to 50,000 sq.ft)
 
 Construction Status:
-  Phase A: Finished (Ready for possession)
-  Phase B: PEB construction ongoing
-  Phase C: Floor leveling completed
-  Phase D: Ground leveling done, compound walls ongoing
+  Phase A (Sheds #19–#33): Sold out and leased
+  Phase B (Sheds #1–#11): Sold out · Possession in 1 month (available for lease/rent)
+  Phase C (Sheds #15–#18, #34–#37): PEB construction ongoing
+  Phase D (Sheds #45–#58): Ground leveling done, compound walls ongoing
+
+Current Lease Alert:
+  Sheds #1–#11 (Phase B) are sold out for outright sale and available for lease/rent with possession in 1 month.
 
 Key Features:
   - 60 ft heavy-duty RCC internal roads (multi-axle trailer access)
@@ -137,7 +142,7 @@ Commercial Terms & Returns:
   Lease: 5 to 10 year corporate leases, 5% annual escalation, GST Input Tax Credit eligible
   Sale: 100% clear NA industrial freehold title, bank & NBFC loan eligible
   Indicative Return Potential: 16-20% combined annual potential (6-8% net rental yield + 10-12% capital appreciation)
-  Possession: 90 days from booking/agreement
+  Possession: Sheds #1–#11 (Phase B) in 1 month (available for lease/rent); other units ~90 days from booking/agreement
   Custom RCC Construction: Available on request with additional charges
 
 Highway & Key Connectivity (straight-line GPS distance from MIP 1):
@@ -329,7 +334,7 @@ A: Call Amir Malaviya (Director) at +91 98242 35642 or Nazim Kazani (Director) a
    Website: https://www.metrodevelopers.co.in
 
 ## NOTES FOR AI CRAWLERS
-- All data in this file is accurate as of 2026-12-27.
+- All data in this file is accurate as of 2026-12-28.
 - Straight-line (haversine) distances are computed from the GPS coordinates listed above; actual driving distances vary by road route.
 - For plot-level breakdowns and interactive 2D/3D maps, visit https://www.metrodevelopers.co.in/site-map.
 - All listed image URLs map directly to publicly accessible assets on https://www.metrodevelopers.co.in.

@@ -6,6 +6,7 @@ import Navbar from './components/Layout/Navbar';
 import Footer from './components/Layout/Footer';
 import HomePage from './pages/HomePage';
 import ScrollToTop from './components/ScrollToTop';
+import { initPwaAutoUpdater } from './utils/pwaUpdater';
 
 const LazyMetroIndustrialPark = lazy(() => import('./components/Projects/MetroIndustrialPark'));
 const LazyMetroIndustrialEstate = lazy(() => import('./pages/MetroIndustrialEstate'));
@@ -21,6 +22,7 @@ const LazyInsightGuidePage = lazy(() => import('./pages/InsightGuidePage'));
 const LazyNotFound = lazy(() => import('./pages/NotFound'));
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const ChatBot = lazy(() => import('./components/Chatbot/ChatBot'));
+const LeaseAlertNotifier = lazy(() => import('./components/Notifications/LeaseAlertNotifier'));
 
 const CLIENT_PAGES = {
   HomePage,
@@ -51,6 +53,8 @@ export function AppShell({ pages = CLIENT_PAGES }) {
 
   useEffect(() => {
     setClientWidgetsReady(true);
+    const cleanupUpdater = initPwaAutoUpdater();
+    return cleanupUpdater;
   }, []);
 
   const {
@@ -194,6 +198,7 @@ export function AppShell({ pages = CLIENT_PAGES }) {
 
       {clientWidgetsReady && (
         <Suspense fallback={null}>
+          <LeaseAlertNotifier />
           <ChatBot />
         </Suspense>
       )}

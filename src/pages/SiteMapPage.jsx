@@ -125,6 +125,7 @@ const SiteMapPage = () => {
   const viewParam = searchParams.get('view');
   const dimParam = searchParams.get('dim');
   const unitParam = searchParams.get('unit');
+  const highlightParam = searchParams.get('highlight');
   const drawingParam = routeDrawingKey || searchParams.get('drawing');
   const isDrawingRoute = Boolean(routeDrawingKey);
 
@@ -158,6 +159,13 @@ const SiteMapPage = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  const clearHighlight = useCallback(() => {
+    if (!searchParams.has('highlight')) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete('highlight');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   const setViewMode = useCallback((mode) => {
     setViewModeState(mode);
     if (searchParams.has('view') || searchParams.has('drawing') || searchParams.has('unit')) {
@@ -186,11 +194,14 @@ const SiteMapPage = () => {
   const handleTabSwitch = (id) => {
     setActiveTabState(id);
     setDirectionsOpen(false);
-    if (searchParams.has('tab') || searchParams.has('drawing') || searchParams.has('unit') || searchParams.has('dim')) {
+    if (searchParams.has('tab') || searchParams.has('drawing') || searchParams.has('unit') || searchParams.has('dim') || searchParams.has('highlight')) {
       const next = new URLSearchParams(searchParams);
       next.delete('drawing');
       next.delete('unit');
-      if (id !== 'park') next.delete('dim');
+      if (id !== 'park') {
+        next.delete('dim');
+        next.delete('highlight');
+      }
       next.set('tab', id);
       setSearchParams(next, { replace: true });
     }
@@ -419,7 +430,11 @@ const SiteMapPage = () => {
                             </div>
                           }
                         >
-                          <Park1Model3D initialUnitId={activeTab === 'park' ? unitParam : null} />
+                          <Park1Model3D
+                            initialUnitId={activeTab === 'park' ? unitParam : null}
+                            highlightParam={activeTab === 'park' ? highlightParam : null}
+                            onClearHighlight={clearHighlight}
+                          />
                         </Suspense>
                       ) : (
                         <div className="flex items-center justify-center h-[56svh] min-h-[380px] gap-2.5">
@@ -430,7 +445,11 @@ const SiteMapPage = () => {
                         </div>
                       )
                     ) : (
-                      <InteractiveSiteMap initialUnitId={activeTab === 'park' ? unitParam : null} />
+                      <InteractiveSiteMap
+                        initialUnitId={activeTab === 'park' ? unitParam : null}
+                        highlightParam={activeTab === 'park' ? highlightParam : null}
+                        onClearHighlight={clearHighlight}
+                      />
                     )
                   ) : activeTab === 'estate' ? (
                     <MetroEstateInteractiveMap initialUnitId={activeTab === 'estate' ? unitParam : null} />
@@ -511,10 +530,10 @@ const SiteMapPage = () => {
             Campus Area: 54,000 SQ.YD (Moraiya). Inventory: 63 Sheds (Ready Possession). Unit Sizing: 4K–50K SQ.FT (Modular PEB/RCC). Road Width: 60 FT RCC (Multi-Axle).
           </p>
           <ul>
-            <li>Phase A: Finished</li>
-            <li>Phase B: PEB Ongoing</li>
-            <li>Phase C: Leveling Completed (Floor Height)</li>
-            <li>Phase D: Ground Leveling Done · Compound Walls Ongoing</li>
+            <li>Phase A (Sheds #19–#33): Sold Out &amp; Leased</li>
+            <li>Phase B (Sheds #1–#11): Sold Out · Possession in 1 Month (Available for lease/rent)</li>
+            <li>Phase C (Sheds #15–#18, #34–#37): PEB Ongoing</li>
+            <li>Phase D (Sheds #45–#58): Ground Leveling Done · Compound Walls Ongoing</li>
           </ul>
 
           <h2>Metro Industrial Park 2 (MIP 02) — 23 Plots Area Schedule</h2>

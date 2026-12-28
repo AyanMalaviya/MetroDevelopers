@@ -343,3 +343,94 @@ dialog.unit-detail-dialog::backdrop {
 [data-theme="dark"] dialog.unit-detail-dialog::backdrop {
   background: rgba(0, 0, 0, 0.8);
 }
+
+/* ── Running Lease Ad Marquee & Site-Map Highlight Pulse (WCAG 2.2.2 & 2.3.1 safe) ── */
+@keyframes metro-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.metro-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .metro-marquee-track {
+    animation: metro-marquee-scroll 26s linear infinite;
+  }
+
+  .metro-marquee-viewport:hover .metro-marquee-track,
+  .metro-marquee-viewport:focus-within .metro-marquee-track,
+  .metro-marquee-track.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metro-marquee-duplicate {
+    display: none;
+  }
+}
+
+@keyframes metro-blink-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes metro-ring-expand {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 0.15;
+    transform: scale(1.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes metro-callout-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.52;
+  }
+}
+
+.metro-svg-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .metro-blink-dot:not(.is-paused) {
+    animation: metro-blink-soft 1.4s ease-in-out infinite;
+  }
+
+  .metro-svg-pulse-ring:not(.is-paused) {
+    animation: metro-ring-expand 1.6s ease-out infinite;
+  }
+
+  .metro-blink-border:not(.is-paused) {
+    animation: metro-callout-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+/* Keep Sonner toast sharp & matched to architectural theme */
+[data-sonner-toaster] [data-sonner-toast] {
+  font-family: var(--font-body);
+}

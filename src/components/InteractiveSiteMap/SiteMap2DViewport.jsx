@@ -23,6 +23,7 @@ export default function SiteMap2DViewport({
   renderSvg,
   statItems,
   customStatStrip = null,
+  highlightBanner = null,
   activeStatusFilter,
   onStatusFilterChange,
   showPhases,
@@ -230,6 +231,8 @@ export default function SiteMap2DViewport({
           </div>
         )}
 
+        {highlightBanner}
+
         {/* ── Responsive Inline Pan & Pinch-Zoom Canvas ── */}
         <PanZoomSurface
           isDark={isDark}
@@ -243,6 +246,7 @@ export default function SiteMap2DViewport({
           renderHoverTooltip={renderHoverTooltip}
           getPlotCenter={getPlotCenter}
           toCanvasPx={toCanvasPx}
+          hasHighlightBanner={Boolean(highlightBanner)}
           onOpenFullscreen={() => setIsFullscreen(true)}
         />
       </div>
@@ -340,6 +344,8 @@ export default function SiteMap2DViewport({
                 </div>
               </div>
 
+              {highlightBanner}
+
               <PanZoomSurface
                 isDark={isDark}
                 isFullscreen
@@ -374,6 +380,7 @@ function PanZoomSurface({
   renderHoverTooltip,
   getPlotCenter,
   toCanvasPx,
+  hasHighlightBanner = false,
   onOpenFullscreen,
 }) {
   const containerRef = useRef(null);
@@ -529,8 +536,12 @@ function PanZoomSurface({
   // Dynamic responsive inline height computed directly from image orientation (eliminates empty voids on mobile)
   const isPortrait = nativeHeight > nativeWidth;
   const inlineHeightClass = isPortrait
-    ? 'h-[58svh] min-h-[340px] sm:h-[64svh] max-h-[680px]'
-    : 'h-[44svh] min-h-[290px] sm:h-[58svh] max-h-[660px]';
+    ? hasHighlightBanner
+      ? 'h-[52svh] min-h-[320px] sm:h-[56svh] max-h-[600px]'
+      : 'h-[56svh] min-h-[330px] sm:h-[60svh] max-h-[640px]'
+    : hasHighlightBanner
+      ? 'h-[42svh] min-h-[280px] sm:h-[54svh] max-h-[600px]'
+      : 'h-[44svh] min-h-[290px] sm:h-[58svh] max-h-[640px]';
 
   const zoomPct = fitScale > 0 ? Math.round((tfm.scale / fitScale) * 100) : 100;
 

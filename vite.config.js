@@ -1,10 +1,46 @@
+import { execSync } from 'node:child_process';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import webfontDownload from 'vite-plugin-webfont-dl';
 
+const resolveBuildId = () => {
+  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
+  let gitSha = vercelSha || '';
+  if (!gitSha) {
+    try {
+      gitSha = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+        .toString()
+        .trim();
+    } catch {
+      gitSha = 'local';
+    }
+  }
+  const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+  return `${gitSha}-${stamp}`;
+};
+
+const BUILD_ID = resolveBuildId();
+const BUILT_AT = new Date().toISOString();
+
+const emitVersionJsonPlugin = () => ({
+  name: 'metro-emit-version-json',
+  apply: 'build',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'version.json',
+      source: JSON.stringify({ buildId: BUILD_ID, builtAt: BUILT_AT }, null, 2),
+    });
+  },
+});
+
 export default defineConfig(({ isSsrBuild }) => ({
   base: '/',
+
+  define: {
+    __APP_BUILD_ID__: JSON.stringify(BUILD_ID),
+  },
 
   server: {
     proxy: {
@@ -18,9 +54,10 @@ export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
 
-    // Skip webfont download & PWA SW generation during the Node SSR prerender pass
+    // Skip version manifest, webfont download & PWA SW generation during Node SSR prerender pass
     ...(!isSsrBuild
       ? [
+          emitVersionJsonPlugin(),
           // Self-hosts Google Fonts at build time — must come before VitePWA
           webfontDownload([
             'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
@@ -34,7 +71,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     ...(!isSsrBuild
       ? [VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      injectRegister: false,
       includeAssets: [
         'favicon.ico', 'favicon.svg', 'robots.txt', 'apple-touch-icon.png',
         'icons/*.png', 'icons/*.svg',
@@ -61,16 +98,28 @@ export default defineConfig(({ isSsrBuild }) => ({
         ],
       },
       workbox: {
+        clientsClaim: true,
+        skipWaiting: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: null,
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,ico,svg,woff2}'],
-        globIgnores: ['images/**/*', 'icons/*.png'],
+        globIgnores: ['images/**/*', 'icons/*.png', 'version.json'],
         runtimeCaching: [
           {
-            urlPattern: /^\/.*\.html$/,
+            urlPattern: /\/version\.json(?:\?.*)?$/i,
+            handler: 'NetworkOnly',
+          },
+          {
+            urlPattern: /^\/api\//i,
+            handler: 'NetworkOnly',
+          },
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {
               cacheName: 'html-pages',
+              networkTimeoutSeconds: 3,
               expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 },
             },
           },
@@ -93,10 +142,10 @@ export default defineConfig(({ isSsrBuild }) => ({
           },
           {
             urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|ico)$/,
-            handler: 'CacheFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'images-cache',
-              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 7 },
             },
           },
           {
